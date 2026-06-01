@@ -1,0 +1,695 @@
+/* eslint-disable no-unused-vars */
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+import {
+  Building2,
+  Mail,
+  MapPin,
+  Briefcase,
+  Users,
+  Hash,
+  Upload,
+  ArrowLeft,
+  Save,
+  UserCircle2,
+  BadgeInfo,
+  Layers3,
+  FileText,
+  BadgeCheck,
+} from "lucide-react";
+import RecruiterHeader from "./RecruiterHeader";
+
+const API = "http://localhost:5000";
+
+const RecruiterProfile = () => {
+  const navigate = useNavigate();
+  const token =
+    localStorage.getItem("recruiterToken") ||
+    localStorage.getItem("token") ||
+    localStorage.getItem("userToken");
+
+  const [profile, setProfile] = useState({
+    fullName: "",
+    email: "",
+    accountType: "",
+    hiringFor: "",
+    companyName: "",
+    industry: "",
+    employeesRange: "",
+    designation: "",
+    pincode: "",
+    companyAddress: "",
+    companyDescription: "",
+    logo: "",
+  });
+
+  const [logoFile, setLogoFile] = useState(null);
+  const [previewLogo, setPreviewLogo] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (!token) {
+      navigate("/recruiter/login");
+      return;
+    }
+
+    const fetchProfile = async () => {
+      try {
+        const res = await fetch(`${API}/api/recruiter/profile`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        const contentType = res.headers.get("content-type") || "";
+        if (!contentType.includes("application/json")) {
+          throw new Error("Invalid server response");
+        }
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.message || "Failed to fetch recruiter profile");
+        }
+
+        const recruiterData = data?.recruiter || data;
+
+        setProfile({
+          fullName: recruiterData?.fullName || recruiterData?.name || "",
+          email: recruiterData?.email || "",
+          accountType: recruiterData?.accountType || "",
+          hiringFor: recruiterData?.hiringFor || "",
+          companyName: recruiterData?.companyName || "",
+          industry: recruiterData?.industry || "",
+          employeesRange: recruiterData?.employeesRange || "",
+          designation: recruiterData?.designation || "",
+          pincode: recruiterData?.pincode || "",
+          companyAddress:
+            recruiterData?.companyAddress || recruiterData?.address || "",
+          companyDescription: recruiterData?.companyDescription || "",
+          logo: recruiterData?.logo || "",
+        });
+
+        localStorage.setItem("recruiter", JSON.stringify(recruiterData || {}));
+
+        if (recruiterData?.logo) {
+          setPreviewLogo(
+            recruiterData.logo.startsWith("http")
+              ? recruiterData.logo
+              : `${API}${recruiterData.logo}`
+          );
+        } else {
+          setPreviewLogo("");
+        }
+      } catch (error) {
+        alert(error.message || "Unable to load profile");
+        localStorage.removeItem("recruiterToken");
+        localStorage.removeItem("token");
+        localStorage.removeItem("userToken");
+        localStorage.removeItem("user");
+        localStorage.removeItem("recruiter");
+        navigate("/recruiter/login");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProfile();
+  }, [navigate, token]);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setProfile((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleLogoChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      alert("Please upload a valid image file");
+      return;
+    }
+
+    setLogoFile(file);
+    setPreviewLogo(URL.createObjectURL(file));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setSaving(true);
+
+    try {
+      const formData = new FormData();
+
+      formData.append("fullName", profile.fullName);
+      formData.append("companyName", profile.companyName);
+      formData.append("designation", profile.designation);
+      formData.append("employeesRange", profile.employeesRange);
+      formData.append("pincode", profile.pincode);
+      formData.append("companyAddress", profile.companyAddress);
+      formData.append("companyDescription", profile.companyDescription);
+      formData.append("industry", profile.industry);
+      formData.append("hiringFor", profile.hiringFor);
+      formData.append("accountType", profile.accountType);
+
+      if (logoFile) {
+        formData.append("logo", logoFile);
+      }
+
+      const res = await fetch(`${API}/api/recruiter/profile`, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        body: formData,
+      });
+
+      const contentType = res.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        throw new Error("Invalid server response");
+      }
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.message || "Failed to update recruiter profile");
+      }
+
+      const updatedRecruiter = data?.recruiter || data;
+
+      setProfile({
+        fullName: updatedRecruiter?.fullName || updatedRecruiter?.name || "",
+        email: updatedRecruiter?.email || "",
+        accountType: updatedRecruiter?.accountType || "",
+        hiringFor: updatedRecruiter?.hiringFor || "",
+        companyName: updatedRecruiter?.companyName || "",
+        industry: updatedRecruiter?.industry || "",
+        employeesRange: updatedRecruiter?.employeesRange || "",
+        designation: updatedRecruiter?.designation || "",
+        pincode: updatedRecruiter?.pincode || "",
+        companyAddress:
+          updatedRecruiter?.companyAddress || updatedRecruiter?.address || "",
+        companyDescription: updatedRecruiter?.companyDescription || "",
+        logo: updatedRecruiter?.logo || "",
+      });
+
+      setPreviewLogo(
+        updatedRecruiter?.logo
+          ? updatedRecruiter.logo.startsWith("http")
+            ? updatedRecruiter.logo
+            : `${API}${updatedRecruiter.logo}`
+          : ""
+      );
+
+      localStorage.setItem("recruiter", JSON.stringify(updatedRecruiter || {}));
+
+      const storedUser = JSON.parse(localStorage.getItem("user") || "{}");
+
+      localStorage.setItem(
+        "user",
+        JSON.stringify({
+          ...storedUser,
+          ...updatedRecruiter,
+        })
+      );
+
+      setLogoFile(null);
+      alert("Recruiter profile updated successfully");
+    } catch (error) {
+      alert(error.message || "Profile update failed");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#020617]">
+        <div className="flex min-h-screen items-center justify-center px-4">
+          <div className="rounded-3xl border border-white/10 bg-white/5 px-8 py-10 text-lg text-white shadow-2xl backdrop-blur-xl">
+            Loading recruiter profile...
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-[#020617] text-white">
+      <RecruiterHeader active="profile" subtitle="Recruiter Profile" />
+
+      <div className="mx-auto max-w-7xl px-4 py-8 md:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 35 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          className="mb-8 rounded-3xl border border-white/10 bg-gradient-to-r from-[#0f172a] via-[#111827] to-[#0f172a] p-6 shadow-2xl"
+        >
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-300">
+                <BadgeCheck size={13} />
+                Recruiter Account Center
+              </div>
+
+              <h2 className="text-2xl font-bold md:text-3xl">
+                Manage Recruiter Profile
+              </h2>
+              <p className="mt-2 max-w-2xl text-slate-300">
+                Update recruiter information, company details, and branding to
+                keep your hiring profile professional and complete.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={() => navigate("/recruiter/dashboard")}
+                className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-5 py-3 font-medium transition hover:bg-white/10"
+              >
+                <ArrowLeft size={18} />
+                Back to Dashboard
+              </button>
+            </div>
+          </div>
+        </motion.div>
+
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <motion.div
+            initial={{ opacity: 0, x: -25 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.45, delay: 0.1 }}
+            className="rounded-3xl border border-white/10 bg-white/5 p-6 text-white shadow-2xl backdrop-blur-xl lg:col-span-1"
+          >
+            <div className="flex flex-col items-center text-center">
+              <div className="relative">
+                {previewLogo ? (
+                  <img
+                    src={previewLogo}
+                    alt="Company Logo"
+                    className="h-32 w-32 rounded-2xl border-4 border-cyan-400 object-cover shadow-lg"
+                  />
+                ) : (
+                  <div className="flex h-32 w-32 items-center justify-center rounded-2xl border-4 border-cyan-400 bg-white/5 shadow-lg">
+                    <Building2 size={50} className="text-cyan-300" />
+                  </div>
+                )}
+              </div>
+
+              <h2 className="mt-5 text-2xl font-bold">
+                {profile.companyName || "Company Name"}
+              </h2>
+
+              <p className="mt-1 text-cyan-300">
+                {profile.designation || "Recruiter Designation"}
+              </p>
+
+              <div className="mt-6 w-full space-y-3 text-left">
+                <ProfileItem
+                  icon={<UserCircle2 className="text-cyan-300" size={18} />}
+                  text={profile.fullName || "Recruiter Name"}
+                />
+
+                <ProfileItem
+                  icon={<Mail className="text-cyan-300" size={18} />}
+                  text={profile.email || "Email"}
+                />
+
+                <ProfileItem
+                  icon={<BadgeInfo className="text-cyan-300" size={18} />}
+                  text={profile.accountType || "Account Type"}
+                />
+
+                <ProfileItem
+                  icon={<Layers3 className="text-cyan-300" size={18} />}
+                  text={profile.hiringFor || "Hiring For"}
+                />
+
+                <ProfileItem
+                  icon={<Users className="text-cyan-300" size={18} />}
+                  text={profile.employeesRange || "Employees Range"}
+                />
+              </div>
+
+              <label className="mt-6 w-full cursor-pointer">
+                <div className="flex items-center justify-center gap-2 rounded-xl bg-cyan-500 px-4 py-3 font-medium text-black transition hover:bg-cyan-600">
+                  <Upload size={18} />
+                  Upload Company Logo
+                </div>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleLogoChange}
+                  className="hidden"
+                />
+              </label>
+            </div>
+
+            <div className="mt-6 border-t border-white/10 pt-6">
+              <h3 className="mb-4 text-lg font-semibold text-white">
+                Company Overview
+              </h3>
+
+              <div className="space-y-3">
+                <MiniOverviewRow
+                  icon={<Building2 size={16} />}
+                  label="Company"
+                  value={profile.companyName || "Not available"}
+                />
+                <MiniOverviewRow
+                  icon={<Briefcase size={16} />}
+                  label="Industry"
+                  value={profile.industry || "Not available"}
+                />
+                <MiniOverviewRow
+                  icon={<Users size={16} />}
+                  label="Employees"
+                  value={profile.employeesRange || "Not available"}
+                />
+                <MiniOverviewRow
+                  icon={<Hash size={16} />}
+                  label="Pincode"
+                  value={profile.pincode || "Not available"}
+                />
+                <MiniOverviewRow
+                  icon={<FileText size={16} />}
+                  label="Company Description"
+                  value={profile.companyDescription || "Not available"}
+                />
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 25 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.45, delay: 0.15 }}
+            className="rounded-3xl border border-white/10 bg-white/5 p-6 text-white shadow-2xl backdrop-blur-xl lg:col-span-2 md:p-8"
+          >
+            <form onSubmit={handleSubmit} className="space-y-8">
+              <div>
+                <h3 className="mb-4 border-b border-white/10 pb-3 text-xl font-semibold">
+                  Recruiter Information
+                </h3>
+
+                <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                  <InputField
+                    icon={<UserCircle2 size={18} />}
+                    label="Full Name"
+                    name="fullName"
+                    value={profile.fullName}
+                    onChange={handleChange}
+                    placeholder="Enter full name"
+                  />
+
+                  <InputField
+                    icon={<Mail size={18} />}
+                    label="Email"
+                    name="email"
+                    type="email"
+                    value={profile.email}
+                    onChange={handleChange}
+                    placeholder="Enter email"
+                    readOnly
+                  />
+
+                  <InputField
+                    icon={<BadgeInfo size={18} />}
+                    label="Account Type"
+                    name="accountType"
+                    value={profile.accountType}
+                    onChange={handleChange}
+                    placeholder="Account type"
+                  />
+
+                  <InputField
+                    icon={<Briefcase size={18} />}
+                    label="Designation"
+                    name="designation"
+                    value={profile.designation}
+                    onChange={handleChange}
+                    placeholder="Enter designation"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <h3 className="mb-4 border-b border-white/10 pb-3 text-xl font-semibold">
+                  Company Information
+                </h3>
+
+                <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                  <InputField
+                    icon={<Building2 size={18} />}
+                    label="Company Name"
+                    name="companyName"
+                    value={profile.companyName}
+                    onChange={handleChange}
+                    placeholder="Enter company name"
+                  />
+
+                  <InputField
+                    icon={<Layers3 size={18} />}
+                    label="Hiring For"
+                    name="hiringFor"
+                    value={profile.hiringFor}
+                    onChange={handleChange}
+                    placeholder="Hiring for"
+                  />
+
+                  <InputField
+                    icon={<Briefcase size={18} />}
+                    label="Industry"
+                    name="industry"
+                    value={profile.industry}
+                    onChange={handleChange}
+                    placeholder="Enter industry"
+                  />
+
+                  <InputField
+                    icon={<Users size={18} />}
+                    label="Employees Range"
+                    name="employeesRange"
+                    value={profile.employeesRange}
+                    onChange={handleChange}
+                    placeholder="Ex: 51-200"
+                  />
+
+                  <InputField
+                    icon={<Hash size={18} />}
+                    label="Pincode"
+                    name="pincode"
+                    value={profile.pincode}
+                    onChange={handleChange}
+                    placeholder="Enter pincode"
+                  />
+
+                  <div className="md:col-span-2">
+                    <InputField
+                      icon={<MapPin size={18} />}
+                      label="Company Address"
+                      name="companyAddress"
+                      value={profile.companyAddress}
+                      onChange={handleChange}
+                      placeholder="Enter company address"
+                    />
+                  </div>
+
+                  <div className="md:col-span-2">
+                    <TextAreaField
+                      icon={<FileText size={18} />}
+                      label="Company Description"
+                      name="companyDescription"
+                      value={profile.companyDescription}
+                      onChange={handleChange}
+                      placeholder="Enter company description"
+                      rows={6}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 className="mb-4 border-b border-white/10 pb-3 text-xl font-semibold">
+                  Profile Summary
+                </h3>
+
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  <SummaryInfoCard
+                    icon={<UserCircle2 size={18} />}
+                    label="Recruiter"
+                    value={profile.fullName || "Not available"}
+                  />
+                  <SummaryInfoCard
+                    icon={<Building2 size={18} />}
+                    label="Company"
+                    value={profile.companyName || "Not available"}
+                  />
+                  <SummaryInfoCard
+                    icon={<Mail size={18} />}
+                    label="Email"
+                    value={profile.email || "Not available"}
+                  />
+                  <SummaryInfoCard
+                    icon={<FileText size={18} />}
+                    label="Industry"
+                    value={profile.industry || "Not available"}
+                  />
+                  <SummaryInfoCard
+                    icon={<BadgeInfo size={18} />}
+                    label="Account Type"
+                    value={profile.accountType || "Not available"}
+                  />
+                  <SummaryInfoCard
+                    icon={<FileText size={18} />}
+                    label="Company Description"
+                    value={profile.companyDescription || "Not available"}
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col justify-end gap-4 pt-2 sm:flex-row">
+                <button
+                  type="button"
+                  onClick={() => navigate("/recruiter/dashboard")}
+                  className="rounded-xl border border-white/10 bg-white/5 px-6 py-3 transition hover:bg-white/10"
+                >
+                  Cancel
+                </button>
+
+                <button
+                  type="submit"
+                  disabled={saving}
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-500 px-6 py-3 font-semibold text-black transition hover:bg-cyan-600 disabled:opacity-60"
+                >
+                  <Save size={18} />
+                  {saving ? "Saving..." : "Save Changes"}
+                </button>
+              </div>
+            </form>
+          </motion.div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const ProfileItem = ({ icon, text }) => {
+  return (
+    <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#0f172a] p-3">
+      {icon}
+      <span className="text-sm">{text}</span>
+    </div>
+  );
+};
+
+const MiniOverviewRow = ({ icon, label, value }) => {
+  return (
+    <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-[#0f172a] p-3">
+      <div className="mt-0.5 text-cyan-300">{icon}</div>
+      <div>
+        <p className="text-xs text-slate-400">{label}</p>
+        <p className="break-words text-sm text-white">{value}</p>
+      </div>
+    </div>
+  );
+};
+
+const SummaryInfoCard = ({ icon, label, value }) => {
+  return (
+    <div className="rounded-2xl border border-white/10 bg-[#0f172a] p-4">
+      <div className="mb-2 flex items-center gap-2 text-cyan-300">
+        {icon}
+        <span className="text-sm font-medium">{label}</span>
+      </div>
+      <p className="break-words text-sm text-slate-300">{value}</p>
+    </div>
+  );
+};
+
+const InputField = ({
+  icon,
+  label,
+  name,
+  value,
+  onChange,
+  placeholder,
+  type = "text",
+  readOnly = false,
+}) => {
+  return (
+    <div>
+      <label className="mb-2 block text-sm font-medium text-gray-200">
+        {label}
+      </label>
+
+      <div
+        className={`flex items-center gap-3 rounded-2xl border bg-[#0f172a] px-4 py-3 ${
+          readOnly
+            ? "border-gray-600 opacity-80"
+            : "border-white/10 focus-within:border-cyan-400"
+        } transition`}
+      >
+        <span className="text-cyan-300">{icon}</span>
+
+        <input
+          type={type}
+          name={name}
+          value={value}
+          onChange={onChange}
+          placeholder={placeholder}
+          readOnly={readOnly}
+          className="w-full bg-transparent text-white outline-none placeholder:text-gray-400"
+        />
+      </div>
+    </div>
+  );
+};
+
+const TextAreaField = ({
+  icon,
+  label,
+  name,
+  value,
+  onChange,
+  placeholder,
+  rows = 5,
+  readOnly = false,
+}) => {
+  return (
+    <div>
+      <label className="mb-2 block text-sm font-medium text-gray-200">
+        {label}
+      </label>
+
+      <div
+        className={`flex items-start gap-3 rounded-2xl border bg-[#0f172a] px-4 py-3 ${
+          readOnly
+            ? "border-gray-600 opacity-80"
+            : "border-white/10 focus-within:border-cyan-400"
+        } transition`}
+      >
+        <span className="mt-1 text-cyan-300">{icon}</span>
+
+        <textarea
+          name={name}
+          value={value}
+          onChange={onChange}
+          placeholder={placeholder}
+          readOnly={readOnly}
+          rows={rows}
+          className="w-full resize-none bg-transparent text-white outline-none placeholder:text-gray-400"
+        />
+      </div>
+    </div>
+  );
+};
+
+export default RecruiterProfile;
