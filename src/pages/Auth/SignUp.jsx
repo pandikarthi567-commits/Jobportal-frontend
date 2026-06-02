@@ -26,8 +26,7 @@ import {
 } from "lucide-react";
 
 /* ---------------- CONFIG ---------------- */
-const API_BASE =
-  (import.meta.env.VITE_API_BASE_URL || "http://localhost:5000").trim();
+const API_BASE = https://job-portal-backend-n35h.onrender.com;
 
 const GOOGLE_AUTH_URL = `${API_BASE}/api/auth/google`;
 const LINKEDIN_AUTH_URL = `${API_BASE}/api/auth/linkedin`;
