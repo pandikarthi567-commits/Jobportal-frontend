@@ -2,6 +2,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import axios from "axios";
+import API from "../../utils/apiPaths";
 import { useNavigate, Link } from "react-router-dom";
 import {
   Mail,
@@ -15,8 +16,6 @@ import {
   BadgeCheck,
 } from "lucide-react";
 import { validateEmail } from "../utils/validation";
-
-const API = "http://localhost:5000/api/auth";
 
 const AnimatedBackground = () => {
   return (
