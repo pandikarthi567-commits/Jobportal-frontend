@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
-import API from "../../../api/api";
+import API from "../../utils/apiPaths";
 
 const FALLBACK_LOGO =
   "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
