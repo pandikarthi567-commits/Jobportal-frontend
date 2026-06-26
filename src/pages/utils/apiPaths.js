@@ -7,7 +7,7 @@ const API = axios.create({
   },
 });
 
-// Automatically attach JWT token
+// Attach JWT Token automatically
 API.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem("token");
@@ -21,13 +21,17 @@ API.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Handle unauthorized responses
+// Handle unauthorized response
 API.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
-      console.log("Unauthorized");
+      console.warn("Unauthorized access");
+
+      // Optional: Uncomment if you want automatic logout
       // localStorage.removeItem("token");
+      // localStorage.removeItem("user");
+      // localStorage.removeItem("role");
       // window.location.href = "/login";
     }
 
