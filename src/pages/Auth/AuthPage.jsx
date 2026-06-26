@@ -2,6 +2,7 @@
 import React, { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import axios from "axios";
+import API from "../../utils/apiPaths";
 import { useNavigate } from "react-router-dom";
 import {
   Mail,
@@ -134,19 +135,10 @@ const AuthPage = () => {
         loginLoading: true,
         loginErrors: { ...prev.loginErrors, submit: "" },
       }));
-
-      const res = await axios.post(
-        "http://localhost:5000/api/auth/login",
-        {
-          email: loginData.email.trim(),
-          password: loginData.password,
-        },
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
+      const res = await API.post("/auth/login", {
+  email: loginData.email.trim(),
+  password: loginData.password,
+});
 
       const user = res?.data?.user;
       if (!user || !user.role) {
@@ -257,27 +249,18 @@ const AuthPage = () => {
         signupLoading: true,
         signupErrors: { ...prev.signupErrors, submit: "" },
       }));
-
-      const res = await axios.post(
-        "http://localhost:5000/api/auth/register",
-        {
-          fullName: signupData.fullName.trim(),
-          email: signupData.email.trim(),
-          password: signupData.password,
-          mobile: signupData.mobile.trim(),
-          role: signupData.role,
-          city: signupData.city.trim(),
-          experience:
-            signupData.role === "Employer"
-              ? signupData.experience.trim()
-              : undefined,
-        },
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
+      const res = await API.post("/auth/register", {
+  fullName: signupData.fullName.trim(),
+  email: signupData.email.trim(),
+  password: signupData.password,
+  mobile: signupData.mobile.trim(),
+  role: signupData.role,
+  city: signupData.city.trim(),
+  experience:
+    signupData.role === "Employer"
+      ? signupData.experience.trim()
+      : undefined,
+});
 
       const user = res?.data?.user;
       if (!user || !user.role) {
