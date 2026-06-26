@@ -1,13 +1,13 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "https://job-portal-backend-n35h.onrender.com/",
+  baseURL: "https://job-portal-backend-n35h.onrender.com/api",
   headers: {
     "Content-Type": "application/json",
   },
 });
 
-// Attach JWT Token automatically
+// Automatically attach JWT token
 API.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem("token");
@@ -21,7 +21,7 @@ API.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Handle unauthorized response
+// Handle unauthorized responses
 API.interceptors.response.use(
   (response) => response,
   (error) => {
