@@ -3,6 +3,7 @@
 import React, { useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import axios from "axios";
+import API_BASE from "../../utils/apiPaths";
 import { useNavigate, Link } from "react-router-dom";
 import {
   Mail,
@@ -26,8 +27,6 @@ import {
 } from "lucide-react";
 
 /* ---------------- CONFIG ---------------- */
-const API_BASE = https://job-portal-backend-n35h.onrender.com;
-
 const GOOGLE_AUTH_URL = `${API_BASE}/api/auth/google`;
 const LINKEDIN_AUTH_URL = `${API_BASE}/api/auth/linkedin`;
 
