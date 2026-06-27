@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { validateRecruiterEmail } from "../utils/recruiterEmailValidation";
 
-const API = "https://job-portal-backend-n35h.onrender.com/";
+const API = "https://job-portal-backend-n35h.onrender.com";
 
 const RegisterStep1 = () => {
   const navigate = useNavigate();
