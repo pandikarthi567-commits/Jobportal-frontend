@@ -16,7 +16,7 @@ import {
   X,
 } from "lucide-react";
 
-const API = "http://localhost:5000";
+const API = "https://job-portal-backend-n35h.onrender.com/";
 
 const AdminUsers = () => {
   const token = localStorage.getItem("adminToken");
