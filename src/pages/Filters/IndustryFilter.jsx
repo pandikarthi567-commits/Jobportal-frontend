@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import IndustryFilterPopup from "./IndustryFilterPopup";
 
-const API = "http://localhost:5000";
+const API = "https://job-portal-backend-n35h.onrender.com/";
 
 const getIndustryName = (industry) =>
   String(industry?.name || industry?.industry || industry?._id || "").trim();
