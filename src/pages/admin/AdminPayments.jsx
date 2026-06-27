@@ -16,7 +16,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 
-const API = "http://localhost:5000";
+const API = "https://job-portal-backend-n35h.onrender.com/";
 
 const currencyFormat = (value) => {
   const amount = Number(value) || 0;
