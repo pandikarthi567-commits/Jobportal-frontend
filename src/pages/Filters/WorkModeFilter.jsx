@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import WorkModeFilterPopup from "./WorkModeFilterPopup";
 
-const API = "https://job-portal-backend-n35h.onrender.com/";
+const API = "https://job-portal-backend-n35h.onrender.com";
 
 const getWorkModeName = (item) =>
   String(item?.name || item?.workMode || item?._id || "").trim();
