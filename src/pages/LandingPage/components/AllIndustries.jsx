@@ -23,7 +23,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
-const API = "http://localhost:5000";
+const API = "https://job-portal-backend-n35h.onrender.com/";
 const ITEMS_PER_PAGE = 10;
 const DEFAULT_PROFILE =
   "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
