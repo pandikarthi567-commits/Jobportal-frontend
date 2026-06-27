@@ -13,7 +13,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
-const API = "https://job-portal-backend-n35h.onrender.com/";
+const API = "https://job-portal-backend-n35h.onrender.com";
 const FALLBACK_LOGO =
   "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
 
