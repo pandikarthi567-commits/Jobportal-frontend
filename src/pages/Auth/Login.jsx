@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { validateEmail } from "../utils/validation";
 
-const API =  "https://job-portal-backend-n35h.onrender.com/";
+const API =  "https://job-portal-backend-n35h.onrender.com";
 const AnimatedBackground = () => {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
