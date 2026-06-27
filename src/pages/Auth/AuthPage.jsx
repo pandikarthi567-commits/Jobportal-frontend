@@ -2,7 +2,6 @@
 import React, { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import axios from "axios";
-import API from "../../utils/apiPaths";
 import { useNavigate } from "react-router-dom";
 import {
   Mail,
@@ -19,6 +18,8 @@ import {
   AlertCircle,
   CheckCircle2,
 } from "lucide-react";
+
+const API =  "http://localhost:5000";
 
 /* ---------------- VALIDATIONS ---------------- */
 const validateEmail = (email) => {
