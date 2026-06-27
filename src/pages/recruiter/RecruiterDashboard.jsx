@@ -26,7 +26,7 @@ import {
 } from "lucide-react";
 import RecruiterHeader from "./RecruiterHeader";
 
-const API = "https://job-portal-backend-n35h.onrender.com/";
+const API = "https://job-portal-backend-n35h.onrender.com";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
