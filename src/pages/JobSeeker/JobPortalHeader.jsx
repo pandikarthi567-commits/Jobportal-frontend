@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import axios from "axios";
 
-const API = "https://job-portal-backend-n35h.onrender.com/";
+const API = "https://job-portal-backend-n35h.onrender.com";
 
 const DEFAULT_PROFILE =
   "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
