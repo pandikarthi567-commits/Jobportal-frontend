@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import RoleCategoryFilterPopup from "./RoleCategoryFilterPopup";
 
-const API = "https://job-portal-backend-n35h.onrender.com/";
+const API = "https://job-portal-backend-n35h.onrender.com";
 
 const getRoleName = (role) =>
   String(role?.name || role?.roleCategory || role?._id || "").trim();
