@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import SalaryFilterPopup from "./SalaryFilterPopup";
 
-const API = "http://localhost:5000";
+const API = "https://job-portal-backend-n35h.onrender.com/";
 
 const getSalaryValue = (item) => String(item?.value || "").trim();
 const getSalaryName = (item) =>
