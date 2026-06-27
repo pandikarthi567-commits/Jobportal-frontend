@@ -19,7 +19,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-const API =  "https://job-portal-backend-n35h.onrender.com/";
+const API =  "https://job-portal-backend-n35h.onrender.com";
 
 /* ---------------- VALIDATIONS ---------------- */
 const validateEmail = (email) => {
