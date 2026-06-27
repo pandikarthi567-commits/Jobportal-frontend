@@ -25,7 +25,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import RecruiterHeader from "./RecruiterHeader";
 
-const API = "https://job-portal-backend-n35h.onrender.com/";
+const API = "https://job-portal-backend-n35h.onrender.com";
 
 const ManageJobs = () => {
   const [jobs, setJobs] = useState([]);
