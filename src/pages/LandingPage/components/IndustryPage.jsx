@@ -2,7 +2,7 @@ import React,{useEffect,useState} from "react";
 import axios from "axios";
 import { useParams } from "react-router-dom";
 
-const API="https://job-portal-backend-n35h.onrender.com/";
+const API="https://job-portal-backend-n35h.onrender.com";
 
 const IndustryPage=()=>{
 
