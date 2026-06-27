@@ -1,42 +1,46 @@
-import axios from "axios";
+export const BASE_URL = "http://localhost:5000";
 
-const API = axios.create({
-  baseURL: "https://job-portal-backend-n35h.onrender.com/api",
-  headers: {
-    "Content-Type": "application/json",
-  },
-});
 
-// Attach JWT Token automatically
-API.interceptors.request.use(
-  (config) => {
-    const token = localStorage.getItem("token");
+export const API_PATHS = {
+    AUTH: {
+        REGISTER: "/api/auth/register",
+        LOGIN: "/api/auth/login",
+        GET_PROFILE: "/api/auth/profile",
+        UPDATE_PROFILE: "/api/user/profile",
+        DELETE_RESUME: "/api/user/resume"
+    },
 
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
+
+    DASHBOARD: {
+        OVERVIEW: "/api/dashboard/overview"
+    },
+
+
+    JOBS: {
+        GET_ALL_JOBS: "/api/jobs",
+        GET_JOB_BY_ID: (id) => `/api/jobs/${id}`,
+        POST_JOB: "/api/jobs",
+        GET_JOBS_EMPLOYER: "/api/jobs/get_jobs-employer",
+        UPDATE_JOB: (id) => `/api/jobs/${id}`,
+        TOGGLE_CLOSE: (id) => `/api/jobs/${id}/toggle_close`,
+        DELETE_JOB: (id) => `/api/jobs/${id}`,
+
+
+        SAVE_JOB: (id) => `/api/save-jobs/${id}`,
+        UNSAVE_JOB: (id) => `/api/save-jobs/${id}`,
+        GET_SAVED_JOBS: "/api/save-jobs/my"
+    },
+
+
+    APPLICATIONS: {
+        APPLY_TO_JOB: (id) => `/api/applications/${id}`,
+        GET_ALL_APPLICATIONS: (id) => `/api/applications/job/${id}`,
+        UPDATE_STATUS: (id) => `/api/applications/${id}/status`
+    },
+
+
+    IMAGE: {
+        UPLOAD_IMAGE: "/api/auth/upload-image"
     }
+};
 
-    return config;
-  },
-  (error) => Promise.reject(error)
-);
-
-// Handle unauthorized response
-API.interceptors.response.use(
-  (response) => response,
-  (error) => {
-    if (error.response?.status === 401) {
-      console.warn("Unauthorized access");
-
-      // Optional: Uncomment if you want automatic logout
-      // localStorage.removeItem("token");
-      // localStorage.removeItem("user");
-      // localStorage.removeItem("role");
-      // window.location.href = "/login";
-    }
-
-    return Promise.reject(error);
-  }
-);
-
-export default API;
