@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 
-const API = "https://job-portal-backend-n35h.onrender.com/";
+const API = "https://job-portal-backend-n35h.onrender.com";
 
 const plans = [
   {
