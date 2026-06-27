@@ -12,7 +12,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-const API = "https://job-portal-backend-n35h.onrender.com/";
+const API = "https://job-portal-backend-n35h.onrender.com";
 
 const validateEmail = (email) => {
   if (!email || !email.trim()) return "Email is required";
