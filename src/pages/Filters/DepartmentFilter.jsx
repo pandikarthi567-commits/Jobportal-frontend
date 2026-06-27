@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import DepartmentFilterPopup from "./DepartmentFilterPopup";
 
-const API = "https://job-portal-backend-n35h.onrender.com/";
+const API = "https://job-portal-backend-n35h.onrender.com";
 
 const DepartmentFilter = ({ filters, setFilters }) => {
   const [showPopup, setShowPopup] = useState(false);
