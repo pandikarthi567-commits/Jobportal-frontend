@@ -19,7 +19,7 @@ import { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
 import axios from "axios";
 
-const API_BASE = "https://job-portal-backend-n35h.onrender.com/";
+const API_BASE = "https://job-portal-backend-n35h.onrender.com";
 
 const quickFilters = [
   { label: "Remote", icon: Monitor, query: "workMode=Remote" },
