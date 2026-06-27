@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import LocationFilterPopup from "./LocationFilterPopup";
 
-const API = "http://localhost:5000";
+const API = "https://job-portal-backend-n35h.onrender.com/";
 
 const DISTANCE_OPTIONS = [
   { label: "Within 5 km", value: "5" },
