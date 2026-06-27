@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import CompanyTypeFilterPopup from "./CompanyTypeFilterPopup";
 
-const API = "http://localhost:5000";
+const API = "https://job-portal-backend-n35h.onrender.com/";
 
 const CompanyTypeFilter = ({ selected = [], setSelected }) => {
   const [companyTypes, setCompanyTypes] = useState([]);
