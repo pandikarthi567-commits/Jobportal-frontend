@@ -12,7 +12,7 @@ import {
 import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
 
-const API = "http://localhost:5000";
+const API =  "http://localhost:5000";
 const FALLBACK_LOGO =
   "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
 
@@ -52,7 +52,7 @@ const IndustryCompanies = () => {
       try {
         setLoading(true);
 
-        const res = await API.get("/recruiter/industry-companies", {
+        const res = await API.get("/api/recruiter/industry-companies", {
   params: {
     industry: decodedIndustry,
   },
