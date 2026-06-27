@@ -29,7 +29,7 @@ import {
   UserPlus,
 } from "lucide-react";
 
-const API = "http://localhost:5000";
+const API = "https://job-portal-backend-n35h.onrender.com/";
 const JOBS_PER_PAGE = 6;
 const FALLBACK_LOGO =
   "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
