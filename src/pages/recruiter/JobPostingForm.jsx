@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import RecruiterHeader from "./RecruiterHeader";
 
-const API = "http://localhost:5000";
+const API = "https://job-portal-backend-n35h.onrender.com/";
 
 const perkSuggestions = [
   "Health Insurance",
