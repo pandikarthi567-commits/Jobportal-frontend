@@ -18,7 +18,7 @@ import {
   Layers3,
 } from "lucide-react";
 
-const API = "https://job-portal-backend-n35h.onrender.com/";
+const API = "https://job-portal-backend-n35h.onrender.com";
 
 const formatDate = (value) => {
   if (!value) return "N/A";
