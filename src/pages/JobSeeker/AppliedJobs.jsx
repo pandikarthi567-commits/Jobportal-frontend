@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import JobPortalHeader from "./JobPortalHeader";
 
-const API = "http://localhost:5000";
+const API = "https://job-portal-backend-n35h.onrender.com/";
 
 const DEFAULT_LOGO =
   "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
