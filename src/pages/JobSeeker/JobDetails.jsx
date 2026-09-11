@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import JobPortalHeader from "./JobPortalHeader";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const FALLBACK_LOGO =
   "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
@@ -69,7 +69,7 @@ const formatExperience = (min, max) => {
 const getLogo = (logo) => {
   if (!logo) return FALLBACK_LOGO;
   if (logo.startsWith("http")) return logo;
-  return `${API}/${logo}`.replace(/([^:]\/)\/+/g, "$1");
+  return `${BASE_URL}/${logo}`.replace(/([^:]\/)\/+/g, "$1");
 };
 
 const decodeTokenUserId = (token) => {
@@ -130,7 +130,7 @@ const JobDetails = () => {
   useEffect(() => {
     const fetchLatestJobs = async () => {
       try {
-        const res = await fetch(`${API}/api/jobs/latest`);
+        const res = await fetch(`${BASE_URL}/api/jobs/latest`);
         if (!res.ok) {
           if (res.status >= 500) setNotificationsEnabled(false);
           return;
@@ -161,7 +161,7 @@ const JobDetails = () => {
         setJob(null);
         setApplied(false);
 
-        const res = await fetch(`${API}/api/jobs/${id}`, {
+        const res = await fetch(`${BASE_URL}/api/jobs/${id}`, {
           headers: token ? { Authorization: `Bearer ${token}` } : {},
         });
 
@@ -210,7 +210,7 @@ const JobDetails = () => {
       try {
         setSimilarLoading(true);
 
-        const res = await fetch(`${API}/api/jobs/similar/${id}`);
+        const res = await fetch(`${BASE_URL}/api/jobs/similar/${id}`);
         const contentType = res.headers.get("content-type") || "";
 
         if (!contentType.includes("application/json")) {
@@ -238,7 +238,7 @@ const JobDetails = () => {
       }
 
       try {
-        const res = await fetch(`${API}/api/saved-jobs`, {
+        const res = await fetch(`${BASE_URL}/api/saved-jobs`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -272,7 +272,7 @@ const JobDetails = () => {
 
       setApplying(true);
 
-      const res = await fetch(`${API}/api/applications/apply`, {
+      const res = await fetch(`${BASE_URL}/api/applications/apply`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -323,7 +323,7 @@ const JobDetails = () => {
 
       setSaving(true);
 
-      const res = await fetch(`${API}/api/saved-jobs/save`, {
+      const res = await fetch(`${BASE_URL}/api/saved-jobs/save`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

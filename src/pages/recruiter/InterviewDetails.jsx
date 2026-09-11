@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import RecruiterHeader from "./RecruiterHeader";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const getToken = () =>
   localStorage.getItem("recruiterToken") ||
@@ -84,7 +84,7 @@ const InterviewDetails = () => {
           return;
         }
 
-        const data = await fetchJson(`${API}/api/interviews/${id}`, {
+        const data = await fetchJson(`${BASE_URL}/api/interviews/${id}`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },

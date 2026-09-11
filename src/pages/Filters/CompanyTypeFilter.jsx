@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { BASE_URL } from "../utils/apiPaths";
 import CompanyTypeFilterPopup from "./CompanyTypeFilterPopup";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const CompanyTypeFilter = ({ selected = [], setSelected }) => {
   const [companyTypes, setCompanyTypes] = useState([]);
@@ -15,7 +16,7 @@ const CompanyTypeFilter = ({ selected = [], setSelected }) => {
       try {
         setLoading(true);
 
-        const res = await fetch(`${API}/api/jobs/company-type-count`);
+        const res = await fetch(`${BASE_URL}/api/jobs/company-type-count`);
         if (!res.ok) {
           throw new Error("Failed to fetch company types");
         }

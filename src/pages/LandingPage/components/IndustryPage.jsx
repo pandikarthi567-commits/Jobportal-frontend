@@ -1,8 +1,9 @@
 import React,{useEffect,useState} from "react";
+import { BASE_URL } from "../../utils/apiPaths";
 import axios from "axios";
 import { useParams } from "react-router-dom";
 
-const API="https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const IndustryPage=()=>{
 
@@ -13,7 +14,7 @@ useEffect(()=>{
 
 const fetchCompanies=async()=>{
 
-const res=await axios.get(`${API}/api/recruiter/industry-companies?industry=${industry}`);
+const res=await axios.get(`${BASE_URL}/api/recruiter/industry-companies?industry=${industry}`);
 
 setCompanies(res.data);
 
@@ -40,7 +41,7 @@ className="rounded-3xl border border-white/10 bg-white/4 p-6"
 >
 
 <img
-src={`${API}${company.logo}`}
+src={`${BASE_URL}${company.logo}`}
 className="w-16 h-16 object-contain mb-4"
 />
 

@@ -17,7 +17,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 const CUSTOM_INDUSTRY_VALUE = "__custom_industry__";
 
 const RegisterStep2 = () => {
@@ -188,7 +188,7 @@ const RegisterStep2 = () => {
         },
       }));
 
-      const res = await axios.post(`${API}/api/recruiter/register`, payload);
+      const res = await axios.post(`${BASE_URL}/api/recruiter/register`, payload);
 
       const recruiter = res?.data?.recruiter || {};
 

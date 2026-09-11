@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { BASE_URL } from "../utils/apiPaths";
 import DepartmentFilterPopup from "./DepartmentFilterPopup";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const DepartmentFilter = ({ filters, setFilters }) => {
   const [showPopup, setShowPopup] = useState(false);
@@ -17,7 +18,7 @@ const DepartmentFilter = ({ filters, setFilters }) => {
       try {
         setLoading(true);
 
-        const res = await fetch(`${API}/api/jobs/department-count`);
+        const res = await fetch(`${BASE_URL}/api/jobs/department-count`);
         if (!res.ok) {
           throw new Error("Failed to fetch departments");
         }

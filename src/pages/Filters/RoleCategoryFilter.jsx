@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { BASE_URL } from "../utils/apiPaths";
 import RoleCategoryFilterPopup from "./RoleCategoryFilterPopup";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const getRoleName = (role) =>
   String(role?.name || role?.roleCategory || role?._id || "").trim();
@@ -18,7 +19,7 @@ const RoleCategoryFilter = ({ selected = [], setSelected }) => {
       try {
         setLoading(true);
 
-        const res = await fetch(`${API}/api/jobs/role-category-count`);
+        const res = await fetch(`${BASE_URL}/api/jobs/role-category-count`);
         if (!res.ok) {
           throw new Error("Failed to fetch role categories");
         }

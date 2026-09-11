@@ -27,9 +27,9 @@ import {
 
 /* ---------------- CONFIG ---------------- */
 
-const API_BASE =  "https://job-portal-backend-n35h.onrender.com";
-const GOOGLE_AUTH_URL = `${API_BASE}/api/auth/google`;
-const LINKEDIN_AUTH_URL = `${API_BASE}/api/auth/linkedin`;
+// BASE_URL from apiPaths.js
+const GOOGLE_AUTH_URL = `${BASE_URL}/api/auth/google`;
+const LINKEDIN_AUTH_URL = `${BASE_URL}/api/auth/linkedin`;
 
 /* ---------------- PASSWORD VALIDATION ---------------- */
 export const validatePassword = (password) => {
@@ -282,7 +282,7 @@ const SignUp = () => {
         errors: { ...prev.errors, submit: "" },
       }));
 
-      const res = await axios.post(`${API_BASE}/api/auth/register`, payload, {
+      const res = await axios.post(`${BASE_URL}/api/auth/register`, payload, {
         headers: {
           "Content-Type": "application/json",
         },

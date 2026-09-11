@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import RecruiterHeader from "./RecruiterHeader";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const perkSuggestions = [
   "Health Insurance",
@@ -708,7 +708,7 @@ const PostJob = () => {
       if (showLoader) setLoadingProfile(true);
 
       try {
-        const res = await fetch(`${API}/api/recruiter/profile`, {
+        const res = await fetch(`${BASE_URL}/api/recruiter/profile`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -937,7 +937,7 @@ const PostJob = () => {
       };
 
       try {
-        const res = await fetch(`${API}/api/ai/generate-job-description`, {
+        const res = await fetch(`${BASE_URL}/api/ai/generate-job-description`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -1066,7 +1066,7 @@ const PostJob = () => {
         perks: form.perks.filter(Boolean),
       };
 
-      const res = await fetch(`${API}/api/jobs`, {
+      const res = await fetch(`${BASE_URL}/api/jobs`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

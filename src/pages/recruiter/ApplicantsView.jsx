@@ -31,7 +31,7 @@ import {
 } from "lucide-react";
 import RecruiterHeader from "./RecruiterHeader";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 const DEFAULT_AVATAR =
   "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
 
@@ -294,7 +294,7 @@ const ApplicationViewer = () => {
       return filePath;
     }
 
-    return `${API}${filePath.startsWith("/") ? "" : "/"}${filePath}`;
+    return `${BASE_URL}${filePath.startsWith("/") ? "" : "/"}${filePath}`;
   };
 
   const getImageUrl = (filePath) => buildFileUrl(filePath) || "";
@@ -531,7 +531,7 @@ const ApplicationViewer = () => {
       Authorization: `Bearer ${token}`,
     };
 
-    const recruiterData = await fetchJson(`${API}/api/recruiter/profile`, {
+    const recruiterData = await fetchJson(`${BASE_URL}/api/recruiter/profile`, {
       headers,
     });
 
@@ -540,7 +540,7 @@ const ApplicationViewer = () => {
     localStorage.setItem("recruiter", JSON.stringify(normalizedRecruiter));
 
     const applicantData = await fetchJson(
-      `${API}/api/applications/job/${jobId}/applicants`,
+      `${BASE_URL}/api/applications/job/${jobId}/applicants`,
       { headers }
     );
 
@@ -580,11 +580,11 @@ const ApplicationViewer = () => {
       let interviewData = null;
 
       try {
-        interviewData = await fetchJson(`${API}/api/interviews/job/${jobId}`, {
+        interviewData = await fetchJson(`${BASE_URL}/api/interviews/job/${jobId}`, {
           headers,
         });
       } catch (jobInterviewError) {
-        interviewData = await fetchJson(`${API}/api/interviews/recruiter`, {
+        interviewData = await fetchJson(`${BASE_URL}/api/interviews/recruiter`, {
           headers,
         });
       }
@@ -664,7 +664,7 @@ const ApplicationViewer = () => {
       setUpdatingId(applicationId);
 
       const response = await fetchJson(
-        `${API}/api/applications/${applicationId}/status`,
+        `${BASE_URL}/api/applications/${applicationId}/status`,
         {
           method: "PUT",
           headers: {

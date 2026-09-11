@@ -23,7 +23,7 @@ import {
 import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 const FALLBACK_LOGO =
   "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
 const DEFAULT_PROFILE =
@@ -135,7 +135,7 @@ const AllCompanies = () => {
       try {
         setLoadingCompanies(true);
 
-        const res = await axios.get(`${API}/api/recruiter/companies`, {
+        const res = await axios.get(`${BASE_URL}/api/recruiter/companies`, {
           params: {
             tag: tagParam,
             collection: collectionParam,
@@ -158,7 +158,7 @@ const AllCompanies = () => {
           logo: company.logo
             ? company.logo.startsWith("http")
               ? company.logo
-              : `${API}${company.logo}`
+              : `${BASE_URL}${company.logo}`
             : FALLBACK_LOGO,
           industry: company.industry || "Industry not specified",
           employeesRange: company.employeesRange || "N/A",

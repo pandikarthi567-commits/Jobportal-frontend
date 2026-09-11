@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import JobPortalHeader from "./JobPortalHeader";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const DEFAULT_LOGO =
   "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
@@ -75,7 +75,7 @@ const getRelativeAppliedDate = (dateValue) => {
 const getLogo = (job) => {
   if (job?.companyLogo?.startsWith("http")) return job.companyLogo;
   if (job?.companyLogo) {
-    return `${API}/${job.companyLogo}`.replace(/([^:]\/)\/+/g, "$1");
+    return `${BASE_URL}/${job.companyLogo}`.replace(/([^:]\/)\/+/g, "$1");
   }
   return DEFAULT_LOGO;
 };
@@ -126,7 +126,7 @@ const AppliedJobs = () => {
   useEffect(() => {
     const fetchLatestJobs = async () => {
       try {
-        const res = await fetch(`${API}/api/jobs/latest`);
+        const res = await fetch(`${BASE_URL}/api/jobs/latest`);
         if (!res.ok) {
           if (res.status >= 500) setNotificationsEnabled(false);
           return;
@@ -152,7 +152,7 @@ const AppliedJobs = () => {
           return;
         }
 
-        const res = await fetch(`${API}/api/applications/my-applied-jobs`, {
+        const res = await fetch(`${BASE_URL}/api/applications/my-applied-jobs`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },

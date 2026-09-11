@@ -19,7 +19,7 @@ import { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
 import axios from "axios";
 
-const API_BASE = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const quickFilters = [
   { label: "Remote", icon: Monitor, query: "workMode=Remote" },
@@ -196,12 +196,12 @@ const Hero = () => {
       try {
         const [skillsRes, companyRes] = await Promise.all([
           axios.get(
-            `${API_BASE}/api/search/suggest?q=${encodeURIComponent(
+            `${BASE_URL}/api/search/suggest?q=${encodeURIComponent(
               skillQuery
             )}&type=skills`
           ),
           axios.get(
-            `${API_BASE}/api/search/suggest?q=${encodeURIComponent(
+            `${BASE_URL}/api/search/suggest?q=${encodeURIComponent(
               skillQuery
             )}&type=companies`
           ),
@@ -232,7 +232,7 @@ const Hero = () => {
     const timer = setTimeout(async () => {
       try {
         const res = await axios.get(
-          `${API_BASE}/api/search/suggest?q=${encodeURIComponent(
+          `${BASE_URL}/api/search/suggest?q=${encodeURIComponent(
             locationQuery
           )}&type=location`
         );

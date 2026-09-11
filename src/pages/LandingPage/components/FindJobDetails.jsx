@@ -32,7 +32,7 @@ import {
   UserPlus,
 } from "lucide-react";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 const FALLBACK_LOGO =
   "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
 const DEFAULT_PROFILE =
@@ -148,7 +148,7 @@ const FindJobDetails = () => {
       }
 
       try {
-        const res = await fetch(`${API}/api/saved-jobs`, {
+        const res = await fetch(`${BASE_URL}/api/saved-jobs`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -188,7 +188,7 @@ const FindJobDetails = () => {
         setLoading(true);
         setError("");
 
-        const res = await fetch(`${API}/api/jobs/${id}`, {
+        const res = await fetch(`${BASE_URL}/api/jobs/${id}`, {
           headers: token ? { Authorization: `Bearer ${token}` } : {},
         });
 
@@ -220,7 +220,7 @@ const FindJobDetails = () => {
       try {
         if (!job?._id) return;
 
-        const res = await fetch(`${API}/api/jobs/similar/${job._id}`);
+        const res = await fetch(`${BASE_URL}/api/jobs/similar/${job._id}`);
         const contentType = res.headers.get("content-type") || "";
 
         if (!res.ok || !contentType.includes("application/json")) {
@@ -281,7 +281,7 @@ const FindJobDetails = () => {
   const getLogo = (logo) => {
     if (!logo) return FALLBACK_LOGO;
     if (logo.startsWith("http")) return logo;
-    return `${API}/${logo}`.replace(/([^:]\/)\/+/g, "$1");
+    return `${BASE_URL}/${logo}`.replace(/([^:]\/)\/+/g, "$1");
   };
 
   const applicantCount = useMemo(() => {
@@ -316,7 +316,7 @@ const FindJobDetails = () => {
       setSavingJobId(selectedJob._id);
 
       if (isSaved(selectedJob._id)) {
-        const res = await fetch(`${API}/api/saved-jobs/${selectedJob._id}`, {
+        const res = await fetch(`${BASE_URL}/api/saved-jobs/${selectedJob._id}`, {
           method: "DELETE",
           headers: {
             Authorization: `Bearer ${token}`,
@@ -339,7 +339,7 @@ const FindJobDetails = () => {
         );
         setToast("Removed from saved jobs");
       } else {
-        const res = await fetch(`${API}/api/saved-jobs/save`, {
+        const res = await fetch(`${BASE_URL}/api/saved-jobs/save`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -397,7 +397,7 @@ const FindJobDetails = () => {
     try {
       setApplying(true);
 
-      const res = await fetch(`${API}/api/applications/apply`, {
+      const res = await fetch(`${BASE_URL}/api/applications/apply`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

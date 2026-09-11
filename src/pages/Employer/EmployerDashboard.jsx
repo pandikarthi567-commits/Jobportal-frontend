@@ -38,7 +38,7 @@ import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 const DEFAULT_AVATAR =
   "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
 
@@ -143,7 +143,7 @@ const isWithinSalaryRange = (job, range) => {
 const getCompanyLogo = (job) => {
   if (job?.companyLogo?.startsWith("http")) return job.companyLogo;
   if (job?.companyLogo) {
-    return `${API}/${job.companyLogo}`.replace(/([^:]\/)\/+/g, "$1");
+    return `${BASE_URL}/${job.companyLogo}`.replace(/([^:]\/)\/+/g, "$1");
   }
   return DEFAULT_AVATAR;
 };
@@ -448,7 +448,7 @@ const JobSeekerDashboard = () => {
   useEffect(() => {
     const fetchJobs = async () => {
       try {
-        const res = await fetch(`${API}/api/jobs`);
+        const res = await fetch(`${BASE_URL}/api/jobs`);
 
         if (!res.ok) {
           throw new Error("Failed to fetch jobs");
@@ -475,7 +475,7 @@ const JobSeekerDashboard = () => {
       }
 
       try {
-        const res = await fetch(`${API}/api/saved-jobs`, {
+        const res = await fetch(`${BASE_URL}/api/saved-jobs`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -515,7 +515,7 @@ const JobSeekerDashboard = () => {
 
     const fetchLatestJobs = async () => {
       try {
-        const res = await fetch(`${API}/api/jobs/latest`);
+        const res = await fetch(`${BASE_URL}/api/jobs/latest`);
 
         if (!res.ok) {
           if (res.status >= 500) {
@@ -691,7 +691,7 @@ const JobSeekerDashboard = () => {
     }
 
     try {
-      const res = await fetch(`${API}/api/saved-jobs/save`, {
+      const res = await fetch(`${BASE_URL}/api/saved-jobs/save`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

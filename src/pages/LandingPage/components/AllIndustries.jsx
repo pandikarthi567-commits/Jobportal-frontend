@@ -23,7 +23,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 const ITEMS_PER_PAGE = 10;
 const DEFAULT_PROFILE =
   "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
@@ -120,7 +120,7 @@ const AllIndustries = () => {
     const fetchIndustries = async () => {
       try {
         setLoading(true);
-        const res = await axios.get(`${API}/api/recruiter/industries`);
+        const res = await axios.get(`${BASE_URL}/api/recruiter/industries`);
 
         const industryData = Array.isArray(res.data)
           ? res.data

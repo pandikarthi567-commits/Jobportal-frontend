@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import RecruiterHeader from "./RecruiterHeader";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const RecruiterProfile = () => {
   const navigate = useNavigate();
@@ -57,7 +57,7 @@ const RecruiterProfile = () => {
 
     const fetchProfile = async () => {
       try {
-        const res = await fetch(`${API}/api/recruiter/profile`, {
+        const res = await fetch(`${BASE_URL}/api/recruiter/profile`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -98,7 +98,7 @@ const RecruiterProfile = () => {
           setPreviewLogo(
             recruiterData.logo.startsWith("http")
               ? recruiterData.logo
-              : `${API}${recruiterData.logo}`
+              : `${BASE_URL}${recruiterData.logo}`
           );
         } else {
           setPreviewLogo("");
@@ -163,7 +163,7 @@ const RecruiterProfile = () => {
         formData.append("logo", logoFile);
       }
 
-      const res = await fetch(`${API}/api/recruiter/profile`, {
+      const res = await fetch(`${BASE_URL}/api/recruiter/profile`, {
         method: "PUT",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -204,7 +204,7 @@ const RecruiterProfile = () => {
         updatedRecruiter?.logo
           ? updatedRecruiter.logo.startsWith("http")
             ? updatedRecruiter.logo
-            : `${API}${updatedRecruiter.logo}`
+            : `${BASE_URL}${updatedRecruiter.logo}`
           : ""
       );
 

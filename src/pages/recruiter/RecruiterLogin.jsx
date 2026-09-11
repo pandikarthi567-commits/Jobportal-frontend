@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { validateRecruiterLoginEmail } from "../utils/recruiterEmailValidation";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const RecruiterLogin = () => {
   const navigate = useNavigate();
@@ -87,7 +87,7 @@ const RecruiterLogin = () => {
         errors: { ...prev.errors, submit: "" },
       }));
 
-      const res = await axios.post(`${API}/api/recruiter/login`, {
+      const res = await axios.post(`${BASE_URL}/api/recruiter/login`, {
         email: formData.email.trim().toLowerCase(),
         password: formData.password,
       });

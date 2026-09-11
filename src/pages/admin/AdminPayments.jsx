@@ -16,7 +16,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const currencyFormat = (value) => {
   const amount = Number(value) || 0;
@@ -92,7 +92,7 @@ const AdminPayments = () => {
           throw new Error("Admin token not found. Please login again.");
         }
 
-        const res = await fetch(`${API}/api/admin/recruiter-payments`, {
+        const res = await fetch(`${BASE_URL}/api/admin/recruiter-payments`, {
           headers: {
             Authorization: `Bearer ${token}`,
             "Content-Type": "application/json",

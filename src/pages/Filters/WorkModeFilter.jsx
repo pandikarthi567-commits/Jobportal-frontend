@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { BASE_URL } from "../utils/apiPaths";
 import WorkModeFilterPopup from "./WorkModeFilterPopup";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const getWorkModeName = (item) =>
   String(item?.name || item?.workMode || item?._id || "").trim();
@@ -18,7 +19,7 @@ const WorkModeFilter = ({ selected = [], setSelected }) => {
       try {
         setLoading(true);
 
-        const res = await fetch(`${API}/api/jobs/work-mode-count`);
+        const res = await fetch(`${BASE_URL}/api/jobs/work-mode-count`);
         if (!res.ok) {
           throw new Error("Failed to fetch work mode counts");
         }

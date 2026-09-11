@@ -18,7 +18,7 @@ import {
   Layers3,
 } from "lucide-react";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const formatDate = (value) => {
   if (!value) return "N/A";
@@ -54,7 +54,7 @@ const AdminJobs = () => {
       setLoading(true);
       setError("");
 
-      const res = await fetch(`${API}/api/admin/jobs`, {
+      const res = await fetch(`${BASE_URL}/api/admin/jobs`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -95,7 +95,7 @@ const AdminJobs = () => {
       setError("");
       setSuccess("");
 
-      const res = await fetch(`${API}/api/admin/jobs/${jobId}`, {
+      const res = await fetch(`${BASE_URL}/api/admin/jobs/${jobId}`, {
         method: "DELETE",
         headers: {
           Authorization: `Bearer ${token}`,

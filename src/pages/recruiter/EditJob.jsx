@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import RecruiterHeader from "./RecruiterHeader";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 function getToken() {
   return (
@@ -70,7 +70,7 @@ const EditJob = () => {
       }
 
       try {
-        const res = await fetch(`${API}/api/recruiter/profile`, {
+        const res = await fetch(`${BASE_URL}/api/recruiter/profile`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -109,7 +109,7 @@ const EditJob = () => {
         setLoading(true);
         setErrorMessage("");
 
-        const res = await fetch(`${API}/api/jobs/${id}`, {
+        const res = await fetch(`${BASE_URL}/api/jobs/${id}`, {
           headers: { Authorization: `Bearer ${token}` },
         });
 
@@ -252,7 +252,7 @@ const EditJob = () => {
         maxSalary: Number(jobData.maxSalary),
       };
 
-      const res = await fetch(`${API}/api/jobs/${id}`, {
+      const res = await fetch(`${BASE_URL}/api/jobs/${id}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

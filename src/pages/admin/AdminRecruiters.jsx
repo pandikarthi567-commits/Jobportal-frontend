@@ -18,7 +18,7 @@ import {
   BadgeCheck,
 } from "lucide-react";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const AdminRecruiters = () => {
   const token = localStorage.getItem("adminToken");
@@ -120,7 +120,7 @@ const AdminRecruiters = () => {
         throw new Error("Admin token not found. Please login again.");
       }
 
-      const res = await fetch(`${API}/api/admin/recruiters`, {
+      const res = await fetch(`${BASE_URL}/api/admin/recruiters`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -171,7 +171,7 @@ const AdminRecruiters = () => {
       setError("");
       setSuccess("");
 
-      const res = await fetch(`${API}/api/admin/recruiters/${recruiterId}`, {
+      const res = await fetch(`${BASE_URL}/api/admin/recruiters/${recruiterId}`, {
         method: "DELETE",
         headers: {
           "Content-Type": "application/json",

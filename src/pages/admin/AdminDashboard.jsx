@@ -18,7 +18,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const currencyFormat = (value) => {
   const amount = Number(value) || 0;
@@ -106,7 +106,7 @@ const AdminDashboard = () => {
           "Content-Type": "application/json",
         };
 
-        const dashboardRes = await fetch(`${API}/api/admin/dashboard`, {
+        const dashboardRes = await fetch(`${BASE_URL}/api/admin/dashboard`, {
           headers,
         });
 
@@ -155,9 +155,9 @@ const AdminDashboard = () => {
         }
 
         const [statsRes, subscriptionsRes, paymentsRes] = await Promise.allSettled([
-          fetch(`${API}/api/admin/stats`, { headers }),
-          fetch(`${API}/api/admin/recruiter-subscriptions`, { headers }),
-          fetch(`${API}/api/admin/recruiter-payments`, { headers }),
+          fetch(`${BASE_URL}/api/admin/stats`, { headers }),
+          fetch(`${BASE_URL}/api/admin/recruiter-subscriptions`, { headers }),
+          fetch(`${BASE_URL}/api/admin/recruiter-payments`, { headers }),
         ]);
 
         if (statsRes.status === "fulfilled" && statsRes.value.ok) {

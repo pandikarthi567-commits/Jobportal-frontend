@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import axios from "axios";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const DEFAULT_PROFILE =
   "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
@@ -323,7 +323,7 @@ const JobPortalHeader = ({
       }
 
       try {
-        const { data } = await axios.get(`${API}/api/jobs/autocomplete`, {
+        const { data } = await axios.get(`${BASE_URL}/api/jobs/autocomplete`, {
           params: { q: query },
           signal: controller.signal,
         });

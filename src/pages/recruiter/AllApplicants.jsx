@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import RecruiterHeader from "./RecruiterHeader";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 const DEFAULT_AVATAR =
   "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
 
@@ -217,7 +217,7 @@ const AllApplicants = () => {
       return filePath;
     }
 
-    return `${API}${filePath.startsWith("/") ? "" : "/"}${filePath}`;
+    return `${BASE_URL}${filePath.startsWith("/") ? "" : "/"}${filePath}`;
   };
 
   const getResumeUrl = (application) =>
@@ -247,7 +247,7 @@ const AllApplicants = () => {
       return null;
     }
 
-    const recruiterData = await fetchJson(`${API}/api/recruiter/profile`, {
+    const recruiterData = await fetchJson(`${BASE_URL}/api/recruiter/profile`, {
       headers,
     });
 
@@ -266,7 +266,7 @@ const AllApplicants = () => {
     }
 
     const data = await fetchJson(
-      `${API}/api/applications/job/${jobId}/all-applicants`,
+      `${BASE_URL}/api/applications/job/${jobId}/all-applicants`,
       { headers }
     );
 

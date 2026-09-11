@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import JobPortalHeader from "../../pages/JobSeeker/JobPortalHeader";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const FALLBACK_LOGO =
   "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
@@ -67,7 +67,7 @@ const SavedJobs = () => {
           return;
         }
 
-        const res = await fetch(`${API}/api/saved-jobs`, {
+        const res = await fetch(`${BASE_URL}/api/saved-jobs`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -170,7 +170,7 @@ const SavedJobs = () => {
         return;
       }
 
-      const res = await fetch(`${API}/api/saved-jobs/${id}`, {
+      const res = await fetch(`${BASE_URL}/api/saved-jobs/${id}`, {
         method: "DELETE",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -199,7 +199,7 @@ const SavedJobs = () => {
   const getLogo = (logo) => {
     if (!logo) return FALLBACK_LOGO;
     if (logo.startsWith("http")) return logo;
-    return `${API}/${logo}`.replace(/([^:]\/)\/+/g, "$1");
+    return `${BASE_URL}/${logo}`.replace(/([^:]\/)\/+/g, "$1");
   };
 
   const getRelativeDate = (dateValue) => {

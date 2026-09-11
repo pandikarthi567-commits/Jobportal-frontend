@@ -26,7 +26,7 @@ import {
 } from "lucide-react";
 import RecruiterHeader from "./RecruiterHeader";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -98,7 +98,7 @@ const RecruiterDashboard = () => {
     try {
       setLoading(true);
 
-      const profileResponse = await fetchJson(`${API}/api/recruiter/profile`, {
+      const profileResponse = await fetchJson(`${BASE_URL}/api/recruiter/profile`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -111,7 +111,7 @@ const RecruiterDashboard = () => {
         localStorage.setItem("recruiter", JSON.stringify(recruiterData));
       }
 
-      const jobsResponse = await fetchJson(`${API}/api/jobs/my/jobs`, {
+      const jobsResponse = await fetchJson(`${BASE_URL}/api/jobs/my/jobs`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },

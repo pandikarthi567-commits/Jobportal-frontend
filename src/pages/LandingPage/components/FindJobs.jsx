@@ -29,7 +29,7 @@ import {
   UserPlus,
 } from "lucide-react";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 const JOBS_PER_PAGE = 6;
 const FALLBACK_LOGO =
   "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
@@ -187,7 +187,7 @@ const FindJobs = () => {
       }
 
       try {
-        const res = await fetch(`${API}/api/saved-jobs`, {
+        const res = await fetch(`${BASE_URL}/api/saved-jobs`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -250,7 +250,7 @@ const FindJobs = () => {
         setLoading(true);
         setApiError("");
 
-        const res = await axios.get(`${API}/api/jobs/search`, {
+        const res = await axios.get(`${BASE_URL}/api/jobs/search`, {
           params: {
             keyword,
             location: jobLocation,
@@ -353,7 +353,7 @@ const FindJobs = () => {
   const getLogo = (logo) => {
     if (!logo) return FALLBACK_LOGO;
     if (logo.startsWith("http")) return logo;
-    return `${API}/${logo}`.replace(/([^:]\/)\/+/g, "$1");
+    return `${BASE_URL}/${logo}`.replace(/([^:]\/)\/+/g, "$1");
   };
 
   const isJobSaved = (jobId) => savedJobs.some((id) => id === jobId);
@@ -372,7 +372,7 @@ const FindJobs = () => {
       setSavingJobId(job._id);
 
       if (isJobSaved(job._id)) {
-        const res = await fetch(`${API}/api/saved-jobs/${job._id}`, {
+        const res = await fetch(`${BASE_URL}/api/saved-jobs/${job._id}`, {
           method: "DELETE",
           headers: {
             Authorization: `Bearer ${token}`,
@@ -393,7 +393,7 @@ const FindJobs = () => {
         setSavedJobs((prev) => prev.filter((id) => id !== job._id));
         setToast("Removed from saved jobs");
       } else {
-        const res = await fetch(`${API}/api/saved-jobs/save`, {
+        const res = await fetch(`${BASE_URL}/api/saved-jobs/save`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

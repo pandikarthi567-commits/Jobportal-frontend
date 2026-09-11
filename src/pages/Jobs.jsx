@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { BASE_URL } from "./utils/apiPaths";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import JobCard from "../components/JobCard";
@@ -22,7 +23,7 @@ const Jobs = () => {
   // 📦 Fetch jobs
   useEffect(() => {
     const fetchJobs = async () => {
-      const res = await axios.get("http://localhost:5000/api/jobs");
+      const res = await axios.get(`${BASE_URL}/api/jobs");
       setJobs(res.data);
     };
     fetchJobs();
@@ -31,7 +32,7 @@ const Jobs = () => {
   // 📂 Fetch categories
   useEffect(() => {
     const fetchCategories = async () => {
-      const res = await axios.get("http://localhost:5000/api/categories");
+      const res = await axios.get(`${BASE_URL}/api/categories");
       setCategories(res.data);
     };
     fetchCategories();

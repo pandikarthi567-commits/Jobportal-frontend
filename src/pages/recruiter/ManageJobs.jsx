@@ -25,7 +25,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import RecruiterHeader from "./RecruiterHeader";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const ManageJobs = () => {
   const [jobs, setJobs] = useState([]);
@@ -68,7 +68,7 @@ const ManageJobs = () => {
         return;
       }
 
-      const response = await axios.get(`${API}/api/recruiter/profile`, {
+      const response = await axios.get(`${BASE_URL}/api/recruiter/profile`, {
         headers: getAuthHeaders(),
       });
 
@@ -92,7 +92,7 @@ const ManageJobs = () => {
       setLoading(true);
       setErrorMessage("");
 
-      const response = await axios.get(`${API}/api/jobs/my/jobs`, {
+      const response = await axios.get(`${BASE_URL}/api/jobs/my/jobs`, {
         headers: getAuthHeaders(),
       });
 
@@ -145,7 +145,7 @@ const ManageJobs = () => {
 
       setDeletingId(id);
 
-      await axios.delete(`${API}/api/jobs/${id}`, {
+      await axios.delete(`${BASE_URL}/api/jobs/${id}`, {
         headers: getAuthHeaders(),
       });
 

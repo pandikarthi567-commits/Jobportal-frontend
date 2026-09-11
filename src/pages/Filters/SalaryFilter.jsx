@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { BASE_URL } from "../utils/apiPaths";
 import SalaryFilterPopup from "./SalaryFilterPopup";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const getSalaryValue = (item) => String(item?.value || "").trim();
 const getSalaryName = (item) =>
@@ -19,7 +20,7 @@ const SalaryFilter = ({ selected = [], setSelected }) => {
       try {
         setLoading(true);
 
-        const res = await fetch(`${API}/api/jobs/salary-count`);
+        const res = await fetch(`${BASE_URL}/api/jobs/salary-count`);
         if (!res.ok) {
           throw new Error("Failed to fetch salary ranges");
         }

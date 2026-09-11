@@ -32,7 +32,7 @@ const AdminLogin = () => {
     try {
       setLoading(true);
 
-      const res = await fetch("https://job-portal-backend-n35h.onrender.com/api/admin/login", {
+      const res = await fetch(`${BASE_URL}/api/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

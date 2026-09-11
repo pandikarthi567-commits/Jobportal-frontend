@@ -12,7 +12,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const validateEmail = (email) => {
   if (!email || !email.trim()) return "Email is required";
@@ -69,7 +69,7 @@ const ForgotPassword = () => {
       }));
 
       const res = await axios.post(
-        `${API}/forgot-password`,
+        `${BASE_URL}/forgot-password`,
         { email: email.trim().toLowerCase() },
         {
           headers: {

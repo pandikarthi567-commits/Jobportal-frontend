@@ -14,7 +14,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const ResetPassword = () => {
   const navigate = useNavigate();
@@ -104,7 +104,7 @@ const ResetPassword = () => {
       }));
 
       await axios.post(
-        `${API}/reset-password/${token}`,
+        `${BASE_URL}/reset-password/${token}`,
         {
           password: formData.password.trim(),
         },

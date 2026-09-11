@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { BASE_URL } from "../utils/apiPaths";
 import LocationFilterPopup from "./LocationFilterPopup";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const DISTANCE_OPTIONS = [
   { label: "Within 5 km", value: "5" },
@@ -27,7 +28,7 @@ const LocationFilter = ({ filters, setFilters, userLocation }) => {
       try {
         setLoading(true);
 
-        const res = await fetch(`${API}/api/jobs/location-count`);
+        const res = await fetch(`${BASE_URL}/api/jobs/location-count`);
 
         if (!res.ok) {
           throw new Error("Failed to fetch location counts");

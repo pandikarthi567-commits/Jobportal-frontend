@@ -37,7 +37,7 @@ import EmploymentModal from "./Employment";
 import api from "../../pages/utils/axiosConfig";
 import JobPortalHeader from "../../pages/JobSeeker/JobPortalHeader";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const pageCardClass =
   "rounded-[28px] border border-white/10 bg-white/[0.06] shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl";
@@ -180,7 +180,7 @@ const normalizePersonalForm = (data = {}) => ({
 const getFullUrl = (url) => {
   if (!url) return "";
   if (url.startsWith("http://") || url.startsWith("https://")) return url;
-  return `${API}${url}`;
+  return `${BASE_URL}${url}`;
 };
 
 const getSafeExternalUrl = (url) => {

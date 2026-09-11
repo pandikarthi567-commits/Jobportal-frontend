@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import RecruiterHeader from "./RecruiterHeader";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const getToken = () =>
   localStorage.getItem("recruiterToken") ||
@@ -91,8 +91,8 @@ const ScheduleInterview = () => {
         };
 
         const [jobsRes, recruiterInterviewsRes] = await Promise.all([
-          fetchJson(`${API}/api/jobs/my/jobs`, { headers }).catch(() => ({ jobs: [] })),
-          fetchJson(`${API}/api/interviews/recruiter`, { headers }).catch(() => ({ interviews: [] })),
+          fetchJson(`${BASE_URL}/api/jobs/my/jobs`, { headers }).catch(() => ({ jobs: [] })),
+          fetchJson(`${BASE_URL}/api/interviews/recruiter`, { headers }).catch(() => ({ interviews: [] })),
         ]);
 
         const jobsData = Array.isArray(jobsRes)
@@ -107,7 +107,7 @@ const ScheduleInterview = () => {
 
         if (jobId) {
           const applicantsRes = await fetchJson(
-            `${API}/api/applications/job/${jobId}/applicants`,
+            `${BASE_URL}/api/applications/job/${jobId}/applicants`,
             { headers }
           );
 
@@ -192,7 +192,7 @@ const ScheduleInterview = () => {
       };
 
       const applicantsRes = await fetchJson(
-        `${API}/api/applications/job/${value}/applicants`,
+        `${BASE_URL}/api/applications/job/${value}/applicants`,
         { headers }
       );
 
@@ -277,7 +277,7 @@ const ScheduleInterview = () => {
         notes: formData.notes,
       };
 
-      const response = await fetchJson(`${API}/api/interviews`, {
+      const response = await fetchJson(`${BASE_URL}/api/interviews`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

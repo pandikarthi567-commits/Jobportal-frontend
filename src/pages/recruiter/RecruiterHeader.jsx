@@ -17,7 +17,7 @@ import {
   FileText,
 } from "lucide-react";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const navItems = [
   {
@@ -101,7 +101,7 @@ export default function RecruiterHeader({
       if (!token) return;
 
       try {
-        const res = await fetch(`${API}/api/recruiter/profile`, {
+        const res = await fetch(`${BASE_URL}/api/recruiter/profile`, {
           headers: { Authorization: `Bearer ${token}` },
         });
 
@@ -134,7 +134,7 @@ export default function RecruiterHeader({
     recruiter?.logo && String(recruiter.logo).startsWith("http")
       ? recruiter.logo
       : recruiter?.logo
-      ? `${API}${recruiter.logo}`
+      ? `${BASE_URL}${recruiter.logo}`
       : "";
 
   const handleLogout = () => {

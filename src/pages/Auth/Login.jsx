@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { validateEmail } from "../utils/validation";
 
-const API =  "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 const AnimatedBackground = () => {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -125,7 +125,7 @@ const Login = () => {
       }));
 
       const res = await axios.post(
-        `${API}/login`,
+        `${BASE_URL}/login`,
         {
           email: formData.email.trim().toLowerCase(),
           password: formData.password,

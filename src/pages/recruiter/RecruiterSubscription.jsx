@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
+import { BASE_URL } from "../utils/apiPaths";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const plans = [
   {
@@ -35,7 +36,7 @@ const RecruiterSubscription = () => {
   const buyPlan = async (planKey) => {
     const token = localStorage.getItem("token");
 
-    const res = await fetch(`${API}/api/subscription/buy`, {
+    const res = await fetch(`${BASE_URL}/api/subscription/buy`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

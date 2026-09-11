@@ -16,7 +16,7 @@ import {
   X,
 } from "lucide-react";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// BASE_URL from apiPaths.js
 
 const AdminUsers = () => {
   const token = localStorage.getItem("adminToken");
@@ -98,7 +98,7 @@ const AdminUsers = () => {
         throw new Error("Admin token not found. Please login again.");
       }
 
-      const res = await fetch(`${API}/api/admin/users`, {
+      const res = await fetch(`${BASE_URL}/api/admin/users`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -150,7 +150,7 @@ const AdminUsers = () => {
       setError("");
       setSuccess("");
 
-      const res = await fetch(`${API}/api/admin/users/${userId}`, {
+      const res = await fetch(`${BASE_URL}/api/admin/users/${userId}`, {
         method: "DELETE",
         headers: {
           "Content-Type": "application/json",
