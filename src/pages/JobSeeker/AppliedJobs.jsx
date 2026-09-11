@@ -439,8 +439,23 @@ const AppliedJobs = () => {
                       </div>
                     </div>
 
-                    <div className="px-3 py-1 text-xs font-medium border rounded-full border-emerald-400/20 bg-emerald-400/10 text-emerald-300">
-                      {job.status || "Applied"}
+                    <div className="flex flex-col items-end gap-1.5">
+                      <div className="px-3 py-1 text-xs font-medium border rounded-full border-emerald-400/20 bg-emerald-400/10 text-emerald-300">
+                        {job.status || "Applied"}
+                      </div>
+                      {typeof job.screeningScore === "number" && job.screeningScore > 0 && (
+                        <div
+                          className={`px-2.5 py-0.5 text-[11px] font-semibold border rounded-full ${
+                            job.screeningResult === "Selected"
+                              ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-300"
+                              : job.screeningResult === "Processing"
+                              ? "border-cyan-500/30 bg-cyan-500/15 text-cyan-300"
+                              : "border-slate-500/30 bg-slate-500/15 text-slate-300"
+                          }`}
+                        >
+                          AI Match: {job.screeningScore}%
+                        </div>
+                      )}
                     </div>
                   </div>
 

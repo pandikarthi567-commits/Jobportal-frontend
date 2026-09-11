@@ -17,6 +17,15 @@ import {
   BadgeCheck,
   Star,
   Eye,
+  UploadCloud,
+  FileCheck,
+  CheckCircle,
+  AlertCircle,
+  X,
+  Sparkles,
+  Percent,
+  Check,
+  Loader2,
 } from "lucide-react";
 import JobPortalHeader from "./JobPortalHeader";
 
@@ -105,6 +114,14 @@ const JobDetails = () => {
   const [notifications, setNotifications] = useState([]);
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
 
+  // Resume Screening & Apply States
+  const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
+  const [selectedResumeFile, setSelectedResumeFile] = useState(null);
+  const [userProfile, setUserProfile] = useState(null);
+  const [previewLoading, setPreviewLoading] = useState(false);
+  const [analysisResult, setAnalysisResult] = useState(null);
+  const [applySuccessData, setApplySuccessData] = useState(null);
+
   const token =
     localStorage.getItem("token") ||
     localStorage.getItem("jobseekerToken") ||
@@ -144,6 +161,24 @@ const JobDetails = () => {
 
     fetchLatestJobs();
   }, []);
+
+  useEffect(() => {
+    const fetchUserProfile = async () => {
+      if (!token) return;
+      try {
+        const res = await fetch(`${BASE_URL}/api/profile`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (res.ok) {
+          const data = await res.json();
+          setUserProfile(data?.profile || data || null);
+        }
+      } catch (e) {
+        console.error("Failed to load user profile", e);
+      }
+    };
+    fetchUserProfile();
+  }, [token]);
 
   useEffect(() => {
     if (!toast) return;
@@ -260,6 +295,61 @@ const JobDetails = () => {
     fetchSaved();
   }, [id, token]);
 
+  const handleOpenApplyModal = () => {
+    if (!token) {
+      alert("You must login first!");
+      navigate("/login");
+      return;
+    }
+    setIsApplyModalOpen(true);
+  };
+
+  const handlePreviewMatch = async () => {
+    try {
+      if (!token) {
+        alert("Please login first");
+        navigate("/login");
+        return;
+      }
+
+      const hasUploadedFile = Boolean(selectedResumeFile);
+      const hasProfileResume = Boolean(
+        userProfile?.resume && (userProfile?.resume?.url || typeof userProfile?.resume === "string")
+      );
+
+      if (!hasUploadedFile && !hasProfileResume) {
+        alert("Please upload a resume file (PDF/DOCX) or have a saved resume in your profile!");
+        return;
+      }
+
+      setPreviewLoading(true);
+      const formData = new FormData();
+      formData.append("jobId", id);
+      if (selectedResumeFile) {
+        formData.append("resume", selectedResumeFile);
+      }
+
+      const res = await fetch(`${BASE_URL}/api/applications/preview-match`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        body: formData,
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.message || "Failed to analyze resume");
+      }
+
+      setAnalysisResult(data.analysis);
+    } catch (err) {
+      alert(err.message || "Failed to analyze resume");
+    } finally {
+      setPreviewLoading(false);
+    }
+  };
+
   const handleApply = async () => {
     try {
       if (!token) {
@@ -270,22 +360,31 @@ const JobDetails = () => {
 
       if (applied || applying) return;
 
+      const hasUploadedFile = Boolean(selectedResumeFile);
+      const hasProfileResume = Boolean(
+        userProfile?.resume && (userProfile?.resume?.url || typeof userProfile?.resume === "string")
+      );
+
+      if (!hasUploadedFile && !hasProfileResume) {
+        alert("Please upload a resume (PDF/DOCX) to apply for this position!");
+        return;
+      }
+
       setApplying(true);
+
+      const formData = new FormData();
+      formData.append("jobId", id);
+      if (selectedResumeFile) {
+        formData.append("resume", selectedResumeFile);
+      }
 
       const res = await fetch(`${BASE_URL}/api/applications/apply`, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({ jobId: id }),
+        body: formData,
       });
-
-      const contentType = res.headers.get("content-type") || "";
-
-      if (!contentType.includes("application/json")) {
-        throw new Error("Invalid response from server");
-      }
 
       const data = await res.json();
 
@@ -294,11 +393,11 @@ const JobDetails = () => {
       }
 
       setApplied(true);
-      setToast(data.message || "Applied successfully!");
-
-      setTimeout(() => {
-        navigate("/applied-jobs");
-      }, 1000);
+      setApplySuccessData(data);
+      if (data?.analysis) {
+        setAnalysisResult(data.analysis);
+      }
+      setToast(data.message || "Applied and screened successfully!");
     } catch (err) {
       alert(err.message || "Failed to apply");
     } finally {
@@ -569,7 +668,7 @@ const JobDetails = () => {
                   </button>
                 ) : (
                   <button
-                    onClick={handleApply}
+                    onClick={handleOpenApplyModal}
                     disabled={applying}
                     className="px-5 py-3 font-semibold transition rounded-full bg-cyan-400 text-slate-950 hover:bg-cyan-300 disabled:opacity-70"
                   >
@@ -783,7 +882,7 @@ const JobDetails = () => {
 
               <div className="flex flex-col gap-3 mt-5">
                 <button
-                  onClick={applied ? () => navigate("/applied-jobs") : handleApply}
+                  onClick={applied ? () => navigate("/applied-jobs") : handleOpenApplyModal}
                   disabled={applying}
                   className="px-4 py-3 font-semibold transition rounded-full bg-cyan-400 text-slate-950 hover:bg-cyan-300 disabled:opacity-60"
                 >
@@ -833,6 +932,288 @@ const JobDetails = () => {
             </motion.div>
           </div>
         </div>
+
+      {/* Resume Screening & Apply Modal */}
+      <AnimatePresence>
+        {isApplyModalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+            onClick={() => {
+              if (!applying && !previewLoading) setIsApplyModalOpen(false);
+            }}
+          >
+            <motion.div
+              initial={{ scale: 0.94, y: 20, opacity: 0 }}
+              animate={{ scale: 1, y: 0, opacity: 1 }}
+              exit={{ scale: 0.94, y: 20, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[32px] border border-cyan-400/20 bg-[#091122] p-6 text-white shadow-2xl md:p-8"
+            >
+              {/* Header */}
+              <div className="flex items-start justify-between gap-4 pb-4 border-b border-white/10">
+                <div>
+                  <div className="inline-flex items-center gap-2 px-3 py-1 mb-2 text-xs font-semibold border rounded-full border-cyan-400/30 bg-cyan-400/10 text-cyan-300">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    AI Resume Screening & Apply
+                  </div>
+                  <h3 className="text-xl font-bold text-white md:text-2xl">
+                    {applied ? "Application Submitted" : `Apply for ${job?.title || "Job"}`}
+                  </h3>
+                  <p className="text-sm text-slate-400">
+                    {job?.companyName || job?.consultancyName || "Company"} • {job?.location || "Location"}
+                  </p>
+                </div>
+
+                <button
+                  onClick={() => setIsApplyModalOpen(false)}
+                  className="p-2 transition border rounded-full border-white/10 bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Body */}
+              <div className="mt-6 space-y-6">
+                {!applied ? (
+                  <>
+                    {/* Resume Selection */}
+                    <div className="space-y-3">
+                      <label className="block text-sm font-semibold text-slate-200">
+                        Select Resume for Screening
+                      </label>
+
+                      {/* Saved Profile Resume */}
+                      {userProfile?.resume && (userProfile?.resume?.url || typeof userProfile?.resume === "string") && (
+                        <div
+                          onClick={() => setSelectedResumeFile(null)}
+                          className={`flex cursor-pointer items-center justify-between rounded-2xl border p-4 transition ${
+                            !selectedResumeFile
+                              ? "border-cyan-400 bg-cyan-400/10 text-white"
+                              : "border-white/10 bg-white/4 text-slate-300 hover:border-white/20"
+                          }`}
+                        >
+                          <div className="flex items-center gap-3">
+                            <div className="flex items-center justify-center w-10 h-10 border rounded-xl border-cyan-400/30 bg-cyan-400/20 text-cyan-300">
+                              <FileCheck className="w-5 h-5" />
+                            </div>
+                            <div>
+                              <p className="text-sm font-medium">Use Saved Profile Resume</p>
+                              <p className="text-xs text-slate-400">
+                                {userProfile.resume.name || "Default Profile Resume"}
+                              </p>
+                            </div>
+                          </div>
+                          {!selectedResumeFile && (
+                            <div className="flex items-center justify-center w-6 h-6 rounded-full bg-cyan-400 text-slate-950">
+                              <Check className="w-4 h-4 stroke-[3]" />
+                            </div>
+                          )}
+                        </div>
+                      )}
+
+                      {/* Upload New Resume */}
+                      <div className="relative">
+                        <label
+                          htmlFor="resume-file-input"
+                          className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed p-6 transition ${
+                            selectedResumeFile
+                              ? "border-cyan-400 bg-cyan-400/10"
+                              : "border-white/15 bg-white/2 hover:border-cyan-400/40 hover:bg-white/4"
+                          }`}
+                        >
+                          <UploadCloud className="w-8 h-8 mb-2 text-cyan-400" />
+                          <p className="text-sm font-semibold text-slate-200">
+                            {selectedResumeFile
+                              ? `Selected: ${selectedResumeFile.name}`
+                              : "Click to upload a new resume (PDF or DOCX)"}
+                          </p>
+                          <p className="mt-1 text-xs text-slate-400">
+                            Maximum size 10MB • Will be analyzed by AI Resume Matcher
+                          </p>
+                          <input
+                            id="resume-file-input"
+                            type="file"
+                            accept=".pdf,.docx,.doc"
+                            className="hidden"
+                            onChange={(e) => {
+                              if (e.target.files && e.target.files[0]) {
+                                setSelectedResumeFile(e.target.files[0]);
+                                setAnalysisResult(null);
+                              }
+                            }}
+                          />
+                        </label>
+                      </div>
+                    </div>
+
+                    {/* Preview Analysis Results if available */}
+                    {analysisResult && (
+                      <div className="p-5 border rounded-2xl border-cyan-400/30 bg-cyan-400/5">
+                        <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+                          <span className="text-sm font-semibold text-cyan-300">AI Match Score</span>
+                          <span
+                            className={`rounded-full px-3 py-1 text-xs font-bold ${
+                              analysisResult.result === "Selected"
+                                ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                                : analysisResult.result === "Processing"
+                                ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/30"
+                                : "bg-rose-500/20 text-rose-300 border border-rose-500/30"
+                            }`}
+                          >
+                            {analysisResult.result} ({analysisResult.match_score}%)
+                          </span>
+                        </div>
+
+                        {/* Score Bar */}
+                        <div className="w-full h-3 overflow-hidden rounded-full bg-white/10">
+                          <div
+                            className="h-full transition-all duration-500 bg-linear-to-r from-cyan-400 to-emerald-400"
+                            style={{ width: `${Math.min(analysisResult.match_score, 100)}%` }}
+                          />
+                        </div>
+
+                        {/* Matched Skills */}
+                        {analysisResult.matched_skills && analysisResult.matched_skills.length > 0 && (
+                          <div className="mt-4">
+                            <p className="mb-2 text-xs font-semibold text-emerald-300">
+                              ✓ Matched Skills ({analysisResult.matched_skills.length})
+                            </p>
+                            <div className="flex flex-wrap gap-1.5">
+                              {analysisResult.matched_skills.map((s, idx) => (
+                                <span
+                                  key={idx}
+                                  className="rounded-lg border border-emerald-500/30 bg-emerald-500/15 px-2.5 py-1 text-xs text-emerald-200"
+                                >
+                                  {s}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Missing Skills */}
+                        {analysisResult.missing_skills && analysisResult.missing_skills.length > 0 && (
+                          <div className="mt-3">
+                            <p className="mb-2 text-xs font-semibold text-amber-300">
+                              ! Recommended Skills to Add ({analysisResult.missing_skills.length})
+                            </p>
+                            <div className="flex flex-wrap gap-1.5">
+                              {analysisResult.missing_skills.slice(0, 10).map((s, idx) => (
+                                <span
+                                  key={idx}
+                                  className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs text-amber-200"
+                                >
+                                  {s}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Action Buttons */}
+                    <div className="flex flex-col gap-3 sm:flex-row">
+                      <button
+                        type="button"
+                        onClick={handlePreviewMatch}
+                        disabled={previewLoading || applying}
+                        className="flex items-center justify-center flex-1 gap-2 py-3 font-semibold transition border rounded-full border-cyan-400/40 bg-cyan-400/10 text-cyan-300 hover:bg-cyan-400/20 disabled:opacity-50"
+                      >
+                        {previewLoading ? (
+                          <>
+                            <Loader2 className="w-4 h-4 animate-spin" />
+                            Analyzing Resume...
+                          </>
+                        ) : (
+                          <>
+                            <Sparkles className="w-4 h-4" />
+                            Preview AI Match
+                          </>
+                        )}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={handleApply}
+                        disabled={applying || previewLoading}
+                        className="flex items-center justify-center flex-1 gap-2 py-3 font-semibold transition rounded-full bg-linear-to-r from-cyan-400 to-emerald-400 text-slate-950 hover:opacity-90 disabled:opacity-50"
+                      >
+                        {applying ? (
+                          <>
+                            <Loader2 className="w-4 h-4 animate-spin" />
+                            Submitting Application...
+                          </>
+                        ) : (
+                          <>
+                            <CheckCircle className="w-4 h-4" />
+                            Submit Application
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  /* Applied Success View */
+                  <div className="space-y-5 py-4 text-center">
+                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                      <CheckCircle className="h-8 w-8" />
+                    </div>
+
+                    <div>
+                      <h4 className="text-2xl font-bold text-white">Application Submitted!</h4>
+                      <p className="mt-1 text-sm text-slate-300">
+                        Your resume has been submitted and screened by our AI matching engine.
+                      </p>
+                    </div>
+
+                    {analysisResult && (
+                      <div className="rounded-2xl border border-white/10 bg-white/4 p-5 text-left">
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm font-semibold text-slate-300">AI Screening Score</span>
+                          <span className="text-lg font-bold text-emerald-300">
+                            {analysisResult.match_score}% ({analysisResult.result})
+                          </span>
+                        </div>
+                        {analysisResult.matched_skills && analysisResult.matched_skills.length > 0 && (
+                          <div className="mt-3">
+                            <p className="text-xs text-slate-400 mb-1.5">Matched Skills:</p>
+                            <div className="flex flex-wrap gap-1.5">
+                              {analysisResult.matched_skills.slice(0, 8).map((s, idx) => (
+                                <span key={idx} className="px-2 py-0.5 text-xs rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                                  {s}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    <div className="flex flex-col gap-3 pt-2 sm:flex-row">
+                      <button
+                        onClick={() => navigate("/applied-jobs")}
+                        className="flex-1 rounded-full bg-cyan-400 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300"
+                      >
+                        View Applied Jobs
+                      </button>
+                      <button
+                        onClick={() => setIsApplyModalOpen(false)}
+                        className="flex-1 rounded-full border border-white/10 bg-white/5 py-3 font-semibold text-white transition hover:bg-white/10"
+                      >
+                        Close
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
       </main>
     </div>
   );
