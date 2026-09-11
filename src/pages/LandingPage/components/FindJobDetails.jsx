@@ -32,7 +32,7 @@ import {
   UserPlus,
 } from "lucide-react";
 
-import { BASE_URL } from "../../utils/apiPaths";
+// BASE_URL from apiPaths.js
 const FALLBACK_LOGO =
   "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
 const DEFAULT_PROFILE =
@@ -79,10 +79,10 @@ const FindJobDetails = () => {
     normalizedRole === "company";
 
   const dashboardRoute = isEmployer
-    • "/employer/dashboard"
+    ? "/employer/dashboard"
     : "/jobseeker/dashboard";
 
-  const displayRole = isEmployer • "Employer" : "Job Seeker";
+  const displayRole = isEmployer ? "Employer" : "Job Seeker";
 
   const profileName =
     localStorage.getItem("name") ||
@@ -162,12 +162,12 @@ const FindJobDetails = () => {
         const data = await res.json();
 
         const ids = Array.isArray(data)
-          • data
-              .map((item) => item•.jobId•._id || item•.jobId || item•._id)
+          ? data
+              .map((item) => item?.jobId?._id || item?.jobId || item?._id)
               .filter(Boolean)
-          : Array.isArray(data•.savedJobs)
-          • data.savedJobs
-              .map((item) => item•.jobId•._id || item•.jobId || item•._id)
+          : Array.isArray(data?.savedJobs)
+          ? data.savedJobs
+              .map((item) => item?.jobId?._id || item?.jobId || item?._id)
               .filter(Boolean)
           : [];
 
@@ -189,7 +189,7 @@ const FindJobDetails = () => {
         setError("");
 
         const res = await fetch(`${BASE_URL}/api/jobs/${id}`, {
-          headers: token • { Authorization: `Bearer ${token}` } : {},
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
         });
 
         const contentType = res.headers.get("content-type") || "";
@@ -201,7 +201,7 @@ const FindJobDetails = () => {
         const data = await res.json();
 
         if (!res.ok) {
-          throw new Error(data•.message || `Error: ${res.status}`);
+          throw new Error(data?.message || `Error: ${res.status}`);
         }
 
         setJob(data);
@@ -218,7 +218,7 @@ const FindJobDetails = () => {
   useEffect(() => {
     const fetchSimilar = async () => {
       try {
-        if (!job•._id) return;
+        if (!job?._id) return;
 
         const res = await fetch(`${BASE_URL}/api/jobs/similar/${job._id}`);
         const contentType = res.headers.get("content-type") || "";
@@ -229,7 +229,7 @@ const FindJobDetails = () => {
         }
 
         const data = await res.json();
-        setSimilarJobs(Array.isArray(data) • data : []);
+        setSimilarJobs(Array.isArray(data) ? data : []);
       } catch (err) {
         console.log(err);
         setSimilarJobs([]);
@@ -285,8 +285,8 @@ const FindJobDetails = () => {
   };
 
   const applicantCount = useMemo(() => {
-    if (Array.isArray(job•.applicants)) return job.applicants.length;
-    if (typeof job•.applicants === "number") return job.applicants;
+    if (Array.isArray(job?.applicants)) return job.applicants.length;
+    if (typeof job?.applicants === "number") return job.applicants;
     return "100+";
   }, [job]);
 
@@ -298,13 +298,13 @@ const FindJobDetails = () => {
       navigate("/find-jobs");
       return;
     }
-    navigate(`/find-jobs•keyword=${encodeURIComponent(query)}`);
+    navigate(`/find-jobs?keyword=${encodeURIComponent(query)}`);
   };
 
   const handleSaveJob = async (e, selectedJob) => {
     e.stopPropagation();
 
-    if (!selectedJob•._id) return;
+    if (!selectedJob?._id) return;
 
     if (!token) {
       alert("Please login to save jobs");
@@ -331,7 +331,7 @@ const FindJobDetails = () => {
         }
 
         if (!res.ok) {
-          throw new Error(data•.message || "Failed to remove saved job");
+          throw new Error(data?.message || "Failed to remove saved job");
         }
 
         setSavedJobs((prev) =>
@@ -359,7 +359,7 @@ const FindJobDetails = () => {
           if (data.message === "Job already saved") {
             setSavedJobs((prev) =>
               prev.includes(selectedJob._id)
-                • prev
+                ? prev
                 : [...prev, selectedJob._id]
             );
             setToast("Job already saved");
@@ -369,7 +369,7 @@ const FindJobDetails = () => {
         }
 
         setSavedJobs((prev) =>
-          prev.includes(selectedJob._id) • prev : [...prev, selectedJob._id]
+          prev.includes(selectedJob._id) ? prev : [...prev, selectedJob._id]
         );
         setToast(data.message || "Job saved successfully");
       }
@@ -392,7 +392,7 @@ const FindJobDetails = () => {
       return;
     }
 
-    if (!job•._id) return;
+    if (!job?._id) return;
 
     try {
       setApplying(true);
@@ -408,19 +408,19 @@ const FindJobDetails = () => {
 
       const contentType = res.headers.get("content-type") || "";
       const data = contentType.includes("application/json")
-        • await res.json()
+        ? await res.json()
         : {};
 
       if (!res.ok) {
-        throw new Error(data•.message || "Failed to apply for the job");
+        throw new Error(data?.message || "Failed to apply for the job");
       }
 
-      setToast(data•.message || "Applied successfully");
+      setToast(data?.message || "Applied successfully");
 
       setTimeout(() => {
         navigate("/applied-jobs", {
           state: {
-            appliedMessage: data•.message || "Applied successfully",
+            appliedMessage: data?.message || "Applied successfully",
           },
         });
       }, 1200);
@@ -428,7 +428,7 @@ const FindJobDetails = () => {
       console.error("Apply job error:", error);
 
       if (
-        String(error•.message || "")
+        String(error?.message || "")
           .toLowerCase()
           .includes("already applied")
       ) {
@@ -738,24 +738,24 @@ const FindJobDetails = () => {
                   disabled={savingJobId === job._id}
                   className={`rounded-full border px-5 py-3 font-semibold transition ${
                     isSaved(job._id)
-                      • "border-cyan-400/30 bg-cyan-400/10 text-cyan-300"
+                      ? "border-cyan-400/30 bg-cyan-400/10 text-cyan-300"
                       : "border-white/10 bg-white/4 text-slate-200 hover:border-cyan-400/30 hover:text-cyan-300"
                   }`}
                 >
                   {savingJobId === job._id
-                    • "Saving..."
+                    ? "Saving..."
                     : isSaved(job._id)
-                    • "Saved"
+                    ? "Saved"
                     : "Save Job"}
                 </button>
 
-                {isAuthenticated • (
+                {isAuthenticated ? (
                   <button
                     onClick={handleApply}
                     disabled={applying}
                     className="px-5 py-3 font-semibold transition rounded-full bg-cyan-400 text-slate-950 hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-70"
                   >
-                    {applying • "Applying..." : "Apply Now"}
+                    {applying ? "Applying..." : "Apply Now"}
                   </button>
                 ) : (
                   <>
@@ -934,18 +934,18 @@ const FindJobDetails = () => {
                           disabled={savingJobId === itemJob._id}
                           className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs transition ${
                             isSaved(itemJob._id)
-                              • "border-blue-600 bg-blue-600 text-white"
+                              ? "border-blue-600 bg-blue-600 text-white"
                               : "border-white/10 bg-white/5 text-slate-300 hover:border-blue-500/30 hover:text-blue-400"
                           }`}
                         >
                           <Bookmark
                             size={14}
-                            fill={isSaved(itemJob._id) • "currentColor" : "none"}
+                            fill={isSaved(itemJob._id) ? "currentColor" : "none"}
                           />
                           {savingJobId === itemJob._id
-                            • "Saving..."
+                            ? "Saving..."
                             : isSaved(itemJob._id)
-                            • "Saved"
+                            ? "Saved"
                             : "Save"}
                         </button>
                       </div>
@@ -983,14 +983,14 @@ const FindJobDetails = () => {
               </div>
 
               <div className="grid gap-3 mt-6">
-                {isAuthenticated • (
+                {isAuthenticated ? (
                   <>
                     <button
                       onClick={handleApply}
                       disabled={applying}
                       className="w-full py-3 font-medium text-white transition bg-blue-600 rounded-xl hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-70"
                     >
-                      {applying • "Applying..." : "Apply Now"}
+                      {applying ? "Applying..." : "Apply Now"}
                     </button>
 
                     <button
@@ -998,14 +998,14 @@ const FindJobDetails = () => {
                       disabled={savingJobId === job._id}
                       className={`w-full rounded-xl border py-3 font-medium transition ${
                         isSaved(job._id)
-                          • "border-cyan-400/30 bg-cyan-400/10 text-cyan-300"
+                          ? "border-cyan-400/30 bg-cyan-400/10 text-cyan-300"
                           : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10"
                       }`}
                     >
                       {savingJobId === job._id
-                        • "Saving..."
+                        ? "Saving..."
                         : isSaved(job._id)
-                        • "Saved"
+                        ? "Saved"
                         : "Save Job"}
                     </button>
                   </>
@@ -1073,7 +1073,7 @@ const HeaderBar = ({
 
           <div>
             <h1
-              onClick={() => navigate(isAuthenticated • dashboardRoute : "/")}
+              onClick={() => navigate(isAuthenticated ? dashboardRoute : "/")}
               className="text-2xl font-bold tracking-tight cursor-pointer text-cyan-400"
             >
               Job Portal
@@ -1100,7 +1100,7 @@ const HeaderBar = ({
           </div>
         </div>
 
-        {isAuthenticated • (
+        {isAuthenticated ? (
           <div className="flex items-center gap-3 min-w-fit">
             <button
               onClick={() => navigate(dashboardRoute)}
@@ -1255,7 +1255,7 @@ const HeaderBar = ({
                 For Employers
                 <ChevronDown
                   className={`h-4 w-4 transition-transform ${
-                    employerMenuOpen • "rotate-180" : ""
+                    employerMenuOpen ? "rotate-180" : ""
                   }`}
                 />
               </button>
