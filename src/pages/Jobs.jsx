@@ -23,7 +23,7 @@ const Jobs = () => {
   // 📦 Fetch jobs
   useEffect(() => {
     const fetchJobs = async () => {
-      const res = await axios.get(`${BASE_URL}/api/jobs");
+      const res = await axios.get(`${BASE_URL}/api/jobs`);
       setJobs(res.data);
     };
     fetchJobs();
@@ -32,7 +32,7 @@ const Jobs = () => {
   // 📂 Fetch categories
   useEffect(() => {
     const fetchCategories = async () => {
-      const res = await axios.get(`${BASE_URL}/api/categories");
+      const res = await axios.get(`${BASE_URL}/api/categories`);
       setCategories(res.data);
     };
     fetchCategories();
