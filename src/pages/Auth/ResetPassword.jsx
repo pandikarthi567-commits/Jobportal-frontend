@@ -14,7 +14,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-// BASE_URL from apiPaths.js
+import { BASE_URL } from "../utils/apiPaths";
 
 const ResetPassword = () => {
   const navigate = useNavigate();

@@ -29,7 +29,7 @@ import {
 } from "lucide-react";
 import JobPortalHeader from "./JobPortalHeader";
 
-// BASE_URL from apiPaths.js
+import { BASE_URL } from "../utils/apiPaths";
 
 const FALLBACK_LOGO =
   "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
@@ -60,19 +60,19 @@ const formatPostedDate = (value) => {
   if (diffDays < 7) return `Posted ${diffDays} days ago`;
   if (diffDays < 30) {
     const weeks = Math.floor(diffDays / 7);
-    return `Posted ${weeks} week${weeks > 1 ? "s" : ""} ago`;
+    return `Posted ${weeks} week${weeks > 1 • "s" : ""} ago`;
   }
   return `Posted on ${formatDate(value)}`;
 };
 
 const formatSalary = (min, max) => {
-  const minVal = min ?? 0;
-  const maxVal = max ?? 0;
+  const minVal = min •• 0;
+  const maxVal = max •• 0;
   return `₹${minVal} - ₹${maxVal} LPA`;
 };
 
 const formatExperience = (min, max) => {
-  return `${min ?? 0} - ${max ?? 0} yrs`;
+  return `${min •• 0} - ${max •• 0} yrs`;
 };
 
 const getLogo = (logo) => {
@@ -85,7 +85,7 @@ const decodeTokenUserId = (token) => {
   try {
     if (!token) return null;
     const payload = JSON.parse(atob(token.split(".")[1]));
-    return payload?.id || null;
+    return payload•.id || null;
   } catch {
     return null;
   }
@@ -141,7 +141,7 @@ const JobDetails = () => {
     normalizedRole === "company";
 
   const dashboardRoute = isEmployer
-    ? "/employer/dashboard"
+    • "/employer/dashboard"
     : "/jobseeker/dashboard";
 
   useEffect(() => {
@@ -153,7 +153,7 @@ const JobDetails = () => {
           return;
         }
         const data = await res.json();
-        setNotifications(Array.isArray(data) ? data : []);
+        setNotifications(Array.isArray(data) • data : []);
       } catch {
         setNotificationsEnabled(false);
       }
@@ -171,7 +171,7 @@ const JobDetails = () => {
         });
         if (res.ok) {
           const data = await res.json();
-          setUserProfile(data?.profile || data || null);
+          setUserProfile(data•.profile || data || null);
         }
       } catch (e) {
         console.error("Failed to load user profile", e);
@@ -197,7 +197,7 @@ const JobDetails = () => {
         setApplied(false);
 
         const res = await fetch(`${BASE_URL}/api/jobs/${id}`, {
-          headers: token ? { Authorization: `Bearer ${token}` } : {},
+          headers: token • { Authorization: `Bearer ${token}` } : {},
         });
 
         const contentType = res.headers.get("content-type") || "";
@@ -220,7 +220,7 @@ const JobDetails = () => {
             const applicantIds = data.applicants
               .map((item) => {
                 if (typeof item === "string") return item;
-                if (item?._id) return String(item._id);
+                if (item•._id) return String(item._id);
                 return null;
               })
               .filter(Boolean);
@@ -254,7 +254,7 @@ const JobDetails = () => {
         }
 
         const data = await res.json();
-        setSimilarJobs(Array.isArray(data) ? data : []);
+        setSimilarJobs(Array.isArray(data) • data : []);
       } catch {
         setSimilarJobs([]);
       } finally {
@@ -283,7 +283,7 @@ const JobDetails = () => {
 
         const data = await res.json();
         const ids = Array.isArray(data)
-          ? data.map((item) => item.jobId?._id || item.jobId || item?._id).filter(Boolean)
+          • data.map((item) => item.jobId•._id || item.jobId || item•._id).filter(Boolean)
           : [];
 
         setSaved(ids.includes(id));
@@ -314,7 +314,7 @@ const JobDetails = () => {
 
       const hasUploadedFile = Boolean(selectedResumeFile);
       const hasProfileResume = Boolean(
-        userProfile?.resume && (userProfile?.resume?.url || typeof userProfile?.resume === "string")
+        userProfile•.resume && (userProfile•.resume•.url || typeof userProfile•.resume === "string")
       );
 
       if (!hasUploadedFile && !hasProfileResume) {
@@ -362,7 +362,7 @@ const JobDetails = () => {
 
       const hasUploadedFile = Boolean(selectedResumeFile);
       const hasProfileResume = Boolean(
-        userProfile?.resume && (userProfile?.resume?.url || typeof userProfile?.resume === "string")
+        userProfile•.resume && (userProfile•.resume•.url || typeof userProfile•.resume === "string")
       );
 
       if (!hasUploadedFile && !hasProfileResume) {
@@ -394,7 +394,7 @@ const JobDetails = () => {
 
       setApplied(true);
       setApplySuccessData(data);
-      if (data?.analysis) {
+      if (data•.analysis) {
         setAnalysisResult(data.analysis);
       }
       setToast(data.message || "Applied and screened successfully!");
@@ -415,7 +415,7 @@ const JobDetails = () => {
         return;
       }
 
-      if (!targetJob?._id) {
+      if (!targetJob•._id) {
         alert("Invalid job");
         return;
       }
@@ -461,12 +461,12 @@ const JobDetails = () => {
 
   const companyRating = useMemo(() => {
     if (!job) return 0;
-    return job.companyRating ?? job.rating ?? 3.9;
+    return job.companyRating •• job.rating •• 3.9;
   }, [job]);
 
   const companyReviews = useMemo(() => {
     if (!job) return 0;
-    return job.reviewCount ?? job.reviews ?? 2338;
+    return job.reviewCount •• job.reviews •• 2338;
   }, [job]);
 
   if (loading) {
@@ -659,7 +659,7 @@ const JobDetails = () => {
               </div>
 
               <div className="flex flex-col w-full gap-3">
-                {applied ? (
+                {applied • (
                   <button
                     disabled
                     className="px-5 py-3 font-semibold border rounded-full border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
@@ -672,7 +672,7 @@ const JobDetails = () => {
                     disabled={applying}
                     className="px-5 py-3 font-semibold transition rounded-full bg-cyan-400 text-slate-950 hover:bg-cyan-300 disabled:opacity-70"
                   >
-                    {applying ? "Applying..." : "Apply Now"}
+                    {applying • "Applying..." : "Apply Now"}
                   </button>
                 )}
 
@@ -681,11 +681,11 @@ const JobDetails = () => {
                   disabled={saving}
                   className={`rounded-full border px-5 py-3 font-semibold transition ${
                     saved
-                      ? "border-cyan-400/30 bg-cyan-400/10 text-cyan-300"
+                      • "border-cyan-400/30 bg-cyan-400/10 text-cyan-300"
                       : "border-white/10 bg-white/4 text-slate-200 hover:border-cyan-400/30 hover:text-cyan-300"
                   }`}
                 >
-                  {saved ? "Saved" : saving ? "Saving..." : "Save Job"}
+                  {saved • "Saved" : saving • "Saving..." : "Save Job"}
                 </button>
               </div>
             </div>
@@ -698,7 +698,7 @@ const JobDetails = () => {
             className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-300 transition hover:border-cyan-400/30 hover:text-cyan-300"
           >
             <ArrowLeft className="w-4 h-4" />
-            Back to {isEmployer ? "Employer Dashboard" : "Dashboard"}
+            Back to {isEmployer • "Employer Dashboard" : "Dashboard"}
           </button>
         </div>
 
@@ -715,7 +715,7 @@ const JobDetails = () => {
                   "No description available."}
               </p>
 
-              {job.responsibilities?.length > 0 && (
+              {job.responsibilities•.length > 0 && (
                 <div className="mt-8">
                   <h3 className="mb-4 text-lg font-semibold text-white">
                     Responsibilities
@@ -734,7 +734,7 @@ const JobDetails = () => {
                 </div>
               )}
 
-              {job.skills?.length > 0 && (
+              {job.skills•.length > 0 && (
                 <div className="mt-8">
                   <h3 className="mb-4 text-lg font-semibold text-white">
                     Required Skills
@@ -771,7 +771,7 @@ const JobDetails = () => {
                 <DetailCard
                   icon={<CalendarDays size={18} />}
                   label="Apply Before"
-                  value={job.applyBefore ? formatDate(job.applyBefore) : "N/A"}
+                  value={job.applyBefore • formatDate(job.applyBefore) : "N/A"}
                 />
               </div>
             </motion.div>
@@ -796,9 +796,9 @@ const JobDetails = () => {
             >
               <SectionTitle title="Similar Jobs" />
 
-              {similarLoading ? (
+              {similarLoading • (
                 <p className="text-slate-400">Loading similar jobs...</p>
-              ) : similarJobs.length === 0 ? (
+              ) : similarJobs.length === 0 • (
                 <p className="text-slate-400">No similar jobs found</p>
               ) : (
                 <div className="space-y-4">
@@ -882,11 +882,11 @@ const JobDetails = () => {
 
               <div className="flex flex-col gap-3 mt-5">
                 <button
-                  onClick={applied ? () => navigate("/applied-jobs") : handleOpenApplyModal}
+                  onClick={applied • () => navigate("/applied-jobs") : handleOpenApplyModal}
                   disabled={applying}
                   className="px-4 py-3 font-semibold transition rounded-full bg-cyan-400 text-slate-950 hover:bg-cyan-300 disabled:opacity-60"
                 >
-                  {applied ? "View Applied Jobs" : applying ? "Applying..." : "Apply Now"}
+                  {applied • "View Applied Jobs" : applying • "Applying..." : "Apply Now"}
                 </button>
 
                 <button
@@ -894,11 +894,11 @@ const JobDetails = () => {
                   disabled={saving}
                   className={`rounded-full border px-4 py-3 font-semibold transition ${
                     saved
-                      ? "border-cyan-400/30 bg-cyan-400/10 text-cyan-300"
+                      • "border-cyan-400/30 bg-cyan-400/10 text-cyan-300"
                       : "border-white/10 bg-white/4 text-slate-200 hover:border-cyan-400/30 hover:text-cyan-300"
                   }`}
                 >
-                  {saved ? "Saved" : saving ? "Saving..." : "Save Job"}
+                  {saved • "Saved" : saving • "Saving..." : "Save Job"}
                 </button>
 
                 <button
@@ -960,10 +960,10 @@ const JobDetails = () => {
                     AI Resume Screening & Apply
                   </div>
                   <h3 className="text-xl font-bold text-white md:text-2xl">
-                    {applied ? "Application Submitted" : `Apply for ${job?.title || "Job"}`}
+                    {applied • "Application Submitted" : `Apply for ${job•.title || "Job"}`}
                   </h3>
                   <p className="text-sm text-slate-400">
-                    {job?.companyName || job?.consultancyName || "Company"} • {job?.location || "Location"}
+                    {job•.companyName || job•.consultancyName || "Company"} • {job•.location || "Location"}
                   </p>
                 </div>
 
@@ -977,7 +977,7 @@ const JobDetails = () => {
 
               {/* Body */}
               <div className="mt-6 space-y-6">
-                {!applied ? (
+                {!applied • (
                   <>
                     {/* Resume Selection */}
                     <div className="space-y-3">
@@ -986,12 +986,12 @@ const JobDetails = () => {
                       </label>
 
                       {/* Saved Profile Resume */}
-                      {userProfile?.resume && (userProfile?.resume?.url || typeof userProfile?.resume === "string") && (
+                      {userProfile•.resume && (userProfile•.resume•.url || typeof userProfile•.resume === "string") && (
                         <div
                           onClick={() => setSelectedResumeFile(null)}
                           className={`flex cursor-pointer items-center justify-between rounded-2xl border p-4 transition ${
                             !selectedResumeFile
-                              ? "border-cyan-400 bg-cyan-400/10 text-white"
+                              • "border-cyan-400 bg-cyan-400/10 text-white"
                               : "border-white/10 bg-white/4 text-slate-300 hover:border-white/20"
                           }`}
                         >
@@ -1020,14 +1020,14 @@ const JobDetails = () => {
                           htmlFor="resume-file-input"
                           className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed p-6 transition ${
                             selectedResumeFile
-                              ? "border-cyan-400 bg-cyan-400/10"
+                              • "border-cyan-400 bg-cyan-400/10"
                               : "border-white/15 bg-white/2 hover:border-cyan-400/40 hover:bg-white/4"
                           }`}
                         >
                           <UploadCloud className="w-8 h-8 mb-2 text-cyan-400" />
                           <p className="text-sm font-semibold text-slate-200">
                             {selectedResumeFile
-                              ? `Selected: ${selectedResumeFile.name}`
+                              • `Selected: ${selectedResumeFile.name}`
                               : "Click to upload a new resume (PDF or DOCX)"}
                           </p>
                           <p className="mt-1 text-xs text-slate-400">
@@ -1057,9 +1057,9 @@ const JobDetails = () => {
                           <span
                             className={`rounded-full px-3 py-1 text-xs font-bold ${
                               analysisResult.result === "Selected"
-                                ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                                • "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
                                 : analysisResult.result === "Processing"
-                                ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/30"
+                                • "bg-cyan-500/20 text-cyan-300 border border-cyan-500/30"
                                 : "bg-rose-500/20 text-rose-300 border border-rose-500/30"
                             }`}
                           >
@@ -1123,7 +1123,7 @@ const JobDetails = () => {
                         disabled={previewLoading || applying}
                         className="flex items-center justify-center flex-1 gap-2 py-3 font-semibold transition border rounded-full border-cyan-400/40 bg-cyan-400/10 text-cyan-300 hover:bg-cyan-400/20 disabled:opacity-50"
                       >
-                        {previewLoading ? (
+                        {previewLoading • (
                           <>
                             <Loader2 className="w-4 h-4 animate-spin" />
                             Analyzing Resume...
@@ -1142,7 +1142,7 @@ const JobDetails = () => {
                         disabled={applying || previewLoading}
                         className="flex items-center justify-center flex-1 gap-2 py-3 font-semibold transition rounded-full bg-linear-to-r from-cyan-400 to-emerald-400 text-slate-950 hover:opacity-90 disabled:opacity-50"
                       >
-                        {applying ? (
+                        {applying • (
                           <>
                             <Loader2 className="w-4 h-4 animate-spin" />
                             Submitting Application...

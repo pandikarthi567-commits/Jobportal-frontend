@@ -16,7 +16,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 
-// BASE_URL from apiPaths.js
+import { BASE_URL } from "../utils/apiPaths";
 
 const currencyFormat = (value) => {
   const amount = Number(value) || 0;

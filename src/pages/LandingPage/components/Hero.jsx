@@ -19,7 +19,7 @@ import { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
 import axios from "axios";
 
-// BASE_URL from apiPaths.js
+import { BASE_URL } from "../../utils/apiPaths";
 
 const quickFilters = [
   { label: "Remote", icon: Monitor, query: "workMode=Remote" },

@@ -27,7 +27,7 @@ import {
 
 /* ---------------- CONFIG ---------------- */
 
-// BASE_URL from apiPaths.js
+import { BASE_URL } from "../utils/apiPaths";
 const GOOGLE_AUTH_URL = `${BASE_URL}/api/auth/google`;
 const LINKEDIN_AUTH_URL = `${BASE_URL}/api/auth/linkedin`;
 

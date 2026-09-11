@@ -13,7 +13,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
-// BASE_URL from apiPaths.js
+import { BASE_URL } from "../../utils/apiPaths";
 const FALLBACK_LOGO =
   "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
 

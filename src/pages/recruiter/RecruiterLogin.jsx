@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { validateRecruiterLoginEmail } from "../utils/recruiterEmailValidation";
 
-// BASE_URL from apiPaths.js
+import { BASE_URL } from "../utils/apiPaths";
 
 const RecruiterLogin = () => {
   const navigate = useNavigate();

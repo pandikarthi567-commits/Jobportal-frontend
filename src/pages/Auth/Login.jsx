@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { validateEmail } from "../utils/validation";
 
-// BASE_URL from apiPaths.js
+import { BASE_URL } from "../utils/apiPaths";
 const AnimatedBackground = () => {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">

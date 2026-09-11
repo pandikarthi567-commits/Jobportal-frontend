@@ -1,4 +1,5 @@
 /* eslint-disable no-unused-vars */
+import { BASE_URL } from "../utils/apiPaths";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";

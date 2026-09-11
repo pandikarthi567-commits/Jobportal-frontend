@@ -37,7 +37,7 @@ import EmploymentModal from "./Employment";
 import api from "../../pages/utils/axiosConfig";
 import JobPortalHeader from "../../pages/JobSeeker/JobPortalHeader";
 
-// BASE_URL from apiPaths.js
+import { BASE_URL } from "../../pages/utils/apiPaths";
 
 const pageCardClass =
   "rounded-[28px] border border-white/10 bg-white/[0.06] shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl";

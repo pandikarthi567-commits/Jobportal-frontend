@@ -12,7 +12,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-// BASE_URL from apiPaths.js
+import { BASE_URL } from "../utils/apiPaths";
 
 const validateEmail = (email) => {
   if (!email || !email.trim()) return "Email is required";

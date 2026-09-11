@@ -17,7 +17,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-// BASE_URL from apiPaths.js
+import { BASE_URL } from "../utils/apiPaths";
 const CUSTOM_INDUSTRY_VALUE = "__custom_industry__";
 
 const RegisterStep2 = () => {

@@ -25,7 +25,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import RecruiterHeader from "./RecruiterHeader";
 
-// BASE_URL from apiPaths.js
+import { BASE_URL } from "../utils/apiPaths";
 
 const ManageJobs = () => {
   const [jobs, setJobs] = useState([]);

@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import JobPortalHeader from "../../pages/JobSeeker/JobPortalHeader";
 
-// BASE_URL from apiPaths.js
+import { BASE_URL } from "../../pages/utils/apiPaths";
 
 const FALLBACK_LOGO =
   "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";

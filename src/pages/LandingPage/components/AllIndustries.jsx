@@ -23,7 +23,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
-// BASE_URL from apiPaths.js
+import { BASE_URL } from "../../utils/apiPaths";
 const ITEMS_PER_PAGE = 10;
 const DEFAULT_PROFILE =
   "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
