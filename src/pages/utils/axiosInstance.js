@@ -13,7 +13,7 @@ axiosInstance.interceptors.request.use(
     (config) => {
         const accessToken = localStorage.getItem("token");
         if (accessToken) {
-            config.headers.Authorization = `Beaarer $(accessToken)`;
+            config.headers.Authorization = `Bearer ${accessToken}`;
         }
         return config;
     },

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import axios from "axios";
+import { BASE_URL } from "../utils/apiPaths";
 import {
   User,
   Mail,
@@ -18,7 +19,7 @@ import {
 } from "lucide-react";
 import { validateRecruiterEmail } from "../utils/recruiterEmailValidation";
 
-const API = "https://job-portal-backend-n35h.onrender.com";
+// API base URL imported from apiPaths
 
 const RegisterStep1 = () => {
   const navigate = useNavigate();
@@ -201,7 +202,7 @@ const RegisterStep1 = () => {
         },
       }));
 
-      const res = await axios.post(`${API}/api/otp/send-email-otp`, {
+      const res = await axios.post(`${BASE_URL}/api/otp/send-email-otp`, {
         email: form.officialEmail.trim().toLowerCase(),
       });
 
@@ -258,7 +259,7 @@ const RegisterStep1 = () => {
         },
       }));
 
-      const res = await axios.post(`${API}/api/otp/verify-email-otp`, {
+      const res = await axios.post(`${BASE_URL}/api/otp/verify-email-otp`, {
         email: form.officialEmail.trim().toLowerCase(),
         otp: form.emailOtp.trim(),
       });
@@ -697,3 +698,4 @@ const RegisterStep1 = () => {
 };
 
 export default RegisterStep1;
+
