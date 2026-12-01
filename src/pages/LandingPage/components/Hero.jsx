@@ -283,21 +283,19 @@ const Hero = () => {
 
   return (
     <motion.section
-      className="relative overflow-x-clip overflow-y-visible bg-dark-2/85 pb-16 pt-32"
+      className="landing-hero relative isolate overflow-x-clip overflow-y-visible pb-16 pt-28 sm:pt-36"
       variants={containerVariants}
       initial="hidden"
       animate="visible"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(56,189,248,0.18),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(14,165,233,0.12),transparent_30%)]" />
-
       <div className="relative z-10 w-full px-4 mx-auto max-w-7xl sm:px-6">
         <motion.div
-          className="w-full max-w-5xl mx-auto text-center"
+          className="mx-auto w-full max-w-6xl"
           variants={containerVariants}
         >
           <motion.div
             variants={itemVariants}
-            className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-cyan-300/25 bg-white/10 px-4 py-1.5 text-sm font-medium text-cyan-100 backdrop-blur-md"
+            className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-coral-300/25 bg-white/10 px-4 py-1.5 text-sm font-medium text-coral-100 backdrop-blur-md"
             whileHover={{ scale: 1.04, y: -2 }}
             transition={{ duration: 0.25 }}
           >
@@ -307,11 +305,11 @@ const Hero = () => {
 
           <motion.h1
             variants={itemVariants}
-            className="mb-5 text-4xl font-bold leading-tight text-white wrap-break-word md:text-6xl"
+            className="mb-6 max-w-4xl text-5xl leading-[0.98] font-black tracking-tight text-white wrap-break-word sm:text-7xl lg:text-8xl"
           >
             Find Your Dream Job or
             <motion.span
-              className="block mt-2 text-transparent bg-linear-to-r from-cyan-300 via-sky-300 to-blue-200 bg-clip-text"
+              className="mt-2 block text-coral-300"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.45, duration: 0.7 }}
@@ -322,7 +320,7 @@ const Hero = () => {
 
           <motion.p
             variants={itemVariants}
-            className="max-w-3xl mx-auto mb-10 text-lg leading-8 wrap-break-word text-slate-200 md:text-xl"
+            className="mb-10 max-w-xl text-lg leading-relaxed wrap-break-word text-slate-200 md:text-xl"
           >
             Discover meaningful opportunities, connect with top companies, and
             build your next career move with a fast, elegant, and modern job
@@ -333,7 +331,7 @@ const Hero = () => {
             variants={itemVariants}
             whileHover={{ y: -4 }}
             transition={{ duration: 0.3 }}
-            className="relative mx-auto mb-6 w-full max-w-6xl overflow-visible rounded-[30px] border border-white/15 bg-white/10 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.25)] backdrop-blur-2xl"
+            className="relative mx-auto mb-6 w-full max-w-6xl overflow-visible rounded-3xl border border-steel/30 bg-dark-2/90 p-3 shadow-[0_20px_60px_rgba(0,0,0,0.25)] backdrop-blur-2xl"
           >
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1.2fr_0.8fr_0.8fr_auto]">
               <motion.div
@@ -358,7 +356,7 @@ const Hero = () => {
                     initial={{ opacity: 0, y: 10, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ duration: 0.2 }}
-                    className="absolute left-0 right-0 z-50 mt-2 overflow-y-auto text-left border shadow-2xl top-full max-h-60 rounded-2xl border-white/10 bg-[#0f172a]"
+                    className="absolute left-0 right-0 z-50 mt-2 overflow-y-auto text-left border shadow-2xl top-full max-h-60 rounded-2xl border-white/10 bg-dark-3"
                   >
                     {skillSuggestions.map((item, index) => (
                       <motion.div
@@ -429,7 +427,7 @@ const Hero = () => {
                     initial={{ opacity: 0, y: 10, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ duration: 0.2 }}
-                    className="absolute left-0 right-0 z-50 mt-2 overflow-y-auto text-left border shadow-2xl top-full max-h-60 rounded-2xl border-white/10 bg-[#0f172a]"
+                    className="absolute left-0 right-0 z-50 mt-2 overflow-y-auto text-left border shadow-2xl top-full max-h-60 rounded-2xl border-white/10 bg-dark-3"
                   >
                     {locationSuggestions.map((item, index) => (
                       <motion.div
@@ -452,12 +450,12 @@ const Hero = () => {
               </motion.div>
 
               <motion.button
-                className="inline-flex min-w-0 items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-cyan-400 via-sky-400 to-blue-400 px-8 py-4 font-semibold text-slate-950 shadow-[0_10px_25px_rgba(56,189,248,0.35)] transition hover:opacity-95"
+                className="inline-flex min-w-0 items-center justify-center gap-2 rounded-2xl bg-primary px-8 py-4 font-semibold text-slate-950 shadow-[0_10px_25px_rgba(255,75,50,0.35)] transition hover:opacity-95"
                 onClick={() => handleSearch()}
                 whileHover={{
                   scale: 1.05,
                   y: -2,
-                  boxShadow: "0 18px 35px rgba(56,189,248,0.35)",
+                  boxShadow: "0 18px 35px rgba(255,75,50,0.35)",
                 }}
                 whileTap={{ scale: 0.97 }}
                 transition={{ type: "spring", stiffness: 260, damping: 18 }}
@@ -486,12 +484,12 @@ const Hero = () => {
             >
               <motion.div
                 variants={itemVariants}
-                className="mb-3 text-sm font-medium text-cyan-200"
+                className="mb-3 text-sm font-medium text-coral-200"
               >
                 Today&apos;s search details • {todayLabel}
               </motion.div>
 
-              <div className="flex flex-wrap items-center justify-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 {dailySearches.map((item, index) => (
                   <motion.button
                     key={`${item.keyword}-${item.location}-${index}`}
@@ -499,7 +497,7 @@ const Hero = () => {
                     whileHover={{ scale: 1.05, y: -2 }}
                     whileTap={{ scale: 0.96 }}
                     onClick={() => applyDailySearch(item)}
-                    className="max-w-full px-4 py-2 text-sm transition border rounded-full border-cyan-400/20 bg-cyan-400/10 text-slate-100 backdrop-blur-md hover:bg-cyan-400/15"
+                    className="max-w-full px-4 py-2 text-sm transition border rounded-full border-coral-400/20 bg-coral-400/10 text-slate-100 backdrop-blur-md hover:bg-coral-400/15"
                   >
                     <span className="block max-w-full truncate">
                       {formatSearchChip(item)}
@@ -532,7 +530,7 @@ const Hero = () => {
                   className="flex items-center min-w-0 gap-3 px-4 py-4 text-left transition border shadow-sm group rounded-2xl border-white/10 bg-white/10 backdrop-blur-md hover:bg-white/15"
                 >
                   <motion.div
-                    className="flex items-center justify-center h-11 w-11 shrink-0 rounded-2xl bg-cyan-400/15 text-cyan-200"
+                    className="flex items-center justify-center h-11 w-11 shrink-0 rounded-2xl bg-coral-400/15 text-coral-200"
                     whileHover={{ rotate: 4, scale: 1.08 }}
                     transition={{ duration: 0.2 }}
                   >

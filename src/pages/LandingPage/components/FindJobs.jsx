@@ -634,17 +634,17 @@ const FindJobs = () => {
 
   return (
     <div className="min-h-screen bg-dark-2 text-white">
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#030b1d]/95 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-dark/95 backdrop-blur-xl">
         <div className="mx-auto flex max-w-387.5 items-center justify-between gap-4 px-4 py-5 md:px-6 lg:px-10">
           <div className="flex min-w-fit items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-400/15 shadow-[0_0_25px_rgba(34,211,238,0.18)]">
-              <BriefcaseBusiness className="h-6 w-6 text-cyan-400" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-coral-400/15 shadow-[0_0_25px_rgba(255,75,50,0.18)]">
+              <BriefcaseBusiness className="h-6 w-6 text-coral-400" />
             </div>
 
             <div>
               <h1
                 onClick={() => navigate(isAuthenticated ? dashboardRoute : "/")}
-                className="cursor-pointer text-2xl font-bold tracking-tight text-cyan-400"
+                className="cursor-pointer text-2xl font-bold tracking-tight text-coral-400"
               >
                 Job Portal
               </h1>
@@ -655,7 +655,7 @@ const FindJobs = () => {
           </div>
 
           <div className="hidden flex-1 px-2 lg:block">
-            <div className="mx-auto flex max-w-3xl items-center gap-3 rounded-[22px] border border-white/10 bg-[#0a1530] px-5 py-4 text-slate-400 shadow-inner">
+            <div className="mx-auto flex max-w-3xl items-center gap-3 rounded-[22px] border border-white/10 bg-dark-2 px-5 py-4 text-slate-400 shadow-inner">
               <Search className="h-5 w-5 shrink-0 text-slate-400" />
               <input
                 type="text"
@@ -701,7 +701,7 @@ const FindJobs = () => {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.98 }}
                       transition={{ duration: 0.16, ease: "easeOut" }}
-                      className="absolute right-0 top-14 z-50 w-80 overflow-hidden rounded-3xl border border-white/10 bg-[#081225] shadow-2xl"
+                      className="absolute right-0 top-14 z-50 w-80 overflow-hidden rounded-3xl border border-white/10 bg-dark-2 shadow-2xl"
                     >
                       <div className="border-b border-white/10 px-4 py-3">
                         <h3 className="text-sm font-semibold text-white">
@@ -735,7 +735,7 @@ const FindJobs = () => {
                     setNotificationOpen(false);
                     setProfileOpen((prev) => !prev);
                   }}
-                  className="flex items-center gap-3 rounded-[22px] border border-white/10 bg-[#0b1733] px-3 py-2"
+                  className="flex items-center gap-3 rounded-[22px] border border-white/10 bg-dark-2 px-3 py-2"
                 >
                   <img
                     src={DEFAULT_PROFILE}
@@ -758,7 +758,7 @@ const FindJobs = () => {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.98 }}
                       transition={{ duration: 0.16, ease: "easeOut" }}
-                      className="absolute right-0 top-16 z-50 w-60 overflow-hidden rounded-3xl border border-white/10 bg-[#081225] shadow-2xl"
+                      className="absolute right-0 top-16 z-50 w-60 overflow-hidden rounded-3xl border border-white/10 bg-dark-2 shadow-2xl"
                     >
                       <button
                         onClick={() => {
@@ -827,7 +827,7 @@ const FindJobs = () => {
 
               <button
                 onClick={() => navigate("/register")}
-                className="rounded-[18px] bg-cyan-400 px-7 py-3 font-medium text-slate-950 transition hover:bg-cyan-300"
+                className="rounded-[18px] bg-coral-400 px-7 py-3 font-medium text-slate-950 transition hover:bg-coral-300"
               >
                 Register
               </button>
@@ -852,7 +852,7 @@ const FindJobs = () => {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.98 }}
                       transition={{ duration: 0.16, ease: "easeOut" }}
-                      className="absolute right-0 top-16 z-50 w-64 overflow-hidden rounded-3xl border border-white/10 bg-[#081225] shadow-2xl"
+                      className="absolute right-0 top-16 z-50 w-64 overflow-hidden rounded-3xl border border-white/10 bg-dark-2 shadow-2xl"
                     >
                       <button
                         onClick={() => {
@@ -884,7 +884,7 @@ const FindJobs = () => {
         </div>
 
         <div className="px-4 pb-4 md:px-6 lg:hidden">
-          <div className="flex items-center gap-3 rounded-[20px] border border-white/10 bg-[#0a1530] px-4 py-3 text-slate-400">
+          <div className="flex items-center gap-3 rounded-[20px] border border-white/10 bg-dark-2 px-4 py-3 text-slate-400">
             <Search className="h-5 w-5 shrink-0 text-slate-400" />
             <input
               type="text"
@@ -916,8 +916,8 @@ const FindJobs = () => {
 
       <div className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0">
-          <div className="absolute left-0 top-24 h-80 w-80 rounded-full bg-sky-500/10 blur-3xl" />
-          <div className="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl" />
+          <div className="absolute left-0 top-24 h-80 w-80 rounded-full bg-coral-500/10 blur-3xl" />
+          <div className="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-coral-500/10 blur-3xl" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 py-8 md:px-6 lg:px-10">
@@ -925,11 +925,11 @@ const FindJobs = () => {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
-            className="mb-8 rounded-[30px] border border-white/10 bg-linear-to-r from-[#08142c] via-[#091631] to-[#07111f] p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
+            className="mb-8 rounded-[30px] border border-white/10 bg-linear-to-r from-dark-2 via-dark-2 to-dark p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
           >
             <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
               <div>
-                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-4 py-1.5 text-sm font-medium text-blue-300">
+                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-coral-500/20 bg-coral-500/10 px-4 py-1.5 text-sm font-medium text-coral-300">
                   <Sparkles className="h-4 w-4" />
                   Smart Job Discovery
                 </div>
@@ -954,7 +954,7 @@ const FindJobs = () => {
 
                 <div className="rounded-2xl border border-white/10 bg-white/4 px-5 py-4">
                   <p className="text-sm text-slate-400">Remote Jobs</p>
-                  <h3 className="mt-1 text-2xl font-bold text-cyan-300">
+                  <h3 className="mt-1 text-2xl font-bold text-coral-300">
                     {loading ? "..." : stats.remote}
                   </h3>
                 </div>
@@ -973,7 +973,7 @@ const FindJobs = () => {
                 filterChips.map((chip, index) => (
                   <span
                     key={index}
-                    className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1.5 text-sm text-blue-300"
+                    className="inline-flex items-center gap-2 rounded-full border border-coral-500/20 bg-coral-500/10 px-3 py-1.5 text-sm text-coral-300"
                   >
                     {chip.label}
                     <button
@@ -1024,7 +1024,7 @@ const FindJobs = () => {
 
                 <button
                   onClick={clearFilters}
-                  className="text-sm text-blue-400 transition hover:text-blue-300"
+                  className="text-sm text-coral-400 transition hover:text-coral-300"
                 >
                   Clear
                 </button>
@@ -1041,7 +1041,7 @@ const FindJobs = () => {
                     onChange={(e) =>
                       setFilters({ ...filters, keyword: e.target.value })
                     }
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-blue-500"
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-coral-500"
                     placeholder="e.g. React Developer"
                   />
                 </div>
@@ -1056,7 +1056,7 @@ const FindJobs = () => {
                     onChange={(e) =>
                       setFilters({ ...filters, location: e.target.value })
                     }
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-blue-500"
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-coral-500"
                     placeholder="e.g. Chennai"
                   />
                 </div>
@@ -1071,7 +1071,7 @@ const FindJobs = () => {
                     onChange={(e) =>
                       setFilters({ ...filters, experience: e.target.value })
                     }
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-blue-500"
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-coral-500"
                     placeholder="e.g. 2"
                   />
                 </div>
@@ -1085,7 +1085,7 @@ const FindJobs = () => {
                     onChange={(e) =>
                       setFilters({ ...filters, workMode: e.target.value })
                     }
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none focus:border-blue-500"
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none focus:border-coral-500"
                   >
                     <option value="" className="text-black">
                       All
@@ -1111,7 +1111,7 @@ const FindJobs = () => {
                     onChange={(e) =>
                       setFilters({ ...filters, companyType: e.target.value })
                     }
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none focus:border-blue-500"
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none focus:border-coral-500"
                   >
                     <option value="" className="text-black">
                       All
@@ -1138,7 +1138,7 @@ const FindJobs = () => {
                     onChange={(e) =>
                       setFilters({ ...filters, category: e.target.value })
                     }
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-blue-500"
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-coral-500"
                     placeholder="e.g. Engineering"
                   />
                 </div>
@@ -1153,7 +1153,7 @@ const FindJobs = () => {
                     onChange={(e) =>
                       setFilters({ ...filters, company: e.target.value })
                     }
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-blue-500"
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-coral-500"
                     placeholder="e.g. Infosys"
                   />
                 </div>
@@ -1168,7 +1168,7 @@ const FindJobs = () => {
                     onChange={(e) =>
                       setFilters({ ...filters, jobType: e.target.value })
                     }
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-blue-500"
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-coral-500"
                     placeholder="e.g. Full Time"
                   />
                 </div>
@@ -1183,7 +1183,7 @@ const FindJobs = () => {
                     onChange={(e) =>
                       setFilters({ ...filters, minSalary: e.target.value })
                     }
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-blue-500"
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-coral-500"
                     placeholder="e.g. 6"
                   />
                 </div>
@@ -1205,7 +1205,7 @@ const FindJobs = () => {
 
                 <button
                   onClick={applySidebarFiltersToURL}
-                  className="w-full rounded-xl bg-blue-600 py-3 font-medium text-white transition hover:bg-blue-700"
+                  className="w-full rounded-xl bg-coral-600 py-3 font-medium text-white transition hover:bg-coral-700"
                 >
                   Apply Filters
                 </button>
@@ -1267,7 +1267,7 @@ const FindJobs = () => {
                             transition: { duration: 0.08 },
                           }}
                           onClick={() => handleJobClick(job._id)}
-                          className="group cursor-pointer rounded-[28px] border border-white/10 bg-linear-to-b from-white/6 to-white/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.28)] backdrop-blur-xl transition-colors duration-150 hover:border-blue-500/30"
+                          className="group cursor-pointer rounded-[28px] border border-white/10 bg-linear-to-b from-white/6 to-white/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.28)] backdrop-blur-xl transition-colors duration-150 hover:border-coral-500/30"
                         >
                           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
                             <div className="flex flex-1 flex-col gap-4">
@@ -1285,7 +1285,7 @@ const FindJobs = () => {
 
                                 <div className="flex-1">
                                   <div className="flex flex-wrap items-center gap-3">
-                                    <h2 className="text-xl font-bold text-white transition-colors duration-150 md:text-2xl group-hover:text-blue-400">
+                                    <h2 className="text-xl font-bold text-white transition-colors duration-150 md:text-2xl group-hover:text-coral-400">
                                       {job.title || "Untitled Job"}
                                     </h2>
 
@@ -1315,7 +1315,7 @@ const FindJobs = () => {
 
                               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
                                 <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                                  <div className="mb-2 flex items-center gap-2 text-blue-300">
+                                  <div className="mb-2 flex items-center gap-2 text-coral-300">
                                     <Briefcase size={18} />
                                     <span className="text-xs text-slate-400">
                                       Experience
@@ -1351,7 +1351,7 @@ const FindJobs = () => {
                                 </div>
 
                                 <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                                  <div className="mb-2 flex items-center gap-2 text-cyan-300">
+                                  <div className="mb-2 flex items-center gap-2 text-coral-300">
                                     <Clock3 size={18} />
                                     <span className="text-xs text-slate-400">
                                       Work Mode
@@ -1372,7 +1372,7 @@ const FindJobs = () => {
                                     {skills.slice(0, 8).map((skill, skillIndex) => (
                                       <span
                                         key={skillIndex}
-                                        className="rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1.5 text-xs font-medium text-blue-300"
+                                        className="rounded-full border border-coral-500/20 bg-coral-500/10 px-3 py-1.5 text-xs font-medium text-coral-300"
                                       >
                                         {skill}
                                       </span>
@@ -1412,8 +1412,8 @@ const FindJobs = () => {
                                 disabled={savingJobId === job._id}
                                 className={`flex items-center gap-2 rounded-xl border px-4 py-2 text-sm transition duration-150 ${
                                   isJobSaved(job._id)
-                                    ? "border-blue-600 bg-blue-600 text-white"
-                                    : "border-white/10 bg-white/5 text-slate-300 hover:border-blue-500/30 hover:text-blue-400"
+                                    ? "border-coral-600 bg-coral-600 text-white"
+                                    : "border-white/10 bg-white/5 text-slate-300 hover:border-coral-500/30 hover:text-coral-400"
                                 }`}
                               >
                                 <Bookmark
@@ -1432,7 +1432,7 @@ const FindJobs = () => {
                                   e.stopPropagation();
                                   handleJobClick(job._id);
                                 }}
-                                className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-medium text-white transition duration-150 hover:bg-blue-700"
+                                className="inline-flex items-center gap-2 rounded-xl bg-coral-600 px-5 py-3 text-sm font-medium text-white transition duration-150 hover:bg-coral-700"
                               >
                                 View Details
                                 <ArrowRight size={16} />
@@ -1461,7 +1461,7 @@ const FindJobs = () => {
                             onClick={() => setCurrentPage(page)}
                             className={`rounded-xl border px-4 py-2 ${
                               currentPage === page
-                                ? "border-blue-600 bg-blue-600 text-white"
+                                ? "border-coral-600 bg-coral-600 text-white"
                                 : "border-white/10 bg-white/5 text-slate-300"
                             }`}
                           >

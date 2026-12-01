@@ -648,9 +648,9 @@ const ResumeEditor = () => {
 
       <div className="px-4 py-6 print:px-0 print:py-0">
         <div className="pointer-events-none fixed inset-0 overflow-hidden print:hidden">
-          <div className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-sky-500/10 blur-3xl" />
+          <div className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-coral-500/10 blur-3xl" />
           <div className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-indigo-500/10 blur-3xl" />
-          <div className="absolute left-1/2 top-1/4 h-80 w-80 -translate-x-1/2 rounded-full bg-cyan-400/5 blur-3xl" />
+          <div className="absolute left-1/2 top-1/4 h-80 w-80 -translate-x-1/2 rounded-full bg-coral-400/5 blur-3xl" />
         </div>
 
         <motion.div
@@ -680,7 +680,7 @@ const ResumeEditor = () => {
               <button
                 onClick={handleSave}
                 disabled={saving}
-                className="inline-flex items-center gap-2 rounded-2xl bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-700 disabled:opacity-70"
+                className="inline-flex items-center gap-2 rounded-2xl bg-coral-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-coral-700 disabled:opacity-70"
               >
                 <Save size={16} />
                 {saving ? "Saving..." : "Save"}
@@ -700,7 +700,7 @@ const ResumeEditor = () => {
             <aside className="hidden xl:block print:hidden">
               <div className="sticky top-24 rounded-[28px] border border-white/10 bg-white/5 p-5 shadow-xl backdrop-blur">
                 <div className="mb-5 flex items-center gap-2">
-                  <Sparkles size={18} className="text-sky-400" />
+                  <Sparkles size={18} className="text-coral-400" />
                   <h3 className="text-lg font-bold text-white">Editor Steps</h3>
                 </div>
 
@@ -715,13 +715,13 @@ const ResumeEditor = () => {
                         onClick={() => scrollToSection(step.id)}
                         className={`flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left transition ${
                           isActive
-                            ? "bg-sky-500/15 text-sky-300"
+                            ? "bg-coral-500/15 text-coral-300"
                             : "text-slate-300 hover:bg-white/5"
                         }`}
                       >
                         <div
                           className={`flex h-9 w-9 items-center justify-center rounded-xl ${
-                            isActive ? "bg-sky-500/20" : "bg-white/5"
+                            isActive ? "bg-coral-500/20" : "bg-white/5"
                           }`}
                         >
                           <Icon size={16} />
@@ -730,7 +730,7 @@ const ResumeEditor = () => {
                           {step.label}
                         </div>
                         {isActive ? (
-                          <CheckCircle2 size={16} className="text-sky-300" />
+                          <CheckCircle2 size={16} className="text-coral-300" />
                         ) : (
                           <Circle size={14} className="text-slate-500" />
                         )}
@@ -739,7 +739,7 @@ const ResumeEditor = () => {
                   })}
                 </div>
 
-                <div className="mt-6 rounded-2xl border border-white/10 bg-[#0b1220] p-4">
+                <div className="mt-6 rounded-2xl border border-white/10 bg-dark-2 p-4">
                   <div className="mb-2 flex items-center justify-between">
                     <span className="text-sm font-medium text-slate-300">
                       Completion
@@ -762,7 +762,7 @@ const ResumeEditor = () => {
                       initial={{ width: 0 }}
                       animate={{ width: `${completionPercentage}%` }}
                       transition={{ duration: 0.6, ease: "easeOut" }}
-                      className="h-full rounded-full bg-linear-to-r from-sky-500 via-cyan-400 to-emerald-400"
+                      className="h-full rounded-full bg-linear-to-r from-coral-500 via-coral-400 to-emerald-400"
                     />
                   </div>
 
@@ -777,13 +777,13 @@ const ResumeEditor = () => {
               <MotionSection innerRef={sectionRefs.template}>
                 <SectionCard
                   title="Template Selection"
-                  icon={<LayoutTemplate size={18} className="text-sky-400" />}
+                  icon={<LayoutTemplate size={18} className="text-coral-400" />}
                 >
                   <div className="grid gap-4 md:grid-cols-[1fr_auto]">
                     <select
                       value={selectedTemplateId}
                       onChange={(e) => setSelectedTemplateId(e.target.value)}
-                      className="w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-4 text-sm text-white outline-none transition focus:border-sky-400 focus:bg-white/[0.07]"
+                      className="w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-4 text-sm text-white outline-none transition focus:border-coral-400 focus:bg-white/[0.07]"
                     >
                       {TEMPLATE_OPTIONS.map((template) => (
                         <option
@@ -814,7 +814,7 @@ const ResumeEditor = () => {
               <MotionSection innerRef={sectionRefs.personal}>
                 <SectionCard
                   title="Personal Details"
-                  icon={<User size={18} className="text-sky-400" />}
+                  icon={<User size={18} className="text-coral-400" />}
                 >
                   <div className="grid gap-4 md:grid-cols-2">
                     <FloatingInput
@@ -897,7 +897,7 @@ const ResumeEditor = () => {
               <MotionSection innerRef={sectionRefs.education}>
                 <SectionRepeater
                   title="Education"
-                  icon={<GraduationCap size={18} className="text-sky-400" />}
+                  icon={<GraduationCap size={18} className="text-coral-400" />}
                   buttonText="Add Education"
                   onAdd={() => addArrayItem("education")}
                 >
@@ -1015,7 +1015,7 @@ const ResumeEditor = () => {
               <MotionSection innerRef={sectionRefs.experience}>
                 <SectionRepeater
                   title="Experience"
-                  icon={<Briefcase size={18} className="text-sky-400" />}
+                  icon={<Briefcase size={18} className="text-coral-400" />}
                   buttonText="Add Experience"
                   onAdd={() => addArrayItem("experience")}
                 >
@@ -1109,7 +1109,7 @@ const ResumeEditor = () => {
               <MotionSection innerRef={sectionRefs.projects}>
                 <SectionRepeater
                   title="Projects"
-                  icon={<FolderKanban size={18} className="text-sky-400" />}
+                  icon={<FolderKanban size={18} className="text-coral-400" />}
                   buttonText="Add Project"
                   onAdd={() => addArrayItem("projects")}
                 >
@@ -1179,7 +1179,7 @@ const ResumeEditor = () => {
               <MotionSection innerRef={sectionRefs.skills}>
                 <SectionCard
                   title="Skills"
-                  icon={<Wrench size={18} className="text-sky-400" />}
+                  icon={<Wrench size={18} className="text-coral-400" />}
                 >
                   <FloatingInput
                     value={form.skills.join(", ")}
@@ -1192,7 +1192,7 @@ const ResumeEditor = () => {
               <MotionSection innerRef={sectionRefs.languages}>
                 <SectionCard
                   title="Languages"
-                  icon={<Languages size={18} className="text-sky-400" />}
+                  icon={<Languages size={18} className="text-coral-400" />}
                 >
                   <FloatingInput
                     value={form.languages.join(", ")}
@@ -1205,7 +1205,7 @@ const ResumeEditor = () => {
               <MotionSection innerRef={sectionRefs.certifications}>
                 <SectionCard
                   title="Certifications"
-                  icon={<Award size={18} className="text-sky-400" />}
+                  icon={<Award size={18} className="text-coral-400" />}
                 >
                   <FloatingInput
                     value={form.certifications.join(", ")}
@@ -1249,7 +1249,7 @@ const ResumeEditor = () => {
                     initial={{ width: 0 }}
                     animate={{ width: `${completionPercentage}%` }}
                     transition={{ duration: 0.6, ease: "easeOut" }}
-                    className="h-full rounded-full bg-linear-to-r from-sky-500 via-cyan-400 to-emerald-400"
+                    className="h-full rounded-full bg-linear-to-r from-coral-500 via-coral-400 to-emerald-400"
                   />
                 </div>
 
@@ -1301,7 +1301,7 @@ const SectionRepeater = ({ title, icon, buttonText, onAdd, children }) => (
 
       <button
         onClick={onAdd}
-        className="inline-flex items-center gap-2 rounded-2xl bg-sky-500/10 px-4 py-2 text-sm font-semibold text-sky-300 transition hover:bg-sky-500/20"
+        className="inline-flex items-center gap-2 rounded-2xl bg-coral-500/10 px-4 py-2 text-sm font-semibold text-coral-300 transition hover:bg-coral-500/20"
       >
         <Plus size={16} />
         {buttonText}
@@ -1316,7 +1316,7 @@ const RepeatCard = ({ children, onRemove }) => (
   <motion.div
     initial={{ opacity: 0, y: 10 }}
     animate={{ opacity: 1, y: 0 }}
-    className="rounded-3xl border border-white/10 bg-[#0b1220] p-4"
+    className="rounded-3xl border border-white/10 bg-dark-2 p-4"
   >
     {children}
     <button
@@ -1346,12 +1346,12 @@ const FloatingInput = ({
         value={value}
         onChange={onChange}
         placeholder=" "
-        className="peer w-full rounded-2xl border border-white/10 bg-white/5 px-4 pb-3 pt-6 text-sm text-white outline-none transition placeholder:text-transparent focus:border-sky-400 focus:bg-white/[0.07]"
+        className="peer w-full rounded-2xl border border-white/10 bg-white/5 px-4 pb-3 pt-6 text-sm text-white outline-none transition placeholder:text-transparent focus:border-coral-400 focus:bg-white/[0.07]"
       />
       <label
         className={`pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-slate-400 transition-all duration-200
-          peer-focus:top-3 peer-focus:text-xs peer-focus:text-sky-300
-          ${hasValue ? "top-3 text-xs text-sky-300" : ""}`}
+          peer-focus:top-3 peer-focus:text-xs peer-focus:text-coral-300
+          ${hasValue ? "top-3 text-xs text-coral-300" : ""}`}
       >
         {label}
       </label>
@@ -1376,12 +1376,12 @@ const FloatingTextarea = ({
         value={value}
         onChange={onChange}
         placeholder=" "
-        className="peer w-full rounded-2xl border border-white/10 bg-white/5 px-4 pb-3 pt-6 text-sm text-white outline-none transition placeholder:text-transparent focus:border-sky-400 focus:bg-white/[0.07]"
+        className="peer w-full rounded-2xl border border-white/10 bg-white/5 px-4 pb-3 pt-6 text-sm text-white outline-none transition placeholder:text-transparent focus:border-coral-400 focus:bg-white/[0.07]"
       />
       <label
         className={`pointer-events-none absolute left-4 top-6 text-sm text-slate-400 transition-all duration-200
-          peer-focus:top-3 peer-focus:text-xs peer-focus:text-sky-300
-          ${hasValue ? "top-3 text-xs text-sky-300" : ""}`}
+          peer-focus:top-3 peer-focus:text-xs peer-focus:text-coral-300
+          ${hasValue ? "top-3 text-xs text-coral-300" : ""}`}
       >
         {label}
       </label>
@@ -1840,15 +1840,15 @@ const BlueProfessionalPreview = ({ resume }) => {
 
   return (
     <div className="mx-auto min-h-280.75 w-full max-w-198.5 overflow-hidden bg-white text-[13px] text-slate-900 shadow-[0_10px_35px_rgba(15,23,42,0.08)] print:min-h-0 print:shadow-none">
-      <div className="bg-sky-800 px-8 py-7 text-white">
+      <div className="bg-coral-800 px-8 py-7 text-white">
         <h1 className="text-3xl font-bold">
           {personalInfo.fullName || "Your Name"}
         </h1>
-        <p className="mt-1 text-sm text-sky-100">
+        <p className="mt-1 text-sm text-coral-100">
           {personalInfo.jobTitle || "Professional Title"}
         </p>
 
-        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-sky-100">
+        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-coral-100">
           {[personalInfo.email, personalInfo.phone, personalInfo.location]
             .filter(Boolean)
             .map((item, index) => (
@@ -1856,7 +1856,7 @@ const BlueProfessionalPreview = ({ resume }) => {
             ))}
         </div>
 
-        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-sky-200">
+        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-coral-200">
           {[personalInfo.linkedin, personalInfo.github, personalInfo.portfolio]
             .filter(Boolean)
             .map((item, index) => (
@@ -1882,7 +1882,7 @@ const BlueProfessionalPreview = ({ resume }) => {
               {skills.map((skill, idx) => (
                 <span
                   key={idx}
-                  className="rounded-full bg-sky-50 px-3 py-1 text-xs font-medium text-sky-700"
+                  className="rounded-full bg-coral-50 px-3 py-1 text-xs font-medium text-coral-700"
                 >
                   {skill}
                 </span>

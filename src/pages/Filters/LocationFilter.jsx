@@ -88,15 +88,15 @@ const LocationFilter = ({ filters, setFilters, userLocation }) => {
         <h3 className="text-sm font-semibold text-white">Location</h3>
 
         {activeCount > 0 && (
-          <span className="rounded-full bg-cyan-600 px-2 py-1 text-xs text-white">
+          <span className="rounded-full bg-coral-600 px-2 py-1 text-xs text-white">
             {activeCount}
           </span>
         )}
       </div>
 
       {userLocation?.label && (
-        <div className="mb-4 rounded-xl border border-cyan-500/20 bg-cyan-500/10 p-3">
-          <p className="text-xs text-cyan-300">Profile Location</p>
+        <div className="mb-4 rounded-xl border border-coral-500/20 bg-coral-500/10 p-3">
+          <p className="text-xs text-coral-300">Profile Location</p>
           <p className="mt-1 text-sm font-medium text-white">
             {userLocation.label}
           </p>
@@ -119,7 +119,7 @@ const LocationFilter = ({ filters, setFilters, userLocation }) => {
                   type="checkbox"
                   checked={selectedDistance === item.value}
                   onChange={() => handleDistanceChange(item.value)}
-                  className="accent-cyan-500"
+                  className="accent-coral-500"
                 />
                 <span>{item.label}</span>
               </div>
@@ -144,7 +144,7 @@ const LocationFilter = ({ filters, setFilters, userLocation }) => {
                   type="checkbox"
                   checked={selectedLocations.includes(loc.name)}
                   onChange={() => toggleLocation(loc.name)}
-                  className="accent-cyan-500"
+                  className="accent-coral-500"
                 />
                 <span>{loc.name}</span>
               </div>
@@ -159,7 +159,7 @@ const LocationFilter = ({ filters, setFilters, userLocation }) => {
         <button
           type="button"
           onClick={() => setShowPopup(true)}
-          className="mt-3 text-sm font-medium text-cyan-400 hover:text-cyan-300"
+          className="mt-3 text-sm font-medium text-coral-400 hover:text-coral-300"
         >
           View More
         </button>

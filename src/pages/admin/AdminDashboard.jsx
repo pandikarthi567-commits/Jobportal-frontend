@@ -232,8 +232,8 @@ const AdminDashboard = () => {
       value: stats.users,
       icon: Users,
       subtitle: "Registered job seekers",
-      gradient: "from-blue-500 to-cyan-500",
-      glow: "shadow-blue-500/20",
+      gradient: "from-coral-500 to-coral-500",
+      glow: "shadow-coral-500/20",
     },
     {
       title: "Recruiters",
@@ -256,7 +256,7 @@ const AdminDashboard = () => {
       value: currencyFormat(subscriptionSummary.totalRevenue),
       icon: Wallet,
       subtitle: "Recruiter subscription earnings",
-      gradient: "from-amber-500 to-orange-500",
+      gradient: "from-amber-500 to-coral-500",
       glow: "shadow-amber-500/20",
     },
   ];
@@ -266,7 +266,7 @@ const AdminDashboard = () => {
       label: "Platform Growth",
       value: `${stats.users + stats.recruiters + stats.jobs}`,
       icon: TrendingUp,
-      color: "text-cyan-300",
+      color: "text-coral-300",
     },
     {
       label: "Active Subscriptions",
@@ -307,7 +307,7 @@ const AdminDashboard = () => {
 
       <div className="ml-0 min-h-screen md:ml-64">
         <div className="relative overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,0.18),transparent_28%),radial-gradient(circle_at_left,rgba(168,85,247,0.14),transparent_24%),radial-gradient(circle_at_bottom,rgba(16,185,129,0.12),transparent_20%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,75,50,0.18),transparent_28%),radial-gradient(circle_at_left,rgba(168,85,247,0.14),transparent_24%),radial-gradient(circle_at_bottom,rgba(16,185,129,0.12),transparent_20%)]" />
           <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-size-[38px_38px]" />
 
           <div className="relative z-10 p-5 sm:p-6 md:p-8 lg:p-10">
@@ -318,7 +318,7 @@ const AdminDashboard = () => {
               className="mb-8 flex flex-col gap-5 rounded-[28px] border border-white/10 bg-white/5 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)] backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between"
             >
               <div>
-                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-500/10 px-4 py-1.5 text-sm text-cyan-300">
+                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-coral-400/20 bg-coral-500/10 px-4 py-1.5 text-sm text-coral-300">
                   <ShieldCheck size={16} />
                   Admin Control Center
                 </div>
@@ -335,7 +335,7 @@ const AdminDashboard = () => {
               <button
                 type="button"
                 onClick={() => fetchDashboard(true)}
-                className="group flex h-14 w-14 items-center justify-center self-start rounded-2xl border border-white/10 bg-white/10 text-cyan-300 transition hover:bg-white/15 lg:self-auto"
+                className="group flex h-14 w-14 items-center justify-center self-start rounded-2xl border border-white/10 bg-white/10 text-coral-300 transition hover:bg-white/15 lg:self-auto"
                 title="Refresh dashboard"
               >
                 <motion.div
@@ -399,7 +399,7 @@ const AdminDashboard = () => {
                       </div>
                     </div>
 
-                    <div className="relative z-10 mt-6 flex items-center gap-2 text-sm text-cyan-300">
+                    <div className="relative z-10 mt-6 flex items-center gap-2 text-sm text-coral-300">
                       <ArrowUpRight size={16} />
                       Platform insight
                     </div>

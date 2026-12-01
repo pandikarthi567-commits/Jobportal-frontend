@@ -268,9 +268,9 @@ const ResumeDashboard = () => {
 
       <div className="relative px-4 py-8 sm:px-6 lg:px-10">
         <div className="pointer-events-none fixed inset-0 overflow-hidden">
-          <div className="absolute -left-25 -top-25 h-72 w-72 rounded-full bg-sky-500/10 blur-3xl" />
+          <div className="absolute -left-25 -top-25 h-72 w-72 rounded-full bg-coral-500/10 blur-3xl" />
           <div className="absolute -bottom-30 -right-25 h-80 w-80 rounded-full bg-indigo-500/10 blur-3xl" />
-          <div className="absolute left-1/2 top-1/3 h-72 w-72 -translate-x-1/2 rounded-full bg-cyan-400/5 blur-3xl" />
+          <div className="absolute left-1/2 top-1/3 h-72 w-72 -translate-x-1/2 rounded-full bg-coral-400/5 blur-3xl" />
         </div>
 
         <motion.div
@@ -282,7 +282,7 @@ const ResumeDashboard = () => {
           <div className="overflow-hidden rounded-[34px] border border-white/10 bg-white/5 shadow-2xl backdrop-blur-xl">
             <div className="grid gap-0 lg:grid-cols-[1.25fr_0.75fr]">
               <div className="p-8 md:p-10">
-                <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/20 bg-sky-500/10 px-4 py-2 text-sm font-semibold text-sky-300">
+                <div className="inline-flex items-center gap-2 rounded-full border border-coral-400/20 bg-coral-500/10 px-4 py-2 text-sm font-semibold text-coral-300">
                   <FileText size={16} />
                   Resume Builder
                 </div>
@@ -302,7 +302,7 @@ const ResumeDashboard = () => {
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={() => navigate("/resume-builder/templates")}
-                    className="inline-flex items-center gap-2 rounded-2xl bg-sky-600 px-6 py-3.5 font-semibold text-white shadow-lg transition hover:bg-sky-700"
+                    className="inline-flex items-center gap-2 rounded-2xl bg-coral-600 px-6 py-3.5 font-semibold text-white shadow-lg transition hover:bg-coral-700"
                   >
                     <Plus size={18} />
                     Create New Resume
@@ -310,8 +310,8 @@ const ResumeDashboard = () => {
                 </div>
               </div>
 
-              <div className="bg-linear-to-br from-slate-950 via-slate-900 to-sky-950 p-8 text-white">
-                <div className="flex items-center gap-2 text-sm font-semibold text-sky-300">
+              <div className="bg-linear-to-br from-slate-950 via-slate-900 to-coral-950 p-8 text-white">
+                <div className="flex items-center gap-2 text-sm font-semibold text-coral-300">
                   <Sparkles size={16} />
                   Smart Resume Tip
                 </div>
@@ -352,7 +352,7 @@ const ResumeDashboard = () => {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search by title, name, role or template"
-                className="w-full rounded-2xl border border-white/10 bg-white/5 py-3 pl-11 pr-4 text-sm text-white outline-none placeholder:text-slate-500 focus:border-sky-400"
+                className="w-full rounded-2xl border border-white/10 bg-white/5 py-3 pl-11 pr-4 text-sm text-white outline-none placeholder:text-slate-500 focus:border-coral-400"
               />
             </div>
 
@@ -382,7 +382,7 @@ const ResumeDashboard = () => {
                 onClick={() => setViewMode("grid")}
                 className={`rounded-xl px-3 py-2 ${
                   viewMode === "grid"
-                    ? "bg-sky-600 text-white"
+                    ? "bg-coral-600 text-white"
                     : "text-slate-300 hover:bg-white/5"
                 }`}
               >
@@ -392,7 +392,7 @@ const ResumeDashboard = () => {
                 onClick={() => setViewMode("list")}
                 className={`rounded-xl px-3 py-2 ${
                   viewMode === "list"
-                    ? "bg-sky-600 text-white"
+                    ? "bg-coral-600 text-white"
                     : "text-slate-300 hover:bg-white/5"
                 }`}
               >
@@ -409,7 +409,7 @@ const ResumeDashboard = () => {
             </div>
           ) : filteredResumes.length === 0 ? (
             <div className="mt-10 rounded-[30px] border border-dashed border-white/15 bg-white/5 p-14 text-center shadow-xl backdrop-blur">
-              <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-sky-500/10 text-sky-300">
+              <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-coral-500/10 text-coral-300">
                 <FileText size={34} />
               </div>
 
@@ -427,7 +427,7 @@ const ResumeDashboard = () => {
 
               <button
                 onClick={() => navigate("/resume-builder/templates")}
-                className="mt-6 rounded-2xl bg-sky-600 px-6 py-3 font-semibold text-white hover:bg-sky-700"
+                className="mt-6 rounded-2xl bg-coral-600 px-6 py-3 font-semibold text-white hover:bg-coral-700"
               >
                 Create Resume
               </button>
@@ -442,11 +442,11 @@ const ResumeDashboard = () => {
                   initial="hidden"
                   animate="visible"
                   whileHover={{ y: -6 }}
-                  className="rounded-[28px] border border-white/10 bg-white/5 p-6 shadow-xl backdrop-blur-md transition hover:border-sky-400/30 hover:bg-white/[0.07]"
+                  className="rounded-[28px] border border-white/10 bg-white/5 p-6 shadow-xl backdrop-blur-md transition hover:border-coral-400/30 hover:bg-white/[0.07]"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <span className="inline-flex rounded-full border border-sky-400/20 bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-300">
+                      <span className="inline-flex rounded-full border border-coral-400/20 bg-coral-500/10 px-3 py-1 text-xs font-semibold text-coral-300">
                         {getTemplateLabel(resume.templateId)}
                       </span>
 
@@ -467,12 +467,12 @@ const ResumeDashboard = () => {
                     </p>
 
                     <p className="flex items-center gap-2">
-                      <User size={14} className="text-sky-400" />
+                      <User size={14} className="text-coral-400" />
                       {resume?.personalInfo?.fullName || "Not added"}
                     </p>
 
                     <p className="flex items-center gap-2">
-                      <Briefcase size={14} className="text-sky-400" />
+                      <Briefcase size={14} className="text-coral-400" />
                       {resume?.personalInfo?.jobTitle || "No role added"}
                     </p>
 
@@ -484,7 +484,7 @@ const ResumeDashboard = () => {
                     </p>
 
                     <p className="flex items-center gap-2">
-                      <Clock3 size={14} className="text-sky-400" />
+                      <Clock3 size={14} className="text-coral-400" />
                       {resume.updatedAt
                         ? new Date(resume.updatedAt).toLocaleString()
                         : "N/A"}
@@ -504,7 +504,7 @@ const ResumeDashboard = () => {
                       onClick={() =>
                         navigate(`/resume-builder/edit/${resume._id}`)
                       }
-                      className="inline-flex items-center justify-center gap-2 rounded-2xl bg-sky-600 px-4 py-3 font-semibold text-white hover:bg-sky-700"
+                      className="inline-flex items-center justify-center gap-2 rounded-2xl bg-coral-600 px-4 py-3 font-semibold text-white hover:bg-coral-700"
                     >
                       <Pencil size={16} />
                       Edit
@@ -552,7 +552,7 @@ const ResumeDashboard = () => {
                   <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
                     <div className="min-w-0 flex-1">
                       <div className="mb-3 flex flex-wrap items-center gap-3">
-                        <span className="inline-flex rounded-full border border-sky-400/20 bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-300">
+                        <span className="inline-flex rounded-full border border-coral-400/20 bg-coral-500/10 px-3 py-1 text-xs font-semibold text-coral-300">
                           {getTemplateLabel(resume.templateId)}
                         </span>
                         <span className="text-xs text-slate-400">
@@ -597,7 +597,7 @@ const ResumeDashboard = () => {
                         onClick={() =>
                           navigate(`/resume-builder/edit/${resume._id}`)
                         }
-                        className="inline-flex items-center justify-center gap-2 rounded-2xl bg-sky-600 px-4 py-3 font-semibold text-white hover:bg-sky-700"
+                        className="inline-flex items-center justify-center gap-2 rounded-2xl bg-coral-600 px-4 py-3 font-semibold text-white hover:bg-coral-700"
                       >
                         <Pencil size={16} />
                         Edit
@@ -647,11 +647,11 @@ const ResumeDashboard = () => {
                 initial={{ opacity: 0, scale: 0.96, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: 20 }}
-                className="max-h-[90vh] w-full max-w-5xl overflow-y-auto rounded-4xl border border-white/10 bg-[#0f172a] p-6 text-white shadow-2xl"
+                className="max-h-[90vh] w-full max-w-5xl overflow-y-auto rounded-4xl border border-white/10 bg-dark-3 p-6 text-white shadow-2xl"
               >
                 <div className="mb-6 flex items-start justify-between gap-4">
                   <div>
-                    <span className="inline-flex rounded-full border border-sky-400/20 bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-300">
+                    <span className="inline-flex rounded-full border border-coral-400/20 bg-coral-500/10 px-3 py-1 text-xs font-semibold text-coral-300">
                       {getTemplateLabel(selectedResume.templateId)}
                     </span>
 
@@ -675,7 +675,7 @@ const ResumeDashboard = () => {
                 <div className="grid gap-6 md:grid-cols-2">
                   <div className="rounded-3xl border border-white/10 bg-white/5 p-5">
                     <div className="mb-4 flex items-center gap-2">
-                      <User size={18} className="text-sky-400" />
+                      <User size={18} className="text-coral-400" />
                       <h3 className="text-lg font-bold text-white">
                         Personal Details
                       </h3>
@@ -693,15 +693,15 @@ const ResumeDashboard = () => {
                         {selectedResume?.personalInfo?.jobTitle || "Not added"}
                       </p>
                       <p className="flex items-center gap-2">
-                        <Mail size={15} className="text-sky-400" />
+                        <Mail size={15} className="text-coral-400" />
                         {selectedResume?.personalInfo?.email || "Not added"}
                       </p>
                       <p className="flex items-center gap-2">
-                        <Phone size={15} className="text-sky-400" />
+                        <Phone size={15} className="text-coral-400" />
                         {selectedResume?.personalInfo?.phone || "Not added"}
                       </p>
                       <p className="flex items-center gap-2">
-                        <MapPin size={15} className="text-sky-400" />
+                        <MapPin size={15} className="text-coral-400" />
                         {selectedResume?.personalInfo?.location || "Not added"}
                       </p>
                       <p className="pt-2 text-slate-300">
@@ -713,7 +713,7 @@ const ResumeDashboard = () => {
 
                   <div className="rounded-3xl border border-white/10 bg-white/5 p-5">
                     <div className="mb-4 flex items-center gap-2">
-                      <Wrench size={18} className="text-sky-400" />
+                      <Wrench size={18} className="text-coral-400" />
                       <h3 className="text-lg font-bold text-white">
                         Skills & Counts
                       </h3>
@@ -725,7 +725,7 @@ const ResumeDashboard = () => {
                         selectedResume.skills.map((skill, index) => (
                           <span
                             key={index}
-                            className="rounded-full border border-sky-400/20 bg-sky-500/10 px-3 py-1 text-xs font-medium text-sky-300"
+                            className="rounded-full border border-coral-400/20 bg-coral-500/10 px-3 py-1 text-xs font-medium text-coral-300"
                           >
                             {skill}
                           </span>
@@ -738,7 +738,7 @@ const ResumeDashboard = () => {
                     </div>
 
                     <div className="grid grid-cols-3 gap-3">
-                      <div className="rounded-2xl border border-white/10 bg-[#0b1220] p-4 text-center">
+                      <div className="rounded-2xl border border-white/10 bg-dark-2 p-4 text-center">
                         <p className="text-xs text-slate-400">Education</p>
                         <p className="mt-2 text-2xl font-bold text-white">
                           {Array.isArray(selectedResume?.education)
@@ -752,7 +752,7 @@ const ResumeDashboard = () => {
                         </p>
                       </div>
 
-                      <div className="rounded-2xl border border-white/10 bg-[#0b1220] p-4 text-center">
+                      <div className="rounded-2xl border border-white/10 bg-dark-2 p-4 text-center">
                         <p className="text-xs text-slate-400">Experience</p>
                         <p className="mt-2 text-2xl font-bold text-white">
                           {Array.isArray(selectedResume?.experience)
@@ -763,7 +763,7 @@ const ResumeDashboard = () => {
                         </p>
                       </div>
 
-                      <div className="rounded-2xl border border-white/10 bg-[#0b1220] p-4 text-center">
+                      <div className="rounded-2xl border border-white/10 bg-dark-2 p-4 text-center">
                         <p className="text-xs text-slate-400">Projects</p>
                         <p className="mt-2 text-2xl font-bold text-white">
                           {Array.isArray(selectedResume?.projects)
@@ -782,7 +782,7 @@ const ResumeDashboard = () => {
                     onClick={() =>
                       navigate(`/resume-builder/edit/${selectedResume._id}`)
                     }
-                    className="inline-flex items-center gap-2 rounded-2xl bg-sky-600 px-5 py-3 font-semibold text-white hover:bg-sky-700"
+                    className="inline-flex items-center gap-2 rounded-2xl bg-coral-600 px-5 py-3 font-semibold text-white hover:bg-coral-700"
                   >
                     <Pencil size={16} />
                     Edit Resume

@@ -126,15 +126,15 @@ const ForgotPassword = () => {
           className="w-full max-w-5xl overflow-hidden rounded-4xl border border-white/10 bg-white/5 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid lg:grid-cols-2"
         >
           <div className="relative hidden overflow-hidden lg:flex">
-            <div className="absolute inset-0 bg-linear-to-br from-cyan-500/20 via-sky-500/10 to-emerald-500/10" />
-            <div className="absolute -left-16 top-16 h-72 w-72 rounded-full bg-cyan-500/20 blur-3xl" />
+            <div className="absolute inset-0 bg-linear-to-br from-coral-500/20 via-coral-500/10 to-emerald-500/10" />
+            <div className="absolute -left-16 top-16 h-72 w-72 rounded-full bg-coral-500/20 blur-3xl" />
             <div className="absolute bottom-10 right-10 h-72 w-72 rounded-full bg-emerald-500/20 blur-3xl" />
 
             <div className="relative z-10 flex w-full flex-col justify-between p-10">
               <div>
                 <div className="mb-8 flex items-center gap-3">
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/15">
-                    <ShieldCheck className="h-6 w-6 text-cyan-300" />
+                    <ShieldCheck className="h-6 w-6 text-coral-300" />
                   </div>
                   <div>
                     <h1 className="text-xl font-bold tracking-wide text-white">
@@ -182,7 +182,7 @@ const ForgotPassword = () => {
             >
               <Link
                 to="/login"
-                className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-cyan-400 transition hover:text-cyan-300"
+                className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-coral-400 transition hover:text-coral-300"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Back to Login
@@ -207,7 +207,7 @@ const ForgotPassword = () => {
                       </label>
 
                       <div className="group relative">
-                        <Mail className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-cyan-400" />
+                        <Mail className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-coral-400" />
                         <input
                           type="email"
                           name="email"
@@ -215,7 +215,7 @@ const ForgotPassword = () => {
                           onChange={handleChange}
                           placeholder="Enter your registered email"
                           autoComplete="email"
-                          className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-4 text-white outline-none transition-all duration-300 placeholder:text-slate-500 focus:border-cyan-400/60 focus:bg-white/8 focus:ring-4 focus:ring-cyan-500/10"
+                          className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-4 text-white outline-none transition-all duration-300 placeholder:text-slate-500 focus:border-coral-400/60 focus:bg-white/8 focus:ring-4 focus:ring-coral-500/10"
                         />
                       </div>
 
@@ -256,7 +256,7 @@ const ForgotPassword = () => {
                           initial={{ opacity: 0, y: -6 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -6 }}
-                          className="rounded-2xl border border-cyan-500/20 bg-cyan-500/10 px-4 py-3 text-sm text-cyan-200"
+                          className="rounded-2xl border border-coral-500/20 bg-coral-500/10 px-4 py-3 text-sm text-coral-200"
                         >
                           <div className="flex items-start gap-2">
                             <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
@@ -271,7 +271,7 @@ const ForgotPassword = () => {
                       whileTap={{ scale: 0.985 }}
                       type="submit"
                       disabled={state.loading}
-                      className="flex w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-cyan-400 via-sky-500 to-emerald-400 px-4 py-3.5 font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition disabled:cursor-not-allowed disabled:opacity-70"
+                      className="flex w-full items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-3.5 font-semibold text-slate-950 shadow-lg shadow-coral-500/20 transition disabled:cursor-not-allowed disabled:opacity-70"
                     >
                       {state.loading ? (
                         <>
@@ -304,7 +304,7 @@ const ForgotPassword = () => {
 
                   <button
                     onClick={() => navigate("/login")}
-                    className="mt-6 rounded-2xl bg-linear-to-r from-cyan-400 via-sky-500 to-emerald-400 px-5 py-3 font-semibold text-slate-950 transition hover:scale-[1.02]"
+                    className="mt-6 rounded-2xl bg-primary px-5 py-3 font-semibold text-slate-950 transition hover:scale-[1.02]"
                   >
                     Back to Login
                   </button>

@@ -32,7 +32,7 @@ const ExamModal = ({ isOpen, onClose, onSave, initialData }) => {
   };
 
   const inputClass =
-    "w-full rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-slate-200 outline-none placeholder:text-slate-500 focus:border-cyan-500";
+    "w-full rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-slate-200 outline-none placeholder:text-slate-500 focus:border-coral-500";
 
   return (
     <AnimatePresence>
@@ -44,7 +44,7 @@ const ExamModal = ({ isOpen, onClose, onSave, initialData }) => {
           exit={{ opacity: 0 }}
         >
           <motion.div
-            className="relative w-full max-w-xl rounded-3xl border border-white/10 bg-[#0f172a] p-8 shadow-2xl"
+            className="relative w-full max-w-xl rounded-3xl border border-white/10 bg-dark-3 p-8 shadow-2xl"
             initial={{ scale: 0.96, opacity: 0, y: 25 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.96, opacity: 0, y: 25 }}
@@ -86,7 +86,7 @@ const ExamModal = ({ isOpen, onClose, onSave, initialData }) => {
                 Cancel
               </button>
               <button
-                className="rounded-2xl bg-cyan-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-cyan-500"
+                className="rounded-2xl bg-coral-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-coral-500"
                 onClick={handleSave}
               >
                 Save

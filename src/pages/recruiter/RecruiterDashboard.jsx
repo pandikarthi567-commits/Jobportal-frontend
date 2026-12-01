@@ -160,8 +160,8 @@ const RecruiterDashboard = () => {
   return (
     <div className="min-h-screen overflow-hidden bg-dark-2 text-white">
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-25 -top-25 h-80 w-80 rounded-full bg-cyan-500/15 blur-3xl" />
-        <div className="absolute -right-30 top-30 h-96 w-96 rounded-full bg-sky-500/10 blur-3xl" />
+        <div className="absolute -left-25 -top-25 h-80 w-80 rounded-full bg-coral-500/15 blur-3xl" />
+        <div className="absolute -right-30 top-30 h-96 w-96 rounded-full bg-coral-500/10 blur-3xl" />
         <div className="absolute -bottom-35 left-[18%] h-96 w-96 rounded-full bg-fuchsia-500/10 blur-3xl" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.05),transparent_32%)]" />
       </div>
@@ -176,11 +176,11 @@ const RecruiterDashboard = () => {
           initial={{ opacity: 0, y: -18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35 }}
-          className="mb-8 rounded-4xl border border-white/10 bg-linear-to-r from-[#0f172a] via-[#111827] to-[#0f172a] p-6 shadow-2xl"
+          className="mb-8 rounded-4xl border border-white/10 bg-linear-to-r from-dark-3 via-dark-3 to-dark-3 p-6 shadow-2xl"
         >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-300">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-coral-500/20 bg-coral-500/10 px-3 py-1 text-xs font-medium text-coral-300">
                 <LayoutDashboard size={13} />
                 Hiring Control Panel
               </div>
@@ -198,7 +198,7 @@ const RecruiterDashboard = () => {
             <div className="flex flex-wrap gap-3">
               <button
                 onClick={() => navigate("/post-job")}
-                className="rounded-2xl bg-cyan-400 px-5 py-3 font-semibold text-black transition hover:bg-cyan-300"
+                className="rounded-2xl bg-coral-400 px-5 py-3 font-semibold text-black transition hover:bg-coral-300"
               >
                 Post New Job
               </button>
@@ -229,7 +229,7 @@ const RecruiterDashboard = () => {
           >
             <div className="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl">
               <div className="mb-5 flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-500/15 text-cyan-300">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-coral-500/15 text-coral-300">
                   <UserCircle2 size={24} />
                 </div>
                 <div>
@@ -451,8 +451,8 @@ const RecruiterDashboard = () => {
 
             {jobs.length === 0 ? (
               <div className="py-16 text-center">
-                <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-cyan-500/15">
-                  <Briefcase className="text-cyan-300" size={34} />
+                <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-coral-500/15">
+                  <Briefcase className="text-coral-300" size={34} />
                 </div>
 
                 <h3 className="text-2xl font-bold">No Jobs Posted Yet</h3>
@@ -463,7 +463,7 @@ const RecruiterDashboard = () => {
                 <div className="mt-6 flex flex-wrap justify-center gap-3">
                   <button
                     onClick={() => navigate("/post-job")}
-                    className="rounded-2xl bg-cyan-400 px-6 py-3 font-semibold text-black transition hover:bg-cyan-300"
+                    className="rounded-2xl bg-coral-400 px-6 py-3 font-semibold text-black transition hover:bg-coral-300"
                   >
                     Post Your First Job
                   </button>
@@ -485,7 +485,7 @@ const RecruiterDashboard = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.35, delay: index * 0.05 }}
                     whileHover={{ y: -4 }}
-                    className="overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-[#0f172a] to-[#111827] shadow-xl transition hover:border-cyan-400/30"
+                    className="overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-dark-3 to-dark-3 shadow-xl transition hover:border-coral-400/30"
                   >
                     <div className="p-6">
                       <div className="flex items-start justify-between gap-4">
@@ -503,7 +503,7 @@ const RecruiterDashboard = () => {
 
                         <button
                           onClick={() => navigate(`/applicants/${job._id}`)}
-                          className="inline-flex items-center gap-2 rounded-xl bg-cyan-500/15 px-4 py-2 text-sm font-medium text-cyan-300 transition hover:bg-cyan-500/25"
+                          className="inline-flex items-center gap-2 rounded-xl bg-coral-500/15 px-4 py-2 text-sm font-medium text-coral-300 transition hover:bg-coral-500/25"
                         >
                           <Eye size={16} />
                           Applicants
@@ -589,7 +589,7 @@ const RecruiterDashboard = () => {
                       </div>
 
                       <div className="mt-5">
-                        <p className="mb-2 text-sm font-semibold text-cyan-300">
+                        <p className="mb-2 text-sm font-semibold text-coral-300">
                           Skills
                         </p>
                         <div className="flex flex-wrap gap-2">
@@ -597,7 +597,7 @@ const RecruiterDashboard = () => {
                             job.skills.slice(0, 6).map((skill, idx) => (
                               <span
                                 key={idx}
-                                className="rounded-full bg-cyan-400 px-3 py-1 text-sm font-medium text-black"
+                                className="rounded-full bg-coral-400 px-3 py-1 text-sm font-medium text-black"
                               >
                                 {skill}
                               </span>
@@ -636,7 +636,7 @@ const RecruiterDashboard = () => {
                         <div className="flex flex-wrap gap-3">
                           <button
                             onClick={() => navigate(`/applicants/${job._id}`)}
-                            className="rounded-xl border border-cyan-400/20 bg-cyan-500/10 px-4 py-2 text-sm font-medium text-cyan-300 transition hover:bg-cyan-500/20"
+                            className="rounded-xl border border-coral-400/20 bg-coral-500/10 px-4 py-2 text-sm font-medium text-coral-300 transition hover:bg-coral-500/20"
                           >
                             View Applicants
                           </button>
@@ -651,7 +651,7 @@ const RecruiterDashboard = () => {
                       </div>
                     </div>
 
-                    <div className="h-1 bg-linear-to-r from-cyan-400 via-sky-400 to-teal-400" />
+                    <div className="h-1 bg-linear-to-r from-coral-400 via-coral-400 to-teal-400" />
                   </motion.div>
                 ))}
               </div>
@@ -668,9 +668,9 @@ const QuickActionCard = ({ title, subtitle, icon, onClick }) => {
     <motion.button
       whileHover={{ y: -4, scale: 1.01 }}
       onClick={onClick}
-      className="rounded-3xl border border-white/10 bg-white/5 p-6 text-left shadow-2xl backdrop-blur-2xl transition hover:border-cyan-400/40"
+      className="rounded-3xl border border-white/10 bg-white/5 p-6 text-left shadow-2xl backdrop-blur-2xl transition hover:border-coral-400/40"
     >
-      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-cyan-500/15 text-cyan-300">
+      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-coral-500/15 text-coral-300">
         {icon}
       </div>
       <h3 className="text-xl font-bold text-white">{title}</h3>
@@ -692,7 +692,7 @@ const StatCard = ({ title, value, icon, small = false }) => {
           </h3>
         </div>
 
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-cyan-500/15 text-cyan-300">
+        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-coral-500/15 text-coral-300">
           {icon}
         </div>
       </div>
@@ -703,7 +703,7 @@ const StatCard = ({ title, value, icon, small = false }) => {
 const MiniInfo = ({ icon, label, value }) => {
   return (
     <div className="rounded-2xl border border-white/10 bg-white/5 p-3">
-      <div className="mb-1 flex items-center gap-2 text-cyan-300">
+      <div className="mb-1 flex items-center gap-2 text-coral-300">
         {icon}
         <span className="text-sm font-medium">{label}</span>
       </div>
@@ -714,8 +714,8 @@ const MiniInfo = ({ icon, label, value }) => {
 
 const DetailCard = ({ icon, label, value }) => {
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#0f172a] p-4">
-      <div className="mb-2 flex items-center gap-2 text-cyan-300">
+    <div className="rounded-2xl border border-white/10 bg-dark-3 p-4">
+      <div className="mb-2 flex items-center gap-2 text-coral-300">
         {icon}
         <span className="text-sm font-medium">{label}</span>
       </div>
@@ -727,7 +727,7 @@ const DetailCard = ({ icon, label, value }) => {
 const ActionBanner = ({ title, text, icon, buttonText, onClick, tone }) => {
   const toneClass =
     tone === "cyan"
-      ? "from-cyan-500/12 to-sky-500/8 border-cyan-400/20"
+      ? "from-coral-500/12 to-coral-500/8 border-coral-400/20"
       : tone === "emerald"
       ? "from-emerald-500/12 to-teal-500/8 border-emerald-400/20"
       : "from-white/8 to-white/4 border-white/10";
@@ -736,7 +736,7 @@ const ActionBanner = ({ title, text, icon, buttonText, onClick, tone }) => {
     <div
       className={`rounded-3xl border bg-linear-to-br ${toneClass} p-6 shadow-xl`}
     >
-      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-cyan-300">
+      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-coral-300">
         {icon}
       </div>
       <h3 className="text-lg font-bold text-white">{title}</h3>

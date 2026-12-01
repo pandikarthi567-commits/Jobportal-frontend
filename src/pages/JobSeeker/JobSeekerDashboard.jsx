@@ -257,17 +257,17 @@ const DashboardHeader = ({
   handleLogout,
 }) => {
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#030b1d]/95 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-dark/95 backdrop-blur-xl">
       <div className="mx-auto flex max-w-387.5 items-center justify-between gap-4 px-4 py-5 md:px-6 lg:px-10">
         <div className="flex min-w-fit items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-400/15 shadow-[0_0_25px_rgba(34,211,238,0.18)]">
-            <BriefcaseBusiness className="h-6 w-6 text-cyan-400" />
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-coral-400/15 shadow-[0_0_25px_rgba(255,75,50,0.18)]">
+            <BriefcaseBusiness className="h-6 w-6 text-coral-400" />
           </div>
 
           <div>
             <h1
               onClick={() => navigate(dashboardRoute)}
-              className="cursor-pointer text-2xl font-bold tracking-tight text-cyan-400"
+              className="cursor-pointer text-2xl font-bold tracking-tight text-coral-400"
             >
               Job Portal
             </h1>
@@ -278,7 +278,7 @@ const DashboardHeader = ({
         </div>
 
         <div className="hidden flex-1 px-2 lg:block">
-          <div className="mx-auto flex max-w-3xl items-center gap-3 rounded-[22px] border border-white/10 bg-[#0a1530] px-5 py-4 text-slate-400 shadow-inner">
+          <div className="mx-auto flex max-w-3xl items-center gap-3 rounded-[22px] border border-white/10 bg-dark-2 px-5 py-4 text-slate-400 shadow-inner">
             <Search className="h-5 w-5 shrink-0 text-slate-400" />
             <input
               type="text"
@@ -321,7 +321,7 @@ const DashboardHeader = ({
                   initial={{ opacity: 0, y: 8, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                  className="absolute right-0 top-14 z-50 w-80 overflow-hidden rounded-3xl border border-white/10 bg-[#081225] shadow-2xl"
+                  className="absolute right-0 top-14 z-50 w-80 overflow-hidden rounded-3xl border border-white/10 bg-dark-2 shadow-2xl"
                 >
                   <div className="border-b border-white/10 px-4 py-3">
                     <h3 className="text-sm font-semibold text-white">
@@ -370,7 +370,7 @@ const DashboardHeader = ({
                 setNotificationOpen(false);
                 setProfileOpen((prev) => !prev);
               }}
-              className="flex items-center gap-3 rounded-[22px] border border-white/10 bg-[#0b1733] px-3 py-2"
+              className="flex items-center gap-3 rounded-[22px] border border-white/10 bg-dark-2 px-3 py-2"
             >
               <img
                 src={user.profilePic || DEFAULT_AVATAR}
@@ -395,7 +395,7 @@ const DashboardHeader = ({
                   initial={{ opacity: 0, y: 8, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                  className="absolute right-0 top-16 z-50 w-60 overflow-hidden rounded-3xl border border-white/10 bg-[#081225] shadow-2xl"
+                  className="absolute right-0 top-16 z-50 w-60 overflow-hidden rounded-3xl border border-white/10 bg-dark-2 shadow-2xl"
                 >
                   <button
                     onClick={() => {
@@ -456,7 +456,7 @@ const DashboardHeader = ({
       </div>
 
       <div className="px-4 pb-4 md:px-6 lg:hidden">
-        <div className="flex items-center gap-3 rounded-[20px] border border-white/10 bg-[#0a1530] px-4 py-3 text-slate-400">
+        <div className="flex items-center gap-3 rounded-[20px] border border-white/10 bg-dark-2 px-4 py-3 text-slate-400">
           <Search className="h-5 w-5 shrink-0 text-slate-400" />
           <input
             type="text"
@@ -995,11 +995,11 @@ const JobSeekerDashboard = () => {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="mb-8 rounded-[30px] border border-white/10 bg-linear-to-r from-[#08142c] via-[#091631] to-[#07111f] p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
+          className="mb-8 rounded-[30px] border border-white/10 bg-linear-to-r from-dark-2 via-dark-2 to-dark p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
         >
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-1.5 text-sm font-medium text-cyan-300">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-coral-400/20 bg-coral-400/10 px-4 py-1.5 text-sm font-medium text-coral-300">
                 <BriefcaseBusiness className="h-4 w-4" />
                 Job Discovery Dashboard
               </div>
@@ -1019,7 +1019,7 @@ const JobSeekerDashboard = () => {
               <StatCard
                 label="Showing"
                 value={stats.showing}
-                valueClassName="text-cyan-300"
+                valueClassName="text-coral-300"
               />
               <StatCard
                 label="Saved Jobs"
@@ -1049,7 +1049,7 @@ const JobSeekerDashboard = () => {
                 max="20"
                 value={experience}
                 onChange={(e) => setExperience(Number(e.target.value))}
-                className="w-full accent-cyan-500"
+                className="w-full accent-coral-500"
               />
             </div>
 
@@ -1164,12 +1164,12 @@ const JobSeekerDashboard = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.04 }}
                     whileHover={{ y: -3 }}
-                    className="cursor-pointer rounded-[28px] border border-white/10 bg-linear-to-b from-white/6 to-white/3 p-5 shadow-[0_18px_45px_rgba(0,0,0,0.28)] transition-all duration-300 hover:border-cyan-400/25"
+                    className="cursor-pointer rounded-[28px] border border-white/10 bg-linear-to-b from-white/6 to-white/3 p-5 shadow-[0_18px_45px_rgba(0,0,0,0.28)] transition-all duration-300 hover:border-coral-400/25"
                   >
                     <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
                       <div className="min-w-0 flex-1">
                         <div className="mb-3 flex flex-wrap items-center gap-3">
-                          <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-300">
+                          <span className="rounded-full border border-coral-400/20 bg-coral-400/10 px-3 py-1 text-xs font-medium text-coral-300">
                             {job.workMode || "Walk-in"}
                           </span>
 
@@ -1227,7 +1227,7 @@ const JobSeekerDashboard = () => {
                         </div>
 
                         <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
-                          <span className="rounded-full bg-cyan-500/10 px-3 py-1 font-medium text-cyan-300">
+                          <span className="rounded-full bg-coral-500/10 px-3 py-1 font-medium text-coral-300">
                             {formatExperience(job.minExp, job.maxExp)}
                           </span>
 
@@ -1235,7 +1235,7 @@ const JobSeekerDashboard = () => {
                             {job.department || "General"}
                           </span>
 
-                          <span className="rounded-full bg-orange-500/10 px-3 py-1 font-medium text-orange-300">
+                          <span className="rounded-full bg-coral-500/10 px-3 py-1 font-medium text-coral-300">
                             {job.roleCategory || "Role"}
                           </span>
                         </div>
@@ -1281,8 +1281,8 @@ const JobSeekerDashboard = () => {
                             onClick={(e) => handleSaveJob(e, job._id)}
                             className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
                               saved
-                                ? "border-cyan-400/30 bg-cyan-400/10 text-cyan-300"
-                                : "border-white/10 bg-white/4 text-slate-300 hover:border-cyan-400/30 hover:text-cyan-300"
+                                ? "border-coral-400/30 bg-coral-400/10 text-coral-300"
+                                : "border-white/10 bg-white/4 text-slate-300 hover:border-coral-400/30 hover:text-coral-300"
                             }`}
                           >
                             <Bookmark
@@ -1297,7 +1297,7 @@ const JobSeekerDashboard = () => {
                               e.stopPropagation();
                               navigate(`/find-job/${job._id}`);
                             }}
-                            className="inline-flex items-center gap-2 rounded-full bg-cyan-400 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300"
+                            className="inline-flex items-center gap-2 rounded-full bg-coral-400 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-coral-300"
                           >
                             <Eye size={16} />
                             View
@@ -1360,7 +1360,7 @@ const JobSeekerDashboard = () => {
               </div>
             )}
 
-            <div className="mt-6 rounded-2xl border border-cyan-400/10 bg-cyan-400/4 p-5">
+            <div className="mt-6 rounded-2xl border border-coral-400/10 bg-coral-400/4 p-5">
               <h3 className="text-lg font-bold text-white">Quick Tips</h3>
               <p className="mt-3 text-sm leading-7 text-slate-300">
                 Use filters to narrow jobs by work mode, salary, industry, and

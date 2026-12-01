@@ -79,7 +79,7 @@ const RoleCategoryFilter = ({ selected = [], setSelected }) => {
                       type="checkbox"
                       checked={safeSelected.includes(roleName)}
                       onChange={() => toggleOption(roleName)}
-                      className="accent-cyan-500"
+                      className="accent-coral-500"
                     />
                     <span>{roleName}</span>
                   </div>
@@ -92,7 +92,7 @@ const RoleCategoryFilter = ({ selected = [], setSelected }) => {
         )}
 
         {safeSelected.length > 0 && (
-          <p className="mt-2 text-xs text-cyan-400">
+          <p className="mt-2 text-xs text-coral-400">
             {safeSelected.length} selected
           </p>
         )}
@@ -101,7 +101,7 @@ const RoleCategoryFilter = ({ selected = [], setSelected }) => {
           <button
             type="button"
             onClick={() => setShowPopup(true)}
-            className="mt-3 text-sm font-medium text-cyan-400 hover:text-cyan-300"
+            className="mt-3 text-sm font-medium text-coral-400 hover:text-coral-300"
           >
             View More
           </button>

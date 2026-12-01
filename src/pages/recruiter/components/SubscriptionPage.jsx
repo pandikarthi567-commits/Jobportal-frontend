@@ -181,7 +181,7 @@ export default function RecruiterSubscription() {
         rightAction={
           <button
             onClick={() => navigate("/recruiter/billing")}
-            className="inline-flex items-center gap-2 rounded-2xl bg-cyan-500 px-5 py-3 font-semibold text-black transition hover:bg-cyan-400"
+            className="inline-flex items-center gap-2 rounded-2xl  px-5 py-3 font-semibold text-black transition hover:bg-coral-400"
           >
             <Crown size={18} />
             Open Billing
@@ -190,8 +190,8 @@ export default function RecruiterSubscription() {
       />
 
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-cyan-500/20 blur-3xl" />
-        <div className="absolute -right-24 top-20 h-80 w-80 rounded-full bg-sky-500/15 blur-3xl" />
+        <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-coral-500/20 blur-3xl" />
+        <div className="absolute -right-24 top-20 h-80 w-80 rounded-full bg-coral-500/15 blur-3xl" />
         <div className="absolute -bottom-36 left-[10%] h-96 w-96 rounded-full bg-fuchsia-500/10 blur-3xl" />
         <div className="absolute -bottom-36 right-[12%] h-96 w-96 rounded-full bg-emerald-500/10 blur-3xl" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.06),transparent_35%)]" />
@@ -204,14 +204,14 @@ export default function RecruiterSubscription() {
           animate="visible"
           className="mx-auto mb-12 max-w-4xl text-center"
         >
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-sm font-medium text-cyan-300">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-coral-400/20 bg-coral-400/10 px-4 py-2 text-sm font-medium text-coral-300">
             <BadgeCheck size={16} />
             Trusted recruiter billing with Cashfree
           </div>
 
           <h2 className="mb-5 text-4xl font-extrabold leading-tight md:text-5xl lg:text-6xl">
             Choose the right hiring plan for your
-            <span className="bg-linear-to-r from-cyan-300 via-sky-400 to-blue-500 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-coral-300 via-coral-400 to-coral-500 bg-clip-text text-transparent">
               {" "}
               recruitment goals
             </span>
@@ -253,12 +253,12 @@ export default function RecruiterSubscription() {
                   isHighlighted
                     ? "border-yellow-400/70 bg-linear-to-b from-yellow-400/10 to-white/5 shadow-yellow-500/10"
                     : plan.popular
-                    ? "border-cyan-400/50 bg-linear-to-b from-cyan-500/12 to-white/5 shadow-cyan-500/10"
+                    ? "border-coral-400/50 bg-linear-to-b from-coral-500/12 to-white/5 shadow-coral-500/10"
                     : "border-white/10 bg-white/5 hover:border-white/20"
                 }`}
               >
                 <div className="absolute inset-0 opacity-0 transition duration-500 group-hover:opacity-100">
-                  <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-cyan-400/10 blur-3xl" />
+                  <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-coral-400/10 blur-3xl" />
                 </div>
 
                 {isHighlighted ? (
@@ -269,7 +269,7 @@ export default function RecruiterSubscription() {
                   <div
                     className={`absolute right-5 top-5 rounded-full px-3 py-1 text-xs font-bold shadow-lg ${
                       plan.popular
-                        ? "bg-linear-to-r from-cyan-400 to-sky-400 text-black"
+                        ? "bg-coral-400 text-black"
                         : "bg-white/10 text-slate-200"
                     }`}
                   >
@@ -284,7 +284,7 @@ export default function RecruiterSubscription() {
                         isHighlighted
                           ? "bg-yellow-400/15 text-yellow-300"
                           : plan.popular
-                          ? "bg-cyan-400/15 text-cyan-300"
+                          ? "bg-coral-400/15 text-coral-300"
                           : "bg-white/10 text-slate-200"
                       }`}
                     >
@@ -314,7 +314,7 @@ export default function RecruiterSubscription() {
                       >
                         <CheckCircle2
                           size={18}
-                          className="mt-0.5 shrink-0 text-cyan-300"
+                          className="mt-0.5 shrink-0 text-coral-300"
                         />
                         <span className="text-sm leading-6 text-slate-200">
                           {feature}
@@ -332,7 +332,7 @@ export default function RecruiterSubscription() {
                       isHighlighted
                         ? "bg-yellow-400 text-black hover:bg-yellow-300"
                         : plan.popular
-                        ? "bg-linear-to-r from-cyan-400 to-sky-400 text-black"
+                        ? "bg-coral-400 text-black"
                         : "bg-white text-slate-900 hover:bg-slate-100"
                     } ${isLoading ? "cursor-not-allowed opacity-70" : ""}`}
                   >
@@ -381,7 +381,7 @@ export default function RecruiterSubscription() {
                 variants={fadeUp}
                 className="rounded-[28px] border border-white/10 bg-white/5 p-6 shadow-xl backdrop-blur-sm"
               >
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-400/10 text-cyan-300">
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-coral-400/10 text-coral-300">
                   <Icon size={22} />
                 </div>
 

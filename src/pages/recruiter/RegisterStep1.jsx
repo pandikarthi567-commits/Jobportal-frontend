@@ -331,19 +331,19 @@ const RegisterStep1 = () => {
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55 }}
-          className="grid w-full max-w-6xl overflow-hidden rounded-4xl border border-cyan-500/15 bg-white/5 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid-cols-2"
+          className="grid w-full max-w-6xl overflow-hidden rounded-4xl border border-coral-500/15 bg-white/5 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid-cols-2"
         >
           {/* Left */}
           <div className="relative hidden overflow-hidden lg:flex">
-            <div className="absolute inset-0 bg-linear-to-br from-cyan-500/20 via-blue-500/10 to-teal-500/10" />
-            <div className="absolute -left-10 top-10 h-72 w-72 rounded-full bg-cyan-500/20 blur-3xl" />
-            <div className="absolute bottom-8 right-8 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl" />
+            <div className="absolute inset-0 bg-linear-to-br from-coral-500/20 via-coral-500/10 to-teal-500/10" />
+            <div className="absolute -left-10 top-10 h-72 w-72 rounded-full bg-coral-500/20 blur-3xl" />
+            <div className="absolute bottom-8 right-8 h-72 w-72 rounded-full bg-coral-500/20 blur-3xl" />
 
             <div className="relative z-10 flex w-full flex-col justify-between p-10">
               <div>
                 <div className="mb-8 flex items-center gap-3">
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/15">
-                    <Building2 className="h-6 w-6 text-cyan-300" />
+                    <Building2 className="h-6 w-6 text-coral-300" />
                   </div>
                   <div>
                     <h1 className="text-xl font-bold tracking-wide text-white">
@@ -383,7 +383,7 @@ const RegisterStep1 = () => {
 
                 <div className="rounded-2xl border border-white/10 bg-white/10 p-4">
                   <div className="flex items-start gap-3">
-                    <BadgeCheck className="mt-0.5 h-5 w-5 text-cyan-400" />
+                    <BadgeCheck className="mt-0.5 h-5 w-5 text-coral-400" />
                     <div>
                       <h3 className="font-semibold text-white">
                         Professional hiring access
@@ -425,14 +425,14 @@ const RegisterStep1 = () => {
                       }
                       className={`rounded-2xl border p-4 text-left transition ${
                         form.accountType === "company/business"
-                          ? "border-cyan-400/50 bg-cyan-500/10 shadow-lg shadow-cyan-500/10"
-                          : "border-white/10 bg-white/5 hover:border-cyan-400/20"
+                          ? "border-coral-400/50 bg-coral-500/10 shadow-lg shadow-coral-500/10"
+                          : "border-white/10 bg-white/5 hover:border-coral-400/20"
                       }`}
                     >
                       <Building2
                         className={`mb-3 h-6 w-6 ${
                           form.accountType === "company/business"
-                            ? "text-cyan-400"
+                            ? "text-coral-400"
                             : "text-slate-400"
                         }`}
                       />
@@ -451,14 +451,14 @@ const RegisterStep1 = () => {
                       }
                       className={`rounded-2xl border p-4 text-left transition ${
                         form.accountType === "individual/proprietor"
-                          ? "border-cyan-400/50 bg-cyan-500/10 shadow-lg shadow-cyan-500/10"
-                          : "border-white/10 bg-white/5 hover:border-cyan-400/20"
+                          ? "border-coral-400/50 bg-coral-500/10 shadow-lg shadow-coral-500/10"
+                          : "border-white/10 bg-white/5 hover:border-coral-400/20"
                       }`}
                     >
                       <User
                         className={`mb-3 h-6 w-6 ${
                           form.accountType === "individual/proprietor"
-                            ? "text-cyan-400"
+                            ? "text-coral-400"
                             : "text-slate-400"
                         }`}
                       />
@@ -477,14 +477,14 @@ const RegisterStep1 = () => {
                     Full Name
                   </label>
                   <div className="group relative">
-                    <User className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition group-focus-within:text-cyan-400" />
+                    <User className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition group-focus-within:text-coral-400" />
                     <input
                       type="text"
                       name="fullName"
                       placeholder="Name as per PAN"
                       value={form.fullName}
                       onChange={handleChange}
-                      className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-4 text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400/60 focus:bg-white/10 focus:ring-4 focus:ring-cyan-500/10"
+                      className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-4 text-white outline-none transition placeholder:text-slate-500 focus:border-coral-400/60 focus:bg-white/10 focus:ring-4 focus:ring-coral-500/10"
                     />
                   </div>
                   {state.errors.fullName && (
@@ -504,7 +504,7 @@ const RegisterStep1 = () => {
 
                   <div className="flex flex-col gap-3 sm:flex-row">
                     <div className="group relative flex-1">
-                      <Mail className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition group-focus-within:text-cyan-400" />
+                      <Mail className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition group-focus-within:text-coral-400" />
                       <input
                         type="email"
                         name="officialEmail"
@@ -515,7 +515,7 @@ const RegisterStep1 = () => {
                         }
                         value={form.officialEmail}
                         onChange={handleChange}
-                        className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-4 text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400/60 focus:bg-white/10 focus:ring-4 focus:ring-cyan-500/10"
+                        className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-4 text-white outline-none transition placeholder:text-slate-500 focus:border-coral-400/60 focus:bg-white/10 focus:ring-4 focus:ring-coral-500/10"
                       />
                     </div>
 
@@ -523,7 +523,7 @@ const RegisterStep1 = () => {
                       type="button"
                       onClick={sendEmailOtp}
                       disabled={state.sendOtpLoading}
-                      className="inline-flex items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-cyan-500 to-blue-500 px-5 py-3.5 font-semibold text-white transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-70"
+                      className="inline-flex items-center justify-center gap-2 rounded-2xl bg-coral-500 px-5 py-3.5 font-semibold text-white transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-70"
                     >
                       {state.sendOtpLoading ? (
                         <Loader2 className="h-5 w-5 animate-spin" />
@@ -605,14 +605,14 @@ const RegisterStep1 = () => {
                     Create Password
                   </label>
                   <div className="group relative">
-                    <Lock className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition group-focus-within:text-cyan-400" />
+                    <Lock className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition group-focus-within:text-coral-400" />
                     <input
                       type="password"
                       name="password"
                       placeholder="Create a strong password"
                       value={form.password}
                       onChange={handleChange}
-                      className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-4 text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400/60 focus:bg-white/10 focus:ring-4 focus:ring-cyan-500/10"
+                      className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-4 text-white outline-none transition placeholder:text-slate-500 focus:border-coral-400/60 focus:bg-white/10 focus:ring-4 focus:ring-coral-500/10"
                     />
                   </div>
 
@@ -684,7 +684,7 @@ const RegisterStep1 = () => {
                   whileTap={{ scale: 0.985 }}
                   type="submit"
                   disabled={!state.emailVerified}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-cyan-500 to-blue-500 px-4 py-3.5 font-semibold text-white shadow-lg shadow-cyan-500/20 transition disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-coral-500 px-4 py-3.5 font-semibold text-white shadow-lg shadow-coral-500/20 transition disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Continue to Company Details
                 </motion.button>

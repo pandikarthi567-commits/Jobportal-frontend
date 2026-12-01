@@ -73,13 +73,13 @@ const DepartmentFilterPopup = ({
         <input
           type="text"
           placeholder="Search Department"
-          className="mb-3 w-full rounded-lg border border-slate-600 bg-slate-900 p-2 text-sm text-white outline-none focus:border-cyan-500"
+          className="mb-3 w-full rounded-lg border border-slate-600 bg-slate-900 p-2 text-sm text-white outline-none focus:border-coral-500"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
 
         {safeSelected.length > 0 && (
-          <p className="mb-2 text-xs text-cyan-400">
+          <p className="mb-2 text-xs text-coral-400">
             {safeSelected.length} Selected
           </p>
         )}
@@ -98,7 +98,7 @@ const DepartmentFilterPopup = ({
                     type="checkbox"
                     checked={safeSelected.includes(dep.name)}
                     onChange={() => toggleDepartment(dep.name)}
-                    className="accent-cyan-500"
+                    className="accent-coral-500"
                   />
                   <span>{dep.name}</span>
                 </div>
@@ -119,7 +119,7 @@ const DepartmentFilterPopup = ({
 
           <button
             onClick={closePopup}
-            className="rounded bg-cyan-600 px-6 py-1.5 text-sm text-white hover:bg-cyan-700"
+            className="rounded bg-coral-600 px-6 py-1.5 text-sm text-white hover:bg-coral-700"
           >
             Apply
           </button>

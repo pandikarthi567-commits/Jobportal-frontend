@@ -70,7 +70,7 @@ const AdminSidebar = () => {
     <>
       <aside className="fixed left-0 top-0 z-50 hidden h-screen w-64 overflow-hidden border-r border-white/10 bg-slate-950/95 text-white backdrop-blur-xl md:flex md:flex-col">
         {/* Background glow */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(34,211,238,0.14),transparent_30%),radial-gradient(circle_at_bottom_right,rgba(168,85,247,0.12),transparent_28%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,75,50,0.14),transparent_30%),radial-gradient(circle_at_bottom_right,rgba(168,85,247,0.12),transparent_28%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-size-[32px_32px]" />
 
         <div className="relative z-10 flex h-full flex-col">
@@ -82,7 +82,7 @@ const AdminSidebar = () => {
               transition={{ duration: 0.45 }}
               className="flex items-center gap-3"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-cyan-500 to-blue-600 shadow-lg shadow-cyan-900/30">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-coral-500 to-coral-600 shadow-lg shadow-coral-900/30">
                 <ShieldCheck size={24} />
               </div>
 
@@ -115,7 +115,7 @@ const AdminSidebar = () => {
                     onClick={() => navigate(item.path)}
                     className={`group relative flex w-full items-center justify-between rounded-2xl border px-4 py-3 text-left transition-all duration-300 ${
                       active
-                        ? "border-cyan-400/20 bg-linear-to-r from-cyan-500/20 to-blue-500/20 text-white shadow-[0_8px_25px_rgba(34,211,238,0.12)]"
+                        ? "border-coral-400/20 bg-coral-500/20 text-white shadow-[0_8px_25px_rgba(255,75,50,0.12)]"
                         : "border-transparent text-slate-300 hover:border-white/10 hover:bg-white/5 hover:text-white"
                     }`}
                   >
@@ -123,8 +123,8 @@ const AdminSidebar = () => {
                       <div
                         className={`flex h-10 w-10 items-center justify-center rounded-xl transition-all duration-300 ${
                           active
-                            ? "bg-linear-to-br from-cyan-500 to-blue-600 text-white"
-                            : "bg-white/5 text-slate-400 group-hover:bg-white/10 group-hover:text-cyan-300"
+                            ? "bg-linear-to-br from-coral-500 to-coral-600 text-white"
+                            : "bg-white/5 text-slate-400 group-hover:bg-white/10 group-hover:text-coral-300"
                         }`}
                       >
                         <Icon size={20} />
@@ -142,7 +142,7 @@ const AdminSidebar = () => {
                       size={18}
                       className={`transition-transform duration-300 ${
                         active
-                          ? "text-cyan-300"
+                          ? "text-coral-300"
                           : "text-slate-500 group-hover:translate-x-1 group-hover:text-slate-300"
                       }`}
                     />
@@ -170,7 +170,7 @@ const AdminSidebar = () => {
       {/* Mobile top bar */}
       <div className="sticky top-0 z-40 flex items-center justify-between border-b border-white/10 bg-slate-950/95 px-4 py-4 text-white backdrop-blur-xl md:hidden">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-cyan-500 to-blue-600">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-coral-500 to-coral-600">
             <ShieldCheck size={20} />
           </div>
           <div>

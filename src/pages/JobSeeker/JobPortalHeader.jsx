@@ -149,7 +149,7 @@ const getToken = () =>
   "";
 
 const SuggestionIcon = ({ type }) => {
-  if (type === "job") return <Briefcase className="h-4 w-4 text-cyan-400" />;
+  if (type === "job") return <Briefcase className="h-4 w-4 text-coral-400" />;
   if (type === "company")
     return <Building2 className="h-4 w-4 text-violet-400" />;
   if (type === "location")
@@ -173,7 +173,7 @@ const SearchAutocomplete = ({
 }) => {
   return (
     <div className={`relative ${containerClassName}`}>
-      <div className="flex items-center gap-3 rounded-[22px] border border-white/10 bg-[#0a1530] px-5 py-4 text-slate-400 shadow-inner">
+      <div className="flex items-center gap-3 rounded-[22px] border border-white/10 bg-dark-2 px-5 py-4 text-slate-400 shadow-inner">
         <Search className="h-5 w-5 shrink-0 text-slate-400" />
         <input
           ref={inputRef}
@@ -195,7 +195,7 @@ const SearchAutocomplete = ({
             initial={{ opacity: 0, y: 8, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
-            className={`absolute left-0 right-0 top-[calc(100%+10px)] z-70 overflow-hidden rounded-2xl border border-white/10 bg-[#071224] shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl ${dropdownClassName}`}
+            className={`absolute left-0 right-0 top-[calc(100%+10px)] z-70 overflow-hidden rounded-2xl border border-white/10 bg-dark shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl ${dropdownClassName}`}
           >
             <div className="border-b border-white/10 px-4 py-3">
               <p className="text-xs font-medium uppercase tracking-[0.18em] text-slate-400">
@@ -212,7 +212,7 @@ const SearchAutocomplete = ({
                   onClick={() => onSelectSuggestion(item)}
                   className={`flex w-full items-start gap-3 px-4 py-3 text-left transition ${
                     highlightedIndex === index
-                      ? "bg-cyan-400/10"
+                      ? "bg-coral-400/10"
                       : "hover:bg-white/5"
                   }`}
                 >
@@ -457,17 +457,17 @@ const JobPortalHeader = ({
   const isLoggedIn = !!getToken();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#030b1d]/95 backdrop-blur-xl print:hidden">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-dark/95 backdrop-blur-xl print:hidden">
       <div className="mx-auto flex max-w-387.5 items-center justify-between gap-4 px-4 py-5 md:px-6 lg:px-10">
         <div className="min-w-fit flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-400/15 shadow-[0_0_25px_rgba(34,211,238,0.18)]">
-            <BriefcaseBusiness className="h-6 w-6 text-cyan-400" />
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-coral-400/15 shadow-[0_0_25px_rgba(255,75,50,0.18)]">
+            <BriefcaseBusiness className="h-6 w-6 text-coral-400" />
           </div>
 
           <div>
             <h1
               onClick={() => navigate(dashboardRoute)}
-              className="cursor-pointer text-2xl font-bold tracking-tight text-cyan-400"
+              className="cursor-pointer text-2xl font-bold tracking-tight text-coral-400"
             >
               {title}
             </h1>
@@ -571,7 +571,7 @@ const JobPortalHeader = ({
           <div className="relative" ref={profileRef}>
             <button
               onClick={() => setProfileOpen((prev) => !prev)}
-              className="flex items-center gap-3 rounded-[22px] border border-white/10 bg-[#0b1733] px-3 py-2 transition hover:bg-[#112043]"
+              className="flex items-center gap-3 rounded-[22px] border border-white/10 bg-dark-2 px-3 py-2 transition hover:bg-dark-3"
             >
               <img
                 src={user.profilePic || DEFAULT_PROFILE}

@@ -58,7 +58,7 @@ const LanguagesModal = ({
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="relative w-full max-w-xl rounded-3xl border border-white/10 bg-[#0f172a] p-8 shadow-2xl"
+        className="relative w-full max-w-xl rounded-3xl border border-white/10 bg-dark-3 p-8 shadow-2xl"
       >
         <button
           type="button"
@@ -85,7 +85,7 @@ const LanguagesModal = ({
               <select
                 value={selectedLanguage}
                 onChange={(e) => setSelectedLanguage(e.target.value)}
-                className="flex-1 rounded-2xl border border-white/10 bg-white/5 p-3 text-slate-200 outline-none focus:border-cyan-500"
+                className="flex-1 rounded-2xl border border-white/10 bg-white/5 p-3 text-slate-200 outline-none focus:border-coral-500"
               >
                 <option value="">Select Language</option>
                 <option>English</option>
@@ -115,7 +115,7 @@ const LanguagesModal = ({
               <button
                 type="button"
                 onClick={handleAddLanguage}
-                className="inline-flex items-center gap-2 rounded-2xl bg-cyan-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-cyan-500"
+                className="inline-flex items-center gap-2 rounded-2xl bg-coral-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-coral-500"
               >
                 <Plus size={16} />
                 Add
@@ -131,7 +131,7 @@ const LanguagesModal = ({
                 languages.map((lang) => (
                   <span
                     key={lang}
-                    className="inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-4 py-2 text-sm text-cyan-300"
+                    className="inline-flex items-center gap-2 rounded-full border border-coral-500/20 bg-coral-500/10 px-4 py-2 text-sm text-coral-300"
                   >
                     {lang}
                     <button
@@ -163,7 +163,7 @@ const LanguagesModal = ({
 
           <button
             type="button"
-            className="rounded-2xl bg-cyan-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-cyan-500"
+            className="rounded-2xl bg-coral-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-coral-500"
             onClick={handleSave}
           >
             Save

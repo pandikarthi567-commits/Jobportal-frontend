@@ -101,7 +101,7 @@ const IndustryCompanies = () => {
     <section className="relative min-h-screen overflow-hidden bg-dark-2 py-20">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute left-10 top-10 h-72 w-72 rounded-full bg-violet-500/10 blur-3xl" />
-        <div className="absolute right-10 bottom-10 h-80 w-80 rounded-full bg-sky-500/10 blur-3xl" />
+        <div className="absolute right-10 bottom-10 h-80 w-80 rounded-full bg-coral-500/10 blur-3xl" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
@@ -213,7 +213,7 @@ const IndustryCompanies = () => {
 
                 <div className="mt-5 space-y-3 text-sm">
                   <div className="flex items-center gap-2 text-slate-400">
-                    <BriefcaseBusiness className="h-4 w-4 text-sky-300" />
+                    <BriefcaseBusiness className="h-4 w-4 text-coral-300" />
                     <span>{company.industry}</span>
                   </div>
 

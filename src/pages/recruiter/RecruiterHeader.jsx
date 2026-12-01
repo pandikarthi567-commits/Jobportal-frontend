@@ -165,8 +165,8 @@ export default function RecruiterHeader({
         className={
           isActive
             ? mobile
-              ? "flex items-center gap-3 rounded-xl border border-cyan-500/20 bg-cyan-500/15 px-4 py-3 text-left text-sm font-medium text-cyan-300"
-              : "inline-flex items-center gap-2 rounded-xl border border-cyan-500/20 bg-cyan-500/15 px-4 py-2 text-sm font-medium text-cyan-300"
+              ? "flex items-center gap-3 rounded-xl border border-coral-500/20 bg-coral-500/15 px-4 py-3 text-left text-sm font-medium text-coral-300"
+              : "inline-flex items-center gap-2 rounded-xl border border-coral-500/20 bg-coral-500/15 px-4 py-2 text-sm font-medium text-coral-300"
             : mobile
             ? "flex items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium text-slate-300 transition hover:bg-white/10"
             : "inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5"
@@ -187,7 +187,7 @@ export default function RecruiterHeader({
               onClick={() => navigate("/")}
               className="flex cursor-pointer items-center gap-3"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-cyan-400 to-sky-500 text-black shadow-lg shadow-cyan-500/20">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-coral-400  text-black shadow-lg shadow-coral-500/20">
                 <Briefcase size={22} />
               </div>
 
@@ -206,7 +206,7 @@ export default function RecruiterHeader({
 
           <div className="flex items-center gap-3">
             {planBadge ? (
-              <div className="hidden rounded-full border border-cyan-500/20 bg-cyan-500/10 px-4 py-2 text-xs font-semibold text-cyan-300 md:inline-flex">
+              <div className="hidden rounded-full border border-coral-500/20 bg-coral-500/10 px-4 py-2 text-xs font-semibold text-coral-300 md:inline-flex">
                 {planBadge}
               </div>
             ) : null}
@@ -224,7 +224,7 @@ export default function RecruiterHeader({
               <motion.button
                 whileHover={{ scale: 1.02 }}
                 onClick={() => setDropdownOpen((prev) => !prev)}
-                className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 shadow-xl backdrop-blur-xl transition hover:border-cyan-400/30"
+                className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 shadow-xl backdrop-blur-xl transition hover:border-coral-400/30"
               >
                 {logoUrl ? (
                   <img
@@ -233,8 +233,8 @@ export default function RecruiterHeader({
                     className="h-11 w-11 rounded-full border border-white/20 object-cover"
                   />
                 ) : (
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-cyan-500/15">
-                    <UserCircle2 className="text-cyan-300" size={22} />
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-coral-500/15">
+                    <UserCircle2 className="text-coral-300" size={22} />
                   </div>
                 )}
 
@@ -257,7 +257,7 @@ export default function RecruiterHeader({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.2 }}
-                    className="absolute right-0 z-30 mt-3 w-64 overflow-hidden rounded-2xl border border-white/10 bg-[#0B1220]/95 shadow-2xl backdrop-blur-xl"
+                    className="absolute right-0 z-30 mt-3 w-64 overflow-hidden rounded-2xl border border-white/10 bg-dark-2/95 shadow-2xl backdrop-blur-xl"
                   >
                     <button
                       onClick={() => {
@@ -354,7 +354,7 @@ export default function RecruiterHeader({
                 {rightAction ? <div className="pt-2">{rightAction}</div> : null}
 
                 {planBadge ? (
-                  <div className="rounded-xl border border-cyan-500/20 bg-cyan-500/10 px-4 py-3 text-center text-sm font-semibold text-cyan-300">
+                  <div className="rounded-xl border border-coral-500/20 bg-coral-500/10 px-4 py-3 text-center text-sm font-semibold text-coral-300">
                     {planBadge}
                   </div>
                 ) : null}

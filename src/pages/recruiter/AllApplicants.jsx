@@ -377,7 +377,7 @@ const AllApplicants = () => {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="rounded-3xl border border-white/10 bg-white/5 px-8 py-6 text-lg font-semibold text-cyan-400 shadow-xl backdrop-blur-xl"
+          className="rounded-3xl border border-white/10 bg-white/5 px-8 py-6 text-lg font-semibold text-coral-400 shadow-xl backdrop-blur-xl"
         >
           Loading All Applicants...
         </motion.div>
@@ -394,7 +394,7 @@ const AllApplicants = () => {
         rightAction={
           <button
             onClick={() => navigate("/recruiter/subscriptions")}
-            className="inline-flex items-center gap-2 rounded-2xl bg-cyan-500 px-5 py-3 font-semibold text-black transition hover:bg-cyan-400"
+            className="inline-flex items-center gap-2 rounded-2xl  px-5 py-3 font-semibold text-black transition hover:bg-coral-400"
           >
             <Crown size={18} />
             Upgrade Plan
@@ -406,7 +406,7 @@ const AllApplicants = () => {
         <div className="mb-8 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-xl backdrop-blur-xl">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-300">
+              <div className="inline-flex items-center gap-2 rounded-full border border-coral-500/20 bg-coral-500/10 px-3 py-1 text-xs font-medium text-coral-300">
                 <List size={13} />
                 Full Applicants List
               </div>
@@ -419,7 +419,7 @@ const AllApplicants = () => {
                   <>
                     {" "}
                     • Average match{" "}
-                    <span className="font-semibold text-cyan-300">
+                    <span className="font-semibold text-coral-300">
                       {averageScore}%
                     </span>
                   </>
@@ -504,13 +504,13 @@ const AllApplicants = () => {
         )}
 
         {(isFreePlan || !canViewContacts || !canViewAiScore) && (
-          <div className="mb-8 rounded-3xl border border-cyan-500/20 bg-cyan-500/10 p-5 shadow-xl">
+          <div className="mb-8 rounded-3xl border border-coral-500/20 bg-coral-500/10 p-5 shadow-xl">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div>
-                <h3 className="text-lg font-bold text-cyan-300">
+                <h3 className="text-lg font-bold text-coral-300">
                   Free plan access
                 </h3>
-                <p className="mt-1 text-sm text-cyan-100/80">
+                <p className="mt-1 text-sm text-coral-100/80">
                   Free plan shows applicant name and resume only. AI resume score
                   and contact details are hidden. After recruiter upgrades the plan,
                   this page will automatically refresh and unlock the available plan
@@ -520,7 +520,7 @@ const AllApplicants = () => {
 
               <button
                 onClick={() => navigate("/recruiter/subscriptions")}
-                className="inline-flex items-center gap-2 rounded-2xl border border-cyan-400/30 bg-cyan-500/20 px-5 py-3 font-semibold text-cyan-100 transition hover:bg-cyan-500/30"
+                className="inline-flex items-center gap-2 rounded-2xl border border-coral-400/30 bg-coral-500/20 px-5 py-3 font-semibold text-coral-100 transition hover:bg-coral-500/30"
               >
                 <Crown size={18} />
                 View Plans
@@ -611,7 +611,7 @@ const AllApplicants = () => {
                         </td>
 
                         {canViewAiScore && (
-                          <td className="px-4 py-4 font-bold text-cyan-300">
+                          <td className="px-4 py-4 font-bold text-coral-300">
                             {Number(item?.screeningScore || 0)}%
                           </td>
                         )}
@@ -637,7 +637,7 @@ const AllApplicants = () => {
                                 href={resumeUrl}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-3 py-2 font-medium text-white transition hover:bg-blue-700"
+                                className="inline-flex items-center gap-2 rounded-xl bg-coral-600 px-3 py-2 font-medium text-white transition hover:bg-coral-700"
                               >
                                 <Eye size={14} />
                                 View

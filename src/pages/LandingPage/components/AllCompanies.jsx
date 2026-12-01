@@ -249,17 +249,17 @@ const AllCompanies = () => {
 
   return (
     <div className="min-h-screen bg-dark-2 text-white">
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#030b1d]/95 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-dark/95 backdrop-blur-xl">
         <div className="mx-auto flex max-w-387.5 items-center justify-between gap-4 px-4 py-5 md:px-6 lg:px-10">
           <div className="flex items-center gap-3 min-w-fit">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-400/15 shadow-[0_0_25px_rgba(34,211,238,0.18)]">
-              <BriefcaseBusiness className="w-6 h-6 text-cyan-400" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-coral-400/15 shadow-[0_0_25px_rgba(255,75,50,0.18)]">
+              <BriefcaseBusiness className="w-6 h-6 text-coral-400" />
             </div>
 
             <div>
               <h1
                 onClick={() => navigate(isAuthenticated ? dashboardRoute : "/")}
-                className="text-2xl font-bold tracking-tight cursor-pointer text-cyan-400"
+                className="text-2xl font-bold tracking-tight cursor-pointer text-coral-400"
               >
                 Job Portal
               </h1>
@@ -270,7 +270,7 @@ const AllCompanies = () => {
           </div>
 
           <div className="flex-1 hidden px-2 lg:block">
-            <div className="mx-auto flex max-w-3xl items-center gap-3 rounded-[22px] border border-white/10 bg-[#0a1530] px-5 py-4 text-slate-400 shadow-inner">
+            <div className="mx-auto flex max-w-3xl items-center gap-3 rounded-[22px] border border-white/10 bg-dark-2 px-5 py-4 text-slate-400 shadow-inner">
               <Search className="w-5 h-5 shrink-0 text-slate-400" />
               <input
                 type="text"
@@ -315,7 +315,7 @@ const AllCompanies = () => {
                       initial={{ opacity: 0, y: 8, scale: 0.98 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                      className="absolute right-0 top-14 z-50 w-72 overflow-hidden rounded-3xl border border-white/10 bg-[#081225] shadow-2xl"
+                      className="absolute right-0 top-14 z-50 w-72 overflow-hidden rounded-3xl border border-white/10 bg-dark-2 shadow-2xl"
                     >
                       <div className="px-4 py-3 border-b border-white/10">
                         <h3 className="text-sm font-semibold text-white">
@@ -336,7 +336,7 @@ const AllCompanies = () => {
                     setNotificationOpen(false);
                     setProfileOpen((prev) => !prev);
                   }}
-                  className="flex items-center gap-3 rounded-[22px] border border-white/10 bg-[#0b1733] px-3 py-2"
+                  className="flex items-center gap-3 rounded-[22px] border border-white/10 bg-dark-2 px-3 py-2"
                 >
                   <img
                     src={DEFAULT_PROFILE}
@@ -358,7 +358,7 @@ const AllCompanies = () => {
                       initial={{ opacity: 0, y: 8, scale: 0.98 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                      className="absolute right-0 top-16 z-50 w-60 overflow-hidden rounded-3xl border border-white/10 bg-[#081225] shadow-2xl"
+                      className="absolute right-0 top-16 z-50 w-60 overflow-hidden rounded-3xl border border-white/10 bg-dark-2 shadow-2xl"
                     >
                       <button
                         onClick={() => {
@@ -427,7 +427,7 @@ const AllCompanies = () => {
 
               <button
                 onClick={() => navigate("/register")}
-                className="rounded-[18px] bg-cyan-400 px-7 py-3 font-medium text-slate-950 transition hover:bg-cyan-300"
+                className="rounded-[18px] bg-coral-400 px-7 py-3 font-medium text-slate-950 transition hover:bg-coral-300"
               >
                 Register
               </button>
@@ -451,7 +451,7 @@ const AllCompanies = () => {
                       initial={{ opacity: 0, y: 8, scale: 0.98 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                      className="absolute right-0 top-16 z-50 w-64 overflow-hidden rounded-3xl border border-white/10 bg-[#081225] shadow-2xl"
+                      className="absolute right-0 top-16 z-50 w-64 overflow-hidden rounded-3xl border border-white/10 bg-dark-2 shadow-2xl"
                     >
                       <button
                         onClick={() => {
@@ -483,7 +483,7 @@ const AllCompanies = () => {
         </div>
 
         <div className="px-4 pb-4 lg:hidden md:px-6">
-          <div className="flex items-center gap-3 rounded-[20px] border border-white/10 bg-[#0a1530] px-4 py-3 text-slate-400">
+          <div className="flex items-center gap-3 rounded-[20px] border border-white/10 bg-dark-2 px-4 py-3 text-slate-400">
             <Search className="w-5 h-5 shrink-0 text-slate-400" />
             <input
               type="text"
@@ -501,8 +501,8 @@ const AllCompanies = () => {
 
       <section className="relative py-20 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute rounded-full left-10 top-10 h-72 w-72 bg-sky-500/10 blur-3xl" />
-          <div className="absolute rounded-full right-10 bottom-10 h-80 w-80 bg-cyan-500/10 blur-3xl" />
+          <div className="absolute rounded-full left-10 top-10 h-72 w-72 bg-coral-500/10 blur-3xl" />
+          <div className="absolute rounded-full right-10 bottom-10 h-80 w-80 bg-coral-500/10 blur-3xl" />
         </div>
 
         <div className="relative z-10 px-4 mx-auto max-w-7xl md:px-6 lg:px-8">
@@ -515,13 +515,13 @@ const AllCompanies = () => {
             <div>
               <button
                 onClick={() => navigate(-1)}
-                className="inline-flex items-center gap-2 px-4 py-2 mb-5 text-sm transition border rounded-full border-white/10 bg-white/5 text-slate-300 hover:border-sky-400/30 hover:text-sky-300"
+                className="inline-flex items-center gap-2 px-4 py-2 mb-5 text-sm transition border rounded-full border-white/10 bg-white/5 text-slate-300 hover:border-coral-400/30 hover:text-coral-300"
               >
                 <ArrowLeft className="w-4 h-4" />
                 Back
               </button>
 
-              <div className="mb-3 inline-flex rounded-full border border-sky-400/20 bg-sky-500/10 px-4 py-1.5 text-sm font-medium text-sky-300">
+              <div className="mb-3 inline-flex rounded-full border border-coral-400/20 bg-coral-500/10 px-4 py-1.5 text-sm font-medium text-coral-300">
                 Registered companies
               </div>
 
@@ -556,7 +556,7 @@ const AllCompanies = () => {
           >
             <div className="rounded-3xl border border-white/10 bg-white/4 p-5 backdrop-blur-xl">
               <div className="flex items-center gap-3">
-                <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-sky-500/10 text-sky-300">
+                <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-coral-500/10 text-coral-300">
                   <Building2 className="w-5 h-5" />
                 </div>
                 <div>
@@ -620,7 +620,7 @@ const AllCompanies = () => {
                   initial="hidden"
                   animate="visible"
                   whileHover={{ y: -8 }}
-                  className="rounded-3xl border border-white/10 bg-white/4 p-5 backdrop-blur-xl transition-all duration-300 hover:border-sky-400/30 hover:shadow-[0_18px_45px_rgba(0,0,0,0.35)]"
+                  className="rounded-3xl border border-white/10 bg-white/4 p-5 backdrop-blur-xl transition-all duration-300 hover:border-coral-400/30 hover:shadow-[0_18px_45px_rgba(0,0,0,0.35)]"
                 >
                   <div className="mb-5 flex min-h-30 items-center justify-center rounded-3xl bg-white p-4 text-slate-900">
                     <div className="text-center">
@@ -657,7 +657,7 @@ const AllCompanies = () => {
 
                   <div className="mt-5 space-y-3 text-sm">
                     <div className="flex items-center gap-2 text-slate-300">
-                      <BriefcaseBusiness className="w-4 h-4 text-sky-300" />
+                      <BriefcaseBusiness className="w-4 h-4 text-coral-300" />
                       <span>{company.industry}</span>
                     </div>
 
@@ -677,7 +677,7 @@ const AllCompanies = () => {
                   </p>
 
                   <div className="flex flex-wrap items-center gap-3 mt-6">
-                    <span className="px-3 py-2 text-xs font-medium border rounded-full border-sky-400/20 bg-sky-500/10 text-sky-300">
+                    <span className="px-3 py-2 text-xs font-medium border rounded-full border-coral-400/20 bg-coral-500/10 text-coral-300">
                       Verified Employer
                     </span>
 
@@ -695,7 +695,7 @@ const AllCompanies = () => {
                           )}`
                         )
                       }
-                      className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-white transition bg-blue-600 rounded-2xl hover:bg-blue-700"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-white transition bg-coral-600 rounded-2xl hover:bg-coral-700"
                     >
                       View jobs
                       <ArrowRight className="w-4 h-4" />
@@ -709,7 +709,7 @@ const AllCompanies = () => {
                           )}`
                         )
                       }
-                      className="px-5 py-3 text-sm font-medium transition border rounded-2xl border-white/10 bg-white/5 text-slate-200 hover:border-sky-400/30 hover:text-sky-300"
+                      className="px-5 py-3 text-sm font-medium transition border rounded-2xl border-white/10 bg-white/5 text-slate-200 hover:border-coral-400/30 hover:text-coral-300"
                     >
                       Explore company
                     </button>

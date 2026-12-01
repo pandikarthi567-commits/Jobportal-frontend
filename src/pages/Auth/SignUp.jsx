@@ -359,7 +359,7 @@ const SignUp = () => {
           </p>
 
           <div className="mt-6 flex justify-center">
-            <Loader2 className="h-6 w-6 animate-spin text-cyan-400" />
+            <Loader2 className="h-6 w-6 animate-spin text-coral-400" />
           </div>
         </motion.div>
       </div>
@@ -370,7 +370,7 @@ const SignUp = () => {
     "group flex w-full items-center justify-center gap-3 rounded-2xl border px-4 py-3.5 text-sm font-medium transition-all duration-300";
 
   const inputClass =
-    "w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-4 text-white outline-none transition-all duration-300 placeholder:text-slate-500 focus:border-cyan-400/60 focus:bg-white/8 focus:ring-4 focus:ring-cyan-500/10";
+    "w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-4 text-white outline-none transition-all duration-300 placeholder:text-slate-500 focus:border-coral-400/60 focus:bg-white/8 focus:ring-4 focus:ring-coral-500/10";
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-slate-950">
@@ -382,15 +382,15 @@ const SignUp = () => {
           className="grid w-full max-w-7xl overflow-hidden rounded-4xl border border-white/10 bg-white/5 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid-cols-2"
         >
           <div className="relative hidden overflow-hidden lg:flex">
-            <div className="absolute inset-0 bg-linear-to-br from-cyan-500/20 via-sky-500/10 to-emerald-500/10" />
-            <div className="absolute -left-16 top-16 h-72 w-72 rounded-full bg-cyan-500/20 blur-3xl" />
+            <div className="absolute inset-0 bg-linear-to-br from-coral-500/20 via-coral-500/10 to-emerald-500/10" />
+            <div className="absolute -left-16 top-16 h-72 w-72 rounded-full bg-coral-500/20 blur-3xl" />
             <div className="absolute bottom-10 right-10 h-72 w-72 rounded-full bg-emerald-500/20 blur-3xl" />
 
             <div className="relative z-10 flex w-full flex-col justify-between p-10">
               <div>
                 <div className="mb-8 flex items-center gap-3">
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/15">
-                    <Briefcase className="h-6 w-6 text-cyan-300" />
+                    <Briefcase className="h-6 w-6 text-coral-300" />
                   </div>
                   <div>
                     <h1 className="text-xl font-bold tracking-wide text-white">
@@ -430,7 +430,7 @@ const SignUp = () => {
 
                 <div className="rounded-2xl border border-white/10 bg-white/10 p-4">
                   <div className="flex items-start gap-3">
-                    <Sparkles className="mt-0.5 h-5 w-5 text-cyan-400" />
+                    <Sparkles className="mt-0.5 h-5 w-5 text-coral-400" />
                     <div>
                       <h3 className="font-semibold text-white">
                         Modern signup experience
@@ -469,7 +469,7 @@ const SignUp = () => {
                     Full Name
                   </label>
                   <div className="group relative">
-                    <User className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-cyan-400" />
+                    <User className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-coral-400" />
                     <input
                       type="text"
                       name="fullName"
@@ -500,7 +500,7 @@ const SignUp = () => {
                       Email Address
                     </label>
                     <div className="group relative">
-                      <Mail className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-cyan-400" />
+                      <Mail className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-coral-400" />
                       <input
                         type="email"
                         name="email"
@@ -531,7 +531,7 @@ const SignUp = () => {
                       Mobile Number
                     </label>
                     <div className="group relative">
-                      <Phone className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-cyan-400" />
+                      <Phone className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-coral-400" />
                       <input
                         type="tel"
                         name="mobile"
@@ -564,14 +564,14 @@ const SignUp = () => {
                     Password
                   </label>
                   <div className="group relative">
-                    <Lock className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-cyan-400" />
+                    <Lock className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-coral-400" />
                     <input
                       type={formState.showPassword ? "text" : "password"}
                       name="password"
                       value={formData.password}
                       onChange={handleInputChange}
                       placeholder="Create a strong password"
-                      className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-12 text-white outline-none transition-all duration-300 placeholder:text-slate-500 focus:border-cyan-400/60 focus:bg-white/8 focus:ring-4 focus:ring-cyan-500/10"
+                      className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-12 text-white outline-none transition-all duration-300 placeholder:text-slate-500 focus:border-coral-400/60 focus:bg-white/8 focus:ring-4 focus:ring-coral-500/10"
                       autoComplete="new-password"
                     />
                     <button
@@ -582,7 +582,7 @@ const SignUp = () => {
                           showPassword: !prev.showPassword,
                         }))
                       }
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-cyan-400"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-coral-400"
                     >
                       {formState.showPassword ? (
                         <EyeOff className="h-5 w-5" />
@@ -659,14 +659,14 @@ const SignUp = () => {
                       onClick={() => handleRoleSelect("JobSeeker")}
                       className={`rounded-2xl border p-5 text-left transition ${
                         formData.role === "JobSeeker"
-                          ? "border-cyan-400/50 bg-cyan-500/10 shadow-lg shadow-cyan-500/10"
-                          : "border-white/10 bg-white/5 hover:border-cyan-400/20"
+                          ? "border-coral-400/50 bg-coral-500/10 shadow-lg shadow-coral-500/10"
+                          : "border-white/10 bg-white/5 hover:border-coral-400/20"
                       }`}
                     >
                       <UserCheck
                         className={`mb-3 h-7 w-7 ${
                           formData.role === "JobSeeker"
-                            ? "text-cyan-400"
+                            ? "text-coral-400"
                             : "text-slate-400"
                         }`}
                       />
@@ -722,7 +722,7 @@ const SignUp = () => {
                       City
                     </label>
                     <div className="group relative">
-                      <MapPin className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-cyan-400" />
+                      <MapPin className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-coral-400" />
                       <input
                         type="text"
                         name="city"
@@ -754,7 +754,7 @@ const SignUp = () => {
                         Work Experience
                       </label>
                       <div className="group relative">
-                        <Briefcase className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-cyan-400" />
+                        <Briefcase className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-coral-400" />
                         <input
                           type="text"
                           name="experience"
@@ -804,7 +804,7 @@ const SignUp = () => {
                   disabled={formState.loading}
                   whileHover={{ scale: 1.015 }}
                   whileTap={{ scale: 0.985 }}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-cyan-400 via-sky-500 to-emerald-400 px-4 py-3.5 font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition disabled:cursor-not-allowed disabled:opacity-70"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-3.5 font-semibold text-slate-950 shadow-lg shadow-coral-500/20 transition disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {formState.loading ? (
                     <>
@@ -820,7 +820,7 @@ const SignUp = () => {
                   Already have an account?{" "}
                   <Link
                     to="/login"
-                    className="font-semibold text-cyan-400 transition hover:text-cyan-300"
+                    className="font-semibold text-coral-400 transition hover:text-coral-300"
                   >
                     Log in
                   </Link>
@@ -839,13 +839,13 @@ const SignUp = () => {
                   whileHover={{ scale: 1.01 }}
                   whileTap={{ scale: 0.985 }}
                   onClick={() => setShowMoreOptions((prev) => !prev)}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3.5 font-medium text-white transition hover:border-cyan-400/30 hover:bg-white/10"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3.5 font-medium text-white transition hover:border-coral-400/30 hover:bg-white/10"
                 >
                   Other signup options
                   {showMoreOptions ? (
-                    <ChevronUp className="h-4 w-4 text-cyan-400" />
+                    <ChevronUp className="h-4 w-4 text-coral-400" />
                   ) : (
-                    <ChevronDown className="h-4 w-4 text-cyan-400" />
+                    <ChevronDown className="h-4 w-4 text-coral-400" />
                   )}
                 </motion.button>
 
@@ -896,11 +896,11 @@ const SignUp = () => {
                           whileHover={{ y: -2, scale: 1.01 }}
                           whileTap={{ scale: 0.99 }}
                           onClick={() => handleSocialSignup("email")}
-                          className={`${socialBtnBase} border-white/10 bg-white/5 text-white hover:border-cyan-400/30 hover:bg-white/10`}
+                          className={`${socialBtnBase} border-white/10 bg-white/5 text-white hover:border-coral-400/30 hover:bg-white/10`}
                         >
-                          <EmailIcon className="text-cyan-400" />
+                          <EmailIcon className="text-coral-400" />
                           Continue with Email
-                          <ArrowRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-cyan-400" />
+                          <ArrowRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-coral-400" />
                         </motion.button>
                       </div>
                     </motion.div>

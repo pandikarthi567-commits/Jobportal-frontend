@@ -15,7 +15,7 @@ const KmsFilterPopup = ({ selected, setSelected, closePopup }) => {
       >
         {/* Header */}
         <div className="flex justify-between items-center mb-4">
-          <h2 className="text-lg font-semibold text-blue-400">Distance</h2>
+          <h2 className="text-lg font-semibold text-coral-400">Distance</h2>
           <X
             className="cursor-pointer text-gray-200 hover:text-red-500"
             size={20}
@@ -28,14 +28,14 @@ const KmsFilterPopup = ({ selected, setSelected, closePopup }) => {
           {distanceOptions.map((km) => (
             <label
               key={km}
-              className="flex items-center gap-3 cursor-pointer hover:text-blue-400"
+              className="flex items-center gap-3 cursor-pointer hover:text-coral-400"
             >
               <input
                 type="radio"
                 name="distance"
                 checked={selected === km}
                 onChange={() => setSelected(km)}
-                className="accent-blue-500"
+                className="accent-coral-500"
               />
               <span>Within {km} km</span>
             </label>
@@ -46,7 +46,7 @@ const KmsFilterPopup = ({ selected, setSelected, closePopup }) => {
         <div className="flex justify-end mt-6">
           <button
             onClick={closePopup}
-            className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
+            className="bg-coral-600 text-white px-4 py-2 rounded-lg hover:bg-coral-700"
           >
             Apply
           </button>

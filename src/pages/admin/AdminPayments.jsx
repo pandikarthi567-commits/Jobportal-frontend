@@ -185,7 +185,7 @@ const AdminPayments = () => {
       value: currencyFormat(summary.totalRevenue),
       icon: Wallet,
       subtitle: "Successful recruiter payments",
-      gradient: "from-cyan-500 to-blue-500",
+      gradient: "from-coral-500 to-coral-500",
     },
     {
       title: "Successful",
@@ -199,7 +199,7 @@ const AdminPayments = () => {
       value: summary.pendingPayments,
       icon: Clock3,
       subtitle: "Awaiting confirmation",
-      gradient: "from-amber-500 to-orange-500",
+      gradient: "from-amber-500 to-coral-500",
     },
     {
       title: "Failed",
@@ -216,7 +216,7 @@ const AdminPayments = () => {
 
       <div className="ml-0 min-h-screen md:ml-64">
         <div className="relative overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,0.18),transparent_28%),radial-gradient(circle_at_left,rgba(168,85,247,0.14),transparent_24%),radial-gradient(circle_at_bottom,rgba(16,185,129,0.12),transparent_20%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,75,50,0.18),transparent_28%),radial-gradient(circle_at_left,rgba(168,85,247,0.14),transparent_24%),radial-gradient(circle_at_bottom,rgba(16,185,129,0.12),transparent_20%)]" />
           <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-size-[38px_38px]" />
 
           <div className="relative z-10 p-5 sm:p-6 md:p-8 lg:p-10">
@@ -227,7 +227,7 @@ const AdminPayments = () => {
               className="mb-8 flex flex-col gap-5 rounded-[28px] border border-white/10 bg-white/5 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)] backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between"
             >
               <div>
-                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-500/10 px-4 py-1.5 text-sm text-cyan-300">
+                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-coral-400/20 bg-coral-500/10 px-4 py-1.5 text-sm text-coral-300">
                   <ShieldCheck size={16} />
                   Recruiter Payment Management
                 </div>
@@ -244,7 +244,7 @@ const AdminPayments = () => {
               <button
                 type="button"
                 onClick={() => fetchPayments(true)}
-                className="group flex h-14 w-14 items-center justify-center self-start rounded-2xl border border-white/10 bg-white/10 text-cyan-300 transition hover:bg-white/15 lg:self-auto"
+                className="group flex h-14 w-14 items-center justify-center self-start rounded-2xl border border-white/10 bg-white/10 text-coral-300 transition hover:bg-white/15 lg:self-auto"
               >
                 <motion.div
                   animate={refreshing ? { rotate: 360 } : { rotate: 0 }}
@@ -306,7 +306,7 @@ const AdminPayments = () => {
                       </div>
                     </div>
 
-                    <div className="relative z-10 mt-6 flex items-center gap-2 text-sm text-cyan-300">
+                    <div className="relative z-10 mt-6 flex items-center gap-2 text-sm text-coral-300">
                       <ArrowUpRight size={16} />
                       Payment insight
                     </div>
@@ -363,7 +363,7 @@ const AdminPayments = () => {
                       Complete recruiter payment details
                     </p>
                   </div>
-                  <div className="rounded-xl border border-cyan-400/20 bg-cyan-500/10 px-3 py-1 text-xs text-cyan-300">
+                  <div className="rounded-xl border border-coral-400/20 bg-coral-500/10 px-3 py-1 text-xs text-coral-300">
                     Total: {payments.length}
                   </div>
                 </div>
@@ -392,7 +392,7 @@ const AdminPayments = () => {
                               <td className="px-4 py-4">
                                 <div className="flex items-start gap-3">
                                   <div className="mt-0.5 flex h-9 w-9 items-center justify-center rounded-xl bg-white/10">
-                                    <Building2 size={16} className="text-cyan-300" />
+                                    <Building2 size={16} className="text-coral-300" />
                                   </div>
                                   <div>
                                     <p className="font-medium text-white">

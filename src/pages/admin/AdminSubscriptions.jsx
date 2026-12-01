@@ -202,14 +202,14 @@ const AdminSubscriptions = () => {
       value: summary.expiredSubscriptions,
       icon: Clock3,
       subtitle: "Need renewal or upgrade",
-      gradient: "from-amber-500 to-orange-500",
+      gradient: "from-amber-500 to-coral-500",
     },
     {
       title: "Revenue",
       value: currencyFormat(summary.totalRevenue),
       icon: CreditCard,
       subtitle: "Total subscription earnings",
-      gradient: "from-cyan-500 to-blue-500",
+      gradient: "from-coral-500 to-coral-500",
     },
   ];
 
@@ -219,7 +219,7 @@ const AdminSubscriptions = () => {
 
       <div className="ml-0 min-h-screen md:ml-64">
         <div className="relative overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,0.18),transparent_28%),radial-gradient(circle_at_left,rgba(168,85,247,0.14),transparent_24%),radial-gradient(circle_at_bottom,rgba(16,185,129,0.12),transparent_20%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,75,50,0.18),transparent_28%),radial-gradient(circle_at_left,rgba(168,85,247,0.14),transparent_24%),radial-gradient(circle_at_bottom,rgba(16,185,129,0.12),transparent_20%)]" />
           <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-size-[38px_38px]" />
 
           <div className="relative z-10 p-5 sm:p-6 md:p-8 lg:p-10">
@@ -349,7 +349,7 @@ const AdminSubscriptions = () => {
                           </div>
                           <div className="text-right">
                             <p className="text-sm text-slate-400">Revenue</p>
-                            <p className="text-lg font-bold text-cyan-300">
+                            <p className="text-lg font-bold text-coral-300">
                               {currencyFormat(plan.revenue)}
                             </p>
                           </div>
@@ -378,7 +378,7 @@ const AdminSubscriptions = () => {
                       Complete recruiter plan details
                     </p>
                   </div>
-                  <div className="rounded-xl border border-cyan-400/20 bg-cyan-500/10 px-3 py-1 text-xs text-cyan-300">
+                  <div className="rounded-xl border border-coral-400/20 bg-coral-500/10 px-3 py-1 text-xs text-coral-300">
                     Total: {subscriptions.length}
                   </div>
                 </div>

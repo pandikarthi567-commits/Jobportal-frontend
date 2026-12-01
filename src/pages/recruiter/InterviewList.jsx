@@ -59,7 +59,7 @@ const getInterviewStatusClass = (status) => {
   const value = safeLower(status);
 
   if (["scheduled", "upcoming"].includes(value)) {
-    return "bg-cyan-500/15 text-cyan-300 border border-cyan-500/20";
+    return "bg-coral-500/15 text-coral-300 border border-coral-500/20";
   }
   if (["completed", "selected", "done"].includes(value)) {
     return "bg-emerald-500/15 text-emerald-300 border border-emerald-500/20";
@@ -184,11 +184,11 @@ const InterviewList = () => {
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-8 rounded-3xl border border-white/10 bg-linear-to-r from-[#0f172a] via-[#111827] to-[#0f172a] p-6 shadow-2xl"
+          className="mb-8 rounded-3xl border border-white/10 bg-linear-to-r from-dark-3 via-dark-3 to-dark-3 p-6 shadow-2xl"
         >
           <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-300">
+              <div className="inline-flex items-center gap-2 rounded-full border border-coral-500/20 bg-coral-500/10 px-3 py-1 text-xs font-medium text-coral-300">
                 <CalendarDays size={13} />
                 Interview Management
               </div>
@@ -227,8 +227,8 @@ const InterviewList = () => {
         </div>
 
         <div className="mb-6 rounded-3xl border border-white/10 bg-white/5 p-5 shadow-xl">
-          <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#0f172a] px-4 py-3">
-            <Search size={18} className="text-cyan-300" />
+          <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-dark-3 px-4 py-3">
+            <Search size={18} className="text-coral-300" />
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -240,8 +240,8 @@ const InterviewList = () => {
 
         {filteredInterviews.length === 0 ? (
           <div className="rounded-3xl border border-white/10 bg-white/5 p-10 text-center shadow-xl">
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-cyan-500/10">
-              <CalendarDays className="text-cyan-300" size={30} />
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-coral-500/10">
+              <CalendarDays className="text-coral-300" size={30} />
             </div>
             <h2 className="text-2xl font-bold">No Interviews Found</h2>
             <p className="mt-2 text-slate-400">
@@ -311,7 +311,7 @@ const InterviewList = () => {
                 <div className="mt-5 flex flex-wrap gap-3">
                   <button
                     onClick={() => navigate(`/recruiter/interviews/${interview?._id}`)}
-                    className="inline-flex items-center gap-2 rounded-xl border border-cyan-500/20 bg-cyan-500/10 px-4 py-2 text-sm font-medium text-cyan-300 transition hover:bg-cyan-500/20"
+                    className="inline-flex items-center gap-2 rounded-xl border border-coral-500/20 bg-coral-500/10 px-4 py-2 text-sm font-medium text-coral-300 transition hover:bg-coral-500/20"
                   >
                     <Eye size={16} />
                     View
@@ -344,7 +344,7 @@ const StatCard = ({ title, value, icon }) => {
           <p className="text-sm text-slate-400">{title}</p>
           <h3 className="mt-2 text-2xl font-bold text-white">{value}</h3>
         </div>
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-500/15 text-cyan-300">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-coral-500/15 text-coral-300">
           {icon}
         </div>
       </div>
@@ -354,8 +354,8 @@ const StatCard = ({ title, value, icon }) => {
 
 const MiniInfo = ({ icon, label, value }) => {
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#0f172a] p-3">
-      <div className="mb-1 flex items-center gap-2 text-cyan-300">
+    <div className="rounded-2xl border border-white/10 bg-dark-3 p-3">
+      <div className="mb-1 flex items-center gap-2 text-coral-300">
         {icon}
         <span className="text-sm font-medium">{label}</span>
       </div>

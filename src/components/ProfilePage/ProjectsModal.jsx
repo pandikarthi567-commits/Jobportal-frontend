@@ -67,7 +67,7 @@ const InternshipsModal = ({ isOpen, onClose, onSave, initialData }) => {
   };
 
   const inputClass =
-    "w-full rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-white outline-none placeholder:text-slate-500 focus:border-cyan-500";
+    "w-full rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-white outline-none placeholder:text-slate-500 focus:border-coral-500";
 
   return ReactDOM.createPortal(
     <AnimatePresence>
@@ -83,7 +83,7 @@ const InternshipsModal = ({ isOpen, onClose, onSave, initialData }) => {
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="relative flex max-h-[90vh] w-full max-w-3xl flex-col rounded-3xl border border-white/10 bg-[#0f172a] shadow-2xl"
+            className="relative flex max-h-[90vh] w-full max-w-3xl flex-col rounded-3xl border border-white/10 bg-dark-3 shadow-2xl"
           >
             <button
               type="button"
@@ -182,7 +182,7 @@ const InternshipsModal = ({ isOpen, onClose, onSave, initialData }) => {
               <button
                 type="button"
                 onClick={handleSave}
-                className="rounded-2xl bg-cyan-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-cyan-500"
+                className="rounded-2xl bg-coral-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-coral-500"
               >
                 Save
               </button>

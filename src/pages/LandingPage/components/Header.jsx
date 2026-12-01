@@ -142,7 +142,7 @@ const Header = () => {
     whileHover: {
       scale: 1.04,
       y: -2,
-      boxShadow: "0 12px 28px rgba(56,189,248,0.18)",
+      boxShadow: "0 12px 28px rgba(255,75,50,0.18)",
     },
     whileTap: { scale: 0.96 },
     transition: { type: "spring", stiffness: 260, damping: 18 },
@@ -162,7 +162,7 @@ const Header = () => {
       scale: 1.08,
       y: -2,
       rotate: 0.5,
-      boxShadow: "0 10px 24px rgba(56,189,248,0.15)",
+      boxShadow: "0 10px 24px rgba(255,75,50,0.15)",
     },
     whileTap: { scale: 0.93, rotate: -2 },
     transition: { type: "spring", stiffness: 300, damping: 18 },
@@ -283,7 +283,7 @@ const Header = () => {
           transition={{ duration: 0.22 }}
           onMouseEnter={() => openMega(activeMegaMenu)}
           onMouseLeave={closeMega}
-          className="absolute left-1/2 top-full z-70 mt-4 w-[min(92vw,860px)] -translate-x-1/2 overflow-hidden rounded-[28px] border border-white/10 bg-[#0b1220]/95 shadow-[0_20px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
+          className="absolute left-1/2 top-full z-70 mt-4 w-[min(92vw,860px)] -translate-x-1/2 overflow-hidden rounded-[28px] border border-white/10 bg-dark-2/95 shadow-[0_20px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
         >
           <div className={`grid grid-cols-1 ${columnClass}`}>
             {currentMenu.map((section, index) => (
@@ -307,7 +307,7 @@ const Header = () => {
                       whileHover={{
                         x: 6,
                         scale: 1.02,
-                        color: "#38BDF8",
+                        color: "var(--color-primary)",
                         backgroundColor: "rgba(255,255,255,0.04)",
                       }}
                       whileTap={{ scale: 0.97 }}
@@ -342,13 +342,13 @@ const Header = () => {
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="absolute top-0 left-0 rounded-full h-28 w-28 bg-sky-500/10 blur-3xl"
+          className="absolute top-0 left-0 rounded-full h-28 w-28 bg-coral-500/10 blur-3xl"
         />
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.12, ease: "easeOut" }}
-          className="absolute top-0 right-0 rounded-full h-28 w-28 bg-cyan-500/10 blur-3xl"
+          className="absolute top-0 right-0 rounded-full h-28 w-28 bg-coral-500/10 blur-3xl"
         />
       </div>
 
@@ -363,7 +363,7 @@ const Header = () => {
             <motion.div
               whileHover={{ rotate: 6, scale: 1.06 }}
               transition={{ type: "spring", stiffness: 260, damping: 16 }}
-              className="flex items-center justify-center shadow-lg h-11 w-11 shrink-0 rounded-2xl bg-linear-to-r from-sky-400 to-cyan-400"
+              className="flex items-center justify-center shadow-lg h-11 w-11 shrink-0 rounded-2xl bg-coral-400"
             >
               <Briefcase className="w-5 h-5 text-black" />
             </motion.div>
@@ -417,7 +417,7 @@ const Header = () => {
                         width: activeMegaMenu === item.key ? "100%" : "0%",
                       }}
                       transition={{ duration: 0.28 }}
-                      className="absolute bottom-0 left-0 h-0.5 bg-sky-400"
+                      className="absolute bottom-0 left-0 h-0.5 bg-coral-400"
                     />
                   </motion.button>
                 </div>
@@ -436,7 +436,7 @@ const Header = () => {
                 <motion.button
                   {...buttonAnim}
                   onClick={() => navigate("/login")}
-                  className="rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm text-gray-200 transition hover:border-sky-400/40 hover:bg-sky-500/10"
+                  className="rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm text-gray-200 transition hover:border-coral-400/40 hover:bg-coral-500/10"
                 >
                   Login
                 </motion.button>
@@ -446,12 +446,12 @@ const Header = () => {
                   whileHover={{
                     scale: 1.05,
                     y: -2,
-                    boxShadow: "0 14px 30px rgba(34,211,238,0.28)",
+                    boxShadow: "0 14px 30px rgba(255,75,50,0.28)",
                   }}
                   whileTap={{ scale: 0.96 }}
                   transition={{ type: "spring", stiffness: 260, damping: 18 }}
                   onClick={() => navigate("/signup")}
-                  className="rounded-xl bg-linear-to-r from-sky-400 to-cyan-400 px-6 py-2.5 text-sm font-semibold text-black shadow-md"
+                  className="rounded-xl bg-coral-400 px-6 py-2.5 text-sm font-semibold text-black shadow-md"
                 >
                   Register
                 </motion.button>
@@ -460,7 +460,7 @@ const Header = () => {
                   <motion.button
                     {...buttonAnim}
                     onClick={() => setOpenEmployer(!openEmployer)}
-                    className="flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm text-gray-200 transition hover:border-sky-400/40 hover:bg-sky-500/10"
+                    className="flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm text-gray-200 transition hover:border-coral-400/40 hover:bg-coral-500/10"
                   >
                     <span>For Employers</span>
                     <motion.div
@@ -478,7 +478,7 @@ const Header = () => {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: -12, scale: 0.96 }}
                         transition={{ duration: 0.2 }}
-                        className="absolute right-0 mt-3 w-56 overflow-hidden rounded-2xl border border-white/10 bg-[#0b1220]/95 shadow-2xl backdrop-blur-xl"
+                        className="absolute right-0 mt-3 w-56 overflow-hidden rounded-2xl border border-white/10 bg-dark-2/95 shadow-2xl backdrop-blur-xl"
                       >
                         <motion.button
                           whileHover={{
@@ -518,8 +518,8 @@ const Header = () => {
                   whileHover={{
                     scale: 1.03,
                     y: -1,
-                    borderColor: "#38BDF8",
-                    boxShadow: "0 0 18px rgba(56,189,248,0.18)",
+                    borderColor: "var(--color-primary)",
+                    boxShadow: "0 0 18px rgba(255,75,50,0.18)",
                   }}
                   whileTap={{ scale: 0.96 }}
                   transition={{ type: "spring", stiffness: 260, damping: 18 }}
@@ -556,7 +556,7 @@ const Header = () => {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: -12, scale: 0.96 }}
                       transition={{ duration: 0.2 }}
-                      className="absolute right-0 mt-3 w-56 overflow-hidden rounded-2xl border border-white/10 bg-[#0b1220]/95 shadow-2xl backdrop-blur-xl"
+                      className="absolute right-0 mt-3 w-56 overflow-hidden rounded-2xl border border-white/10 bg-dark-2/95 shadow-2xl backdrop-blur-xl"
                     >
                       <motion.button
                         whileHover={{
@@ -653,7 +653,7 @@ const Header = () => {
                     whileHover={{
                       scale: 1.03,
                       y: -2,
-                      boxShadow: "0 12px 28px rgba(34,211,238,0.24)",
+                      boxShadow: "0 12px 28px rgba(255,75,50,0.24)",
                     }}
                     whileTap={{ scale: 0.96 }}
                     transition={{ type: "spring", stiffness: 260, damping: 18 }}
@@ -661,7 +661,7 @@ const Header = () => {
                       navigate("/signup");
                       setMobileMenu(false);
                     }}
-                    className="block w-full px-4 py-3 font-semibold text-left text-black rounded-xl bg-linear-to-r from-sky-400 to-cyan-400"
+                    className="block w-full px-4 py-3 font-semibold text-left text-black rounded-xl bg-coral-400"
                   >
                     Register
                   </motion.button>

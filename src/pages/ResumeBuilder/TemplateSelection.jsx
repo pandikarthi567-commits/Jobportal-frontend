@@ -278,9 +278,9 @@ const TemplateSelection = () => {
 
       <div className="min-h-[calc(100vh-88px)] px-4 py-8 sm:px-6 lg:px-10">
         <div className="pointer-events-none fixed inset-0 overflow-hidden">
-          <div className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-sky-500/10 blur-3xl" />
+          <div className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-coral-500/10 blur-3xl" />
           <div className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-indigo-500/10 blur-3xl" />
-          <div className="absolute left-1/2 top-1/3 h-72 w-72 -translate-x-1/2 rounded-full bg-cyan-400/5 blur-3xl" />
+          <div className="absolute left-1/2 top-1/3 h-72 w-72 -translate-x-1/2 rounded-full bg-coral-400/5 blur-3xl" />
         </div>
 
         <div className="relative mx-auto max-w-7xl">
@@ -299,7 +299,7 @@ const TemplateSelection = () => {
           >
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div>
-                <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-sky-400/20 bg-sky-500/10 px-4 py-2 text-sm font-semibold text-sky-300">
+                <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-coral-400/20 bg-coral-500/10 px-4 py-2 text-sm font-semibold text-coral-300">
                   <LayoutTemplate size={16} />
                   Resume Templates
                 </div>
@@ -326,8 +326,8 @@ const TemplateSelection = () => {
                 </div>
               </div>
 
-              <div className="rounded-3xl border border-white/10 bg-linear-to-br from-slate-950 via-slate-900 to-sky-950 p-6 text-white shadow-lg">
-                <div className="flex items-center gap-2 text-sm font-semibold text-sky-300">
+              <div className="rounded-3xl border border-white/10 bg-linear-to-br from-slate-950 via-slate-900 to-coral-950 p-6 text-white shadow-lg">
+                <div className="flex items-center gap-2 text-sm font-semibold text-coral-300">
                   <Sparkles size={16} />
                   Best Practice
                 </div>
@@ -351,7 +351,7 @@ const TemplateSelection = () => {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search template by name, feature or role"
-                className="w-full rounded-2xl border border-white/10 bg-white/5 py-3 pl-11 pr-4 text-sm text-white outline-none placeholder:text-slate-500 focus:border-sky-400"
+                className="w-full rounded-2xl border border-white/10 bg-white/5 py-3 pl-11 pr-4 text-sm text-white outline-none placeholder:text-slate-500 focus:border-coral-400"
               />
             </div>
 
@@ -378,7 +378,7 @@ const TemplateSelection = () => {
                 onClick={() => setCategory(item)}
                 className={`rounded-full px-4 py-2 text-sm font-medium transition ${
                   category === item
-                    ? "bg-sky-600 text-white"
+                    ? "bg-coral-600 text-white"
                     : "border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10"
                 }`}
               >
@@ -389,7 +389,7 @@ const TemplateSelection = () => {
 
           {filteredTemplates.length === 0 ? (
             <div className="mt-10 rounded-[30px] border border-dashed border-white/15 bg-white/5 p-14 text-center shadow-xl backdrop-blur">
-              <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-sky-500/10 text-sky-300">
+              <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-coral-500/10 text-coral-300">
                 <LayoutTemplate size={34} />
               </div>
 

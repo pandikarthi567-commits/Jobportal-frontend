@@ -191,17 +191,17 @@ const AllIndustries = () => {
 
   return (
     <div className="min-h-screen bg-dark-2 text-white">
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#030b1d]/95 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-dark/95 backdrop-blur-xl">
         <div className="mx-auto flex max-w-387.5 items-center justify-between gap-4 px-4 py-5 md:px-6 lg:px-10">
           <div className="flex items-center gap-3 min-w-fit">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-400/15 shadow-[0_0_25px_rgba(34,211,238,0.18)]">
-              <BriefcaseBusiness className="w-6 h-6 text-cyan-400" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-coral-400/15 shadow-[0_0_25px_rgba(255,75,50,0.18)]">
+              <BriefcaseBusiness className="w-6 h-6 text-coral-400" />
             </div>
 
             <div>
               <h1
                 onClick={() => navigate(isAuthenticated ? dashboardRoute : "/")}
-                className="text-2xl font-bold tracking-tight cursor-pointer text-cyan-400"
+                className="text-2xl font-bold tracking-tight cursor-pointer text-coral-400"
               >
                 Job Portal
               </h1>
@@ -212,7 +212,7 @@ const AllIndustries = () => {
           </div>
 
           <div className="flex-1 hidden px-2 lg:block">
-            <div className="mx-auto flex max-w-3xl items-center gap-3 rounded-[22px] border border-white/10 bg-[#0a1530] px-5 py-4 text-slate-400 shadow-inner">
+            <div className="mx-auto flex max-w-3xl items-center gap-3 rounded-[22px] border border-white/10 bg-dark-2 px-5 py-4 text-slate-400 shadow-inner">
               <Search className="w-5 h-5 shrink-0 text-slate-400" />
               <input
                 type="text"
@@ -257,7 +257,7 @@ const AllIndustries = () => {
                       initial={{ opacity: 0, y: 8, scale: 0.98 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                      className="absolute right-0 top-14 z-50 w-72 overflow-hidden rounded-3xl border border-white/10 bg-[#081225] shadow-2xl"
+                      className="absolute right-0 top-14 z-50 w-72 overflow-hidden rounded-3xl border border-white/10 bg-dark-2 shadow-2xl"
                     >
                       <div className="px-4 py-3 border-b border-white/10">
                         <h3 className="text-sm font-semibold text-white">
@@ -278,7 +278,7 @@ const AllIndustries = () => {
                     setNotificationOpen(false);
                     setProfileOpen((prev) => !prev);
                   }}
-                  className="flex items-center gap-3 rounded-[22px] border border-white/10 bg-[#0b1733] px-3 py-2"
+                  className="flex items-center gap-3 rounded-[22px] border border-white/10 bg-dark-2 px-3 py-2"
                 >
                   <img
                     src={DEFAULT_PROFILE}
@@ -300,7 +300,7 @@ const AllIndustries = () => {
                       initial={{ opacity: 0, y: 8, scale: 0.98 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                      className="absolute right-0 top-16 z-50 w-60 overflow-hidden rounded-3xl border border-white/10 bg-[#081225] shadow-2xl"
+                      className="absolute right-0 top-16 z-50 w-60 overflow-hidden rounded-3xl border border-white/10 bg-dark-2 shadow-2xl"
                     >
                       <button
                         onClick={() => {
@@ -369,7 +369,7 @@ const AllIndustries = () => {
 
               <button
                 onClick={() => navigate("/register")}
-                className="rounded-[18px] bg-cyan-400 px-7 py-3 font-medium text-slate-950 transition hover:bg-cyan-300"
+                className="rounded-[18px] bg-coral-400 px-7 py-3 font-medium text-slate-950 transition hover:bg-coral-300"
               >
                 Register
               </button>
@@ -393,7 +393,7 @@ const AllIndustries = () => {
                       initial={{ opacity: 0, y: 8, scale: 0.98 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                      className="absolute right-0 top-16 z-50 w-64 overflow-hidden rounded-3xl border border-white/10 bg-[#081225] shadow-2xl"
+                      className="absolute right-0 top-16 z-50 w-64 overflow-hidden rounded-3xl border border-white/10 bg-dark-2 shadow-2xl"
                     >
                       <button
                         onClick={() => {
@@ -425,7 +425,7 @@ const AllIndustries = () => {
         </div>
 
         <div className="px-4 pb-4 lg:hidden md:px-6">
-          <div className="flex items-center gap-3 rounded-[20px] border border-white/10 bg-[#0a1530] px-4 py-3 text-slate-400">
+          <div className="flex items-center gap-3 rounded-[20px] border border-white/10 bg-dark-2 px-4 py-3 text-slate-400">
             <Search className="w-5 h-5 shrink-0 text-slate-400" />
             <input
               type="text"
@@ -444,7 +444,7 @@ const AllIndustries = () => {
       <section className="relative py-20 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute rounded-full left-10 top-10 h-72 w-72 bg-violet-500/10 blur-3xl" />
-          <div className="absolute rounded-full right-10 bottom-10 h-80 w-80 bg-cyan-500/10 blur-3xl" />
+          <div className="absolute rounded-full right-10 bottom-10 h-80 w-80 bg-coral-500/10 blur-3xl" />
         </div>
 
         <div className="relative z-10 px-4 mx-auto max-w-7xl md:px-6 lg:px-8">

@@ -3,10 +3,35 @@
 
 @theme {
   --font-display: "Urbanist", sans-serif;
-  --color-primary: #00d4ff;
-  --color-dark: #020024;
-  --color-dark-2: #020617;
-  --color-dark-3: #081120;
+  --color-primary: #ff4b32;
+  --color-dark: #17191c;
+  --color-dark-2: #1e2125;
+  --color-dark-3: #272b30;
+  --color-steel: #929da7;
+
+  --color-slate-50: #f8f9fa;
+  --color-slate-100: #eef0f2;
+  --color-slate-200: #dce0e4;
+  --color-slate-300: #c6cdd3;
+  --color-slate-400: #a7b0b8;
+  --color-slate-500: #929da7;
+  --color-slate-600: #67717b;
+  --color-slate-700: #485058;
+  --color-slate-800: #353b42;
+  --color-slate-900: #272b30;
+  --color-slate-950: #17191c;
+
+  --color-coral-50: #fff4f1;
+  --color-coral-100: #ffe5df;
+  --color-coral-200: #ffc9bf;
+  --color-coral-300: #ffa395;
+  --color-coral-400: #ff4b32;
+  --color-coral-500: #c03728;
+  --color-coral-600: #a62d22;
+  --color-coral-700: #89261e;
+  --color-coral-800: #6e231e;
+  --color-coral-900: #54201c;
+  --color-coral-950: #341713;
 }
 
 @layer base {
@@ -34,10 +59,8 @@
 
   body {
     font-family: var(--font-display);
-    background:
-      radial-gradient(circle at top, rgba(0, 212, 255, 0.08) 0%, transparent 28%),
-      radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 24%),
-      linear-gradient(180deg, #020024 0%, #020617 45%, #020024 100%);
+    background: var(--color-dark);
+    accent-color: var(--color-primary);
     color: #ffffff;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -66,7 +89,7 @@
   }
 
   ::selection {
-    background: rgba(0, 212, 255, 0.25);
+    background: rgba(255, 75, 50, 0.25);
     color: #ffffff;
   }
 }
@@ -90,17 +113,17 @@
     box-shadow:
       0 0 0 1px rgba(255, 255, 255, 0.04),
       0 20px 80px rgba(0, 0, 0, 0.45),
-      0 0 80px rgba(0, 212, 255, 0.08);
+      0 0 80px rgba(255, 75, 50, 0.08);
   }
 
   .section-glow {
     box-shadow:
       0 10px 40px rgba(0, 0, 0, 0.35),
-      0 0 40px rgba(0, 212, 255, 0.05);
+      0 0 40px rgba(255, 75, 50, 0.05);
   }
 
   .text-gradient {
-    background: linear-gradient(90deg, #ffffff 0%, #9be7ff 45%, #22d3ee 100%);
+    background: linear-gradient(90deg, #ffffff 0%, #ffc9bf 45%, #ff4b32 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -120,7 +143,7 @@
     background: linear-gradient(
       135deg,
       rgba(255, 255, 255, 0.18),
-      rgba(0, 212, 255, 0.15),
+      rgba(255, 75, 50, 0.15),
       rgba(255, 255, 255, 0.08)
     );
     -webkit-mask:
@@ -136,5 +159,18 @@
       linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
       linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
     background-size: 42px 42px;
+  }
+}
+@layer components {
+  .landing-hero {
+    background:
+      radial-gradient(ellipse at 90% 0%, rgb(146 157 167 / 30%), transparent 55%),
+      radial-gradient(ellipse at 95% 80%, rgb(255 75 50 / 24%), transparent 60%),
+      var(--color-dark);
+  }
+
+  .landing-hero :is(input, select, button):focus-visible {
+    outline: 2px solid var(--color-coral-300);
+    outline-offset: 3px;
   }
 }

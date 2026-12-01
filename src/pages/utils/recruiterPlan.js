@@ -12,7 +12,7 @@ export const PLAN_META = {
   standard: {
     key: "standard",
     label: "Standard",
-    badgeClass: "border border-cyan-500/30 bg-cyan-500/10 text-cyan-300",
+    badgeClass: "border border-coral-500/30 bg-coral-500/10 text-coral-300",
     aiEnabled: true,
     aiScoreEnabled: false,
     contactEnabled: false,

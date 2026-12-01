@@ -20,18 +20,18 @@ import { BASE_URL } from "../utils/apiPaths";
 const AnimatedBackground = () => {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(34,211,238,0.12),transparent_28%),radial-gradient(circle_at_bottom_right,rgba(16,185,129,0.12),transparent_28%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,75,50,0.12),transparent_28%),radial-gradient(circle_at_bottom_right,rgba(16,185,129,0.12),transparent_28%)]" />
 
       <motion.div
         animate={{ x: [0, 40, -20, 0], y: [0, -30, 20, 0] }}
         transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute rounded-full -top-20 -left-16 h-72 w-72 bg-cyan-500/20 blur-3xl"
+        className="absolute rounded-full -top-20 -left-16 h-72 w-72 bg-coral-500/20 blur-3xl"
       />
 
       <motion.div
         animate={{ x: [0, -30, 20, 0], y: [0, 25, -20, 0] }}
         transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute rounded-full top-1/3 -right-16 h-80 w-80 bg-sky-500/15 blur-3xl"
+        className="absolute rounded-full top-1/3 -right-16 h-80 w-80 bg-coral-500/15 blur-3xl"
       />
 
       <motion.div
@@ -208,7 +208,7 @@ const Login = () => {
           </p>
 
           <div className="flex justify-center mt-6">
-            <Loader2 className="w-6 h-6 animate-spin text-cyan-400" />
+            <Loader2 className="w-6 h-6 animate-spin text-coral-400" />
           </div>
         </motion.div>
       </div>
@@ -227,8 +227,8 @@ const Login = () => {
           className="grid w-full max-w-6xl overflow-hidden rounded-4xl border border-white/10 bg-white/5 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid-cols-2"
         >
           <div className="relative hidden overflow-hidden lg:flex">
-            <div className="absolute inset-0 bg-linear-to-br from-cyan-500/20 via-sky-500/10 to-emerald-500/10" />
-            <div className="absolute rounded-full -left-16 top-16 h-72 w-72 bg-cyan-500/20 blur-3xl" />
+            <div className="absolute inset-0 bg-linear-to-br from-coral-500/20 via-coral-500/10 to-emerald-500/10" />
+            <div className="absolute rounded-full -left-16 top-16 h-72 w-72 bg-coral-500/20 blur-3xl" />
             <div className="absolute rounded-full bottom-10 right-10 h-72 w-72 bg-emerald-500/20 blur-3xl" />
 
             <div className="relative z-10 flex flex-col justify-between w-full p-10">
@@ -240,7 +240,7 @@ const Login = () => {
                   className="flex items-center gap-3 mb-8"
                 >
                   <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-white/10 ring-1 ring-white/15">
-                    <Briefcase className="w-6 h-6 text-cyan-300" />
+                    <Briefcase className="w-6 h-6 text-coral-300" />
                   </div>
                   <div>
                     <h1 className="text-xl font-bold tracking-wide text-white">
@@ -296,7 +296,7 @@ const Login = () => {
 
                 <div className="p-4 border rounded-2xl border-white/10 bg-white/10">
                   <div className="flex items-start gap-3">
-                    <Briefcase className="mt-0.5 h-5 w-5 text-cyan-400" />
+                    <Briefcase className="mt-0.5 h-5 w-5 text-coral-400" />
                     <div>
                       <h3 className="font-semibold text-white">
                         For Recruiters & Job Seekers
@@ -350,7 +350,7 @@ const Login = () => {
                   </label>
 
                   <div className="relative group">
-                    <Mail className="absolute w-5 h-5 transition-colors -translate-y-1/2 left-4 top-1/2 text-slate-400 group-focus-within:text-cyan-400" />
+                    <Mail className="absolute w-5 h-5 transition-colors -translate-y-1/2 left-4 top-1/2 text-slate-400 group-focus-within:text-coral-400" />
                     <input
                       type="email"
                       name="email"
@@ -358,7 +358,7 @@ const Login = () => {
                       onChange={handleInputChange}
                       placeholder="Enter your email"
                       autoComplete="email"
-                      className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-4 text-white outline-none transition-all duration-300 placeholder:text-slate-500 focus:border-cyan-400/60 focus:bg-white/8 focus:ring-4 focus:ring-cyan-500/10"
+                      className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-4 text-white outline-none transition-all duration-300 placeholder:text-slate-500 focus:border-coral-400/60 focus:bg-white/8 focus:ring-4 focus:ring-coral-500/10"
                     />
                   </div>
 
@@ -389,14 +389,14 @@ const Login = () => {
 
                     <Link
                       to="/forgot-password"
-                      className="text-xs font-medium transition text-cyan-400 hover:text-cyan-300"
+                      className="text-xs font-medium transition text-coral-400 hover:text-coral-300"
                     >
                       Forgot password?
                     </Link>
                   </div>
 
                   <div className="relative group">
-                    <Lock className="absolute w-5 h-5 transition-colors -translate-y-1/2 left-4 top-1/2 text-slate-400 group-focus-within:text-cyan-400" />
+                    <Lock className="absolute w-5 h-5 transition-colors -translate-y-1/2 left-4 top-1/2 text-slate-400 group-focus-within:text-coral-400" />
 
                     <input
                       type={formState.showPassword ? "text" : "password"}
@@ -405,7 +405,7 @@ const Login = () => {
                       onChange={handleInputChange}
                       placeholder="Enter your password"
                       autoComplete="current-password"
-                      className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-12 text-white outline-none transition-all duration-300 placeholder:text-slate-500 focus:border-cyan-400/60 focus:bg-white/8 focus:ring-4 focus:ring-cyan-500/10"
+                      className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-12 text-white outline-none transition-all duration-300 placeholder:text-slate-500 focus:border-coral-400/60 focus:bg-white/8 focus:ring-4 focus:ring-coral-500/10"
                     />
 
                     <button
@@ -416,7 +416,7 @@ const Login = () => {
                           showPassword: !prev.showPassword,
                         }))
                       }
-                      className="absolute transition -translate-y-1/2 right-4 top-1/2 text-slate-400 hover:text-cyan-400"
+                      className="absolute transition -translate-y-1/2 right-4 top-1/2 text-slate-400 hover:text-coral-400"
                     >
                       {formState.showPassword ? (
                         <EyeOff className="w-5 h-5" />
@@ -465,7 +465,7 @@ const Login = () => {
                   whileTap={{ scale: 0.985 }}
                   type="submit"
                   disabled={formState.loading}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-cyan-400 via-sky-500 to-emerald-400 px-4 py-3.5 font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition disabled:cursor-not-allowed disabled:opacity-70"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-3.5 font-semibold text-slate-950 shadow-lg shadow-coral-500/20 transition disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {formState.loading ? (
                     <>
@@ -486,7 +486,7 @@ const Login = () => {
                   Don&apos;t have an account?{" "}
                   <Link
                     to="/signup"
-                    className="font-semibold transition text-cyan-400 hover:text-cyan-300"
+                    className="font-semibold transition text-coral-400 hover:text-coral-300"
                   >
                     Create account
                   </Link>

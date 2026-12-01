@@ -82,7 +82,7 @@ const DepartmentFilter = ({ filters, setFilters }) => {
                   type="checkbox"
                   checked={selectedDepartments.includes(dept.name)}
                   onChange={() => toggleDepartment(dept.name)}
-                  className="mr-2 accent-cyan-500"
+                  className="mr-2 accent-coral-500"
                 />
                 <span>{dept.name}</span>
               </div>
@@ -94,7 +94,7 @@ const DepartmentFilter = ({ filters, setFilters }) => {
       )}
 
       {selectedDepartments.length > 0 && (
-        <p className="mt-2 text-xs text-cyan-400">
+        <p className="mt-2 text-xs text-coral-400">
           {selectedDepartments.length} selected
         </p>
       )}
@@ -103,7 +103,7 @@ const DepartmentFilter = ({ filters, setFilters }) => {
         <button
           type="button"
           onClick={() => setShowPopup(true)}
-          className="mt-3 text-sm font-medium text-cyan-400 hover:text-cyan-300"
+          className="mt-3 text-sm font-medium text-coral-400 hover:text-coral-300"
         >
           View More
         </button>

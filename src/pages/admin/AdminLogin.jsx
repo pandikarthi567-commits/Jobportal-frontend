@@ -85,7 +85,7 @@ const AdminLogin = () => {
       {/* Animated background blobs */}
       <div className="absolute inset-0">
         <motion.div
-          className="absolute -top-24 -left-20 h-72 w-72 rounded-full bg-cyan-500/20 blur-3xl"
+          className="absolute -top-24 -left-20 h-72 w-72 rounded-full bg-coral-500/20 blur-3xl"
           animate={{
             x: [0, 40, 0],
             y: [0, 30, 0],
@@ -98,7 +98,7 @@ const AdminLogin = () => {
           }}
         />
         <motion.div
-          className="absolute top-1/3 -right-20 h-80 w-80 rounded-full bg-blue-600/20 blur-3xl"
+          className="absolute top-1/3 -right-20 h-80 w-80 rounded-full bg-coral-600/20 blur-3xl"
           animate={{
             x: [0, -35, 0],
             y: [0, 25, 0],
@@ -137,20 +137,20 @@ const AdminLogin = () => {
           className="grid w-full max-w-6xl overflow-hidden rounded-4xl border border-white/10 bg-white/5 shadow-[0_20px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl lg:grid-cols-2"
         >
           {/* Left Side */}
-          <div className="hidden lg:flex flex-col justify-between bg-linear-to-br from-cyan-500/10 via-blue-500/10 to-indigo-500/10 p-10 border-r border-white/10">
+          <div className="hidden lg:flex flex-col justify-between bg-linear-to-br from-coral-500/10 via-coral-500/10 to-indigo-500/10 p-10 border-r border-white/10">
             <div>
               <motion.div
                 initial={{ opacity: 0, scale: 0.8, rotate: -10 }}
                 animate={{ opacity: 1, scale: 1, rotate: 0 }}
                 transition={{ duration: 0.6 }}
-                className="mb-8 flex h-16 w-16 items-center justify-center rounded-2xl bg-cyan-500/20 border border-cyan-400/20"
+                className="mb-8 flex h-16 w-16 items-center justify-center rounded-2xl bg-coral-500/20 border border-coral-400/20"
               >
-                <ShieldCheck className="h-8 w-8 text-cyan-300" />
+                <ShieldCheck className="h-8 w-8 text-coral-300" />
               </motion.div>
 
               <h1 className="text-4xl font-bold leading-tight">
                 Admin Control
-                <span className="block bg-linear-to-r from-cyan-300 via-blue-300 to-indigo-300 bg-clip-text text-transparent">
+                <span className="block bg-linear-to-r from-coral-300 via-coral-300 to-indigo-300 bg-clip-text text-transparent">
                   Secure Login Portal
                 </span>
               </h1>
@@ -175,7 +175,7 @@ const AdminLogin = () => {
                   transition={{ delay: 0.4 + index * 0.12 }}
                   className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3"
                 >
-                  <Sparkles className="h-4 w-4 text-cyan-300" />
+                  <Sparkles className="h-4 w-4 text-coral-300" />
                   <span className="text-sm text-slate-200">{item}</span>
                 </motion.div>
               ))}
@@ -196,8 +196,8 @@ const AdminLogin = () => {
                 animate="visible"
                 className="text-center lg:text-left"
               >
-                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-cyan-500/15 border border-cyan-400/20 lg:mx-0">
-                  <ShieldCheck className="h-8 w-8 text-cyan-300" />
+                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-coral-500/15 border border-coral-400/20 lg:mx-0">
+                  <ShieldCheck className="h-8 w-8 text-coral-300" />
                 </div>
                 <h2 className="text-3xl font-bold tracking-tight">
                   Admin Login
@@ -226,8 +226,8 @@ const AdminLogin = () => {
                 <label className="mb-2 block text-sm font-medium text-slate-200">
                   Email Address
                 </label>
-                <div className="group flex items-center rounded-2xl border border-white/10 bg-white/5 px-4 transition-all duration-300 focus-within:border-cyan-400/50 focus-within:bg-white/10 focus-within:shadow-[0_0_0_4px_rgba(34,211,238,0.08)]">
-                  <Mail className="mr-3 h-5 w-5 text-slate-400 group-focus-within:text-cyan-300" />
+                <div className="group flex items-center rounded-2xl border border-white/10 bg-white/5 px-4 transition-all duration-300 focus-within:border-coral-400/50 focus-within:bg-white/10 focus-within:shadow-[0_0_0_4px_rgba(255,75,50,0.08)]">
+                  <Mail className="mr-3 h-5 w-5 text-slate-400 group-focus-within:text-coral-300" />
                   <input
                     type="email"
                     placeholder="admin@example.com"
@@ -248,8 +248,8 @@ const AdminLogin = () => {
                 <label className="mb-2 block text-sm font-medium text-slate-200">
                   Password
                 </label>
-                <div className="group flex items-center rounded-2xl border border-white/10 bg-white/5 px-4 transition-all duration-300 focus-within:border-cyan-400/50 focus-within:bg-white/10 focus-within:shadow-[0_0_0_4px_rgba(34,211,238,0.08)]">
-                  <LockKeyhole className="mr-3 h-5 w-5 text-slate-400 group-focus-within:text-cyan-300" />
+                <div className="group flex items-center rounded-2xl border border-white/10 bg-white/5 px-4 transition-all duration-300 focus-within:border-coral-400/50 focus-within:bg-white/10 focus-within:shadow-[0_0_0_4px_rgba(255,75,50,0.08)]">
+                  <LockKeyhole className="mr-3 h-5 w-5 text-slate-400 group-focus-within:text-coral-300" />
                   <input
                     type={showPassword ? "text" : "password"}
                     placeholder="Enter your password"
@@ -261,7 +261,7 @@ const AdminLogin = () => {
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
-                    className="ml-2 text-slate-400 transition hover:text-cyan-300"
+                    className="ml-2 text-slate-400 transition hover:text-coral-300"
                   >
                     {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                   </button>
@@ -279,7 +279,7 @@ const AdminLogin = () => {
                   disabled={loading}
                   whileHover={{ scale: loading ? 1 : 1.02 }}
                   whileTap={{ scale: loading ? 1 : 0.98 }}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-cyan-500 to-blue-600 px-5 py-4 font-semibold text-white shadow-lg shadow-cyan-900/30 transition-all duration-300 hover:shadow-cyan-500/20 disabled:cursor-not-allowed disabled:opacity-70"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-coral-500 to-coral-600 px-5 py-4 font-semibold text-white shadow-lg shadow-coral-900/30 transition-all duration-300 hover:shadow-coral-500/20 disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {loading ? (
                     <>

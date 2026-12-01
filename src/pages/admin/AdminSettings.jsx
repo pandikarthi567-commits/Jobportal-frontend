@@ -160,7 +160,7 @@ const AdminSettings = () => {
   };
 
   const inputClass =
-    "w-full rounded-2xl border border-white/10 bg-slate-900/40 px-4 py-4 text-white placeholder:text-slate-500 outline-none transition-all duration-300 focus:border-cyan-400/40 focus:shadow-[0_0_0_4px_rgba(34,211,238,0.08)]";
+    "w-full rounded-2xl border border-white/10 bg-slate-900/40 px-4 py-4 text-white placeholder:text-slate-500 outline-none transition-all duration-300 focus:border-coral-400/40 focus:shadow-[0_0_0_4px_rgba(255,75,50,0.08)]";
 
   return (
     <div className="min-h-screen bg-slate-950 text-white">
@@ -168,7 +168,7 @@ const AdminSettings = () => {
 
       <div className="ml-0 min-h-screen md:ml-64">
         <div className="relative overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,0.18),transparent_28%),radial-gradient(circle_at_left,rgba(168,85,247,0.14),transparent_24%),radial-gradient(circle_at_bottom,rgba(16,185,129,0.12),transparent_20%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,75,50,0.18),transparent_28%),radial-gradient(circle_at_left,rgba(168,85,247,0.14),transparent_24%),radial-gradient(circle_at_bottom,rgba(16,185,129,0.12),transparent_20%)]" />
           <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-size-[38px_38px]" />
 
           <div className="relative z-10 p-5 sm:p-6 md:p-8 lg:p-10">
@@ -180,7 +180,7 @@ const AdminSettings = () => {
               className="mb-8 flex flex-col gap-5 rounded-[28px] border border-white/10 bg-white/5 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)] backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between"
             >
               <div>
-                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-500/10 px-4 py-1.5 text-sm text-cyan-300">
+                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-coral-400/20 bg-coral-500/10 px-4 py-1.5 text-sm text-coral-300">
                   <Settings size={16} />
                   Admin Settings
                 </div>
@@ -194,7 +194,7 @@ const AdminSettings = () => {
                 </p>
               </div>
 
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-white/10 text-cyan-300">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-white/10 text-coral-300">
                 <ShieldCheck size={28} />
               </div>
             </motion.div>
@@ -244,7 +244,7 @@ const AdminSettings = () => {
                   className="rounded-[28px] border border-white/10 bg-white/5 p-6 shadow-xl backdrop-blur-xl"
                 >
                   <div className="mb-6 flex items-center gap-3">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-cyan-500 to-blue-600">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-coral-500 to-coral-600">
                       <UserCircle2 size={24} />
                     </div>
                     <div>
@@ -303,7 +303,7 @@ const AdminSettings = () => {
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.97 }}
                       disabled={loadingProfile}
-                      className="flex items-center gap-2 rounded-2xl bg-linear-to-r from-cyan-500 to-blue-600 px-5 py-3 font-semibold text-white shadow-lg shadow-cyan-900/20 transition disabled:cursor-not-allowed disabled:opacity-70"
+                      className="flex items-center gap-2 rounded-2xl bg-linear-to-r from-coral-500 to-coral-600 px-5 py-3 font-semibold text-white shadow-lg shadow-coral-900/20 transition disabled:cursor-not-allowed disabled:opacity-70"
                     >
                       <Save size={18} />
                       {loadingProfile ? "Saving..." : "Save Profile"}
@@ -371,7 +371,7 @@ const AdminSettings = () => {
                           <button
                             type="button"
                             onClick={() => togglePasswordVisibility(field.name)}
-                            className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-cyan-300"
+                            className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-coral-300"
                           >
                             {showPasswords[field.name] ? (
                               <EyeOff size={18} />
@@ -409,7 +409,7 @@ const AdminSettings = () => {
                   className="rounded-[28px] border border-white/10 bg-white/5 p-6 shadow-xl backdrop-blur-xl"
                 >
                   <div className="flex flex-col items-center text-center">
-                    <div className="flex h-24 w-24 items-center justify-center rounded-full bg-linear-to-br from-cyan-500/20 to-blue-600/20 text-cyan-300">
+                    <div className="flex h-24 w-24 items-center justify-center rounded-full bg-linear-to-br from-coral-500/20 to-coral-600/20 text-coral-300">
                       <UserCircle2 size={54} />
                     </div>
 
@@ -450,7 +450,7 @@ const AdminSettings = () => {
                         icon: Bell,
                         title: "Email Notifications",
                         subtitle: "Receive important admin email updates",
-                        color: "text-cyan-300",
+                        color: "text-coral-300",
                       },
                       {
                         key: "darkMode",
@@ -530,7 +530,7 @@ const AdminSettings = () => {
                   className="rounded-[28px] border border-white/10 bg-white/5 p-6 shadow-xl backdrop-blur-xl"
                 >
                   <div className="mb-4 flex items-center gap-3">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-orange-500 to-amber-500">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-coral-500 to-amber-500">
                       <ShieldCheck size={22} />
                     </div>
                     <div>

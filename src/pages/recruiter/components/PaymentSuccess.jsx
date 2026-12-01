@@ -119,7 +119,7 @@ export default function PaymentSuccess() {
         rightAction={
           <button
             onClick={() => navigate("/recruiter/billing")}
-            className="inline-flex items-center gap-2 rounded-2xl bg-cyan-500 px-5 py-3 font-semibold text-black transition hover:bg-cyan-400"
+            className="inline-flex items-center gap-2 rounded-2xl  px-5 py-3 font-semibold text-black transition hover:bg-coral-400"
           >
             <CreditCard size={18} />
             Open Billing
@@ -128,8 +128,8 @@ export default function PaymentSuccess() {
       />
 
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-[8%] top-[10%] h-72 w-72 rounded-full bg-cyan-500/15 blur-3xl" />
-        <div className="absolute right-[8%] top-[20%] h-80 w-80 rounded-full bg-sky-500/10 blur-3xl" />
+        <div className="absolute left-[8%] top-[10%] h-72 w-72 rounded-full bg-coral-500/15 blur-3xl" />
+        <div className="absolute right-[8%] top-[20%] h-80 w-80 rounded-full bg-coral-500/10 blur-3xl" />
         <div className="absolute bottom-[5%] left-[20%] h-80 w-80 rounded-full bg-fuchsia-500/10 blur-3xl" />
       </div>
 
@@ -141,7 +141,7 @@ export default function PaymentSuccess() {
         >
           <div className="mb-6 flex justify-center">
             {isVerifying ? (
-              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-cyan-500/15 text-cyan-300">
+              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-coral-500/15 text-coral-300">
                 <Loader2 size={34} className="animate-spin" />
               </div>
             ) : isSuccess ? (
@@ -202,7 +202,7 @@ export default function PaymentSuccess() {
 
             <button
               onClick={() => navigate("/recruiter/billing")}
-              className="rounded-2xl bg-cyan-400 px-5 py-3 font-semibold text-black transition hover:bg-cyan-300"
+              className="rounded-2xl bg-coral-400 px-5 py-3 font-semibold text-black transition hover:bg-coral-300"
             >
               Open Billing
             </button>
@@ -215,8 +215,8 @@ export default function PaymentSuccess() {
 
 function InfoCard({ icon, label, value }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#0f172a] p-4">
-      <div className="mb-2 flex items-center gap-2 text-cyan-300">
+    <div className="rounded-2xl border border-white/10 bg-dark-3 p-4">
+      <div className="mb-2 flex items-center gap-2 text-coral-300">
         {icon}
         <span className="text-sm font-medium">{label}</span>
       </div>

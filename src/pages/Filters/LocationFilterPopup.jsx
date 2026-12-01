@@ -75,11 +75,11 @@ const LocationFilterPopup = ({
           placeholder="Search Location"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="mb-3 w-full rounded-lg border border-slate-600 bg-slate-900 p-2 text-sm text-white outline-none focus:border-cyan-500"
+          className="mb-3 w-full rounded-lg border border-slate-600 bg-slate-900 p-2 text-sm text-white outline-none focus:border-coral-500"
         />
 
         {safeSelected.length > 0 && (
-          <p className="mb-2 text-xs text-cyan-400">
+          <p className="mb-2 text-xs text-coral-400">
             {safeSelected.length} Selected
           </p>
         )}
@@ -98,7 +98,7 @@ const LocationFilterPopup = ({
                     type="checkbox"
                     checked={safeSelected.includes(loc.name)}
                     onChange={() => toggleLocation(loc.name)}
-                    className="accent-cyan-500"
+                    className="accent-coral-500"
                   />
                   <span>{loc.name}</span>
                 </div>
@@ -121,7 +121,7 @@ const LocationFilterPopup = ({
 
           <button
             onClick={closePopup}
-            className="rounded bg-cyan-600 px-4 py-1.5 text-sm text-white hover:bg-cyan-700"
+            className="rounded bg-coral-600 px-4 py-1.5 text-sm text-white hover:bg-coral-700"
           >
             Apply
           </button>

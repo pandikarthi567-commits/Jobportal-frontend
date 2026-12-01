@@ -32,9 +32,9 @@ const TemplateCard = ({ template, onChoose }) => {
       initial="initial"
       animate="animate"
       whileHover="hover"
-      className="group relative overflow-hidden rounded-[30px] border border-white/10 bg-white/5 shadow-[0_18px_60px_rgba(0,0,0,0.28)] backdrop-blur-xl transition hover:border-sky-400/20"
+      className="group relative overflow-hidden rounded-[30px] border border-white/10 bg-white/5 shadow-[0_18px_60px_rgba(0,0,0,0.28)] backdrop-blur-xl transition hover:border-coral-400/20"
     >
-      <div className="absolute inset-0 bg-linear-to-br from-white/3 via-transparent to-sky-500/3" />
+      <div className="absolute inset-0 bg-linear-to-br from-white/3 via-transparent to-coral-500/3" />
 
       <div className="relative h-97.5 overflow-hidden bg-slate-950">
         {template.isBlank ? (
@@ -75,7 +75,7 @@ const TemplateCard = ({ template, onChoose }) => {
             <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5">
               <div className="translate-y-4 opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                 <div className="rounded-2xl border border-white/10 bg-black/45 p-4 backdrop-blur-md">
-                  <div className="mb-2 flex items-center gap-2 text-sky-300">
+                  <div className="mb-2 flex items-center gap-2 text-coral-300">
                     <Eye size={14} />
                     <span className="text-xs font-semibold uppercase tracking-[0.2em]">
                       Preview
@@ -105,7 +105,7 @@ const TemplateCard = ({ template, onChoose }) => {
               repeat: Infinity,
               ease: "easeInOut",
             }}
-            className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full bg-sky-500/90 px-3 py-1 text-[11px] font-semibold text-white shadow-lg"
+            className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full bg-coral-500/90 px-3 py-1 text-[11px] font-semibold text-white shadow-lg"
           >
             <Star size={12} className="fill-white" />
             {template.recommendedFor}
@@ -115,7 +115,7 @@ const TemplateCard = ({ template, onChoose }) => {
 
       <div className="relative p-6">
         <div className="mb-3 flex items-start gap-3">
-          <div className="rounded-full bg-sky-500/10 p-2.5 text-sky-300 shadow-inner">
+          <div className="rounded-full bg-coral-500/10 p-2.5 text-coral-300 shadow-inner">
             {template.isBlank ? (
               <LayoutTemplate size={16} />
             ) : (
@@ -144,7 +144,7 @@ const TemplateCard = ({ template, onChoose }) => {
               key={feature}
               className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200"
             >
-              <Check size={12} className="text-sky-300" />
+              <Check size={12} className="text-coral-300" />
               {feature}
             </span>
           ))}
@@ -153,7 +153,7 @@ const TemplateCard = ({ template, onChoose }) => {
         <motion.button
           whileTap={{ scale: 0.98 }}
           onClick={onChoose}
-          className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-sky-600 to-cyan-500 px-4 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:from-sky-500 hover:to-cyan-400"
+          className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-coral-600 to-coral-500 px-4 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:from-coral-500 hover:to-coral-400"
         >
           {template.isBlank ? "Start Blank Resume" : "Use This Template"}
           <ArrowRight size={16} />

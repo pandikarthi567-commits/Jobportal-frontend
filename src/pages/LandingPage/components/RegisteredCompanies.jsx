@@ -187,14 +187,14 @@ const RegisteredCompanies = () => {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 1, ease: "easeOut" }}
-          className="absolute left-16 top-10 h-72 w-72 rounded-full bg-sky-500/10 blur-3xl"
+          className="absolute left-16 top-10 h-72 w-72 rounded-full bg-coral-500/10 blur-3xl"
         />
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 1, delay: 0.15, ease: "easeOut" }}
-          className="absolute bottom-0 right-10 h-80 w-80 rounded-full bg-cyan-500/10 blur-3xl"
+          className="absolute bottom-0 right-10 h-80 w-80 rounded-full bg-coral-500/10 blur-3xl"
         />
       </div>
 
@@ -219,7 +219,7 @@ const RegisteredCompanies = () => {
                 <motion.button
                   variants={slideLeft}
                   onClick={() => scrollRow(industryScrollRef, "left", 300)}
-                  className="absolute left-0 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-[#0b1220]/90 text-white shadow-xl transition hover:border-violet-400/40 hover:text-violet-300 md:flex"
+                  className="absolute left-0 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-dark-2/90 text-white shadow-xl transition hover:border-violet-400/40 hover:text-violet-300 md:flex"
                 >
                   <ChevronLeft size={20} />
                 </motion.button>
@@ -289,7 +289,7 @@ const RegisteredCompanies = () => {
                 <motion.button
                   variants={slideRight}
                   onClick={() => scrollRow(industryScrollRef, "right", 300)}
-                  className="absolute right-0 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-[#0b1220]/90 text-white shadow-xl transition hover:border-violet-400/40 hover:text-violet-300 md:flex"
+                  className="absolute right-0 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-dark-2/90 text-white shadow-xl transition hover:border-violet-400/40 hover:text-violet-300 md:flex"
                 >
                   <ChevronRight size={20} />
                 </motion.button>
@@ -315,7 +315,7 @@ const RegisteredCompanies = () => {
         {showCompaniesSection && (
           <>
             <motion.div variants={fadeUp} className="mb-10 text-center">
-              <div className="mb-3 inline-flex rounded-full border border-sky-400/20 bg-sky-500/10 px-4 py-1.5 text-sm font-medium text-sky-300">
+              <div className="mb-3 inline-flex rounded-full border border-coral-400/20 bg-coral-500/10 px-4 py-1.5 text-sm font-medium text-coral-300">
                 Verified employers
               </div>
               <h2 className="text-3xl font-bold text-white md:text-4xl">
@@ -332,7 +332,7 @@ const RegisteredCompanies = () => {
                 <motion.button
                   variants={slideLeft}
                   onClick={() => scrollRow(companyScrollRef, "left", 320)}
-                  className="absolute left-0 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-[#0b1220]/90 text-white shadow-xl transition hover:border-sky-400/40 hover:text-sky-300 md:flex"
+                  className="absolute left-0 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-dark-2/90 text-white shadow-xl transition hover:border-coral-400/40 hover:text-coral-300 md:flex"
                 >
                   <ChevronLeft size={20} />
                 </motion.button>
@@ -367,7 +367,7 @@ const RegisteredCompanies = () => {
                       whileInView="visible"
                       viewport={{ once: true }}
                       whileHover={{ y: -8, scale: 1.01 }}
-                      className="min-w-70 rounded-3xl border border-white/10 bg-white/4 p-5 backdrop-blur-xl transition-all duration-300 hover:border-sky-400/30 hover:shadow-[0_18px_45px_rgba(0,0,0,0.35)]"
+                      className="min-w-70 rounded-3xl border border-white/10 bg-white/4 p-5 backdrop-blur-xl transition-all duration-300 hover:border-coral-400/30 hover:shadow-[0_18px_45px_rgba(0,0,0,0.35)]"
                     >
                       <div className="mb-5 flex h-28 items-center justify-center rounded-3xl bg-white p-4 text-slate-900">
                         <div className="text-center">
@@ -403,7 +403,7 @@ const RegisteredCompanies = () => {
                         <div className="flex items-center gap-2 text-sm text-slate-400">
                           <BriefcaseBusiness
                             size={16}
-                            className="shrink-0 text-sky-300"
+                            className="shrink-0 text-coral-300"
                           />
                           <span className="wrap-break-word">{company.industry}</span>
                         </div>
@@ -422,7 +422,7 @@ const RegisteredCompanies = () => {
                       </p>
 
                       <div className="mt-6 flex items-center justify-between gap-3">
-                        <span className="rounded-full border border-sky-400/20 bg-sky-500/10 px-3 py-2 text-xs font-medium text-sky-300">
+                        <span className="rounded-full border border-coral-400/20 bg-coral-500/10 px-3 py-2 text-xs font-medium text-coral-300">
                           Hiring Now
                         </span>
 
@@ -434,7 +434,7 @@ const RegisteredCompanies = () => {
                               )}`
                             )
                           }
-                          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-blue-600 px-5 py-3 text-sm font-medium text-white transition hover:bg-blue-700"
+                          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-coral-600 px-5 py-3 text-sm font-medium text-white transition hover:bg-coral-700"
                         >
                           View jobs
                           <ArrowRight className="h-4 w-4" />
@@ -448,7 +448,7 @@ const RegisteredCompanies = () => {
                 <motion.button
                   variants={slideRight}
                   onClick={() => scrollRow(companyScrollRef, "right", 320)}
-                  className="absolute right-0 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-[#0b1220]/90 text-white shadow-xl transition hover:border-sky-400/40 hover:text-sky-300 md:flex"
+                  className="absolute right-0 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-dark-2/90 text-white shadow-xl transition hover:border-coral-400/40 hover:text-coral-300 md:flex"
                 >
                   <ChevronRight size={20} />
                 </motion.button>
@@ -462,7 +462,7 @@ const RegisteredCompanies = () => {
               >
                 <button
                   onClick={() => navigate("/companies")}
-                  className="rounded-full border border-sky-400/30 bg-sky-500/10 px-8 py-3 font-medium text-sky-300 transition hover:bg-sky-500/20"
+                  className="rounded-full border border-coral-400/30 bg-coral-500/10 px-8 py-3 font-medium text-coral-300 transition hover:bg-coral-500/20"
                 >
                   View all companies
                 </button>

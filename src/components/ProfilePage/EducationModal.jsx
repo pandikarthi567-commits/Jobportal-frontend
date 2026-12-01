@@ -73,7 +73,7 @@ const EducationModal = ({
   if (!modals.education) return null;
 
   const inputClass =
-    "w-full rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-white outline-none placeholder:text-slate-500 focus:border-cyan-500";
+    "w-full rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-white outline-none placeholder:text-slate-500 focus:border-coral-500";
 
   const handleChange = (e) => {
     const { name, value, files } = e.target;
@@ -184,7 +184,7 @@ const EducationModal = ({
                   <button
                     type="button"
                     onClick={() => window.open(URL.createObjectURL(file))}
-                    className="text-cyan-400 hover:text-cyan-300"
+                    className="text-coral-400 hover:text-coral-300"
                   >
                     <Eye size={18} />
                   </button>
@@ -228,7 +228,7 @@ const EducationModal = ({
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-white/10 bg-[#0f172a] p-8 shadow-2xl"
+        className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-white/10 bg-dark-3 p-8 shadow-2xl"
       >
         <button
           type="button"
@@ -246,7 +246,7 @@ const EducationModal = ({
 
         <div className="space-y-8">
           <div className={sectionCard}>
-            <h3 className="text-lg font-semibold text-cyan-400">
+            <h3 className="text-lg font-semibold text-coral-400">
               College Details
             </h3>
 
@@ -316,7 +316,7 @@ const EducationModal = ({
           </div>
 
           <div className={sectionCard}>
-            <h3 className="text-lg font-semibold text-cyan-400">
+            <h3 className="text-lg font-semibold text-coral-400">
               12th Details
             </h3>
 
@@ -364,7 +364,7 @@ const EducationModal = ({
           </div>
 
           <div className={sectionCard}>
-            <h3 className="text-lg font-semibold text-cyan-400">
+            <h3 className="text-lg font-semibold text-coral-400">
               10th Details
             </h3>
 
@@ -434,7 +434,7 @@ const EducationModal = ({
           <button
             type="button"
             onClick={handleSave}
-            className="rounded-2xl bg-cyan-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-cyan-500"
+            className="rounded-2xl bg-coral-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-coral-500"
           >
             {editingEducationIndex !== null ? "Update" : "Save"}
           </button>

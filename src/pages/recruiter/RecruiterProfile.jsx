@@ -231,7 +231,7 @@ const RecruiterProfile = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#020617]">
+      <div className="min-h-screen bg-dark">
         <div className="flex min-h-screen items-center justify-center px-4">
           <div className="rounded-3xl border border-white/10 bg-white/5 px-8 py-10 text-lg text-white shadow-2xl backdrop-blur-xl">
             Loading recruiter profile...
@@ -242,7 +242,7 @@ const RecruiterProfile = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#020617] text-white">
+    <div className="min-h-screen bg-dark text-white">
       <RecruiterHeader active="profile" subtitle="Recruiter Profile" />
 
       <div className="mx-auto max-w-7xl px-4 py-8 md:px-8">
@@ -250,11 +250,11 @@ const RecruiterProfile = () => {
           initial={{ opacity: 0, y: 35 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="mb-8 rounded-3xl border border-white/10 bg-gradient-to-r from-[#0f172a] via-[#111827] to-[#0f172a] p-6 shadow-2xl"
+          className="mb-8 rounded-3xl border border-white/10 bg-gradient-to-r from-dark-3 via-dark-3 to-dark-3 p-6 shadow-2xl"
         >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-300">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-coral-500/20 bg-coral-500/10 px-3 py-1 text-xs font-medium text-coral-300">
                 <BadgeCheck size={13} />
                 Recruiter Account Center
               </div>
@@ -294,11 +294,11 @@ const RecruiterProfile = () => {
                   <img
                     src={previewLogo}
                     alt="Company Logo"
-                    className="h-32 w-32 rounded-2xl border-4 border-cyan-400 object-cover shadow-lg"
+                    className="h-32 w-32 rounded-2xl border-4 border-coral-400 object-cover shadow-lg"
                   />
                 ) : (
-                  <div className="flex h-32 w-32 items-center justify-center rounded-2xl border-4 border-cyan-400 bg-white/5 shadow-lg">
-                    <Building2 size={50} className="text-cyan-300" />
+                  <div className="flex h-32 w-32 items-center justify-center rounded-2xl border-4 border-coral-400 bg-white/5 shadow-lg">
+                    <Building2 size={50} className="text-coral-300" />
                   </div>
                 )}
               </div>
@@ -307,39 +307,39 @@ const RecruiterProfile = () => {
                 {profile.companyName || "Company Name"}
               </h2>
 
-              <p className="mt-1 text-cyan-300">
+              <p className="mt-1 text-coral-300">
                 {profile.designation || "Recruiter Designation"}
               </p>
 
               <div className="mt-6 w-full space-y-3 text-left">
                 <ProfileItem
-                  icon={<UserCircle2 className="text-cyan-300" size={18} />}
+                  icon={<UserCircle2 className="text-coral-300" size={18} />}
                   text={profile.fullName || "Recruiter Name"}
                 />
 
                 <ProfileItem
-                  icon={<Mail className="text-cyan-300" size={18} />}
+                  icon={<Mail className="text-coral-300" size={18} />}
                   text={profile.email || "Email"}
                 />
 
                 <ProfileItem
-                  icon={<BadgeInfo className="text-cyan-300" size={18} />}
+                  icon={<BadgeInfo className="text-coral-300" size={18} />}
                   text={profile.accountType || "Account Type"}
                 />
 
                 <ProfileItem
-                  icon={<Layers3 className="text-cyan-300" size={18} />}
+                  icon={<Layers3 className="text-coral-300" size={18} />}
                   text={profile.hiringFor || "Hiring For"}
                 />
 
                 <ProfileItem
-                  icon={<Users className="text-cyan-300" size={18} />}
+                  icon={<Users className="text-coral-300" size={18} />}
                   text={profile.employeesRange || "Employees Range"}
                 />
               </div>
 
               <label className="mt-6 w-full cursor-pointer">
-                <div className="flex items-center justify-center gap-2 rounded-xl bg-cyan-500 px-4 py-3 font-medium text-black transition hover:bg-cyan-600">
+                <div className="flex items-center justify-center gap-2 rounded-xl  px-4 py-3 font-medium text-black transition hover:bg-coral-600">
                   <Upload size={18} />
                   Upload Company Logo
                 </div>
@@ -567,7 +567,7 @@ const RecruiterProfile = () => {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-500 px-6 py-3 font-semibold text-black transition hover:bg-cyan-600 disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl  px-6 py-3 font-semibold text-black transition hover:bg-coral-600 disabled:opacity-60"
                 >
                   <Save size={18} />
                   {saving ? "Saving..." : "Save Changes"}
@@ -583,7 +583,7 @@ const RecruiterProfile = () => {
 
 const ProfileItem = ({ icon, text }) => {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#0f172a] p-3">
+    <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-dark-3 p-3">
       {icon}
       <span className="text-sm">{text}</span>
     </div>
@@ -592,8 +592,8 @@ const ProfileItem = ({ icon, text }) => {
 
 const MiniOverviewRow = ({ icon, label, value }) => {
   return (
-    <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-[#0f172a] p-3">
-      <div className="mt-0.5 text-cyan-300">{icon}</div>
+    <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-dark-3 p-3">
+      <div className="mt-0.5 text-coral-300">{icon}</div>
       <div>
         <p className="text-xs text-slate-400">{label}</p>
         <p className="break-words text-sm text-white">{value}</p>
@@ -604,8 +604,8 @@ const MiniOverviewRow = ({ icon, label, value }) => {
 
 const SummaryInfoCard = ({ icon, label, value }) => {
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#0f172a] p-4">
-      <div className="mb-2 flex items-center gap-2 text-cyan-300">
+    <div className="rounded-2xl border border-white/10 bg-dark-3 p-4">
+      <div className="mb-2 flex items-center gap-2 text-coral-300">
         {icon}
         <span className="text-sm font-medium">{label}</span>
       </div>
@@ -631,13 +631,13 @@ const InputField = ({
       </label>
 
       <div
-        className={`flex items-center gap-3 rounded-2xl border bg-[#0f172a] px-4 py-3 ${
+        className={`flex items-center gap-3 rounded-2xl border bg-dark-3 px-4 py-3 ${
           readOnly
             ? "border-gray-600 opacity-80"
-            : "border-white/10 focus-within:border-cyan-400"
+            : "border-white/10 focus-within:border-coral-400"
         } transition`}
       >
-        <span className="text-cyan-300">{icon}</span>
+        <span className="text-coral-300">{icon}</span>
 
         <input
           type={type}
@@ -670,13 +670,13 @@ const TextAreaField = ({
       </label>
 
       <div
-        className={`flex items-start gap-3 rounded-2xl border bg-[#0f172a] px-4 py-3 ${
+        className={`flex items-start gap-3 rounded-2xl border bg-dark-3 px-4 py-3 ${
           readOnly
             ? "border-gray-600 opacity-80"
-            : "border-white/10 focus-within:border-cyan-400"
+            : "border-white/10 focus-within:border-coral-400"
         } transition`}
       >
-        <span className="mt-1 text-cyan-300">{icon}</span>
+        <span className="mt-1 text-coral-300">{icon}</span>
 
         <textarea
           name={name}

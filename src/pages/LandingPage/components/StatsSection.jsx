@@ -66,13 +66,13 @@ const StatsSection = () => {
       className="relative px-4 py-16 bg-transparent overflow-x-clip sm:px-6 lg:px-8"
     >
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute left-[8%] top-10 h-64 w-64 rounded-full bg-cyan-500/8 blur-3xl" />
-        <div className="absolute right-[8%] bottom-0 h-72 w-72 rounded-full bg-sky-500/8 blur-3xl" />
+        <div className="absolute left-[8%] top-10 h-64 w-64 rounded-full bg-coral-500/8 blur-3xl" />
+        <div className="absolute right-[8%] bottom-0 h-72 w-72 rounded-full bg-coral-500/8 blur-3xl" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl">
         <div className="mb-10 text-center">
-          <p className="inline-flex px-4 py-2 mb-3 text-sm border rounded-full border-white/10 bg-white/5 text-cyan-200 backdrop-blur-xl">
+          <p className="inline-flex px-4 py-2 mb-3 text-sm border rounded-full border-white/10 bg-white/5 text-coral-200 backdrop-blur-xl">
             Trusted by job seekers and recruiters
           </p>
 
@@ -104,7 +104,7 @@ const StatsSection = () => {
                 whileHover={{ y: -6, scale: 1.01 }}
                 className="border-gradient glass-strong section-glow relative rounded-[28px] p-6"
               >
-                <div className="flex items-center justify-center mb-5 h-14 w-14 rounded-2xl bg-cyan-400/10 text-cyan-300">
+                <div className="flex items-center justify-center mb-5 h-14 w-14 rounded-2xl bg-coral-400/10 text-coral-300">
                   <Icon size={26} />
                 </div>
 
@@ -126,7 +126,7 @@ const StatsSection = () => {
                   {stat.desc}
                 </p>
 
-                <div className="absolute w-24 h-24 rounded-full -right-6 -top-6 bg-cyan-400/10 blur-3xl" />
+                <div className="absolute w-24 h-24 rounded-full -right-6 -top-6 bg-coral-400/10 blur-3xl" />
               </motion.div>
             );
           })}

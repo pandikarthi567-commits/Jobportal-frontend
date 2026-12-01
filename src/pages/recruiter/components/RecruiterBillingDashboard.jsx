@@ -125,7 +125,7 @@ export default function RecruiterBillingDashboard() {
         rightAction={
           <button
             onClick={() => navigate("/recruiter/subscriptions")}
-            className="inline-flex items-center gap-2 rounded-2xl bg-linear-to-r from-cyan-400 to-sky-500 px-5 py-3 font-semibold text-black shadow-lg shadow-cyan-500/20 transition hover:scale-[1.02]"
+            className="inline-flex items-center gap-2 rounded-2xl bg-linear-to-r from-coral-400  px-5 py-3 font-semibold text-black shadow-lg shadow-coral-500/20 transition hover:scale-[1.02]"
           >
             Upgrade Plan
             <ArrowUpRight size={18} />
@@ -134,8 +134,8 @@ export default function RecruiterBillingDashboard() {
       />
 
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-30 -top-25 h-80 w-80 rounded-full bg-cyan-500/15 blur-3xl" />
-        <div className="absolute -right-30 top-35 h-96 w-96 rounded-full bg-sky-500/10 blur-3xl" />
+        <div className="absolute -left-30 -top-25 h-80 w-80 rounded-full bg-coral-500/15 blur-3xl" />
+        <div className="absolute -right-30 top-35 h-96 w-96 rounded-full bg-coral-500/10 blur-3xl" />
         <div className="absolute -bottom-40 left-[18%] h-96 w-96 rounded-full bg-fuchsia-500/10 blur-3xl" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.05),transparent_30%)]" />
       </div>
@@ -148,12 +148,12 @@ export default function RecruiterBillingDashboard() {
           className="mb-10 flex flex-col gap-5 rounded-[30px] border border-white/10 bg-white/5 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl md:flex-row md:items-center md:justify-between"
         >
           <div className="flex items-start gap-4">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-linear-to-br from-cyan-400 to-sky-500 text-black shadow-lg shadow-cyan-500/20">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-linear-to-br from-coral-400  text-black shadow-lg shadow-coral-500/20">
               <Receipt size={24} />
             </div>
 
             <div>
-              <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-cyan-300">
+              <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-coral-400/20 bg-coral-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-coral-300">
                 <Sparkles size={14} />
                 Recruiter Billing Center
               </div>
@@ -170,7 +170,7 @@ export default function RecruiterBillingDashboard() {
 
           <button
             onClick={() => navigate("/recruiter/subscriptions")}
-            className="flex items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-cyan-400 to-sky-500 px-5 py-3 font-semibold text-black shadow-lg shadow-cyan-500/20 transition hover:scale-[1.02]"
+            className="flex items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-coral-400  px-5 py-3 font-semibold text-black shadow-lg shadow-coral-500/20 transition hover:scale-[1.02]"
           >
             Upgrade Plan
             <ArrowUpRight size={18} />
@@ -224,8 +224,8 @@ export default function RecruiterBillingDashboard() {
               ))}
             </div>
           ) : !subscription ? (
-            <div className="rounded-3xl border border-dashed border-white/10 bg-[#0b1220] px-6 py-12 text-center">
-              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-cyan-400/10 text-cyan-300">
+            <div className="rounded-3xl border border-dashed border-white/10 bg-dark-2 px-6 py-12 text-center">
+              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-coral-400/10 text-coral-300">
                 <Briefcase size={28} />
               </div>
 
@@ -238,7 +238,7 @@ export default function RecruiterBillingDashboard() {
 
               <button
                 onClick={() => navigate("/recruiter/subscriptions")}
-                className="mt-5 inline-flex items-center gap-2 rounded-2xl bg-linear-to-r from-cyan-400 to-sky-500 px-6 py-3 font-semibold text-black shadow-lg"
+                className="mt-5 inline-flex items-center gap-2 rounded-2xl bg-linear-to-r from-coral-400  px-6 py-3 font-semibold text-black shadow-lg"
               >
                 Buy Subscription
                 <ChevronRight size={18} />
@@ -278,9 +278,9 @@ export default function RecruiterBillingDashboard() {
               </div>
 
               {subscription?.planDetails && (
-                <div className="mt-8 rounded-[28px] border border-white/10 bg-[#0b1220]/90 p-6">
+                <div className="mt-8 rounded-[28px] border border-white/10 bg-dark-2/90 p-6">
                   <div className="mb-5 flex items-center gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-400/10 text-cyan-300">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-coral-400/10 text-coral-300">
                       <FileText size={20} />
                     </div>
                     <div>
@@ -358,7 +358,7 @@ export default function RecruiterBillingDashboard() {
           className="rounded-[30px] border border-white/10 bg-white/5 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl"
         >
           <div className="mb-6 flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-300">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-coral-500/15 text-coral-300">
               <FileText size={20} />
             </div>
 
@@ -380,7 +380,7 @@ export default function RecruiterBillingDashboard() {
               ))}
             </div>
           ) : history.length === 0 ? (
-            <div className="rounded-3xl border border-dashed border-white/10 bg-[#0b1220] px-6 py-10 text-center">
+            <div className="rounded-3xl border border-dashed border-white/10 bg-dark-2 px-6 py-10 text-center">
               <p className="text-slate-400">No billing history available</p>
             </div>
           ) : (
@@ -443,10 +443,10 @@ export default function RecruiterBillingDashboard() {
 
 function StatCard({ title, value, icon }) {
   return (
-    <div className="rounded-3xl border border-white/10 bg-[#0b1220]/90 p-5 shadow-inner">
+    <div className="rounded-3xl border border-white/10 bg-dark-2/90 p-5 shadow-inner">
       <div className="mb-4 flex items-center justify-between">
         <p className="text-sm font-medium text-slate-400">{title}</p>
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-400/10 text-cyan-300">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-coral-400/10 text-coral-300">
           {icon}
         </div>
       </div>
@@ -459,7 +459,7 @@ function StatCard({ title, value, icon }) {
 
 function FeatureRow({ label, value }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#111827] p-4">
+    <div className="rounded-2xl border border-white/10 bg-dark-3 p-4">
       <div className="text-sm font-medium text-slate-400">{label}</div>
       <div className="mt-1 text-base font-semibold text-white">{value}</div>
     </div>

@@ -65,7 +65,7 @@ const CareerPreferenceModal = ({
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="relative w-full max-w-2xl rounded-3xl border border-white/10 bg-[#0f172a] p-8 shadow-2xl"
+        className="relative w-full max-w-2xl rounded-3xl border border-white/10 bg-dark-3 p-8 shadow-2xl"
       >
         <button
           type="button"
@@ -97,7 +97,7 @@ const CareerPreferenceModal = ({
                     onClick={() => toggleType(type)}
                     className={`inline-flex items-center gap-2 rounded-full border px-5 py-2 text-sm font-medium transition ${
                       active
-                        ? "border-cyan-500 bg-cyan-600 text-white"
+                        ? "border-coral-500 bg-coral-600 text-white"
                         : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10"
                     }`}
                   >
@@ -133,7 +133,7 @@ const CareerPreferenceModal = ({
                     }
                     className={`rounded-full border px-4 py-2 text-sm transition ${
                       active
-                        ? "border-cyan-500 bg-cyan-600 text-white"
+                        ? "border-coral-500 bg-coral-600 text-white"
                         : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10"
                     }`}
                   >
@@ -154,7 +154,7 @@ const CareerPreferenceModal = ({
                 preferenceForm.locations.map((loc) => (
                   <span
                     key={loc}
-                    className="inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-4 py-2 text-sm text-cyan-300"
+                    className="inline-flex items-center gap-2 rounded-full border border-coral-500/20 bg-coral-500/10 px-4 py-2 text-sm text-coral-300"
                   >
                     {loc}
                     <button type="button" onClick={() => removeLocation(loc)}>
@@ -171,7 +171,7 @@ const CareerPreferenceModal = ({
 
             <div className="relative">
               <select
-                className="w-full rounded-2xl border border-white/10 bg-white/5 p-3 text-slate-200 outline-none focus:border-cyan-500"
+                className="w-full rounded-2xl border border-white/10 bg-white/5 p-3 text-slate-200 outline-none focus:border-coral-500"
                 defaultValue=""
                 onChange={(e) => {
                   addLocation(e.target.value);
@@ -204,7 +204,7 @@ const CareerPreferenceModal = ({
 
           <button
             type="button"
-            className="rounded-2xl bg-cyan-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-cyan-500"
+            className="rounded-2xl bg-coral-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-coral-500"
             onClick={handlePreferenceSave}
           >
             Save

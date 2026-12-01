@@ -264,7 +264,7 @@ const SavedJobs = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#020617] text-white">
+    <div className="min-h-screen bg-dark text-white">
       <JobPortalHeader
         searchTerm={searchTerm}
         setSearchTerm={setSearchTerm}
@@ -289,11 +289,11 @@ const SavedJobs = () => {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="mb-8 rounded-[30px] border border-white/10 bg-gradient-to-r from-[#08142c] via-[#091631] to-[#07111f] p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
+          className="mb-8 rounded-[30px] border border-white/10 bg-gradient-to-r from-dark-2 via-dark-2 to-dark p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
         >
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-1.5 text-sm font-medium text-cyan-300">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-coral-400/20 bg-coral-400/10 px-4 py-1.5 text-sm font-medium text-coral-300">
                 <Bookmark className="h-4 w-4" />
                 Saved Opportunities
               </div>
@@ -319,7 +319,7 @@ const SavedJobs = () => {
 
               <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4">
                 <p className="text-sm text-slate-400">Showing</p>
-                <h3 className="mt-1 text-2xl font-bold text-cyan-300">
+                <h3 className="mt-1 text-2xl font-bold text-coral-300">
                   {stats.showing}
                 </h3>
               </div>
@@ -337,7 +337,7 @@ const SavedJobs = () => {
         <div className="mb-6">
           <button
             onClick={() => navigate(dashboardRoute)}
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-300 transition hover:border-cyan-400/30 hover:text-cyan-300"
+            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-300 transition hover:border-coral-400/30 hover:text-coral-300"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to {isEmployer ? "Employer Dashboard" : "Dashboard"}
@@ -347,7 +347,7 @@ const SavedJobs = () => {
         {loading && (
           <div className="py-20 text-center">
             <div className="inline-flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-6 py-4 text-slate-300">
-              <div className="h-3 w-3 animate-pulse rounded-full bg-cyan-400" />
+              <div className="h-3 w-3 animate-pulse rounded-full bg-coral-400" />
               Loading saved jobs...
             </div>
           </div>
@@ -368,8 +368,8 @@ const SavedJobs = () => {
               animate={{ opacity: 1 }}
               className="rounded-[30px] border border-white/10 bg-white/[0.04] px-6 py-16 text-center"
             >
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-cyan-400/10">
-                <Bookmark className="h-8 w-8 text-cyan-300" />
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-coral-400/10">
+                <Bookmark className="h-8 w-8 text-coral-300" />
               </div>
 
               <h3 className="mt-5 text-2xl font-semibold text-white">
@@ -384,7 +384,7 @@ const SavedJobs = () => {
 
               <button
                 onClick={() => navigate(dashboardRoute)}
-                className="mt-6 rounded-full bg-cyan-400 px-6 py-3 font-semibold text-slate-900 transition hover:bg-cyan-300"
+                className="mt-6 rounded-full bg-coral-400 px-6 py-3 font-semibold text-slate-900 transition hover:bg-coral-300"
               >
                 Go to Dashboard
               </button>
@@ -420,7 +420,7 @@ const SavedJobs = () => {
                   variants={card}
                   whileHover={{ y: -6 }}
                   exit={{ opacity: 0, y: 20 }}
-                  className="group rounded-[28px] border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.03] p-5 shadow-[0_18px_45px_rgba(0,0,0,0.28)] backdrop-blur-xl transition-all duration-300 hover:border-cyan-400/25"
+                  className="group rounded-[28px] border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.03] p-5 shadow-[0_18px_45px_rgba(0,0,0,0.28)] backdrop-blur-xl transition-all duration-300 hover:border-coral-400/25"
                 >
                   <div className="mb-5 flex items-start justify-between gap-4">
                     <div className="flex min-w-0 items-center gap-4">
@@ -445,14 +445,14 @@ const SavedJobs = () => {
                       </div>
                     </div>
 
-                    <div className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-300">
+                    <div className="rounded-full border border-coral-400/20 bg-coral-400/10 px-3 py-1 text-xs font-medium text-coral-300">
                       Saved
                     </div>
                   </div>
 
                   <div className="space-y-3 rounded-2xl bg-white/[0.03] p-4">
                     <div className="flex items-center gap-2 text-sm text-slate-300">
-                      <MapPin className="h-4 w-4 text-cyan-300" />
+                      <MapPin className="h-4 w-4 text-coral-300" />
                       <span>{job.location || "Location not specified"}</span>
                     </div>
 
@@ -505,7 +505,7 @@ const SavedJobs = () => {
                       whileHover={{ scale: 1.03 }}
                       whileTap={{ scale: 0.96 }}
                       onClick={() => navigate(`/find-job/${job._id}`)}
-                      className="flex flex-1 items-center justify-center gap-2 rounded-full bg-cyan-500 px-4 py-3 font-medium text-slate-950 transition hover:bg-cyan-400"
+                      className="flex flex-1 items-center justify-center gap-2 rounded-full  px-4 py-3 font-medium text-slate-950 transition hover:bg-coral-400"
                     >
                       <Eye size={18} />
                       View Job

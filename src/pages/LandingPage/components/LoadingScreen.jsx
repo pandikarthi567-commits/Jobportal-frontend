@@ -23,7 +23,7 @@ const LoadingScreen = ({ onFinish }) => {
   return (
     <div className="fixed inset-0 z-999 flex items-center justify-center overflow-hidden bg-dark-2">
       <div className="absolute inset-0">
-        <div className="absolute left-10 top-20 h-40 w-40 rounded-full bg-sky-500/15 blur-3xl" />
+        <div className="absolute left-10 top-20 h-40 w-40 rounded-full bg-coral-500/15 blur-3xl" />
         <div className="absolute bottom-10 right-10 h-52 w-52 rounded-full bg-teal-500/15 blur-3xl" />
       </div>
 
@@ -56,7 +56,7 @@ const LoadingScreen = ({ onFinish }) => {
           className="mt-6 h-1.5 w-40 overflow-hidden rounded-full bg-white/10"
         >
           <motion.div
-            className="h-full rounded-full bg-linear-to-r from-sky-400 to-teal-400"
+            className="h-full rounded-full bg-linear-to-r from-coral-400 to-teal-400"
             initial={{ x: "-100%" }}
             animate={{ x: "100%" }}
             transition={{

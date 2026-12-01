@@ -221,7 +221,7 @@ const ManageJobs = () => {
         rightAction={
           <button
             onClick={() => navigate("/post-job")}
-            className="inline-flex items-center gap-2 rounded-2xl bg-cyan-500 px-5 py-3 font-semibold text-black transition hover:bg-cyan-400"
+            className="inline-flex items-center gap-2 rounded-2xl  px-5 py-3 font-semibold text-black transition hover:bg-coral-400"
           >
             <Crown size={18} />
             Post New Job
@@ -234,11 +234,11 @@ const ManageJobs = () => {
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="mb-8 rounded-3xl border border-white/10 bg-linear-to-r from-[#0f172a] via-[#111827] to-[#0f172a] p-6 shadow-2xl"
+          className="mb-8 rounded-3xl border border-white/10 bg-linear-to-r from-dark-3 via-dark-3 to-dark-3 p-6 shadow-2xl"
         >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-300">
+              <div className="inline-flex items-center gap-2 rounded-full border border-coral-500/20 bg-coral-500/10 px-3 py-1 text-xs font-medium text-coral-300">
                 <Settings size={13} />
                 Jobs Management Panel
               </div>
@@ -316,7 +316,7 @@ const ManageJobs = () => {
                   exit={{ opacity: 0, y: 16 }}
                   transition={{ duration: 0.35, delay: index * 0.04 }}
                   whileHover={{ y: -4 }}
-                  className="relative overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-[#0f172a] to-[#111827] shadow-2xl"
+                  className="relative overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-dark-3 to-dark-3 shadow-2xl"
                 >
                   <div className="p-6 md:p-7">
                     <div className="flex items-start justify-between gap-4">
@@ -327,14 +327,14 @@ const ManageJobs = () => {
 
                         <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-slate-300">
                           <span className="inline-flex items-center gap-2">
-                            <FaBuilding className="text-cyan-300" />
+                            <FaBuilding className="text-coral-300" />
                             {job.companyName ||
                               job.consultancyName ||
                               "Company"}
                           </span>
 
                           <span className="inline-flex items-center gap-2">
-                            <FaMapMarkerAlt className="text-cyan-300" />
+                            <FaMapMarkerAlt className="text-coral-300" />
                             {job.location || "Location not specified"}
                           </span>
                         </div>
@@ -387,7 +387,7 @@ const ManageJobs = () => {
                     </div>
 
                     <div className="mt-5 rounded-2xl border border-white/10 bg-white/5 p-4">
-                      <p className="mb-2 text-sm font-semibold text-cyan-300">
+                      <p className="mb-2 text-sm font-semibold text-coral-300">
                         Job Description
                       </p>
                       <p className="line-clamp-3 text-sm leading-6 text-slate-300">
@@ -397,7 +397,7 @@ const ManageJobs = () => {
                     </div>
 
                     <div className="mt-5">
-                      <p className="mb-2 text-sm font-semibold text-cyan-300">
+                      <p className="mb-2 text-sm font-semibold text-coral-300">
                         Skills
                       </p>
                       <div className="flex flex-wrap gap-2">
@@ -405,7 +405,7 @@ const ManageJobs = () => {
                           job.skills.map((skill, idx) => (
                             <span
                               key={idx}
-                              className="rounded-full bg-cyan-400 px-3 py-1 text-sm font-medium text-black"
+                              className="rounded-full bg-coral-400 px-3 py-1 text-sm font-medium text-black"
                             >
                               {skill}
                             </span>
@@ -441,7 +441,7 @@ const ManageJobs = () => {
                     </div>
                   </div>
 
-                  <div className="h-1 bg-linear-to-r from-cyan-400 to-teal-400" />
+                  <div className="h-1 bg-linear-to-r from-coral-400 to-teal-400" />
                 </motion.div>
               ))}
             </AnimatePresence>
@@ -454,8 +454,8 @@ const ManageJobs = () => {
             animate={{ opacity: 1, y: 0 }}
             className="mx-auto max-w-2xl rounded-3xl border border-white/10 bg-white/5 p-10 text-center shadow-2xl backdrop-blur-2xl"
           >
-            <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-cyan-500/20">
-              <FaBriefcase className="text-3xl text-cyan-300" />
+            <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-coral-500/20">
+              <FaBriefcase className="text-3xl text-coral-300" />
             </div>
 
             <h2 className="text-2xl font-bold">No Jobs Posted Yet</h2>
@@ -465,7 +465,7 @@ const ManageJobs = () => {
 
             <button
               onClick={() => navigate("/post-job")}
-              className="mt-6 rounded-2xl bg-cyan-400 px-6 py-3 font-semibold text-black transition hover:bg-cyan-300"
+              className="mt-6 rounded-2xl bg-coral-400 px-6 py-3 font-semibold text-black transition hover:bg-coral-300"
             >
               Post Your First Job
             </button>
@@ -488,12 +488,12 @@ const ManageJobs = () => {
               exit={{ scale: 0.92, opacity: 0, y: 24 }}
               transition={{ duration: 0.25 }}
               onClick={(e) => e.stopPropagation()}
-              className="max-h-[92vh] w-full max-w-5xl overflow-hidden rounded-3xl border border-white/10 bg-[#0B1220]/95 text-white shadow-[0_20px_80px_rgba(0,0,0,0.55)]"
+              className="max-h-[92vh] w-full max-w-5xl overflow-hidden rounded-3xl border border-white/10 bg-dark-2/95 text-white shadow-[0_20px_80px_rgba(0,0,0,0.55)]"
             >
-              <div className="sticky top-0 z-10 border-b border-white/10 bg-[#0B1220]/95 backdrop-blur-md">
+              <div className="sticky top-0 z-10 border-b border-white/10 bg-dark-2/95 backdrop-blur-md">
                 <div className="flex items-start justify-between gap-4 p-6">
                   <div className="min-w-0">
-                    <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-300">
+                    <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-coral-500/20 bg-coral-500/10 px-3 py-1 text-xs font-medium text-coral-300">
                       Job Details
                     </div>
 
@@ -568,7 +568,7 @@ const ManageJobs = () => {
                       selectedJob.skills.map((skill, idx) => (
                         <span
                           key={idx}
-                          className="rounded-full bg-cyan-400 px-3 py-1.5 text-sm font-medium text-black"
+                          className="rounded-full bg-coral-400 px-3 py-1.5 text-sm font-medium text-black"
                         >
                           {skill}
                         </span>
@@ -610,7 +610,7 @@ const ManageJobs = () => {
                           key={idx}
                           className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 p-3"
                         >
-                          <div className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-cyan-400" />
+                          <div className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-coral-400" />
                           <p className="leading-6 text-slate-300">{item}</p>
                         </div>
                       ))}
@@ -654,7 +654,7 @@ const StatCard = ({ title, value, icon }) => {
           <p className="text-sm text-slate-400">{title}</p>
           <h3 className="mt-2 text-3xl font-bold text-white">{value}</h3>
         </div>
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-cyan-500/15 text-xl text-cyan-300">
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-coral-500/15 text-xl text-coral-300">
           {icon}
         </div>
       </div>
@@ -664,7 +664,7 @@ const StatCard = ({ title, value, icon }) => {
 
 const ActionButton = ({ title, color, onClick, icon, disabled = false }) => {
   const colorMap = {
-    blue: "bg-blue-500/15 text-blue-300 hover:bg-blue-500/25",
+    blue: "bg-coral-500/15 text-coral-300 hover:bg-coral-500/25",
     green: "bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25",
     red: "bg-red-500/15 text-red-300 hover:bg-red-500/25",
   };
@@ -687,7 +687,7 @@ const InfoMiniCard = ({ icon, label, value }) => {
   return (
     <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
       <div className="flex items-center gap-3">
-        <div className="text-cyan-300">{icon}</div>
+        <div className="text-coral-300">{icon}</div>
         <div>
           <p className="text-sm text-slate-400">{label}</p>
           <p className="font-semibold text-white">{value}</p>
@@ -710,8 +710,8 @@ const DetailRow = ({ label, value }) => {
 
 const SummaryTile = ({ icon, label, value, color = "cyan" }) => {
   const colorMap = {
-    cyan: "bg-cyan-500/15 text-cyan-300",
-    blue: "bg-blue-500/15 text-blue-300",
+    cyan: "bg-coral-500/15 text-coral-300",
+    blue: "bg-coral-500/15 text-coral-300",
     emerald: "bg-emerald-500/15 text-emerald-300",
     purple: "bg-purple-500/15 text-purple-300",
   };
@@ -742,8 +742,8 @@ const ModalInfo = ({ label, value }) => {
 
 const SectionBlock = ({ title, subtitle, children }) => {
   return (
-    <div className="mt-6 rounded-3xl border border-white/10 bg-[#111827]/70 p-5">
-      <h3 className="text-lg font-semibold text-cyan-300">{title}</h3>
+    <div className="mt-6 rounded-3xl border border-white/10 bg-dark-3/70 p-5">
+      <h3 className="text-lg font-semibold text-coral-300">{title}</h3>
       {subtitle && <p className="mb-4 mt-1 text-sm text-slate-400">{subtitle}</p>}
       {children}
     </div>

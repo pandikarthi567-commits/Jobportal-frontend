@@ -80,14 +80,14 @@ const CTASection = () => {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 1, ease: "easeOut" }}
-              className="absolute -left-16 top-0 h-40 w-40 rounded-full bg-cyan-400/20 blur-[90px]"
+              className="absolute -left-16 top-0 h-40 w-40 rounded-full bg-coral-400/20 blur-[90px]"
             />
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 1, delay: 0.15, ease: "easeOut" }}
-              className="absolute -right-10 bottom-0 h-44 w-44 rounded-full bg-sky-500/20 blur-[100px]"
+              className="absolute -right-10 bottom-0 h-44 w-44 rounded-full bg-coral-500/20 blur-[100px]"
             />
           </div>
 
@@ -95,7 +95,7 @@ const CTASection = () => {
             <div>
               <motion.p
                 variants={fadeUp}
-                className="mb-4 inline-flex rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-cyan-200"
+                className="mb-4 inline-flex rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-coral-200"
               >
                 Start your next move
               </motion.p>
@@ -126,7 +126,7 @@ const CTASection = () => {
                   whileHover={{ scale: 1.04, y: -2 }}
                   whileTap={{ scale: 0.96 }}
                   onClick={() => navigate("/signup")}
-                  className="inline-flex items-center gap-2 rounded-2xl bg-linear-to-r from-sky-400 via-cyan-400 to-teal-300 px-6 py-3.5 font-semibold text-slate-950 transition duration-300 shadow-lg"
+                  className="inline-flex items-center gap-2 rounded-2xl bg-linear-to-r from-coral-400 via-coral-400 to-teal-300 px-6 py-3.5 font-semibold text-slate-950 transition duration-300 shadow-lg"
                 >
                   <UserPlus size={18} />
                   Create Account
@@ -154,7 +154,7 @@ const CTASection = () => {
                 className="rounded-[28px] border border-white/10 bg-dark-3/85 p-5 backdrop-blur-xl"
               >
                 <div className="flex items-start gap-4">
-                  <div className="rounded-2xl bg-cyan-400/10 p-3 text-cyan-300">
+                  <div className="rounded-2xl bg-coral-400/10 p-3 text-coral-300">
                     <Building2 size={24} />
                   </div>
                   <div>
@@ -191,7 +191,7 @@ const CTASection = () => {
                       whileInView={{ height: `${height}%` }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.7, delay: index * 0.08 }}
-                      className="w-full rounded-t-xl bg-linear-to-t from-cyan-500/60 to-sky-300/80"
+                      className="w-full rounded-t-xl bg-linear-to-t from-coral-500/60 to-coral-300/80"
                     />
                   ))}
                 </div>

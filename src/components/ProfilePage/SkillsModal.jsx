@@ -62,7 +62,7 @@ const SkillsModal = ({
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="relative w-full max-w-xl rounded-3xl border border-white/10 bg-[#0f172a] p-8 shadow-2xl"
+        className="relative w-full max-w-xl rounded-3xl border border-white/10 bg-dark-3 p-8 shadow-2xl"
       >
         <button
           type="button"
@@ -84,7 +84,7 @@ const SkillsModal = ({
             value={inputSkill}
             onChange={(e) => setInputSkill(e.target.value)}
             placeholder="e.g. React.js, Python, Communication..."
-            className="flex-1 rounded-2xl border border-white/10 bg-white/5 p-3 text-slate-200 outline-none placeholder:text-slate-500 focus:border-cyan-500"
+            className="flex-1 rounded-2xl border border-white/10 bg-white/5 p-3 text-slate-200 outline-none placeholder:text-slate-500 focus:border-coral-500"
             onKeyDown={(e) => {
               if (e.key === "Enter") {
                 handleAddSkill();
@@ -95,7 +95,7 @@ const SkillsModal = ({
           <button
             type="button"
             onClick={handleAddSkill}
-            className="inline-flex items-center gap-2 rounded-2xl bg-cyan-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-cyan-500"
+            className="inline-flex items-center gap-2 rounded-2xl bg-coral-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-coral-500"
           >
             <Plus size={16} />
             Add
@@ -110,7 +110,7 @@ const SkillsModal = ({
               skills.map((skill) => (
                 <span
                   key={skill}
-                  className="inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-4 py-2 text-sm text-cyan-300"
+                  className="inline-flex items-center gap-2 rounded-full border border-coral-500/20 bg-coral-500/10 px-4 py-2 text-sm text-coral-300"
                 >
                   {skill}
                   <button
@@ -139,7 +139,7 @@ const SkillsModal = ({
 
           <button
             type="button"
-            className="rounded-2xl bg-cyan-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-cyan-500"
+            className="rounded-2xl bg-coral-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-coral-500"
             onClick={handleSave}
           >
             Save

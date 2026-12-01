@@ -501,11 +501,11 @@ const FindJobDetails = () => {
 
             <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
               <div className="space-y-6">
-                <div className="h-72 rounded-[30px] bg-[#0f172a]" />
-                <div className="h-60 rounded-[30px] bg-[#0f172a]" />
-                <div className="h-56 rounded-[30px] bg-[#0f172a]" />
+                <div className="h-72 rounded-[30px] bg-dark-3" />
+                <div className="h-60 rounded-[30px] bg-dark-3" />
+                <div className="h-56 rounded-[30px] bg-dark-3" />
               </div>
-              <div className="h-96 rounded-[30px] bg-[#0f172a]" />
+              <div className="h-96 rounded-[30px] bg-dark-3" />
             </div>
           </div>
         </div>
@@ -546,7 +546,7 @@ const FindJobDetails = () => {
             <p className="mt-3 text-red-200">{error}</p>
             <button
               onClick={() => navigate("/find-jobs")}
-              className="px-6 py-3 mt-6 font-semibold transition rounded-full bg-cyan-400 text-slate-900 hover:bg-cyan-300"
+              className="px-6 py-3 mt-6 font-semibold transition rounded-full bg-coral-400 text-slate-900 hover:bg-coral-300"
             >
               Back to Jobs
             </button>
@@ -586,7 +586,7 @@ const FindJobDetails = () => {
             <h2 className="text-2xl font-bold">No job found</h2>
             <button
               onClick={() => navigate("/find-jobs")}
-              className="px-6 py-3 mt-6 font-semibold transition rounded-full bg-cyan-400 text-slate-900 hover:bg-cyan-300"
+              className="px-6 py-3 mt-6 font-semibold transition rounded-full bg-coral-400 text-slate-900 hover:bg-coral-300"
             >
               Back to Jobs
             </button>
@@ -634,8 +634,8 @@ const FindJobDetails = () => {
       </AnimatePresence>
 
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute left-0 rounded-full top-24 h-80 w-80 bg-blue-500/10 blur-3xl" />
-        <div className="absolute bottom-0 right-0 rounded-full h-96 w-96 bg-cyan-500/10 blur-3xl" />
+        <div className="absolute left-0 rounded-full top-24 h-80 w-80 bg-coral-500/10 blur-3xl" />
+        <div className="absolute bottom-0 right-0 rounded-full h-96 w-96 bg-coral-500/10 blur-3xl" />
       </div>
 
       <motion.div
@@ -646,11 +646,11 @@ const FindJobDetails = () => {
       >
         <motion.div
           variants={item}
-          className="mb-8 rounded-[30px] border border-white/10 bg-linear-to-r from-[#08142c] via-[#091631] to-[#07111f] p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
+          className="mb-8 rounded-[30px] border border-white/10 bg-linear-to-r from-dark-2 via-dark-2 to-dark p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
         >
           <div className="flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
             <div className="flex-1 min-w-0">
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-4 py-1.5 text-sm font-medium text-blue-300">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-coral-500/20 bg-coral-500/10 px-4 py-1.5 text-sm font-medium text-coral-300">
                 <Sparkles className="w-4 h-4" />
                 Job Overview
               </div>
@@ -661,7 +661,7 @@ const FindJobDetails = () => {
 
               <div className="flex flex-wrap items-center gap-3 mt-4 text-sm text-slate-300">
                 <span className="inline-flex items-center gap-2 font-medium text-slate-100">
-                  <Building2 size={16} className="text-cyan-400" />
+                  <Building2 size={16} className="text-coral-400" />
                   {job.companyName || job.consultancyName || "Unknown Company"}
                 </span>
 
@@ -738,8 +738,8 @@ const FindJobDetails = () => {
                   disabled={savingJobId === job._id}
                   className={`rounded-full border px-5 py-3 font-semibold transition ${
                     isSaved(job._id)
-                      ? "border-cyan-400/30 bg-cyan-400/10 text-cyan-300"
-                      : "border-white/10 bg-white/4 text-slate-200 hover:border-cyan-400/30 hover:text-cyan-300"
+                      ? "border-coral-400/30 bg-coral-400/10 text-coral-300"
+                      : "border-white/10 bg-white/4 text-slate-200 hover:border-coral-400/30 hover:text-coral-300"
                   }`}
                 >
                   {savingJobId === job._id
@@ -753,7 +753,7 @@ const FindJobDetails = () => {
                   <button
                     onClick={handleApply}
                     disabled={applying}
-                    className="px-5 py-3 font-semibold transition rounded-full bg-cyan-400 text-slate-950 hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-70"
+                    className="px-5 py-3 font-semibold transition rounded-full bg-coral-400 text-slate-950 hover:bg-coral-300 disabled:cursor-not-allowed disabled:opacity-70"
                   >
                     {applying ? "Applying..." : "Apply Now"}
                   </button>
@@ -761,14 +761,14 @@ const FindJobDetails = () => {
                   <>
                     <button
                       onClick={() => navigate("/login")}
-                      className="px-5 py-3 font-semibold transition rounded-full bg-cyan-400 text-slate-950 hover:bg-cyan-300"
+                      className="px-5 py-3 font-semibold transition rounded-full bg-coral-400 text-slate-950 hover:bg-coral-300"
                     >
                       Login to Apply
                     </button>
 
                     <button
                       onClick={() => navigate("/register")}
-                      className="px-5 py-3 font-semibold text-blue-300 transition border rounded-full border-blue-500/30 bg-blue-500/10 hover:bg-blue-500 hover:text-white"
+                      className="px-5 py-3 font-semibold text-coral-300 transition border rounded-full border-coral-500/30 bg-coral-500/10 hover:bg-coral-500 hover:text-white"
                     >
                       Create Account
                     </button>
@@ -782,7 +782,7 @@ const FindJobDetails = () => {
         <div className="mb-6">
           <button
             onClick={() => navigate("/find-jobs")}
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-300 transition hover:border-cyan-400/30 hover:text-cyan-300"
+            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-300 transition hover:border-coral-400/30 hover:text-coral-300"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Jobs
@@ -842,7 +842,7 @@ const FindJobDetails = () => {
                   {job.skills.map((skill, index) => (
                     <span
                       key={index}
-                      className="rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1.5 text-sm font-medium text-blue-300"
+                      className="rounded-full border border-coral-500/20 bg-coral-500/10 px-3 py-1.5 text-sm font-medium text-coral-300"
                     >
                       {skill}
                     </span>
@@ -863,7 +863,7 @@ const FindJobDetails = () => {
                       >
                         <ChevronRight
                           size={18}
-                          className="mt-0.5 shrink-0 text-blue-400"
+                          className="mt-0.5 shrink-0 text-coral-400"
                         />
                         <p>{responsibility}</p>
                       </div>
@@ -892,11 +892,11 @@ const FindJobDetails = () => {
                     key={itemJob._id}
                     whileHover={{ y: -4, scale: 1.01 }}
                     onClick={() => navigate(`/find-job/${itemJob._id}`)}
-                    className="cursor-pointer rounded-3xl border border-white/10 bg-white/3 p-5 transition hover:border-blue-500/30"
+                    className="cursor-pointer rounded-3xl border border-white/10 bg-white/3 p-5 transition hover:border-coral-500/30"
                   >
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                       <div className="flex-1">
-                        <h4 className="text-lg font-semibold text-blue-400">
+                        <h4 className="text-lg font-semibold text-coral-400">
                           {itemJob.title || "Untitled Job"}
                         </h4>
 
@@ -934,8 +934,8 @@ const FindJobDetails = () => {
                           disabled={savingJobId === itemJob._id}
                           className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs transition ${
                             isSaved(itemJob._id)
-                              ? "border-blue-600 bg-blue-600 text-white"
-                              : "border-white/10 bg-white/5 text-slate-300 hover:border-blue-500/30 hover:text-blue-400"
+                              ? "border-coral-600 bg-coral-600 text-white"
+                              : "border-white/10 bg-white/5 text-slate-300 hover:border-coral-500/30 hover:text-coral-400"
                           }`}
                         >
                           <Bookmark
@@ -975,7 +975,7 @@ const FindJobDetails = () => {
                 <div className="p-4 rounded-2xl bg-white/5">
                   <p className="text-xs text-slate-400">Contact Email</p>
                   <div className="flex items-center gap-2 mt-1 font-medium text-white break-all">
-                    <Mail size={15} className="text-blue-300" />
+                    <Mail size={15} className="text-coral-300" />
                     {job.contactEmail || "N/A"}
                   </div>
                 </div>
@@ -988,7 +988,7 @@ const FindJobDetails = () => {
                     <button
                       onClick={handleApply}
                       disabled={applying}
-                      className="w-full py-3 font-medium text-white transition bg-blue-600 rounded-xl hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-70"
+                      className="w-full py-3 font-medium text-white transition bg-coral-600 rounded-xl hover:bg-coral-700 disabled:cursor-not-allowed disabled:opacity-70"
                     >
                       {applying ? "Applying..." : "Apply Now"}
                     </button>
@@ -998,7 +998,7 @@ const FindJobDetails = () => {
                       disabled={savingJobId === job._id}
                       className={`w-full rounded-xl border py-3 font-medium transition ${
                         isSaved(job._id)
-                          ? "border-cyan-400/30 bg-cyan-400/10 text-cyan-300"
+                          ? "border-coral-400/30 bg-coral-400/10 text-coral-300"
                           : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10"
                       }`}
                     >
@@ -1013,14 +1013,14 @@ const FindJobDetails = () => {
                   <>
                     <button
                       onClick={() => navigate("/login")}
-                      className="w-full py-3 font-medium text-white transition bg-blue-600 rounded-xl hover:bg-blue-700"
+                      className="w-full py-3 font-medium text-white transition bg-coral-600 rounded-xl hover:bg-coral-700"
                     >
                       Login to Apply
                     </button>
 
                     <button
                       onClick={() => navigate("/register")}
-                      className="w-full py-3 font-medium text-blue-300 transition border rounded-xl border-blue-500/30 bg-blue-500/10 hover:bg-blue-500 hover:text-white"
+                      className="w-full py-3 font-medium text-coral-300 transition border rounded-xl border-coral-500/30 bg-coral-500/10 hover:bg-coral-500 hover:text-white"
                     >
                       Create Account
                     </button>
@@ -1064,17 +1064,17 @@ const HeaderBar = ({
   employerMenuRef,
 }) => {
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#030b1d]/95 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-dark/95 backdrop-blur-xl">
       <div className="mx-auto flex max-w-387.5 items-center justify-between gap-4 px-4 py-5 md:px-6 lg:px-10">
         <div className="flex items-center gap-3 min-w-fit">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-400/15 shadow-[0_0_25px_rgba(34,211,238,0.18)]">
-            <BriefcaseBusiness className="w-6 h-6 text-cyan-400" />
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-coral-400/15 shadow-[0_0_25px_rgba(255,75,50,0.18)]">
+            <BriefcaseBusiness className="w-6 h-6 text-coral-400" />
           </div>
 
           <div>
             <h1
               onClick={() => navigate(isAuthenticated ? dashboardRoute : "/")}
-              className="text-2xl font-bold tracking-tight cursor-pointer text-cyan-400"
+              className="text-2xl font-bold tracking-tight cursor-pointer text-coral-400"
             >
               Job Portal
             </h1>
@@ -1085,7 +1085,7 @@ const HeaderBar = ({
         </div>
 
         <div className="flex-1 hidden px-2 lg:block">
-          <div className="mx-auto flex max-w-3xl items-center gap-3 rounded-[22px] border border-white/10 bg-[#0a1530] px-5 py-4 text-slate-400 shadow-inner">
+          <div className="mx-auto flex max-w-3xl items-center gap-3 rounded-[22px] border border-white/10 bg-dark-2 px-5 py-4 text-slate-400 shadow-inner">
             <Search className="w-5 h-5 shrink-0 text-slate-400" />
             <input
               type="text"
@@ -1130,7 +1130,7 @@ const HeaderBar = ({
                     initial={{ opacity: 0, y: 8, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                    className="absolute right-0 top-14 z-50 w-72 overflow-hidden rounded-3xl border border-white/10 bg-[#081225] shadow-2xl"
+                    className="absolute right-0 top-14 z-50 w-72 overflow-hidden rounded-3xl border border-white/10 bg-dark-2 shadow-2xl"
                   >
                     <div className="px-4 py-3 border-b border-white/10">
                       <h3 className="text-sm font-semibold text-white">
@@ -1151,7 +1151,7 @@ const HeaderBar = ({
                   setNotificationOpen(false);
                   setProfileOpen((prev) => !prev);
                 }}
-                className="flex items-center gap-3 rounded-[22px] border border-white/10 bg-[#0b1733] px-3 py-2"
+                className="flex items-center gap-3 rounded-[22px] border border-white/10 bg-dark-2 px-3 py-2"
               >
                 <img
                   src={DEFAULT_PROFILE}
@@ -1173,7 +1173,7 @@ const HeaderBar = ({
                     initial={{ opacity: 0, y: 8, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                    className="absolute right-0 top-16 z-50 w-60 overflow-hidden rounded-3xl border border-white/10 bg-[#081225] shadow-2xl"
+                    className="absolute right-0 top-16 z-50 w-60 overflow-hidden rounded-3xl border border-white/10 bg-dark-2 shadow-2xl"
                   >
                     <button
                       onClick={() => {
@@ -1242,7 +1242,7 @@ const HeaderBar = ({
 
             <button
               onClick={() => navigate("/register")}
-              className="rounded-[18px] bg-cyan-400 px-7 py-3 font-medium text-slate-950 transition hover:bg-cyan-300"
+              className="rounded-[18px] bg-coral-400 px-7 py-3 font-medium text-slate-950 transition hover:bg-coral-300"
             >
               Register
             </button>
@@ -1266,7 +1266,7 @@ const HeaderBar = ({
                     initial={{ opacity: 0, y: 8, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                    className="absolute right-0 top-16 z-50 w-64 overflow-hidden rounded-3xl border border-white/10 bg-[#081225] shadow-2xl"
+                    className="absolute right-0 top-16 z-50 w-64 overflow-hidden rounded-3xl border border-white/10 bg-dark-2 shadow-2xl"
                   >
                     <button
                       onClick={() => {
@@ -1298,7 +1298,7 @@ const HeaderBar = ({
       </div>
 
       <div className="px-4 pb-4 lg:hidden md:px-6">
-        <div className="flex items-center gap-3 rounded-[20px] border border-white/10 bg-[#0a1530] px-4 py-3 text-slate-400">
+        <div className="flex items-center gap-3 rounded-[20px] border border-white/10 bg-dark-2 px-4 py-3 text-slate-400">
           <Search className="w-5 h-5 shrink-0 text-slate-400" />
           <input
             type="text"
@@ -1323,7 +1323,7 @@ const SectionTitle = ({ title }) => {
 const HeroStatCard = ({ icon, title, value }) => {
   return (
     <div className="rounded-2xl border border-white/10 bg-white/4 p-4 backdrop-blur-sm">
-      <div className="flex items-center gap-2 text-cyan-300">
+      <div className="flex items-center gap-2 text-coral-300">
         {icon}
         <span className="text-sm font-medium">{title}</span>
       </div>
@@ -1335,7 +1335,7 @@ const HeroStatCard = ({ icon, title, value }) => {
 const DetailCard = ({ icon, label, value }) => {
   return (
     <div className="rounded-2xl border border-white/10 bg-white/3 p-4">
-      <div className="flex items-center gap-2 text-cyan-300">
+      <div className="flex items-center gap-2 text-coral-300">
         {icon}
         <span className="text-sm font-medium">{label}</span>
       </div>

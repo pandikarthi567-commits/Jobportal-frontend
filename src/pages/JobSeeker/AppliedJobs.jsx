@@ -284,7 +284,7 @@ const AppliedJobs = () => {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="mb-8 rounded-[30px] border border-white/10 bg-linear-to-r from-[#08142c] via-[#091631] to-[#07111f] p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
+          className="mb-8 rounded-[30px] border border-white/10 bg-linear-to-r from-dark-2 via-dark-2 to-dark p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
         >
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
@@ -314,7 +314,7 @@ const AppliedJobs = () => {
 
               <div className="rounded-2xl border border-white/10 bg-white/4 px-5 py-4">
                 <p className="text-sm text-slate-400">Showing</p>
-                <h3 className="mt-1 text-2xl font-bold text-cyan-300">
+                <h3 className="mt-1 text-2xl font-bold text-coral-300">
                   {stats.showing}
                 </h3>
               </div>
@@ -332,7 +332,7 @@ const AppliedJobs = () => {
         <div className="mb-6">
           <button
             onClick={() => navigate(dashboardRoute)}
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-300 transition hover:border-cyan-400/30 hover:text-cyan-300"
+            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-300 transition hover:border-coral-400/30 hover:text-coral-300"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to {isEmployer ? "Employer Dashboard" : "Dashboard"}
@@ -378,7 +378,7 @@ const AppliedJobs = () => {
 
               <button
                 onClick={() => navigate("/find-jobs")}
-                className="px-6 py-3 mt-6 font-semibold transition rounded-full bg-cyan-400 text-slate-900 hover:bg-cyan-300"
+                className="px-6 py-3 mt-6 font-semibold transition rounded-full bg-coral-400 text-slate-900 hover:bg-coral-300"
               >
                 Browse Jobs
               </button>
@@ -449,7 +449,7 @@ const AppliedJobs = () => {
                             job.screeningResult === "Selected"
                               ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-300"
                               : job.screeningResult === "Processing"
-                              ? "border-cyan-500/30 bg-cyan-500/15 text-cyan-300"
+                              ? "border-coral-500/30 bg-coral-500/15 text-coral-300"
                               : "border-slate-500/30 bg-slate-500/15 text-slate-300"
                           }`}
                         >
@@ -461,7 +461,7 @@ const AppliedJobs = () => {
 
                   <div className="space-y-3 rounded-2xl bg-white/3 p-4">
                     <div className="flex items-center gap-2 text-sm text-slate-300">
-                      <MapPin className="w-4 h-4 text-cyan-300" />
+                      <MapPin className="w-4 h-4 text-coral-300" />
                       <span>{job.location || "Location not specified"}</span>
                     </div>
 
@@ -478,7 +478,7 @@ const AppliedJobs = () => {
                     </div>
 
                     <div className="flex items-center gap-2 text-sm text-slate-300">
-                      <Briefcase className="w-4 h-4 text-sky-300" />
+                      <Briefcase className="w-4 h-4 text-coral-300" />
                       <span>{formatExperience(job.minExp, job.maxExp)}</span>
                     </div>
 
@@ -547,7 +547,7 @@ const AppliedJobs = () => {
                         e.stopPropagation();
                         navigate(`/find-job/${job._id}`);
                       }}
-                      className="flex items-center justify-center flex-1 gap-2 px-4 py-3 font-medium transition rounded-full bg-cyan-500 text-slate-950 hover:bg-cyan-400"
+                      className="flex items-center justify-center flex-1 gap-2 px-4 py-3 font-medium transition rounded-full  text-slate-950 hover:bg-coral-400"
                     >
                       <Eye size={18} />
                       View Job

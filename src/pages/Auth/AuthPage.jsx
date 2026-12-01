@@ -306,15 +306,15 @@ const AuthPage = () => {
   /* ---------------- SUCCESS ---------------- */
   if (ui.success) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#12131c] px-4">
+      <div className="flex min-h-screen items-center justify-center bg-dark-2 px-4">
         <motion.div
           initial={{ opacity: 0, scale: 0.86 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5 }}
-          className="w-full max-w-md rounded-[28px] border border-[#ff6a3d]/40 bg-[#171822] p-8 text-center shadow-[0_0_45px_rgba(255,106,61,0.18)]"
+          className="w-full max-w-md rounded-[28px] border border-primary/40 bg-dark-3 p-8 text-center shadow-[0_0_45px_rgba(255,75,50,0.18)]"
         >
-          <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-[#ff6a3d]/10 ring-1 ring-[#ff6a3d]/40">
-            <CheckCircle2 className="h-10 w-10 text-[#ff7c52]" />
+          <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 ring-1 ring-primary/40">
+            <CheckCircle2 className="h-10 w-10 text-coral-300" />
           </div>
 
           <h2 className="text-3xl font-bold text-white">
@@ -324,24 +324,24 @@ const AuthPage = () => {
             Redirecting to your dashboard...
           </p>
 
-          <Loader2 className="mx-auto mt-6 h-6 w-6 animate-spin text-[#ff7c52]" />
+          <Loader2 className="mx-auto mt-6 h-6 w-6 animate-spin text-coral-300" />
         </motion.div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#12131c] px-4 py-8">
+    <div className="min-h-screen bg-dark-2 px-4 py-8">
       <div className="mx-auto max-w-6xl">
         <h1 className="mb-8 text-center text-3xl font-semibold italic tracking-wide text-white md:text-5xl">
-          Login<span className="mx-2 text-[#ff6a3d]">|</span>Signup Animation
+          Login<span className="mx-2 text-primary">|</span>Signup Animation
         </h1>
 
         <motion.div
           layout
-          className="relative mx-auto min-h-180 w-full overflow-hidden border border-[#ff6a3d] bg-[#161721] shadow-[0_0_30px_rgba(255,106,61,0.35)] md:min-h-162.5"
+          className="relative mx-auto min-h-180 w-full overflow-hidden border border-primary bg-dark-2 shadow-[0_0_30px_rgba(255,75,50,0.35)] md:min-h-162.5"
         >
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,106,61,0.12),transparent_30%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,75,50,0.12),transparent_30%)]" />
 
           {/* Animated orange diagonal panel */}
           <motion.div
@@ -353,7 +353,7 @@ const AuthPage = () => {
                   : "polygon(0% 0%, 80% 0%, 100% 100%, 20% 100%)",
             }}
             transition={{ duration: 0.8, ease: "easeInOut" }}
-            className="absolute top-0 z-10 h-full w-1/2 bg-linear-to-br from-[#742819] via-[#b8472d] to-[#ff6a3d]"
+            className="absolute top-0 z-10 h-full w-1/2 bg-linear-to-br from-[#742819] via-[#b8472d] to-primary"
           />
 
           {/* Left text block */}
@@ -424,7 +424,7 @@ const AuthPage = () => {
                         value={loginData.email}
                         onChange={handleLoginChange}
                         placeholder="Email"
-                        className="w-full border-b border-white/40 bg-transparent py-3 pl-10 pr-10 text-white outline-none placeholder:text-white/40 focus:border-[#ff6a3d]"
+                        className="w-full border-b border-white/40 bg-transparent py-3 pl-10 pr-10 text-white outline-none placeholder:text-white/40 focus:border-primary"
                       />
                     </div>
                     {ui.loginErrors.email && (
@@ -444,7 +444,7 @@ const AuthPage = () => {
                         value={loginData.password}
                         onChange={handleLoginChange}
                         placeholder="Password"
-                        className="w-full border-b border-white/40 bg-transparent py-3 pl-10 pr-10 text-white outline-none placeholder:text-white/40 focus:border-[#ff6a3d]"
+                        className="w-full border-b border-white/40 bg-transparent py-3 pl-10 pr-10 text-white outline-none placeholder:text-white/40 focus:border-primary"
                       />
                       <button
                         type="button"
@@ -482,7 +482,7 @@ const AuthPage = () => {
                     whileHover={{ scale: 1.02 }}
                     type="submit"
                     disabled={ui.loginLoading}
-                    className="w-full rounded-full border border-[#ff8b67] bg-linear-to-b from-[#ff7c52] to-[#a3341f] py-3 font-semibold text-white shadow-[0_0_20px_rgba(255,106,61,0.35)] disabled:opacity-70"
+                    className="w-full rounded-full border border-coral-400/60 bg-linear-to-b from-coral-500 to-coral-600 py-3 font-semibold text-white shadow-[0_0_20px_rgba(255,75,50,0.35)] disabled:opacity-70"
                   >
                     {ui.loginLoading ? (
                       <span className="flex items-center justify-center gap-2">
@@ -499,7 +499,7 @@ const AuthPage = () => {
                     <button
                       type="button"
                       onClick={() => setMode("signup")}
-                      className="font-semibold text-[#ff6a3d]"
+                      className="font-semibold text-primary"
                     >
                       Sign Up
                     </button>
@@ -533,7 +533,7 @@ const AuthPage = () => {
                         value={signupData.fullName}
                         onChange={handleSignupChange}
                         placeholder="Username"
-                        className="w-full border-b border-white/40 bg-transparent py-3 pl-10 pr-10 text-white outline-none placeholder:text-white/40 focus:border-[#ff6a3d]"
+                        className="w-full border-b border-white/40 bg-transparent py-3 pl-10 pr-10 text-white outline-none placeholder:text-white/40 focus:border-primary"
                       />
                     </div>
                     {ui.signupErrors.fullName && (
@@ -553,7 +553,7 @@ const AuthPage = () => {
                         value={signupData.email}
                         onChange={handleSignupChange}
                         placeholder="Email"
-                        className="w-full border-b border-white/40 bg-transparent py-3 pl-10 pr-10 text-white outline-none placeholder:text-white/40 focus:border-[#ff6a3d]"
+                        className="w-full border-b border-white/40 bg-transparent py-3 pl-10 pr-10 text-white outline-none placeholder:text-white/40 focus:border-primary"
                       />
                     </div>
                     {ui.signupErrors.email && (
@@ -573,7 +573,7 @@ const AuthPage = () => {
                         value={signupData.mobile}
                         onChange={handleSignupChange}
                         placeholder="Mobile"
-                        className="w-full border-b border-white/40 bg-transparent py-3 pl-10 pr-10 text-white outline-none placeholder:text-white/40 focus:border-[#ff6a3d]"
+                        className="w-full border-b border-white/40 bg-transparent py-3 pl-10 pr-10 text-white outline-none placeholder:text-white/40 focus:border-primary"
                       />
                     </div>
                     {ui.signupErrors.mobile && (
@@ -593,7 +593,7 @@ const AuthPage = () => {
                         value={signupData.city}
                         onChange={handleSignupChange}
                         placeholder="City"
-                        className="w-full border-b border-white/40 bg-transparent py-3 pl-10 pr-10 text-white outline-none placeholder:text-white/40 focus:border-[#ff6a3d]"
+                        className="w-full border-b border-white/40 bg-transparent py-3 pl-10 pr-10 text-white outline-none placeholder:text-white/40 focus:border-primary"
                       />
                     </div>
                     {ui.signupErrors.city && (
@@ -613,7 +613,7 @@ const AuthPage = () => {
                         value={signupData.password}
                         onChange={handleSignupChange}
                         placeholder="Password"
-                        className="w-full border-b border-white/40 bg-transparent py-3 pl-10 pr-10 text-white outline-none placeholder:text-white/40 focus:border-[#ff6a3d]"
+                        className="w-full border-b border-white/40 bg-transparent py-3 pl-10 pr-10 text-white outline-none placeholder:text-white/40 focus:border-primary"
                       />
                       <button
                         type="button"
@@ -691,7 +691,7 @@ const AuthPage = () => {
                       }
                       className={`rounded-lg border px-3 py-2 text-sm font-medium transition ${
                         signupData.role === "JobSeeker"
-                          ? "border-[#ff6a3d] bg-[#ff6a3d]/10 text-white"
+                          ? "border-primary bg-primary/10 text-white"
                           : "border-white/15 text-white/65"
                       }`}
                     >
@@ -708,7 +708,7 @@ const AuthPage = () => {
                       }
                       className={`rounded-lg border px-3 py-2 text-sm font-medium transition ${
                         signupData.role === "Employer"
-                          ? "border-[#ff6a3d] bg-[#ff6a3d]/10 text-white"
+                          ? "border-primary bg-primary/10 text-white"
                           : "border-white/15 text-white/65"
                       }`}
                     >
@@ -726,7 +726,7 @@ const AuthPage = () => {
                           value={signupData.experience}
                           onChange={handleSignupChange}
                           placeholder="Experience"
-                          className="w-full border-b border-white/40 bg-transparent py-3 pl-10 pr-10 text-white outline-none placeholder:text-white/40 focus:border-[#ff6a3d]"
+                          className="w-full border-b border-white/40 bg-transparent py-3 pl-10 pr-10 text-white outline-none placeholder:text-white/40 focus:border-primary"
                         />
                       </div>
                       {ui.signupErrors.experience && (
@@ -749,7 +749,7 @@ const AuthPage = () => {
                     whileHover={{ scale: 1.02 }}
                     type="submit"
                     disabled={ui.signupLoading}
-                    className="w-full rounded-full border border-[#ff8b67] bg-linear-to-b from-[#ff7c52] to-[#a3341f] py-3 font-semibold text-white shadow-[0_0_20px_rgba(255,106,61,0.35)] disabled:opacity-70"
+                    className="w-full rounded-full border border-coral-400/60 bg-linear-to-b from-coral-500 to-coral-600 py-3 font-semibold text-white shadow-[0_0_20px_rgba(255,75,50,0.35)] disabled:opacity-70"
                   >
                     {ui.signupLoading ? (
                       <span className="flex items-center justify-center gap-2">
@@ -766,7 +766,7 @@ const AuthPage = () => {
                     <button
                       type="button"
                       onClick={() => setMode("login")}
-                      className="font-semibold text-[#ff6a3d]"
+                      className="font-semibold text-primary"
                     >
                       Sign In
                     </button>
@@ -783,7 +783,7 @@ const AuthPage = () => {
               onClick={() => setMode("login")}
               className={`rounded-full px-5 py-2 text-sm font-semibold transition ${
                 mode === "login"
-                  ? "bg-[#ff6a3d] text-white"
+                  ? "bg-coral-500 text-white"
                   : "border border-white/20 text-white/70"
               }`}
             >
@@ -795,7 +795,7 @@ const AuthPage = () => {
               onClick={() => setMode("signup")}
               className={`rounded-full px-5 py-2 text-sm font-semibold transition ${
                 mode === "signup"
-                  ? "bg-[#ff6a3d] text-white"
+                  ? "bg-coral-500 text-white"
                   : "border border-white/20 text-white/70"
               }`}
             >

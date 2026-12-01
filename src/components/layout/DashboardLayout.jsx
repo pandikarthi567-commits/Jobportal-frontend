@@ -75,13 +75,13 @@ const DashboardLayout = ({ activeMenu = "dashboard", children }) => {
         <div className="flex items-center h-16 border-b border-gray-200 pl-6">
           {!sidebarCollapsed ? (
             <Link to="/" className="flex items-center space-x-3">
-              <div className="h-8 w-8 bg-blue-600 rounded-lg flex items-center justify-center">
+              <div className="h-8 w-8 bg-coral-600 rounded-lg flex items-center justify-center">
                 <Briefcase className="h-5 w-5 text-white" />
               </div>
               <span className="text-xl font-bold">JobPortal</span>
             </Link>
           ) : (
-            <div className="h-8 w-8 bg-blue-600 rounded-lg flex items-center justify-center">
+            <div className="h-8 w-8 bg-coral-600 rounded-lg flex items-center justify-center">
               <Building2 className="h-5 w-5 text-white" />
             </div>
           )}
@@ -96,7 +96,7 @@ const DashboardLayout = ({ activeMenu = "dashboard", children }) => {
               className={`w-full flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition
                 ${
                   activeNavItem === item.id
-                    ? "bg-blue-50 text-blue-600"
+                    ? "bg-coral-50 text-coral-600"
                     : "text-gray-600 hover:bg-gray-100"
                 }`}
             >

@@ -130,11 +130,11 @@ const InterviewDetails = () => {
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-8 rounded-3xl border border-white/10 bg-linear-to-r from-[#0f172a] via-[#111827] to-[#0f172a] p-6 shadow-2xl"
+          className="mb-8 rounded-3xl border border-white/10 bg-linear-to-r from-dark-3 via-dark-3 to-dark-3 p-6 shadow-2xl"
         >
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-300">
+              <div className="inline-flex items-center gap-2 rounded-full border border-coral-500/20 bg-coral-500/10 px-3 py-1 text-xs font-medium text-coral-300">
                 <CalendarDays size={13} />
                 Interview Details
               </div>
@@ -219,7 +219,7 @@ const SectionCard = ({ title, icon, children }) => {
       animate={{ opacity: 1, y: 0 }}
       className="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl"
     >
-      <div className="mb-4 flex items-center gap-2 text-cyan-300">
+      <div className="mb-4 flex items-center gap-2 text-coral-300">
         {icon}
         <h2 className="text-lg font-bold text-white">{title}</h2>
       </div>
@@ -230,7 +230,7 @@ const SectionCard = ({ title, icon, children }) => {
 
 const InfoRow = ({ label, value }) => {
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#0f172a] p-4">
+    <div className="rounded-2xl border border-white/10 bg-dark-3 p-4">
       <p className="text-sm text-slate-400">{label}</p>
       <p className="mt-1 wrap-break-word text-sm font-medium text-white">{value}</p>
     </div>

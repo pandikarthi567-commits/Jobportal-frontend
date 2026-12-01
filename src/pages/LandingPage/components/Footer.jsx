@@ -73,7 +73,7 @@ const detailContent = {
     content: (
       <div className="space-y-4">
         <div className="flex items-start gap-3">
-          <MapPin className="w-5 h-5 mt-0.5 text-sky-300 shrink-0" />
+          <MapPin className="w-5 h-5 mt-0.5 text-coral-300 shrink-0" />
           <div>
             <p className="font-medium text-white">Office Address</p>
             <p className="text-sm leading-6 text-slate-400">
@@ -84,7 +84,7 @@ const detailContent = {
         </div>
 
         <div className="flex items-start gap-3">
-          <Mail className="w-5 h-5 mt-0.5 text-sky-300 shrink-0" />
+          <Mail className="w-5 h-5 mt-0.5 text-coral-300 shrink-0" />
           <div>
             <p className="font-medium text-white">Email</p>
             <p className="text-sm leading-6 text-slate-400">
@@ -94,7 +94,7 @@ const detailContent = {
         </div>
 
         <div className="flex items-start gap-3">
-          <Phone className="w-5 h-5 mt-0.5 text-sky-300 shrink-0" />
+          <Phone className="w-5 h-5 mt-0.5 text-coral-300 shrink-0" />
           <div>
             <p className="font-medium text-white">Phone</p>
             <p className="text-sm leading-6 text-slate-400">
@@ -104,7 +104,7 @@ const detailContent = {
         </div>
 
         <div className="flex items-start gap-3">
-          <Clock3 className="w-5 h-5 mt-0.5 text-sky-300 shrink-0" />
+          <Clock3 className="w-5 h-5 mt-0.5 text-coral-300 shrink-0" />
           <div>
             <p className="font-medium text-white">Working Hours</p>
             <p className="text-sm leading-6 text-slate-400">
@@ -147,7 +147,7 @@ const detailContent = {
           Designer, HR Specialist, and Marketing Executive.
         </p>
         <p>
-          Send your resume to <span className="text-sky-300">careers@jobportal.com</span>
+          Send your resume to <span className="text-coral-300">careers@jobportal.com</span>
         </p>
       </div>
     ),
@@ -181,7 +181,7 @@ const Footer = () => {
   const menuButtonClass = (key) =>
     `group flex w-full items-center justify-between rounded-xl px-3 py-3 text-left text-sm transition ${
       activeSection === key
-        ? "bg-sky-500/10 text-sky-300 border border-sky-400/20"
+        ? "bg-coral-500/10 text-coral-300 border border-coral-400/20"
         : "border border-transparent text-slate-400 hover:bg-white/5 hover:text-white"
     }`;
 
@@ -199,7 +199,7 @@ const Footer = () => {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 1, ease: "easeOut" }}
-          className="absolute top-0 left-0 w-40 h-40 rounded-full bg-sky-500/10 blur-3xl"
+          className="absolute top-0 left-0 w-40 h-40 rounded-full bg-coral-500/10 blur-3xl"
         />
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
@@ -215,7 +215,7 @@ const Footer = () => {
         whileInView={{ width: "100%" }}
         viewport={{ once: true }}
         transition={{ duration: 1.2, ease: "easeOut" }}
-        className="h-0.5 bg-linear-to-r from-sky-400 to-teal-400"
+        className="h-0.5 bg-linear-to-r from-coral-400 to-teal-400"
       />
 
       <div className="relative z-10 w-full px-5 mx-auto max-w-7xl py-14">
@@ -225,7 +225,7 @@ const Footer = () => {
               onClick={() => navigate("/")}
               className="flex items-center min-w-0 gap-3 mb-5 cursor-pointer"
             >
-              <div className="flex items-center justify-center w-12 h-12 shadow-lg shrink-0 rounded-2xl bg-linear-to-r from-sky-400 to-teal-400">
+              <div className="flex items-center justify-center w-12 h-12 shadow-lg shrink-0 rounded-2xl bg-linear-to-r from-coral-400 to-teal-400">
                 <Briefcase className="w-6 h-6 text-black" />
               </div>
               <div className="min-w-0">
@@ -251,7 +251,7 @@ const Footer = () => {
                     key={index}
                     whileHover={{ scale: 1.06, y: -2 }}
                     whileTap={{ scale: 0.95 }}
-                    className="flex items-center justify-center w-10 h-10 transition border shrink-0 rounded-xl border-white/10 bg-white/5 text-slate-300 hover:border-sky-400/30 hover:text-sky-300"
+                    className="flex items-center justify-center w-10 h-10 transition border shrink-0 rounded-xl border-white/10 bg-white/5 text-slate-300 hover:border-coral-400/30 hover:text-coral-300"
                   >
                     <Icon className="w-4 h-4" />
                   </motion.button>
@@ -331,7 +331,7 @@ const Footer = () => {
             repeatType: "reverse",
             duration: 2,
           }}
-          className="text-sm font-medium bg-linear-to-r from-sky-400 via-teal-300 to-sky-400 bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(56,189,248,0.5)]">
+          className="text-sm font-medium bg-linear-to-r from-coral-400 via-teal-300 to-coral-400 bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(255,75,50,0.5)]">
               © {new Date().getFullYear()} Time To Program. All rights reserved.
           </motion.p>
           </div>

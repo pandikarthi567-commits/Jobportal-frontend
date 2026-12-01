@@ -142,7 +142,7 @@ const RecruiterLogin = () => {
           initial={{ opacity: 0, scale: 0.88, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.55, ease: "easeOut" }}
-          className="relative z-10 w-full max-w-md rounded-3xl border border-cyan-500/20 bg-slate-900/75 p-8 text-center shadow-[0_25px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
+          className="relative z-10 w-full max-w-md rounded-3xl border border-coral-500/20 bg-slate-900/75 p-8 text-center shadow-[0_25px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
         >
           <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-emerald-500/15 ring-1 ring-emerald-400/30">
             <CheckCircle2 className="h-10 w-10 text-emerald-400" />
@@ -153,7 +153,7 @@ const RecruiterLogin = () => {
             Login successful. Redirecting to your dashboard...
           </p>
 
-          <Loader2 className="mx-auto mt-6 h-6 w-6 animate-spin text-cyan-400" />
+          <Loader2 className="mx-auto mt-6 h-6 w-6 animate-spin text-coral-400" />
         </motion.div>
       </div>
     );
@@ -166,12 +166,12 @@ const RecruiterLogin = () => {
           initial={{ opacity: 0, y: 35 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="grid w-full max-w-6xl overflow-hidden rounded-4xl border border-cyan-500/15 bg-white/5 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid-cols-2"
+          className="grid w-full max-w-6xl overflow-hidden rounded-4xl border border-coral-500/15 bg-white/5 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid-cols-2"
         >
           {/* Left Panel */}
           <div className="relative hidden overflow-hidden lg:flex">
-            <div className="absolute inset-0 bg-linear-to-br from-cyan-500/20 via-blue-500/10 to-indigo-500/10" />
-            <div className="absolute -left-16 top-16 h-72 w-72 rounded-full bg-cyan-500/20 blur-3xl" />
+            <div className="absolute inset-0 bg-linear-to-br from-coral-500/20 via-coral-500/10 to-indigo-500/10" />
+            <div className="absolute -left-16 top-16 h-72 w-72 rounded-full bg-coral-500/20 blur-3xl" />
             <div className="absolute bottom-10 right-10 h-72 w-72 rounded-full bg-indigo-500/20 blur-3xl" />
 
             <div className="relative z-10 flex w-full flex-col justify-between p-10">
@@ -183,7 +183,7 @@ const RecruiterLogin = () => {
                   className="mb-8 flex items-center gap-3"
                 >
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/15">
-                    <Building2 className="h-6 w-6 text-cyan-300" />
+                    <Building2 className="h-6 w-6 text-coral-300" />
                   </div>
                   <div>
                     <h1 className="text-xl font-bold tracking-wide text-white">
@@ -238,7 +238,7 @@ const RecruiterLogin = () => {
 
                 <div className="rounded-2xl border border-white/10 bg-white/10 p-4">
                   <div className="flex items-start gap-3">
-                    <BriefcaseBusiness className="mt-0.5 h-5 w-5 text-cyan-400" />
+                    <BriefcaseBusiness className="mt-0.5 h-5 w-5 text-coral-400" />
                     <div>
                       <h3 className="font-semibold text-white">
                         Company hiring tools
@@ -292,7 +292,7 @@ const RecruiterLogin = () => {
                     Email
                   </label>
                   <div className="group relative">
-                    <Mail className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition group-focus-within:text-cyan-400" />
+                    <Mail className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition group-focus-within:text-coral-400" />
                     <input
                       type="email"
                       name="email"
@@ -300,7 +300,7 @@ const RecruiterLogin = () => {
                       onChange={handleInputChange}
                       placeholder="Enter your email"
                       autoComplete="email"
-                      className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-4 text-white outline-none transition-all duration-300 placeholder:text-slate-500 focus:border-cyan-400/60 focus:bg-white/10 focus:ring-4 focus:ring-cyan-500/10"
+                      className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-4 text-white outline-none transition-all duration-300 placeholder:text-slate-500 focus:border-coral-400/60 focus:bg-white/10 focus:ring-4 focus:ring-coral-500/10"
                     />
                   </div>
 
@@ -329,7 +329,7 @@ const RecruiterLogin = () => {
                   </label>
 
                   <div className="group relative">
-                    <Lock className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition group-focus-within:text-cyan-400" />
+                    <Lock className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition group-focus-within:text-coral-400" />
                     <input
                       type={formState.showPassword ? "text" : "password"}
                       name="password"
@@ -337,7 +337,7 @@ const RecruiterLogin = () => {
                       onChange={handleInputChange}
                       placeholder="Enter your password"
                       autoComplete="current-password"
-                      className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-12 text-white outline-none transition-all duration-300 placeholder:text-slate-500 focus:border-cyan-400/60 focus:bg-white/10 focus:ring-4 focus:ring-cyan-500/10"
+                      className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-12 text-white outline-none transition-all duration-300 placeholder:text-slate-500 focus:border-coral-400/60 focus:bg-white/10 focus:ring-4 focus:ring-coral-500/10"
                     />
 
                     <button
@@ -348,7 +348,7 @@ const RecruiterLogin = () => {
                           showPassword: !prev.showPassword,
                         }))
                       }
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-cyan-400"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-coral-400"
                     >
                       {formState.showPassword ? (
                         <EyeOff className="h-5 w-5" />
@@ -397,7 +397,7 @@ const RecruiterLogin = () => {
                   whileTap={{ scale: 0.985 }}
                   type="submit"
                   disabled={formState.loading}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-indigo-500 via-cyan-500 to-sky-500 px-4 py-3.5 font-semibold text-white shadow-lg shadow-cyan-500/20 transition disabled:cursor-not-allowed disabled:opacity-70"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-indigo-500 via-coral-500 to-coral-500 px-4 py-3.5 font-semibold text-white shadow-lg shadow-coral-500/20 transition disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {formState.loading ? (
                     <>
@@ -418,7 +418,7 @@ const RecruiterLogin = () => {
                   New recruiter account?{" "}
                   <Link
                     to="/recruiter/register"
-                    className="font-semibold text-cyan-400 transition hover:text-cyan-300"
+                    className="font-semibold text-coral-400 transition hover:text-coral-300"
                   >
                     Register now
                   </Link>

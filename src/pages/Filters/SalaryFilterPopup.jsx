@@ -55,7 +55,7 @@ const SalaryFilterPopup = ({
         exit={{ x: -320, opacity: 0 }}
         transition={{ duration: 0.3 }}
         onClick={(e) => e.stopPropagation()}
-        className="relative h-full w-90 max-w-[90vw] border-r border-slate-700 bg-[#0f172a] p-5 shadow-2xl"
+        className="relative h-full w-90 max-w-[90vw] border-r border-slate-700 bg-dark-3 p-5 shadow-2xl"
       >
         {/* Header */}
         <div className="mb-4 flex items-center justify-between">
@@ -79,12 +79,12 @@ const SalaryFilterPopup = ({
           placeholder="Search Salary Range"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="mb-4 w-full rounded-md border border-slate-600 bg-[#1e293b] px-3 py-2 text-sm text-white outline-none focus:border-cyan-500"
+          className="mb-4 w-full rounded-md border border-slate-600 bg-slate-800 px-3 py-2 text-sm text-white outline-none focus:border-coral-500"
         />
 
         {/* Selected Count */}
         {safeSelected.length > 0 && (
-          <p className="mb-3 text-xs text-cyan-400">
+          <p className="mb-3 text-xs text-coral-400">
             {safeSelected.length} Selected
           </p>
         )}
@@ -108,7 +108,7 @@ const SalaryFilterPopup = ({
                       type="checkbox"
                       checked={safeSelected.includes(value)}
                       onChange={() => toggleSalary(value)}
-                      className="accent-cyan-500"
+                      className="accent-coral-500"
                     />
                     <span>{name}</span>
                   </div>
@@ -131,7 +131,7 @@ const SalaryFilterPopup = ({
 
           <button
             onClick={closePopup}
-            className="rounded-md bg-cyan-600 px-4 py-1.5 text-sm text-white hover:bg-cyan-700"
+            className="rounded-md bg-coral-600 px-4 py-1.5 text-sm text-white hover:bg-coral-700"
           >
             Apply
           </button>

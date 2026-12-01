@@ -31,24 +31,24 @@ const FeatureCard = ({ feature, accent = "blue" }) => {
     accent === "orange"
       ? {
           wrapper:
-            "from-orange-500/10 via-red-500/5 to-transparent border-orange-500/20 hover:border-orange-400/40",
+            "from-coral-500/10 via-red-500/5 to-transparent border-coral-500/20 hover:border-coral-400/40",
           iconWrap:
-            "bg-orange-500/10 text-orange-300 group-hover:bg-orange-400 group-hover:text-black",
+            "bg-coral-500/10 text-coral-300 group-hover:bg-coral-400 group-hover:text-black",
           glow: "group-hover:shadow-[0_0_35px_rgba(249,115,22,0.18)]",
         }
       : {
           wrapper:
-            "from-sky-500/10 via-cyan-500/5 to-transparent border-sky-500/20 hover:border-sky-400/40",
+            "from-coral-500/10 via-coral-500/5 to-transparent border-coral-500/20 hover:border-coral-400/40",
           iconWrap:
-            "bg-sky-500/10 text-sky-300 group-hover:bg-cyan-400 group-hover:text-black",
-          glow: "group-hover:shadow-[0_0_35px_rgba(56,189,248,0.18)]",
+            "bg-coral-500/10 text-coral-300 group-hover:bg-coral-400 group-hover:text-black",
+          glow: "group-hover:shadow-[0_0_35px_rgba(255,75,50,0.18)]",
         };
 
   return (
     <motion.div
       variants={fadeUp}
       whileHover={cardHover}
-      className={`group relative overflow-hidden rounded-3xl border bg-linear-to-br ${accentStyles.wrapper} bg-[#0b1220]/80 p-6 backdrop-blur-xl transition-all duration-300 ${accentStyles.glow}`}
+      className={`group relative overflow-hidden rounded-3xl border bg-linear-to-br ${accentStyles.wrapper} bg-dark-2/80 p-6 backdrop-blur-xl transition-all duration-300 ${accentStyles.glow}`}
     >
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.08),transparent_45%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
       <div className="relative flex min-w-0 items-start gap-4">
@@ -81,8 +81,8 @@ const Features = () => {
       className="relative overflow-x-clip overflow-y-hidden bg-transparent py-24"
     >
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute -left-20 top-20 h-72 w-72 rounded-full bg-sky-500/10 blur-3xl" />
-        <div className="absolute bottom-10 right-0 h-80 w-80 rounded-full bg-orange-500/10 blur-3xl" />
+        <div className="absolute -left-20 top-20 h-72 w-72 rounded-full bg-coral-500/10 blur-3xl" />
+        <div className="absolute bottom-10 right-0 h-80 w-80 rounded-full bg-coral-500/10 blur-3xl" />
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 md:px-8 lg:px-12">
@@ -93,13 +93,13 @@ const Features = () => {
           transition={{ duration: 0.7 }}
           className="mx-auto mb-16 max-w-3xl text-center"
         >
-          <div className="mb-4 inline-flex items-center rounded-full border border-sky-400/20 bg-sky-500/10 px-4 py-1.5 text-sm font-medium text-sky-300">
+          <div className="mb-4 inline-flex items-center rounded-full border border-coral-400/20 bg-coral-500/10 px-4 py-1.5 text-sm font-medium text-coral-300">
             Powerful tools for both sides
           </div>
 
           <h2 className="text-4xl font-bold tracking-tight text-white md:text-5xl">
             Everything you need to
-            <span className="mt-2 block bg-linear-to-r from-sky-400 to-teal-400 bg-clip-text text-transparent">
+            <span className="mt-2 block bg-linear-to-r from-coral-400 to-teal-400 bg-clip-text text-transparent">
               grow faster
             </span>
           </h2>
@@ -120,7 +120,7 @@ const Features = () => {
           >
             <motion.div variants={fadeUp} className="mb-8">
               <h3 className="text-3xl font-bold text-white">For Job Seekers</h3>
-              <div className="mt-3 h-1 w-24 rounded-full bg-linear-to-r from-sky-400 to-cyan-400" />
+              <div className="mt-3 h-1 w-24 rounded-full bg-coral-400" />
             </motion.div>
 
             <div className="space-y-5">
@@ -139,7 +139,7 @@ const Features = () => {
           >
             <motion.div variants={fadeUp} className="mb-8">
               <h3 className="text-3xl font-bold text-white">For Employers</h3>
-              <div className="mt-3 h-1 w-24 rounded-full bg-linear-to-r from-orange-400 to-red-400" />
+              <div className="mt-3 h-1 w-24 rounded-full bg-linear-to-r from-coral-400 to-red-400" />
             </motion.div>
 
             <div className="space-y-5">

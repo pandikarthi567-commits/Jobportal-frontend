@@ -209,7 +209,7 @@ const getInterviewStatusClass = (status) => {
   const value = safeLower(status);
 
   if (["scheduled", "upcoming"].includes(value)) {
-    return "border border-cyan-500/20 bg-cyan-500/15 text-cyan-300";
+    return "border border-coral-500/20 bg-coral-500/15 text-coral-300";
   }
   if (["completed", "selected", "done"].includes(value)) {
     return "border border-emerald-500/20 bg-emerald-500/15 text-emerald-300";
@@ -496,13 +496,13 @@ const ApplicationViewer = () => {
       case "Under Review":
         return "border border-amber-500/20 bg-amber-500/15 text-amber-300";
       case "Shortlisted":
-        return "border border-blue-500/20 bg-blue-500/15 text-blue-300";
+        return "border border-coral-500/20 bg-coral-500/15 text-coral-300";
       case "Rejected":
         return "border border-red-500/20 bg-red-500/15 text-red-300";
       case "Hired":
         return "border border-emerald-500/20 bg-emerald-500/15 text-emerald-300";
       default:
-        return "border border-cyan-500/20 bg-cyan-500/10 text-cyan-300";
+        return "border border-coral-500/20 bg-coral-500/10 text-coral-300";
     }
   };
 
@@ -867,7 +867,7 @@ const ApplicationViewer = () => {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="rounded-3xl border border-white/10 bg-white/5 px-8 py-6 text-lg font-semibold text-cyan-400 shadow-xl backdrop-blur-xl"
+          className="rounded-3xl border border-white/10 bg-white/5 px-8 py-6 text-lg font-semibold text-coral-400 shadow-xl backdrop-blur-xl"
         >
           Loading Applicants...
         </motion.div>
@@ -884,7 +884,7 @@ const ApplicationViewer = () => {
         rightAction={
           <button
             onClick={() => navigate("/recruiter/subscriptions")}
-            className="inline-flex items-center gap-2 rounded-2xl bg-cyan-500 px-5 py-3 font-semibold text-black transition hover:bg-cyan-400"
+            className="inline-flex items-center gap-2 rounded-2xl  px-5 py-3 font-semibold text-black transition hover:bg-coral-400"
           >
             <Crown size={18} />
             Upgrade Plan
@@ -897,11 +897,11 @@ const ApplicationViewer = () => {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35 }}
-          className="mb-8 rounded-3xl border border-white/10 bg-linear-to-r from-[#0f172a] via-[#111827] to-[#0f172a] p-6 shadow-2xl"
+          className="mb-8 rounded-3xl border border-white/10 bg-linear-to-r from-dark-3 via-dark-3 to-dark-3 p-6 shadow-2xl"
         >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-300">
+              <div className="inline-flex items-center gap-2 rounded-full border border-coral-500/20 bg-coral-500/10 px-3 py-1 text-xs font-medium text-coral-300">
                 <Users size={13} />
                 Applicant Management
               </div>
@@ -913,7 +913,7 @@ const ApplicationViewer = () => {
               {job && (
                 <p className="mt-2 text-slate-300">
                   Review applicants for{" "}
-                  <span className="font-semibold text-cyan-300">
+                  <span className="font-semibold text-coral-300">
                     {job.title || "Untitled Job"}
                   </span>
                 </p>
@@ -948,7 +948,7 @@ const ApplicationViewer = () => {
             <div className="flex flex-wrap gap-3">
               <button
                 onClick={() => navigate(`/applicants/${jobId}/all`)}
-                className="inline-flex items-center gap-2 rounded-2xl border border-cyan-500/20 bg-cyan-500/15 px-5 py-3 font-medium text-cyan-300 transition hover:bg-cyan-500/20"
+                className="inline-flex items-center gap-2 rounded-2xl border border-coral-500/20 bg-coral-500/15 px-5 py-3 font-medium text-coral-300 transition hover:bg-coral-500/20"
               >
                 <List size={18} />
                 View All Applicants
@@ -1019,16 +1019,16 @@ const ApplicationViewer = () => {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, delay: 0.04 }}
-            className="mb-8 rounded-3xl border border-cyan-500/20 bg-cyan-500/10 p-5 shadow-xl"
+            className="mb-8 rounded-3xl border border-coral-500/20 bg-coral-500/10 p-5 shadow-xl"
           >
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div>
-                <h3 className="text-lg font-bold text-cyan-300">
+                <h3 className="text-lg font-bold text-coral-300">
                   {isFreePlan
                     ? "Free plan access"
                     : "Upgrade to unlock more applicant details"}
                 </h3>
-                <p className="mt-1 text-sm text-cyan-100/80">
+                <p className="mt-1 text-sm text-coral-100/80">
                   Free plan shows only applicant name, resume, and status update.
                   Contact details and AI resume score are hidden.
                 </p>
@@ -1036,7 +1036,7 @@ const ApplicationViewer = () => {
 
               <button
                 onClick={() => navigate("/recruiter/subscriptions")}
-                className="inline-flex items-center gap-2 rounded-2xl border border-cyan-400/30 bg-cyan-500/20 px-5 py-3 font-semibold text-cyan-100 transition hover:bg-cyan-500/30"
+                className="inline-flex items-center gap-2 rounded-2xl border border-coral-400/30 bg-coral-500/20 px-5 py-3 font-semibold text-coral-100 transition hover:bg-coral-500/30"
               >
                 <Crown size={18} />
                 View Plans
@@ -1137,7 +1137,7 @@ const ApplicationViewer = () => {
           </div>
 
           {upcomingInterviews.length === 0 ? (
-            <div className="mt-6 rounded-2xl border border-white/10 bg-[#0f172a] p-6 text-center">
+            <div className="mt-6 rounded-2xl border border-white/10 bg-dark-3 p-6 text-center">
               <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/15">
                 <CalendarDays className="text-emerald-300" size={28} />
               </div>
@@ -1154,7 +1154,7 @@ const ApplicationViewer = () => {
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.25, delay: index * 0.04 }}
-                  className="rounded-2xl border border-white/10 bg-[#0f172a] p-5"
+                  className="rounded-2xl border border-white/10 bg-dark-3 p-5"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
@@ -1211,7 +1211,7 @@ const ApplicationViewer = () => {
                       onClick={() =>
                         navigate(`/recruiter/interviews/${interview?._id}`)
                       }
-                      className="inline-flex items-center gap-2 rounded-xl border border-cyan-500/20 bg-cyan-500/10 px-4 py-2 text-sm font-medium text-cyan-300 transition hover:bg-cyan-500/20"
+                      className="inline-flex items-center gap-2 rounded-xl border border-coral-500/20 bg-coral-500/10 px-4 py-2 text-sm font-medium text-coral-300 transition hover:bg-coral-500/20"
                     >
                       <Eye size={16} />
                       View
@@ -1260,8 +1260,8 @@ const ApplicationViewer = () => {
 
         {visibleShortlistedApplications.length === 0 ? (
           <div className="rounded-3xl border border-white/10 bg-white/5 p-10 text-center shadow-xl backdrop-blur-xl">
-            <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-cyan-500/10">
-              <Users className="text-cyan-300" size={34} />
+            <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-coral-500/10">
+              <Users className="text-coral-300" size={34} />
             </div>
 
             <h2 className="text-2xl font-bold">No Applicants Yet</h2>
@@ -1349,16 +1349,16 @@ const ApplicationViewer = () => {
 
                   {canViewAiScore && (
                     <div className="mb-5 grid grid-cols-1 gap-3 md:grid-cols-2">
-                      <div className="rounded-2xl border border-white/10 bg-[#0f172a] p-3">
-                        <div className="mb-2 flex items-center gap-2 text-cyan-300">
+                      <div className="rounded-2xl border border-white/10 bg-dark-3 p-3">
+                        <div className="mb-2 flex items-center gap-2 text-coral-300">
                           <Percent size={16} />
                           <span className="text-sm font-medium">Match Score</span>
                         </div>
                         <p className="text-lg font-bold text-white">{currentScore}%</p>
                       </div>
 
-                      <div className="rounded-2xl border border-white/10 bg-[#0f172a] p-3">
-                        <div className="mb-2 flex items-center gap-2 text-cyan-300">
+                      <div className="rounded-2xl border border-white/10 bg-dark-3 p-3">
+                        <div className="mb-2 flex items-center gap-2 text-coral-300">
                           <BadgeCheck size={16} />
                           <span className="text-sm font-medium">AI Result</span>
                         </div>
@@ -1422,8 +1422,8 @@ const ApplicationViewer = () => {
                   </div>
 
                   {!isFreePlan && (
-                    <div className="mt-5 rounded-2xl border border-white/10 bg-[#0f172a] p-4">
-                      <p className="mb-3 text-sm font-semibold text-cyan-400">
+                    <div className="mt-5 rounded-2xl border border-white/10 bg-dark-3 p-4">
+                      <p className="mb-3 text-sm font-semibold text-coral-400">
                         Skills
                       </p>
 
@@ -1432,7 +1432,7 @@ const ApplicationViewer = () => {
                           {applicant.skills.map((skill, skillIndex) => (
                             <span
                               key={skillIndex}
-                              className="rounded-full bg-cyan-400 px-3 py-1 text-sm font-medium text-black"
+                              className="rounded-full bg-coral-400 px-3 py-1 text-sm font-medium text-black"
                             >
                               {formatValueForDisplay(skill, "Skill")}
                             </span>
@@ -1444,7 +1444,7 @@ const ApplicationViewer = () => {
                     </div>
                   )}
 
-                  <div className="mt-5 rounded-2xl border border-white/10 bg-[#0f172a] p-4">
+                  <div className="mt-5 rounded-2xl border border-white/10 bg-dark-3 p-4">
                     <div className="mb-3 flex items-center gap-2">
                       <FileText size={17} className="text-emerald-400" />
                       <p className="text-sm font-semibold text-emerald-400">
@@ -1476,7 +1476,7 @@ const ApplicationViewer = () => {
                             href={resumeUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 font-semibold transition hover:bg-blue-700"
+                            className="inline-flex items-center gap-2 rounded-xl bg-coral-600 px-4 py-2 font-semibold transition hover:bg-coral-700"
                           >
                             <Eye size={16} />
                             View Resume
@@ -1502,7 +1502,7 @@ const ApplicationViewer = () => {
                   </div>
 
                   {!isFreePlan && (
-                    <div className="mt-5 rounded-2xl border border-white/10 bg-[#0f172a] p-4">
+                    <div className="mt-5 rounded-2xl border border-white/10 bg-dark-3 p-4">
                       <div className="mb-3 flex items-center gap-2">
                         <UserCircle2 size={17} className="text-purple-400" />
                         <p className="text-sm font-semibold text-purple-400">
@@ -1519,7 +1519,7 @@ const ApplicationViewer = () => {
                     </div>
                   )}
 
-                  <div className="mt-5 rounded-2xl border border-white/10 bg-[#0f172a] p-4">
+                  <div className="mt-5 rounded-2xl border border-white/10 bg-dark-3 p-4">
                     <div className="mb-3 flex items-center gap-2">
                       <CalendarDays size={17} className="text-emerald-400" />
                       <p className="text-sm font-semibold text-emerald-400">
@@ -1570,7 +1570,7 @@ const ApplicationViewer = () => {
                             onClick={() =>
                               navigate(`/recruiter/interviews/${interview?._id}`)
                             }
-                            className="inline-flex items-center gap-2 rounded-xl border border-cyan-500/20 bg-cyan-500/10 px-4 py-2 text-sm font-medium text-cyan-300 transition hover:bg-cyan-500/20"
+                            className="inline-flex items-center gap-2 rounded-xl border border-coral-500/20 bg-coral-500/10 px-4 py-2 text-sm font-medium text-coral-300 transition hover:bg-coral-500/20"
                           >
                             <Eye size={16} />
                             View Interview
@@ -1614,7 +1614,7 @@ const ApplicationViewer = () => {
                     )}
                   </div>
 
-                  <div className="mt-5 rounded-2xl border border-white/10 bg-[#0f172a] p-4">
+                  <div className="mt-5 rounded-2xl border border-white/10 bg-dark-3 p-4">
                     <div className="mb-3 flex items-center gap-2">
                       <Settings size={17} className="text-amber-400" />
                       <p className="text-sm font-semibold text-amber-400">
@@ -1629,13 +1629,13 @@ const ApplicationViewer = () => {
                         onChange={(e) =>
                           updateApplicationStatus(application._id, e.target.value)
                         }
-                        className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white outline-none focus:border-cyan-400 disabled:opacity-60"
+                        className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white outline-none focus:border-coral-400 disabled:opacity-60"
                       >
                         {STATUS_OPTIONS.map((status) => (
                           <option
                             key={status}
                             value={status}
-                            className="bg-[#0f172a] text-white"
+                            className="bg-dark-3 text-white"
                           >
                             {status}
                           </option>
@@ -1677,7 +1677,7 @@ const StatCard = ({ title, value, icon, small = false }) => {
           </h3>
         </div>
 
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-500/15 text-cyan-300">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-coral-500/15 text-coral-300">
           {icon}
         </div>
       </div>
@@ -1720,8 +1720,8 @@ const InfoRow = ({ icon, label, value, fallback = "N/A" }) => {
   })();
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#0f172a] p-3">
-      <div className="mb-2 flex items-center gap-2 text-cyan-300">
+    <div className="rounded-2xl border border-white/10 bg-dark-3 p-3">
+      <div className="mb-2 flex items-center gap-2 text-coral-300">
         {icon}
         <span className="text-sm font-medium">{label}</span>
       </div>

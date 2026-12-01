@@ -55,12 +55,12 @@ const JobCategories = () => {
           transition={{ duration: 0.7 }}
           className="mx-auto mb-14 max-w-3xl text-center"
         >
-          <div className="mb-4 inline-flex rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm font-medium text-sky-300">
+          <div className="mb-4 inline-flex rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm font-medium text-coral-300">
             Explore categories
           </div>
           <h2 className="text-4xl font-bold text-white md:text-5xl">
             Discover jobs by
-            <span className="block bg-linear-to-r from-sky-400 to-cyan-400 bg-clip-text text-transparent">
+            <span className="block bg-coral-400 bg-clip-text text-transparent">
               industry and role
             </span>
           </h2>
@@ -87,9 +87,9 @@ const JobCategories = () => {
                 onClick={() =>
                   navigate(`/find-jobs?category=${encodeURIComponent(category.title)}`)
                 }
-                className="group cursor-pointer rounded-3xl border border-white/10 bg-white/4 p-6 backdrop-blur-xl transition-all duration-300 hover:border-sky-400/30 hover:shadow-[0_18px_50px_rgba(0,0,0,0.35)]"
+                className="group cursor-pointer rounded-3xl border border-white/10 bg-white/4 p-6 backdrop-blur-xl transition-all duration-300 hover:border-coral-400/30 hover:shadow-[0_18px_50px_rgba(0,0,0,0.35)]"
               >
-                <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-500/10 text-sky-300 transition-all duration-300 group-hover:bg-sky-400 group-hover:text-black">
+                <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-coral-500/10 text-coral-300 transition-all duration-300 group-hover:bg-coral-400 group-hover:text-black">
                   <Icon className="h-6 w-6" />
                 </div>
 

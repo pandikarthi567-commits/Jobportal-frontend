@@ -141,7 +141,7 @@ const AcademicAchievements = ({
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.96, opacity: 0, y: 30 }}
             transition={{ duration: 0.25 }}
-            className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-white/10 bg-[#0f172a] p-8 shadow-2xl"
+            className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-white/10 bg-dark-3 p-8 shadow-2xl"
           >
             <button
               type="button"
@@ -170,13 +170,13 @@ const AcademicAchievements = ({
                   selectedAchievements.map((item) => (
                     <span
                       key={item.title}
-                      className="inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-4 py-2 text-sm text-cyan-300"
+                      className="inline-flex items-center gap-2 rounded-full border border-coral-500/20 bg-coral-500/10 px-4 py-2 text-sm text-coral-300"
                     >
                       {item.title}
                       <button
                         type="button"
                         onClick={() => handleRemove(item.title)}
-                        className="text-cyan-300 hover:text-red-400"
+                        className="text-coral-300 hover:text-red-400"
                       >
                         <X size={14} />
                       </button>
@@ -206,7 +206,7 @@ const AcademicAchievements = ({
                       onClick={() => toggleAchievement(achievement)}
                       className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm transition ${
                         active
-                          ? "border-cyan-500 bg-cyan-600 text-white"
+                          ? "border-coral-500 bg-coral-600 text-white"
                           : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10"
                       }`}
                     >
@@ -229,12 +229,12 @@ const AcademicAchievements = ({
                   value={otherAchievement || ""}
                   onChange={(e) => setOtherAchievement(e.target.value)}
                   placeholder="Enter custom achievement"
-                  className="w-full rounded-2xl border border-white/10 bg-white/5 p-3 text-white outline-none placeholder:text-slate-500 focus:border-cyan-500"
+                  className="w-full rounded-2xl border border-white/10 bg-white/5 p-3 text-white outline-none placeholder:text-slate-500 focus:border-coral-500"
                 />
                 <button
                   type="button"
                   onClick={handleAddOther}
-                  className="rounded-2xl bg-cyan-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-cyan-500"
+                  className="rounded-2xl bg-coral-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-coral-500"
                 >
                   Add
                 </button>
@@ -252,7 +252,7 @@ const AcademicAchievements = ({
                     key={item.title}
                     className="rounded-2xl border border-white/10 bg-white/5 p-5"
                   >
-                    <p className="mb-4 text-base font-semibold text-cyan-300">
+                    <p className="mb-4 text-base font-semibold text-coral-300">
                       {item.title}
                     </p>
 
@@ -271,7 +271,7 @@ const AcademicAchievements = ({
                             )
                           }
                           placeholder="Describe this achievement"
-                          className="min-h-25 w-full rounded-2xl border border-white/10 bg-white/5 p-3 text-white outline-none placeholder:text-slate-500 focus:border-cyan-500"
+                          className="min-h-25 w-full rounded-2xl border border-white/10 bg-white/5 p-3 text-white outline-none placeholder:text-slate-500 focus:border-coral-500"
                         />
                       </div>
 
@@ -290,7 +290,7 @@ const AcademicAchievements = ({
                             )
                           }
                           placeholder="e.g. 2025"
-                          className="w-full rounded-2xl border border-white/10 bg-white/5 p-3 text-white outline-none placeholder:text-slate-500 focus:border-cyan-500"
+                          className="w-full rounded-2xl border border-white/10 bg-white/5 p-3 text-white outline-none placeholder:text-slate-500 focus:border-coral-500"
                         />
                       </div>
                     </div>
@@ -310,7 +310,7 @@ const AcademicAchievements = ({
 
               <button
                 type="button"
-                className="rounded-2xl bg-cyan-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-cyan-500"
+                className="rounded-2xl bg-coral-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-coral-500"
                 onClick={handleSave}
               >
                 Save
