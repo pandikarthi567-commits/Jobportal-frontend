@@ -182,7 +182,7 @@ const Footer = () => {
     `group flex w-full items-center justify-between rounded-xl px-3 py-3 text-left text-sm transition ${
       activeSection === key
         ? "bg-brand-500/10 text-accent border border-brand-400/20"
-        : "border border-transparent text-muted hover:bg-fg/5 hover:text-fg"
+        : "border border-transparent text-muted hover:bg-raised/65 hover:text-fg"
     }`;
 
   return (
@@ -191,7 +191,7 @@ const Footer = () => {
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.12 }}
-      className="relative overflow-x-hidden overflow-y-hidden border-t border-fg/10 bg-panel text-secondary"
+      className="relative overflow-x-hidden overflow-y-hidden border-t border-line/65 bg-panel text-secondary"
     >
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
@@ -251,7 +251,7 @@ const Footer = () => {
                     key={index}
                     whileHover={{ scale: 1.06, y: -2 }}
                     whileTap={{ scale: 0.95 }}
-                    className="flex items-center justify-center w-10 h-10 transition border shrink-0 rounded-xl border-fg/10 bg-fg/5 text-secondary hover:border-brand-400/30 hover:text-accent"
+                    className="flex items-center justify-center w-10 h-10 transition border shrink-0 rounded-xl border-line/65 bg-raised/65 text-secondary hover:border-brand-400/30 hover:text-accent"
                   >
                     <Icon className="w-4 h-4" />
                   </motion.button>
@@ -299,7 +299,7 @@ const Footer = () => {
           </motion.div>
 
           <motion.div variants={slideRight} className="min-w-0">
-            <div className="h-full rounded-3xl border border-fg/10 bg-fg/4 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)]">
+            <div className="h-full rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeSection}
@@ -321,7 +321,7 @@ const Footer = () => {
 
         <motion.div
           variants={fadeUp}
-          className="pt-6 mt-12 border-t border-fg/10">
+          className="pt-6 mt-12 border-t border-line/65">
           <div className="flex items-center justify-center text-center">
           <motion.p
             initial={{ opacity: 0.6 }}
@@ -331,7 +331,7 @@ const Footer = () => {
             repeatType: "reverse",
             duration: 2,
           }}
-          className="text-sm font-medium bg-linear-to-r from-brand-400 via-teal-300 to-brand-400 bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(18,103,95,0.5)]">
+          className="text-sm font-medium bg-linear-to-r from-brand-400 via-teal-300 to-brand-400 bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(181,31,36,0.5)]">
               © {new Date().getFullYear()} Time To Program. All rights reserved.
           </motion.p>
           </div>

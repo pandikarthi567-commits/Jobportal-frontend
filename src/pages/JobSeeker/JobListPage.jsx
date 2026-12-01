@@ -125,10 +125,10 @@ const JobListPage = () => {
 
   return (
     <div className="min-h-screen bg-panel text-fg">
-      <header className="sticky top-0 z-40 border-b border-fg/10 bg-canvas/95 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-line/65 bg-canvas/95 backdrop-blur-xl">
         <div className="mx-auto flex max-w-387.5 items-center justify-between gap-4 px-4 py-5 md:px-6 lg:px-10">
           <div className="flex items-center gap-3 min-w-fit">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-400/15 shadow-[0_0_25px_rgba(18,103,95,0.18)]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-400/15 shadow-[0_0_25px_rgba(181,31,36,0.18)]">
               <BriefcaseBusiness className="w-6 h-6 text-accent" />
             </div>
 
@@ -146,7 +146,7 @@ const JobListPage = () => {
           </div>
 
           <div className="flex-1 hidden px-2 lg:block">
-            <div className="mx-auto flex max-w-3xl items-center gap-3 rounded-[22px] border border-fg/10 bg-panel px-5 py-4 text-muted shadow-inner">
+            <div className="mx-auto flex max-w-3xl items-center gap-3 rounded-[22px] border border-line/65 bg-panel px-5 py-4 text-muted shadow-inner">
               <Search className="w-5 h-5 shrink-0 text-muted" />
               <input
                 type="text"
@@ -161,7 +161,7 @@ const JobListPage = () => {
           <div className="flex items-center gap-3 min-w-fit">
             <button
               onClick={() => navigate(dashboardRoute)}
-              className="items-center hidden gap-2 px-4 py-2 transition rounded-full text-secondary hover:bg-fg/5 md:inline-flex"
+              className="items-center hidden gap-2 px-4 py-2 transition rounded-full text-secondary hover:bg-raised/65 md:inline-flex"
             >
               <Home className="w-5 h-5" />
               <span className="font-medium">Home</span>
@@ -173,7 +173,7 @@ const JobListPage = () => {
                   setProfileOpen(false);
                   setNotificationOpen((prev) => !prev);
                 }}
-                className="relative flex items-center justify-center w-12 h-12 transition border rounded-full border-fg/10 bg-fg/5 text-secondary hover:bg-fg/10"
+                className="relative flex items-center justify-center w-12 h-12 transition border rounded-full border-line/65 bg-raised/65 text-secondary hover:bg-fg/10"
               >
                 <Bell className="w-5 h-5" />
                 <span className="absolute right-1 top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[11px] font-bold text-white">
@@ -187,9 +187,9 @@ const JobListPage = () => {
                     initial={{ opacity: 0, y: 8, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                    className="absolute right-0 top-14 z-50 w-80 overflow-hidden rounded-3xl border border-fg/10 bg-panel shadow-2xl"
+                    className="absolute right-0 top-14 z-50 w-80 overflow-hidden rounded-2xl border border-line/65 bg-panel shadow-lg shadow-black/12"
                   >
-                    <div className="px-4 py-3 border-b border-fg/10">
+                    <div className="px-4 py-3 border-b border-line/65">
                       <h3 className="text-sm font-semibold text-fg">
                         Notifications
                       </h3>
@@ -199,7 +199,7 @@ const JobListPage = () => {
                       {notifications.map((item) => (
                         <button
                           key={item.id}
-                          className="block w-full border-b border-fg/10 px-4 py-4 text-left transition last:border-b-0 hover:bg-fg/4"
+                          className="block w-full border-b border-line/65 px-4 py-4 text-left transition last:border-b-0 hover:bg-raised/65"
                         >
                           <p className="text-sm font-semibold text-fg line-clamp-1">
                             {item.title}
@@ -221,12 +221,12 @@ const JobListPage = () => {
                   setNotificationOpen(false);
                   setProfileOpen((prev) => !prev);
                 }}
-                className="flex items-center gap-3 rounded-[22px] border border-fg/10 bg-panel px-3 py-2"
+                className="flex items-center gap-3 rounded-[22px] border border-line/65 bg-panel px-3 py-2"
               >
                 <img
                   src={DEFAULT_PROFILE}
                   alt="profile"
-                  className="object-cover bg-panel border rounded-full h-11 w-11 border-fg/10"
+                  className="object-cover bg-panel border rounded-full h-11 w-11 border-line/65"
                 />
                 <div className="hidden md:block">
                   <p className="text-lg font-semibold text-fg capitalize">
@@ -243,11 +243,11 @@ const JobListPage = () => {
                     initial={{ opacity: 0, y: 8, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                    className="absolute right-0 top-16 z-50 w-60 overflow-hidden rounded-3xl border border-fg/10 bg-panel shadow-2xl"
+                    className="absolute right-0 top-16 z-50 w-60 overflow-hidden rounded-2xl border border-line/65 bg-panel shadow-lg shadow-black/12"
                   >
                     <button
                       onClick={() => navigate("/profile")}
-                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-fg/4"
+                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-raised/65"
                     >
                       <User size={16} />
                       Profile
@@ -255,7 +255,7 @@ const JobListPage = () => {
 
                     <button
                       onClick={() => navigate("/saved-jobs")}
-                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-fg/4"
+                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-raised/65"
                     >
                       <Bookmark size={16} />
                       Saved Jobs
@@ -263,7 +263,7 @@ const JobListPage = () => {
 
                     <button
                       onClick={() => navigate("/applied-jobs")}
-                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-fg/4"
+                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-raised/65"
                     >
                       <CheckCircle2 size={16} />
                       Applied Jobs
@@ -271,7 +271,7 @@ const JobListPage = () => {
 
                     <button
                       onClick={() => navigate("/resume-builder")}
-                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-fg/4"
+                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-raised/65"
                     >
                       <FileText size={16} />
                       Resume Builder
@@ -292,7 +292,7 @@ const JobListPage = () => {
         </div>
 
         <div className="px-4 pb-4 lg:hidden md:px-6">
-          <div className="flex items-center gap-3 rounded-[20px] border border-fg/10 bg-panel px-4 py-3 text-muted">
+          <div className="flex items-center gap-3 rounded-[20px] border border-line/65 bg-panel px-4 py-3 text-muted">
             <Search className="w-5 h-5 shrink-0 text-muted" />
             <input
               type="text"
@@ -310,7 +310,7 @@ const JobListPage = () => {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="mb-8 rounded-[30px] border border-fg/10 bg-linear-to-r from-panel via-panel to-canvas p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
+          className="mb-8 rounded-[30px] border border-line/65 bg-linear-to-r from-panel via-panel to-canvas p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
         >
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
@@ -330,19 +330,19 @@ const JobListPage = () => {
             </div>
 
             <div className="grid gap-4 sm:grid-cols-3">
-              <div className="rounded-2xl border border-fg/10 bg-fg/4 px-5 py-4">
+              <div className="rounded-2xl border border-line/65 bg-raised/65 px-5 py-4">
                 <p className="text-sm text-muted">Total Jobs</p>
                 <h3 className="mt-1 text-2xl font-bold text-fg">
                   {jobs.length}
                 </h3>
               </div>
-              <div className="rounded-2xl border border-fg/10 bg-fg/4 px-5 py-4">
+              <div className="rounded-2xl border border-line/65 bg-raised/65 px-5 py-4">
                 <p className="text-sm text-muted">Showing</p>
                 <h3 className="mt-1 text-2xl font-bold text-accent">
                   {filteredJobs.length}
                 </h3>
               </div>
-              <div className="rounded-2xl border border-fg/10 bg-fg/4 px-5 py-4">
+              <div className="rounded-2xl border border-line/65 bg-raised/65 px-5 py-4">
                 <p className="text-sm text-muted">Locations</p>
                 <h3 className="mt-1 text-2xl font-bold text-info">
                   {new Set(jobs.map((j) => j.location)).size}
@@ -353,7 +353,7 @@ const JobListPage = () => {
         </motion.div>
 
         <div className="grid gap-6 xl:grid-cols-[320px_minmax(0,1fr)]">
-          <aside className="h-fit rounded-[30px] border border-fg/10 bg-linear-to-b from-fg/5 to-fg/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.25)] xl:sticky xl:top-28">
+          <aside className="h-fit rounded-[30px] border border-line/65 bg-linear-to-b from-fg/5 to-fg/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.25)] xl:sticky xl:top-28">
             <h2 className="mb-5 text-xl font-bold text-fg">All Filters</h2>
 
             <div className="mb-6">
@@ -403,11 +403,11 @@ const JobListPage = () => {
           </aside>
 
           <section className="space-y-4">
-            <div className="flex flex-col gap-4 rounded-3xl border border-fg/10 bg-fg/4 p-4 shadow-sm md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-col gap-4 rounded-2xl border border-line/65 bg-raised/65 p-4 shadow-sm md:flex-row md:items-center md:justify-between">
               <p className="text-sm text-muted">
                 1 - {filteredJobs.length} of {jobs.length} Web Developer Jobs
               </p>
-              <select className="rounded-xl border border-fg/10 bg-panel px-3 py-2 text-sm text-fg outline-none">
+              <select className="rounded-xl border border-line/65 bg-panel px-3 py-2 text-sm text-fg outline-none">
                 <option>Sort by: Relevance</option>
                 <option>Newest</option>
                 <option>Salary High to Low</option>
@@ -420,7 +420,7 @@ const JobListPage = () => {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 whileHover={{ y: -4 }}
-                className="rounded-[28px] border border-fg/10 bg-linear-to-b from-fg/6 to-fg/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.28)] transition hover:border-brand-400/25"
+                className="rounded-[28px] border border-line/65 bg-linear-to-b from-fg/6 to-fg/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.28)] transition hover:border-brand-400/25"
               >
                 <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
                   <div className="flex-1">
@@ -428,7 +428,7 @@ const JobListPage = () => {
                       <h2 className="text-xl font-semibold text-accent">
                         {job.title}
                       </h2>
-                      <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-fg/5 text-caution">
+                      <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-raised/65 text-caution">
                         <Star size={14} fill="currentColor" />
                         {job.rating}
                       </span>
@@ -455,7 +455,7 @@ const JobListPage = () => {
                       {job.skills.map((skill, index) => (
                         <span
                           key={index}
-                          className="rounded-full border border-fg/10 bg-fg/5 px-3 py-1 text-sm text-secondary"
+                          className="rounded-full border border-line/65 bg-raised/65 px-3 py-1 text-sm text-secondary"
                         >
                           {skill}
                         </span>
@@ -468,7 +468,7 @@ const JobListPage = () => {
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <button className="rounded-full border border-fg/10 bg-fg/4 p-3 text-secondary transition hover:border-brand-400/30 hover:text-accent">
+                    <button className="rounded-full border border-line/65 bg-raised/65 p-3 text-secondary transition hover:border-brand-400/30 hover:text-accent">
                       <Bookmark size={18} />
                     </button>
 

@@ -117,13 +117,13 @@ const ForgotPassword = () => {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-canvas">
+    <div className="portal-page relative min-h-screen overflow-hidden bg-canvas">
       <div className="relative z-10 flex min-h-screen items-center justify-center px-4 py-10">
         <motion.div
           initial={{ opacity: 0, y: 35 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="w-full max-w-5xl overflow-hidden rounded-4xl border border-fg/10 bg-fg/5 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid lg:grid-cols-2"
+          className="w-full max-w-5xl overflow-hidden rounded-2xl border border-line/65 bg-raised/65 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid lg:grid-cols-2"
         >
           <div className="relative hidden overflow-hidden lg:flex">
             <div className="absolute inset-0 bg-linear-to-br from-brand-500/20 via-brand-500/10 to-emerald-500/10" />
@@ -156,7 +156,7 @@ const ForgotPassword = () => {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-fg/10 bg-fg/10 p-4">
+              <div className="rounded-2xl border border-line/65 bg-fg/10 p-4">
                 <div className="flex items-start gap-3">
                   <ShieldCheck className="mt-0.5 h-5 w-5 text-emerald-400" />
                   <div>
@@ -215,7 +215,7 @@ const ForgotPassword = () => {
                           onChange={handleChange}
                           placeholder="Enter your registered email"
                           autoComplete="email"
-                          className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3.5 pl-12 pr-4 text-fg outline-none transition-all duration-300 placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/8 focus:ring-4 focus:ring-brand-500/10"
+                          className="w-full rounded-xl border border-line/65 bg-raised/65 py-3.5 pl-12 pr-4 text-fg outline-none transition-all duration-300 placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/8 focus:ring-4 focus:ring-brand-500/10"
                         />
                       </div>
 
@@ -288,7 +288,7 @@ const ForgotPassword = () => {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95, y: 10 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
-                  className="rounded-3xl border border-fg/10 bg-fg/5 p-8 text-center"
+                  className="rounded-2xl border border-line/65 bg-raised/65 p-8 text-center"
                 >
                   <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-emerald-500/15 ring-1 ring-emerald-400/30">
                     <CheckCircle2 className="h-10 w-10 text-emerald-400" />

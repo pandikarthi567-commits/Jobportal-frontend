@@ -3,7 +3,7 @@
 
 @theme {
   --font-display: "DM Sans", sans-serif;
-  --color-primary: #12675f;
+  --color-primary: #b51f24;
   --color-dark: #17191c;
   --color-dark-2: #1e2125;
   --color-dark-3: #272b30;
@@ -21,17 +21,17 @@
   --color-slate-900: #272b30;
   --color-slate-950: #17191c;
 
-  --color-brand-50: #edf9f5;
-  --color-brand-100: #d9f4eb;
-  --color-brand-200: #bae8dc;
-  --color-brand-300: #92d5c7;
-  --color-brand-400: #67c1af;
-  --color-brand-500: #12675f;
-  --color-brand-600: #105952;
-  --color-brand-700: #104942;
-  --color-brand-800: #133c36;
-  --color-brand-900: #11302c;
-  --color-brand-950: #0d2421;
+  --color-brand-50: #fff2f1;
+  --color-brand-100: #ffe1de;
+  --color-brand-200: #ffbcb6;
+  --color-brand-300: #ff8f86;
+  --color-brand-400: #ff6c61;
+  --color-brand-500: #b51f24;
+  --color-brand-600: #95171d;
+  --color-brand-700: #7e151b;
+  --color-brand-800: #60161c;
+  --color-brand-900: #47151a;
+  --color-brand-950: #321116;
 }
 
 @layer base {
@@ -59,9 +59,9 @@
 
   body {
     font-family: var(--font-display);
-    background: light-dark(#f6f5f0, #101a1b);
+    background: light-dark(#f2f3f5, #141519);
     accent-color: var(--color-primary);
-    color: light-dark(#152725, #f2f6f3);
+    color: light-dark(#17181c, #f3f4f6);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -89,8 +89,8 @@
   }
 
   ::selection {
-    background: rgba(18, 103, 95, 0.25);
-    color: light-dark(#152725, #f2f6f3);
+    background: rgba(181, 31, 36, 0.25);
+    color: light-dark(#17181c, #f3f4f6);
   }
 }
 
@@ -113,17 +113,17 @@
     box-shadow:
       0 0 0 1px rgba(255, 255, 255, 0.04),
       0 20px 80px rgba(0, 0, 0, 0.45),
-      0 0 80px rgba(18, 103, 95, 0.08);
+      0 0 80px rgba(181, 31, 36, 0.08);
   }
 
   .section-glow {
     box-shadow:
       0 10px 40px rgba(0, 0, 0, 0.35),
-      0 0 40px rgba(18, 103, 95, 0.05);
+      0 0 40px rgba(181, 31, 36, 0.05);
   }
 
   .text-gradient {
-    background: linear-gradient(90deg, light-dark(#12675f, #92d5c7), light-dark(#785012, #edc47c));
+    background: linear-gradient(90deg, light-dark(#b51f24, #ff8f86), light-dark(#785012, #edc47c));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -143,7 +143,7 @@
     background: linear-gradient(
       135deg,
       rgba(255, 255, 255, 0.18),
-      rgba(18, 103, 95, 0.15),
+      rgba(181, 31, 36, 0.15),
       rgba(255, 255, 255, 0.08)
     );
     -webkit-mask:
@@ -163,17 +163,17 @@
 }
 
 @theme inline {
-  --color-canvas: light-dark(#f6f5f0, #101a1b);
-  --color-panel: light-dark(#fffefa, #172425);
-  --color-raised: light-dark(#eeefea, #203031);
-  --color-fg: light-dark(#152725, #f2f6f3);
-  --color-secondary: light-dark(#3d514e, #c4d2cd);
-  --color-muted: light-dark(#526762, #9bb0aa);
-  --color-line: light-dark(#b9c8bf, #415954);
-  --color-accent: light-dark(#12675f, #92d5c7);
-  --color-action: #12675f;
-  --color-action-hover: #105952;
-  --color-on-bright: #102320;
+  --color-canvas: light-dark(#f2f3f5, #141519);
+  --color-panel: light-dark(#ffffff, #1c1e24);
+  --color-raised: light-dark(#e7e9ed, #282b32);
+  --color-fg: light-dark(#17181c, #f3f4f6);
+  --color-secondary: light-dark(#40444e, #c9ccd3);
+  --color-muted: light-dark(#545964, #a8adb8);
+  --color-line: light-dark(#bec2cb, #464a54);
+  --color-accent: light-dark(#b51f24, #ff8f86);
+  --color-action: #b51f24;
+  --color-action-hover: #95171d;
+  --color-on-bright: #201518;
   --color-positive: light-dark(#087357, #87dbb7);
   --color-danger: light-dark(#ac303b, #ffabb2);
   --color-caution: light-dark(#785012, #edc47c);
@@ -186,16 +186,23 @@
   :root[data-theme="dark"] { color-scheme: dark; }
 
   :focus-visible {
-    outline: 2px solid light-dark(#12675f, #92d5c7);
+    outline: 2px solid light-dark(#b51f24, #ff8f86);
     outline-offset: 3px;
   }
 }
 
 @layer components {
-  .landing-hero {
+  .landing-feature {
+    color-scheme: light;
+    color: #101114;
     background:
-      radial-gradient(ellipse at 90% 0%, light-dark(#dceee5, #233c36), transparent 58%),
-      light-dark(#f6f5f0, #101a1b);
+      radial-gradient(ellipse at 80% 108%, #d91f24 0%, transparent 62%),
+      linear-gradient(164deg, #acb1bb 0%, #d9dade 40%, #f3b3ad 68%, #f15851 100%);
+  }
+
+  .landing-masthead {
+    color-scheme: light;
+    background: rgb(197 200 207 / 90%);
   }
 
   .hero-photo {
@@ -211,4 +218,35 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero-photo { animation: none; }
+}
+
+@layer components {
+  .portal-page {
+    background-image:
+      radial-gradient(ellipse at 94% 0%, light-dark(rgb(181 31 36 / 9%), rgb(181 31 36 / 16%)), transparent 58%),
+      linear-gradient(155deg, light-dark(#e5e7eb, #24262d), transparent 63%);
+    background-position: top;
+    background-repeat: no-repeat;
+    background-size: 100% min(33rem, 65vh);
+  }
+
+  .portal-navigation {
+    background-image: linear-gradient(155deg, light-dark(#e5e7eb, #252831), transparent 78%);
+    border-color: light-dark(#c5cad3, #414550);
+  }
+
+  .portal-navigation a[aria-current="page"] {
+    box-shadow: inset 3px 0 light-dark(#b51f24, #ff8f86);
+  }
+
+  .portal-page :is(input, textarea, select):focus-visible {
+    border-color: light-dark(#b51f24, #ff8f86);
+  }
+}
+
+@media print {
+  .portal-page,
+  .portal-navigation {
+    background-image: none;
+  }
 }

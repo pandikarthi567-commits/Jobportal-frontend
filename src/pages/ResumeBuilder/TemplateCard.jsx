@@ -32,7 +32,7 @@ const TemplateCard = ({ template, onChoose }) => {
       initial="initial"
       animate="animate"
       whileHover="hover"
-      className="group relative overflow-hidden rounded-[30px] border border-fg/10 bg-fg/5 shadow-[0_18px_60px_rgba(0,0,0,0.28)] backdrop-blur-xl transition hover:border-brand-400/20"
+      className="group relative overflow-hidden rounded-[30px] border border-line/65 bg-raised/65 shadow-[0_18px_60px_rgba(0,0,0,0.28)] backdrop-blur-xl transition hover:border-brand-400/20"
     >
       <div className="absolute inset-0 bg-linear-to-br from-fg/3 via-transparent to-brand-500/3" />
 
@@ -41,7 +41,7 @@ const TemplateCard = ({ template, onChoose }) => {
           <div className="flex h-full items-center justify-center bg-linear-to-br from-canvas via-panel to-raised p-8">
             <motion.div
               whileHover={{ scale: 1.02 }}
-              className="flex h-full w-full flex-col items-center justify-center rounded-3xl border-2 border-dashed border-fg/15 bg-fg/5 text-center"
+              className="flex h-full w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-fg/15 bg-raised/65 text-center"
             >
               <div className="mb-5 rounded-full bg-fg/10 p-5 text-secondary shadow-lg">
                 <FilePlus2 size={34} />
@@ -56,7 +56,7 @@ const TemplateCard = ({ template, onChoose }) => {
                 way you want.
               </p>
 
-              <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-fg/10 bg-fg/5 px-4 py-2 text-xs font-medium text-secondary">
+              <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-line/65 bg-raised/65 px-4 py-2 text-xs font-medium text-secondary">
                 <LayoutTemplate size={14} />
                 Full manual editing
               </div>
@@ -74,7 +74,7 @@ const TemplateCard = ({ template, onChoose }) => {
 
             <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5">
               <div className="translate-y-4 opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                <div className="rounded-2xl border border-fg/10 bg-black/45 p-4 backdrop-blur-md">
+                <div className="rounded-2xl border border-line/65 bg-black/45 p-4 backdrop-blur-md">
                   <div className="mb-2 flex items-center gap-2 text-accent">
                     <Eye size={14} />
                     <span className="text-xs font-semibold uppercase tracking-[0.2em]">
@@ -91,7 +91,7 @@ const TemplateCard = ({ template, onChoose }) => {
           </>
         )}
 
-        <div className="absolute left-4 top-4 rounded-full border border-fg/10 bg-black/65 px-3 py-1 text-xs font-semibold text-fg shadow-sm backdrop-blur">
+        <div className="absolute left-4 top-4 rounded-full border border-line/65 bg-black/65 px-3 py-1 text-xs font-semibold text-fg shadow-sm backdrop-blur">
           {template.isBlank ? "Blank" : "Template"}
         </div>
 
@@ -142,7 +142,7 @@ const TemplateCard = ({ template, onChoose }) => {
           {template.features.map((feature) => (
             <span
               key={feature}
-              className="inline-flex items-center gap-1 rounded-full border border-fg/10 bg-fg/5 px-3 py-1.5 text-xs font-medium text-secondary"
+              className="inline-flex items-center gap-1 rounded-full border border-line/65 bg-raised/65 px-3 py-1.5 text-xs font-medium text-secondary"
             >
               <Check size={12} className="text-accent" />
               {feature}

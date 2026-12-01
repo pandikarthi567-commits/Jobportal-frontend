@@ -81,7 +81,7 @@ const AdminLogin = () => {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-canvas text-fg">
+    <div className="portal-page relative min-h-screen overflow-hidden bg-canvas text-fg">
       {/* Animated background blobs */}
       <div className="absolute inset-0">
         <motion.div
@@ -134,10 +134,10 @@ const AdminLogin = () => {
           variants={formVariants}
           initial="hidden"
           animate="visible"
-          className="grid w-full max-w-6xl overflow-hidden rounded-4xl border border-fg/10 bg-fg/5 shadow-[0_20px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl lg:grid-cols-2"
+          className="grid w-full max-w-6xl overflow-hidden rounded-2xl border border-line/65 bg-raised/65 shadow-[0_20px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl lg:grid-cols-2"
         >
           {/* Left Side */}
-          <div className="hidden lg:flex flex-col justify-between bg-linear-to-br from-brand-500/10 via-brand-500/10 to-indigo-500/10 p-10 border-r border-fg/10">
+          <div className="hidden lg:flex flex-col justify-between bg-linear-to-br from-brand-500/10 via-brand-500/10 to-indigo-500/10 p-10 border-r border-line/65">
             <div>
               <motion.div
                 initial={{ opacity: 0, scale: 0.8, rotate: -10 }}
@@ -173,7 +173,7 @@ const AdminLogin = () => {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.4 + index * 0.12 }}
-                  className="flex items-center gap-3 rounded-2xl border border-fg/10 bg-fg/5 px-4 py-3"
+                  className="flex items-center gap-3 rounded-2xl border border-line/65 bg-raised/65 px-4 py-3"
                 >
                   <Sparkles className="h-4 w-4 text-accent" />
                   <span className="text-sm text-secondary">{item}</span>
@@ -226,7 +226,7 @@ const AdminLogin = () => {
                 <label className="mb-2 block text-sm font-medium text-secondary">
                   Email Address
                 </label>
-                <div className="group flex items-center rounded-2xl border border-fg/10 bg-fg/5 px-4 transition-all duration-300 focus-within:border-brand-400/50 focus-within:bg-fg/10 focus-within:shadow-[0_0_0_4px_rgba(18,103,95,0.08)]">
+                <div className="group flex items-center rounded-2xl border border-line/65 bg-raised/65 px-4 transition-all duration-300 focus-within:border-brand-400/50 focus-within:bg-fg/10 focus-within:shadow-[0_0_0_4px_rgba(181,31,36,0.08)]">
                   <Mail className="mr-3 h-5 w-5 text-muted group-focus-within:text-accent" />
                   <input
                     type="email"
@@ -248,7 +248,7 @@ const AdminLogin = () => {
                 <label className="mb-2 block text-sm font-medium text-secondary">
                   Password
                 </label>
-                <div className="group flex items-center rounded-2xl border border-fg/10 bg-fg/5 px-4 transition-all duration-300 focus-within:border-brand-400/50 focus-within:bg-fg/10 focus-within:shadow-[0_0_0_4px_rgba(18,103,95,0.08)]">
+                <div className="group flex items-center rounded-2xl border border-line/65 bg-raised/65 px-4 transition-all duration-300 focus-within:border-brand-400/50 focus-within:bg-fg/10 focus-within:shadow-[0_0_0_4px_rgba(181,31,36,0.08)]">
                   <LockKeyhole className="mr-3 h-5 w-5 text-muted group-focus-within:text-accent" />
                   <input
                     type={showPassword ? "text" : "password"}

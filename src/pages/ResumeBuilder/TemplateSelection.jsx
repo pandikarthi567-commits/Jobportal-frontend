@@ -261,7 +261,7 @@ const TemplateSelection = () => {
   }, [searchTerm, headerSearch, category]);
 
   return (
-    <div className="min-h-screen bg-panel text-fg">
+    <div className="portal-page min-h-screen bg-panel text-fg">
       <JobPortalHeader
         searchTerm={headerSearch}
         setSearchTerm={setHeaderSearch}
@@ -286,7 +286,7 @@ const TemplateSelection = () => {
         <div className="relative mx-auto max-w-7xl">
           <button
             onClick={() => navigate("/resume-builder")}
-            className="mb-6 inline-flex items-center gap-2 rounded-2xl border border-fg/10 bg-fg/5 px-4 py-2.5 text-sm font-medium text-secondary shadow-sm transition hover:bg-fg/10"
+            className="mb-6 inline-flex items-center gap-2 rounded-2xl border border-line/65 bg-raised/65 px-4 py-2.5 text-sm font-medium text-secondary shadow-sm transition hover:bg-fg/10"
           >
             <ArrowLeft size={16} />
             Back to My Resumes
@@ -295,7 +295,7 @@ const TemplateSelection = () => {
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-4xl border border-fg/10 bg-fg/5 p-8 shadow-2xl backdrop-blur-xl"
+            className="rounded-2xl border border-line/65 bg-raised/65 p-8 shadow-lg shadow-black/12 backdrop-blur-xl"
           >
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div>
@@ -326,7 +326,7 @@ const TemplateSelection = () => {
                 </div>
               </div>
 
-              <div className="rounded-3xl border border-fg/10 bg-linear-to-br from-canvas via-panel to-brand-500/12 p-6 text-fg shadow-lg">
+              <div className="rounded-2xl border border-line/65 bg-linear-to-br from-canvas via-panel to-brand-500/12 p-6 text-fg shadow-lg">
                 <div className="flex items-center gap-2 text-sm font-semibold text-accent">
                   <Sparkles size={16} />
                   Best Practice
@@ -341,7 +341,7 @@ const TemplateSelection = () => {
             </div>
           </motion.div>
 
-          <div className="mt-8 grid gap-4 rounded-[28px] border border-fg/10 bg-fg/5 p-4 backdrop-blur md:grid-cols-[1fr_auto]">
+          <div className="mt-8 grid gap-4 rounded-[28px] border border-line/65 bg-raised/65 p-4 backdrop-blur md:grid-cols-[1fr_auto]">
             <div className="relative">
               <Search
                 size={18}
@@ -351,11 +351,11 @@ const TemplateSelection = () => {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search template by name, feature or role"
-                className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3 pl-11 pr-4 text-sm text-fg outline-none placeholder:text-muted focus:border-brand-400"
+                className="w-full rounded-xl border border-line/65 bg-raised/65 py-3 pl-11 pr-4 text-sm text-fg outline-none placeholder:text-muted focus:border-brand-400"
               />
             </div>
 
-            <div className="inline-flex items-center gap-2 rounded-2xl border border-fg/10 bg-fg/5 px-4 py-3 text-secondary">
+            <div className="inline-flex items-center gap-2 rounded-2xl border border-line/65 bg-raised/65 px-4 py-3 text-secondary">
               <Filter size={16} />
               <select
                 value={category}
@@ -379,7 +379,7 @@ const TemplateSelection = () => {
                 className={`rounded-full px-4 py-2 text-sm font-medium transition ${
                   category === item
                     ? "bg-brand-600 text-white"
-                    : "border border-fg/10 bg-fg/5 text-secondary hover:bg-fg/10"
+                    : "border border-line/65 bg-raised/65 text-secondary hover:bg-fg/10"
                 }`}
               >
                 {item}
@@ -388,7 +388,7 @@ const TemplateSelection = () => {
           </div>
 
           {filteredTemplates.length === 0 ? (
-            <div className="mt-10 rounded-[30px] border border-dashed border-fg/15 bg-fg/5 p-14 text-center shadow-xl backdrop-blur">
+            <div className="mt-10 rounded-[30px] border border-dashed border-fg/15 bg-raised/65 p-14 text-center shadow-xl backdrop-blur">
               <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-brand-500/10 text-accent">
                 <LayoutTemplate size={34} />
               </div>

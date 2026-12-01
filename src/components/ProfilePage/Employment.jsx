@@ -29,7 +29,7 @@ const EmploymentModal = ({
   };
 
   const inputClass =
-    "w-full rounded-2xl border border-fg/10 bg-fg/[0.03] p-3 text-fg outline-none placeholder:text-muted focus:border-brand-500";
+    "w-full rounded-xl border border-line/65 bg-fg/[0.03] p-3 text-fg outline-none placeholder:text-muted focus:border-brand-500";
 
   return (
     <motion.div
@@ -37,11 +37,11 @@ const EmploymentModal = ({
       initial="hidden"
       animate="visible"
       exit="exit"
-      className="relative flex max-h-[90vh] w-full max-w-3xl flex-col rounded-3xl border border-fg/10 bg-raised shadow-2xl"
+      className="relative flex max-h-[90vh] w-full max-w-3xl flex-col rounded-2xl border border-line/65 bg-raised shadow-lg shadow-black/12"
     >
       <button
         onClick={onClose}
-        className="absolute right-5 top-5 rounded-xl p-2 text-muted transition hover:bg-fg/5 hover:text-fg"
+        className="absolute right-5 top-5 rounded-xl p-2 text-muted transition hover:bg-raised/65 hover:text-fg"
       >
         <X size={22} />
       </button>
@@ -143,7 +143,7 @@ const EmploymentModal = ({
             </div>
           )}
 
-          <label className="flex items-center gap-3 rounded-2xl border border-fg/10 bg-fg/3 p-4 text-sm text-secondary">
+          <label className="flex items-center gap-3 rounded-2xl border border-line/65 bg-fg/3 p-4 text-sm text-secondary">
             <input
               type="checkbox"
               checked={employmentForm.currentlyWorking}
@@ -176,7 +176,7 @@ const EmploymentModal = ({
         </div>
       </div>
 
-      <div className="flex justify-end gap-4 border-t border-fg/10 px-8 py-6">
+      <div className="flex justify-end gap-4 border-t border-line/65 px-8 py-6">
         <button
           onClick={onClose}
           className="px-5 py-2.5 text-sm font-medium text-muted transition hover:text-fg"

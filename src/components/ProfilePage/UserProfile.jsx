@@ -40,16 +40,16 @@ import JobPortalHeader from "../../pages/JobSeeker/JobPortalHeader";
 import { BASE_URL } from "../../pages/utils/apiPaths";
 
 const pageCardClass =
-  "rounded-[28px] border border-fg/10 bg-fg/[0.06] shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl";
+  "rounded-[28px] border border-line/65 bg-fg/[0.06] shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl";
 const sectionCardClass =
-  "rounded-[28px] border border-fg/10 bg-fg/[0.05] p-6 shadow-[0_10px_30px_rgba(0,0,0,0.22)] backdrop-blur-sm";
+  "rounded-[28px] border border-line/65 bg-fg/[0.05] p-6 shadow-[0_10px_30px_rgba(0,0,0,0.22)] backdrop-blur-sm";
 const sectionTitleClass = "text-xl font-semibold text-fg";
 const actionBtnClass =
   "inline-flex items-center gap-2 rounded-2xl border border-brand-400/20 bg-brand-400/10 px-4 py-2 text-sm font-medium text-accent transition hover:bg-brand-400/20";
 const tagClass =
-  "rounded-full border border-fg/10 bg-fg/5 px-3 py-1.5 text-sm text-secondary";
+  "rounded-full border border-line/65 bg-raised/65 px-3 py-1.5 text-sm text-secondary";
 const subtleCardClass =
-  "rounded-2xl border border-fg/10 bg-raised/80 p-4";
+  "rounded-2xl border border-line/65 bg-raised/80 p-4";
 
 const defaultProfile = {
   name: "",
@@ -892,7 +892,7 @@ const ProfilePageDark = () => {
       : "Complete more sections to attract recruiters";
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(circle_at_top,#142546_0%,#0c1324_34%,#050914_100%)] text-secondary">
+    <div className="portal-page min-h-screen bg-canvas text-secondary">
       <JobPortalHeader
         searchTerm={searchTerm}
         setSearchTerm={setSearchTerm}
@@ -910,12 +910,12 @@ const ProfilePageDark = () => {
             className={`${pageCardClass} mb-8 overflow-hidden`}
           >
             <div className="relative">
-              <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(18,103,95,0.12),rgba(18,103,95,0.08),rgba(168,85,247,0.08))]" />
+              <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(181,31,36,0.12),rgba(181,31,36,0.08),rgba(168,85,247,0.08))]" />
               <div className="relative grid gap-8 p-6 md:p-8 xl:grid-cols-[320px_1fr]">
                 <div className="space-y-6">
                   <div className="mx-auto w-fit xl:mx-0">
                     <div className="relative">
-                      <div className="h-40 w-40 overflow-hidden rounded-4xl border border-fg/10 bg-panel shadow-2xl">
+                      <div className="h-40 w-40 overflow-hidden rounded-2xl border border-line/65 bg-panel shadow-lg shadow-black/12">
                         <img
                           src={
                             profileImage ||
@@ -940,14 +940,14 @@ const ProfilePageDark = () => {
 
                       <label
                         htmlFor="profile-upload"
-                        className="absolute -bottom-2 -right-2 flex h-12 w-12 cursor-pointer items-center justify-center rounded-2xl border border-fg/10 bg-brand-600 text-white shadow-lg transition hover:bg-brand-500"
+                        className="absolute -bottom-2 -right-2 flex h-12 w-12 cursor-pointer items-center justify-center rounded-2xl border border-line/65 bg-brand-600 text-white shadow-lg transition hover:bg-brand-500"
                       >
                         <Camera size={16} />
                       </label>
                     </div>
                   </div>
 
-                  <div className="rounded-3xl border border-fg/10 bg-raised/80 p-5">
+                  <div className="rounded-2xl border border-line/65 bg-raised/80 p-5">
                     <div className="mb-3 flex items-center justify-between">
                       <h2 className="text-base font-semibold text-fg">
                         Profile Completion
@@ -973,7 +973,7 @@ const ProfilePageDark = () => {
                     {stats.map((item) => (
                       <div
                         key={item.label}
-                        className="rounded-2xl border border-fg/10 bg-raised/80 p-4"
+                        className="rounded-2xl border border-line/65 bg-raised/80 p-4"
                       >
                         <div className="mb-2 text-accent">{item.icon}</div>
                         <p className="text-2xl font-bold text-fg">
@@ -1007,7 +1007,7 @@ const ProfilePageDark = () => {
                               setFormData(normalizePersonalForm(profile));
                               openModal("personalDetails");
                             }}
-                            className="rounded-2xl border border-fg/10 bg-fg/5 p-2.5 text-secondary transition hover:bg-fg/10 hover:text-accent"
+                            className="rounded-2xl border border-line/65 bg-raised/65 p-2.5 text-secondary transition hover:bg-fg/10 hover:text-accent"
                           >
                             <Edit2 size={17} />
                           </button>
@@ -1063,7 +1063,7 @@ const ProfilePageDark = () => {
                     </div>
 
                     <div className="mt-6 grid gap-4 xl:grid-cols-[1.4fr_1fr]">
-                      <div className="rounded-3xl border border-fg/10 bg-raised/75 p-5">
+                      <div className="rounded-2xl border border-line/65 bg-raised/75 p-5">
                         <div className="mb-3 flex items-center gap-2">
                           <UserCircle2 size={18} className="text-accent" />
                           <h3 className="text-base font-semibold text-fg">
@@ -1076,7 +1076,7 @@ const ProfilePageDark = () => {
                         </p>
                       </div>
 
-                      <div className="rounded-3xl border border-fg/10 bg-raised/75 p-5">
+                      <div className="rounded-2xl border border-line/65 bg-raised/75 p-5">
                         <div className="mb-3 flex items-center gap-2">
                           <Sparkles size={18} className="text-accent" />
                           <h3 className="text-base font-semibold text-fg">
@@ -1134,7 +1134,7 @@ const ProfilePageDark = () => {
                       <button
                         type="button"
                         onClick={() => scrollToSection(item)}
-                        className="flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left text-sm text-secondary transition hover:bg-fg/5 hover:text-fg"
+                        className="flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left text-sm text-secondary transition hover:bg-raised/65 hover:text-fg"
                       >
                         <span>{item}</span>
                         <ChevronRight size={15} className="opacity-60" />
@@ -1202,7 +1202,7 @@ const ProfilePageDark = () => {
                       {educationList.map((edu, index) => (
                         <div
                           key={edu._id || index}
-                          className="rounded-2xl border border-fg/10 bg-raised/80 p-5"
+                          className="rounded-2xl border border-line/65 bg-raised/80 p-5"
                         >
                           <div className="mb-5 flex items-start justify-between gap-4">
                             <div className="flex items-center gap-3">
@@ -1252,7 +1252,7 @@ const ProfilePageDark = () => {
                               edu.startYear ||
                               edu.endYear ||
                               edu.percentage) && (
-                              <div className="rounded-2xl border border-fg/10 bg-fg/3 p-4">
+                              <div className="rounded-2xl border border-line/65 bg-fg/3 p-4">
                                 <p className="mb-2 text-sm font-semibold text-accent">
                                   College / UG / PG
                                 </p>
@@ -1295,7 +1295,7 @@ const ProfilePageDark = () => {
                               edu.school12StartYear ||
                               edu.school12EndYear ||
                               edu.school12Percentage) && (
-                              <div className="rounded-2xl border border-fg/10 bg-fg/3 p-4">
+                              <div className="rounded-2xl border border-line/65 bg-fg/3 p-4">
                                 <p className="mb-2 text-sm font-semibold text-accent">
                                   12th Standard
                                 </p>
@@ -1332,7 +1332,7 @@ const ProfilePageDark = () => {
                               edu.school10StartYear ||
                               edu.school10EndYear ||
                               edu.school10Percentage) && (
-                              <div className="rounded-2xl border border-fg/10 bg-fg/3 p-4">
+                              <div className="rounded-2xl border border-line/65 bg-fg/3 p-4">
                                 <p className="mb-2 text-sm font-semibold text-accent">
                                   10th Standard
                                 </p>
@@ -1467,7 +1467,7 @@ const ProfilePageDark = () => {
                       {internships.map((item, index) => (
                         <div
                           key={index}
-                          className="relative rounded-2xl border border-fg/10 bg-raised/80 p-5"
+                          className="relative rounded-2xl border border-line/65 bg-raised/80 p-5"
                         >
                           <div className="absolute right-4 top-4 flex gap-4">
                             <button
@@ -1547,7 +1547,7 @@ const ProfilePageDark = () => {
                       {projects.map((project, index) => (
                         <div
                           key={index}
-                          className="rounded-2xl border border-fg/10 bg-raised/80 p-5"
+                          className="rounded-2xl border border-line/65 bg-raised/80 p-5"
                         >
                           <div className="flex items-start justify-between gap-4">
                             <div>
@@ -1679,7 +1679,7 @@ const ProfilePageDark = () => {
                       achievements.map((item, index) => (
                         <div
                           key={index}
-                          className="border-b border-fg/10 pb-3 last:border-none"
+                          className="border-b border-line/65 pb-3 last:border-none"
                         >
                           <p className="font-medium text-fg">{item?.title}</p>
 
@@ -1736,7 +1736,7 @@ const ProfilePageDark = () => {
                       {competitiveExams.map((exam, index) => (
                         <div
                           key={index}
-                          className="relative rounded-2xl border border-fg/10 bg-raised/80 p-5"
+                          className="relative rounded-2xl border border-line/65 bg-raised/80 p-5"
                         >
                           <div className="absolute right-4 top-4 flex gap-3">
                             <button
@@ -1792,7 +1792,7 @@ const ProfilePageDark = () => {
                       {employments.map((job, index) => (
                         <div
                           key={index}
-                          className="rounded-2xl border border-fg/10 bg-raised/80 p-5"
+                          className="rounded-2xl border border-line/65 bg-raised/80 p-5"
                         >
                           <div className="flex justify-between gap-4">
                             <div>
@@ -1865,7 +1865,7 @@ const ProfilePageDark = () => {
 
                   {resume?.url ? (
                     <>
-                      <div className="rounded-2xl border border-fg/10 bg-raised/80 p-5">
+                      <div className="rounded-2xl border border-line/65 bg-raised/80 p-5">
                         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
                           <div
                             onClick={() => window.open(resumeUrl, "_blank")}
@@ -1948,7 +1948,7 @@ const ProfilePageDark = () => {
                         </button>
                       </div>
 
-                      <div className="mt-4 flex flex-col items-center justify-between gap-4 rounded-2xl border border-fg/10 bg-raised/80 p-5 md:flex-row">
+                      <div className="mt-4 flex flex-col items-center justify-between gap-4 rounded-2xl border border-line/65 bg-raised/80 p-5 md:flex-row">
                         <div className="flex items-center gap-4">
                           <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500/10 text-accent">
                             <FolderOpen size={28} />
@@ -2002,7 +2002,7 @@ const ProfilePageDark = () => {
               initial="hidden"
               animate="visible"
               exit="exit"
-              className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-fg/10 bg-raised p-8 shadow-2xl"
+              className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-line/65 bg-raised p-8 shadow-lg shadow-black/12"
             >
               <h2 className="mb-1 text-2xl font-bold text-fg">
                 All about you
@@ -2020,7 +2020,7 @@ const ProfilePageDark = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, name: e.target.value })
                     }
-                    className="w-full rounded-2xl border border-fg/10 bg-fg/5 p-3 text-fg outline-none focus:border-brand-500"
+                    className="w-full rounded-xl border border-line/65 bg-raised/65 p-3 text-fg outline-none focus:border-brand-500"
                   />
                 </div>
 
@@ -2034,7 +2034,7 @@ const ProfilePageDark = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, degree: e.target.value })
                     }
-                    className="w-full rounded-2xl border border-fg/10 bg-fg/5 p-3 text-fg outline-none focus:border-brand-500"
+                    className="w-full rounded-xl border border-line/65 bg-raised/65 p-3 text-fg outline-none focus:border-brand-500"
                   />
                 </div>
 
@@ -2048,7 +2048,7 @@ const ProfilePageDark = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, college: e.target.value })
                     }
-                    className="w-full rounded-2xl border border-fg/10 bg-fg/5 p-3 text-fg outline-none focus:border-brand-500"
+                    className="w-full rounded-xl border border-line/65 bg-raised/65 p-3 text-fg outline-none focus:border-brand-500"
                   />
                 </div>
 
@@ -2077,7 +2077,7 @@ const ProfilePageDark = () => {
                             setEmailVerified(false);
                           }
                         }}
-                        className="flex-1 rounded-2xl border border-fg/10 bg-fg/5 p-3 text-fg outline-none focus:border-brand-500"
+                        className="flex-1 rounded-xl border border-line/65 bg-raised/65 p-3 text-fg outline-none focus:border-brand-500"
                       />
 
                       <button
@@ -2104,7 +2104,7 @@ const ProfilePageDark = () => {
                             value={emailOtp || ""}
                             onChange={(e) => setEmailOtp(e.target.value)}
                             placeholder="Enter OTP"
-                            className="flex-1 rounded-2xl border border-fg/10 bg-fg/5 p-3 text-fg outline-none focus:border-brand-500"
+                            className="flex-1 rounded-xl border border-line/65 bg-raised/65 p-3 text-fg outline-none focus:border-brand-500"
                           />
 
                           <button
@@ -2138,7 +2138,7 @@ const ProfilePageDark = () => {
                         className={`rounded-full border px-5 py-2 text-sm ${
                           formData.gender === g
                             ? "border-brand-500 bg-brand-600 text-white"
-                            : "border-fg/10 bg-fg/5 text-secondary"
+                            : "border-line/65 bg-raised/65 text-secondary"
                         }`}
                       >
                         {g}
@@ -2157,7 +2157,7 @@ const ProfilePageDark = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, dob: e.target.value })
                     }
-                    className="w-full rounded-2xl border border-fg/10 bg-fg/5 p-3 text-fg outline-none focus:border-brand-500"
+                    className="w-full rounded-xl border border-line/65 bg-raised/65 p-3 text-fg outline-none focus:border-brand-500"
                   />
                 </div>
 
@@ -2171,7 +2171,7 @@ const ProfilePageDark = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, location: e.target.value })
                     }
-                    className="w-full rounded-2xl border border-fg/10 bg-fg/5 p-3 text-fg outline-none focus:border-brand-500"
+                    className="w-full rounded-xl border border-line/65 bg-raised/65 p-3 text-fg outline-none focus:border-brand-500"
                   />
                 </div>
 
@@ -2185,12 +2185,12 @@ const ProfilePageDark = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, mobile: e.target.value })
                     }
-                    className="w-full rounded-2xl border border-fg/10 bg-fg/5 p-3 text-fg outline-none focus:border-brand-500"
+                    className="w-full rounded-xl border border-line/65 bg-raised/65 p-3 text-fg outline-none focus:border-brand-500"
                   />
                 </div>
               </div>
 
-              <div className="mt-8 flex justify-end gap-4 border-t border-fg/10 pt-6">
+              <div className="mt-8 flex justify-end gap-4 border-t border-line/65 pt-6">
                 <button
                   type="button"
                   className="px-6 py-2.5 text-muted"
@@ -2224,7 +2224,7 @@ const ProfilePageDark = () => {
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="relative w-full max-w-2xl rounded-3xl border border-fg/10 bg-raised p-8 shadow-2xl"
+            className="relative w-full max-w-2xl rounded-2xl border border-line/65 bg-raised p-8 shadow-lg shadow-black/12"
           >
             <X
               className="absolute right-5 top-5 cursor-pointer text-muted hover:text-fg"
@@ -2242,7 +2242,7 @@ const ProfilePageDark = () => {
 
             <div className="relative">
               <textarea
-                className="min-h-48 w-full resize-y rounded-2xl border border-fg/10 bg-fg/5 p-4 text-secondary outline-none transition placeholder:text-muted focus:border-brand-500"
+                className="min-h-48 w-full resize-y rounded-xl border border-line/65 bg-raised/65 p-4 text-secondary outline-none transition placeholder:text-muted focus:border-brand-500"
                 placeholder="Type here"
                 maxLength={1000}
                 value={profileSummary || ""}
@@ -2253,7 +2253,7 @@ const ProfilePageDark = () => {
               </div>
             </div>
 
-            <div className="mt-8 flex justify-end gap-4 border-t border-fg/10 pt-6">
+            <div className="mt-8 flex justify-end gap-4 border-t border-line/65 pt-6">
               <button
                 type="button"
                 className="text-sm font-medium text-muted"
@@ -2292,7 +2292,7 @@ const ProfilePageDark = () => {
 
       {showExamModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="relative w-full max-w-lg rounded-3xl border border-fg/10 bg-raised p-6 shadow-2xl">
+          <div className="relative w-full max-w-lg rounded-2xl border border-line/65 bg-raised p-6 shadow-lg shadow-black/12">
             <X
               className="absolute right-5 top-5 cursor-pointer text-muted hover:text-fg"
               size={24}
@@ -2314,7 +2314,7 @@ const ProfilePageDark = () => {
                     onChange={(e) =>
                       setExamForm({ ...examForm, [field]: e.target.value })
                     }
-                    className="w-full rounded-2xl border border-fg/10 bg-fg/5 p-3 text-secondary outline-none focus:border-brand-500"
+                    className="w-full rounded-xl border border-line/65 bg-raised/65 p-3 text-secondary outline-none focus:border-brand-500"
                   />
                 </div>
               ))}
@@ -2401,7 +2401,7 @@ const SectionHeader = ({
 
 const HeaderInfoCard = ({ icon, label, value, verified = false }) => {
   return (
-    <div className="rounded-2xl border border-fg/10 bg-raised/80 p-4">
+    <div className="rounded-2xl border border-line/65 bg-raised/80 p-4">
       <div className="mb-2 flex items-center gap-2 text-muted">
         {icon}
         <span className="text-xs uppercase tracking-wide">{label}</span>

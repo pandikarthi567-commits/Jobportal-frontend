@@ -19,7 +19,7 @@ import { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
 import axios from "axios";
 
-import careerPhoto from "../../images/career-conversation.jpg";
+import careerArt from "../../images/career-ascent.png";
 import { BASE_URL } from "../../utils/apiPaths";
 
 const quickFilters = [
@@ -284,39 +284,43 @@ const Hero = () => {
 
   return (
     <motion.section
-      className="landing-hero relative isolate overflow-x-clip overflow-y-visible border-b border-steel/25 pb-16 pt-28 sm:pt-32"
+      className="relative isolate overflow-x-clip overflow-y-visible bg-canvas pb-16"
       variants={containerVariants}
       initial="hidden"
       animate="visible"
     >
-      <div className="relative z-10 w-full px-4 mx-auto max-w-7xl sm:px-6">
+      <div className="landing-feature relative overflow-hidden pt-24 sm:pt-28">
+        <div className="relative mx-auto grid min-h-[32rem] max-w-7xl items-center px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:px-10">
+          <motion.div variants={itemVariants} className="relative z-10 pt-10 lg:py-14">
+            <h1 className="max-w-xl text-[clamp(3.25rem,7vw,7rem)] font-black leading-[0.89] tracking-[-0.075em]">
+              Find your<br />next <span className="text-[#ab1018]">role.</span>
+            </h1>
+            <p className="mt-6 max-w-xs text-base font-medium leading-relaxed text-zinc-800">
+              Discover open roles and connect with companies that are hiring.
+            </p>
+            <a
+              href="#job-search"
+              className="mt-6 inline-flex items-center gap-3 rounded-full bg-black px-6 py-3 font-semibold text-white transition-colors hover:bg-zinc-800"
+            >
+              Explore jobs <ArrowRight size={17} />
+            </a>
+          </motion.div>
+          <img
+            src={careerArt}
+            alt=""
+            width={1024}
+            height={1024}
+            fetchPriority="high"
+            className="hero-photo pointer-events-none mx-auto aspect-square w-full max-w-[34rem] object-contain lg:max-w-[36rem] xl:max-w-[39rem]"
+          />
+        </div>
+      </div>
+
+      <div id="job-search" className="relative z-10 mx-auto w-full max-w-7xl scroll-mt-24 px-4 pt-8 sm:px-6">
         <motion.div
           className="mx-auto w-full max-w-6xl"
           variants={containerVariants}
         >
-          <div className="mb-8 grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
-            <motion.div variants={itemVariants} className="py-2 lg:py-8">
-              <h1 className="mb-5 max-w-2xl text-4xl font-bold leading-[1.04] tracking-[-0.055em] text-fg sm:text-6xl xl:text-7xl">
-                Find your next role.
-                <span className="mt-2 block text-accent">Build your next team.</span>
-              </h1>
-              <p className="max-w-lg text-base leading-relaxed text-secondary sm:text-lg">
-                Explore jobs by skill, experience, and location, or find the people you need for your next hire.
-              </p>
-            </motion.div>
-
-            <figure className="hero-photo overflow-hidden rounded-[2rem] border border-line bg-raised p-1.5">
-              <img
-                src={careerPhoto}
-                alt="Two professionals meeting in a daylight-filled office"
-                width={1448}
-                height={1086}
-                fetchPriority="high"
-                className="aspect-[16/10] w-full rounded-[1.65rem] object-cover sm:max-h-80"
-              />
-            </figure>
-          </div>
-
           <motion.div
             variants={itemVariants}
             className="relative mx-auto mb-6 w-full max-w-6xl overflow-visible rounded-2xl border border-line bg-panel p-2.5 shadow-lg shadow-black/5"
@@ -441,7 +445,7 @@ const Hero = () => {
               </motion.div>
 
               <motion.button
-                className="inline-flex min-w-0 items-center justify-center gap-2 group rounded-xl bg-action px-8 py-4 font-semibold text-white transition-colors hover:bg-action-hover"
+                className="inline-flex min-w-0 items-center justify-center gap-2 group rounded-full bg-black px-8 py-4 font-semibold text-white transition-colors hover:bg-zinc-800"
                 onClick={() => handleSearch()}
                 whileHover={{
                   y: -1,
@@ -503,7 +507,7 @@ const Hero = () => {
                   whileHover={{
                     scale: 1.04,
                     y: -4,
-                    backgroundColor: "light-dark(#eeefea, #203031)",
+                    backgroundColor: "light-dark(#e7e9ed, #282b32)",
                   }}
                   whileTap={{ scale: 0.96 }}
                   onClick={() => navigate(`/find-jobs?${item.query}`)}

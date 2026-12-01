@@ -137,12 +137,12 @@ const RecruiterLogin = () => {
 
   if (formState.success) {
     return (
-      <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-canvas px-4">
+      <div className="portal-page relative flex min-h-screen items-center justify-center overflow-hidden bg-canvas px-4">
         <motion.div
           initial={{ opacity: 0, scale: 0.88, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.55, ease: "easeOut" }}
-          className="relative z-10 w-full max-w-md rounded-3xl border border-brand-500/20 bg-panel/75 p-8 text-center shadow-[0_25px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
+          className="relative z-10 w-full max-w-md rounded-2xl border border-brand-500/20 bg-panel/75 p-8 text-center shadow-[0_25px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
         >
           <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-emerald-500/15 ring-1 ring-emerald-400/30">
             <CheckCircle2 className="h-10 w-10 text-emerald-400" />
@@ -160,13 +160,13 @@ const RecruiterLogin = () => {
   }
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-canvas">
+    <div className="portal-page relative min-h-screen overflow-hidden bg-canvas">
       <div className="relative z-10 flex min-h-screen items-center justify-center px-4 py-10">
         <motion.div
           initial={{ opacity: 0, y: 35 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="grid w-full max-w-6xl overflow-hidden rounded-4xl border border-brand-500/15 bg-fg/5 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid-cols-2"
+          className="grid w-full max-w-6xl overflow-hidden rounded-2xl border border-brand-500/15 bg-raised/65 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid-cols-2"
         >
           {/* Left Panel */}
           <div className="relative hidden overflow-hidden lg:flex">
@@ -221,7 +221,7 @@ const RecruiterLogin = () => {
                 transition={{ delay: 0.42, duration: 0.7 }}
                 className="grid gap-4"
               >
-                <div className="rounded-2xl border border-fg/10 bg-fg/10 p-4">
+                <div className="rounded-2xl border border-line/65 bg-fg/10 p-4">
                   <div className="flex items-start gap-3">
                     <ShieldCheck className="mt-0.5 h-5 w-5 text-emerald-400" />
                     <div>
@@ -236,7 +236,7 @@ const RecruiterLogin = () => {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-fg/10 bg-fg/10 p-4">
+                <div className="rounded-2xl border border-line/65 bg-fg/10 p-4">
                   <div className="flex items-start gap-3">
                     <BriefcaseBusiness className="mt-0.5 h-5 w-5 text-accent" />
                     <div>
@@ -300,7 +300,7 @@ const RecruiterLogin = () => {
                       onChange={handleInputChange}
                       placeholder="Enter your email"
                       autoComplete="email"
-                      className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3.5 pl-12 pr-4 text-fg outline-none transition-all duration-300 placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/10 focus:ring-4 focus:ring-brand-500/10"
+                      className="w-full rounded-xl border border-line/65 bg-raised/65 py-3.5 pl-12 pr-4 text-fg outline-none transition-all duration-300 placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/10 focus:ring-4 focus:ring-brand-500/10"
                     />
                   </div>
 
@@ -337,7 +337,7 @@ const RecruiterLogin = () => {
                       onChange={handleInputChange}
                       placeholder="Enter your password"
                       autoComplete="current-password"
-                      className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3.5 pl-12 pr-12 text-fg outline-none transition-all duration-300 placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/10 focus:ring-4 focus:ring-brand-500/10"
+                      className="w-full rounded-xl border border-line/65 bg-raised/65 py-3.5 pl-12 pr-12 text-fg outline-none transition-all duration-300 placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/10 focus:ring-4 focus:ring-brand-500/10"
                     />
 
                     <button

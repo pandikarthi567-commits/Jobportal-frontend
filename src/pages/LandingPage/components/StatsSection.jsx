@@ -72,7 +72,7 @@ const StatsSection = () => {
 
       <div className="relative z-10 mx-auto max-w-7xl">
         <div className="mb-10 text-center">
-          <p className="inline-flex px-4 py-2 mb-3 text-sm border rounded-full border-fg/10 bg-fg/5 text-accent backdrop-blur-xl">
+          <p className="inline-flex px-4 py-2 mb-3 text-sm border rounded-full border-line/65 bg-raised/65 text-accent backdrop-blur-xl">
             Trusted by job seekers and recruiters
           </p>
 

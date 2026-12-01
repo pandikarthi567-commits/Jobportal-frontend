@@ -62,12 +62,12 @@ const SkillsModal = ({
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="relative w-full max-w-xl rounded-3xl border border-fg/10 bg-raised p-8 shadow-2xl"
+        className="relative w-full max-w-xl rounded-2xl border border-line/65 bg-raised p-8 shadow-lg shadow-black/12"
       >
         <button
           type="button"
           onClick={() => closeModal("skills")}
-          className="absolute right-5 top-5 rounded-xl p-2 text-muted transition hover:bg-fg/5 hover:text-fg"
+          className="absolute right-5 top-5 rounded-xl p-2 text-muted transition hover:bg-raised/65 hover:text-fg"
         >
           <X size={22} />
         </button>
@@ -84,7 +84,7 @@ const SkillsModal = ({
             value={inputSkill}
             onChange={(e) => setInputSkill(e.target.value)}
             placeholder="e.g. React.js, Python, Communication..."
-            className="flex-1 rounded-2xl border border-fg/10 bg-fg/5 p-3 text-secondary outline-none placeholder:text-muted focus:border-brand-500"
+            className="flex-1 rounded-xl border border-line/65 bg-raised/65 p-3 text-secondary outline-none placeholder:text-muted focus:border-brand-500"
             onKeyDown={(e) => {
               if (e.key === "Enter") {
                 handleAddSkill();
@@ -105,7 +105,7 @@ const SkillsModal = ({
         <div>
           <p className="mb-3 text-sm text-muted">Added skills</p>
 
-          <div className="flex min-h-[70px] flex-wrap gap-3 rounded-2xl border border-fg/10 bg-fg/5 p-4">
+          <div className="flex min-h-[70px] flex-wrap gap-3 rounded-2xl border border-line/65 bg-raised/65 p-4">
             {skills.length > 0 ? (
               skills.map((skill) => (
                 <span
@@ -128,7 +128,7 @@ const SkillsModal = ({
           </div>
         </div>
 
-        <div className="mt-10 flex items-center justify-end gap-4 border-t border-fg/10 pt-6">
+        <div className="mt-10 flex items-center justify-end gap-4 border-t border-line/65 pt-6">
           <button
             type="button"
             className="px-5 py-2.5 text-sm font-medium text-muted transition hover:text-fg"

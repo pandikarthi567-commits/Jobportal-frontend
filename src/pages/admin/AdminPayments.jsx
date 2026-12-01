@@ -211,12 +211,12 @@ const AdminPayments = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-canvas text-fg">
+    <div className="portal-page min-h-screen bg-canvas text-fg">
       <AdminSidebar />
 
       <div className="ml-0 min-h-screen md:ml-64">
         <div className="relative overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(18,103,95,0.18),transparent_28%),radial-gradient(circle_at_left,rgba(168,85,247,0.14),transparent_24%),radial-gradient(circle_at_bottom,rgba(16,185,129,0.12),transparent_20%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(181,31,36,0.18),transparent_28%),radial-gradient(circle_at_left,rgba(181,31,36,0.14),transparent_24%),radial-gradient(circle_at_bottom,rgba(181,31,36,0.12),transparent_20%)]" />
           <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-size-[38px_38px]" />
 
           <div className="relative z-10 p-5 sm:p-6 md:p-8 lg:p-10">
@@ -224,7 +224,7 @@ const AdminPayments = () => {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="mb-8 flex flex-col gap-5 rounded-[28px] border border-fg/10 bg-fg/5 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)] backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between"
+              className="mb-8 flex flex-col gap-5 rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)] backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between"
             >
               <div>
                 <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-brand-400/20 bg-brand-500/10 px-4 py-1.5 text-sm text-accent">
@@ -244,7 +244,7 @@ const AdminPayments = () => {
               <button
                 type="button"
                 onClick={() => fetchPayments(true)}
-                className="group flex h-14 w-14 items-center justify-center self-start rounded-2xl border border-fg/10 bg-fg/10 text-accent transition hover:bg-fg/15 lg:self-auto"
+                className="group flex h-14 w-14 items-center justify-center self-start rounded-2xl border border-line/65 bg-fg/10 text-accent transition hover:bg-fg/15 lg:self-auto"
               >
                 <motion.div
                   animate={refreshing ? { rotate: 360 } : { rotate: 0 }}
@@ -281,7 +281,7 @@ const AdminPayments = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.08, duration: 0.5 }}
                     whileHover={{ y: -6, scale: 1.01 }}
-                    className="group relative overflow-hidden rounded-[28px] border border-fg/10 bg-fg/5 p-6 shadow-2xl backdrop-blur-xl"
+                    className="group relative overflow-hidden rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12 backdrop-blur-xl"
                   >
                     <div
                       className={`absolute inset-0 bg-linear-to-br ${card.gradient} opacity-[0.08] transition duration-500 group-hover:opacity-[0.14]`}
@@ -319,7 +319,7 @@ const AdminPayments = () => {
               <motion.div
                 initial={{ opacity: 0, y: 22 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="xl:col-span-1 rounded-[28px] border border-fg/10 bg-fg/5 p-6 shadow-[0_10px_45px_rgba(0,0,0,0.24)] backdrop-blur-xl"
+                className="xl:col-span-1 rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-[0_10px_45px_rgba(0,0,0,0.24)] backdrop-blur-xl"
               >
                 <div className="mb-6">
                   <h3 className="text-xl font-semibold">Monthly Revenue</h3>
@@ -333,7 +333,7 @@ const AdminPayments = () => {
                     monthlyRevenue.map((item) => (
                       <div
                         key={item.month}
-                        className="rounded-2xl border border-fg/10 bg-panel/40 p-4"
+                        className="rounded-2xl border border-line/65 bg-panel/40 p-4"
                       >
                         <div className="flex items-center justify-between">
                           <p className="font-medium text-fg">{item.month}</p>
@@ -344,7 +344,7 @@ const AdminPayments = () => {
                       </div>
                     ))
                   ) : (
-                    <div className="rounded-2xl border border-dashed border-fg/10 bg-panel/30 p-8 text-center text-muted">
+                    <div className="rounded-2xl border border-dashed border-line/65 bg-panel/30 p-8 text-center text-muted">
                       No monthly revenue data found.
                     </div>
                   )}
@@ -354,7 +354,7 @@ const AdminPayments = () => {
               <motion.div
                 initial={{ opacity: 0, y: 22 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="xl:col-span-2 rounded-[28px] border border-fg/10 bg-fg/5 p-6 shadow-[0_10px_45px_rgba(0,0,0,0.24)] backdrop-blur-xl"
+                className="xl:col-span-2 rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-[0_10px_45px_rgba(0,0,0,0.24)] backdrop-blur-xl"
               >
                 <div className="mb-6 flex items-center justify-between">
                   <div>
@@ -368,7 +368,7 @@ const AdminPayments = () => {
                   </div>
                 </div>
 
-                <div className="overflow-hidden rounded-2xl border border-fg/10">
+                <div className="overflow-hidden rounded-2xl border border-line/65">
                   <div className="overflow-x-auto">
                     <table className="min-w-full text-left">
                       <thead className="bg-panel/70">
@@ -387,7 +387,7 @@ const AdminPayments = () => {
                           payments.map((item) => (
                             <tr
                               key={item.id}
-                              className="border-t border-fg/10 bg-fg/2 text-sm text-secondary transition hover:bg-fg/5"
+                              className="border-t border-line/65 bg-fg/2 text-sm text-secondary transition hover:bg-raised/65"
                             >
                               <td className="px-4 py-4">
                                 <div className="flex items-start gap-3">

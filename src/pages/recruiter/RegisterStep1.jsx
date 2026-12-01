@@ -325,13 +325,13 @@ const RegisterStep1 = () => {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-canvas">
+    <div className="portal-page relative min-h-screen overflow-hidden bg-canvas">
       <div className="relative z-10 flex min-h-screen items-center justify-center px-4 py-10">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55 }}
-          className="grid w-full max-w-6xl overflow-hidden rounded-4xl border border-brand-500/15 bg-fg/5 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid-cols-2"
+          className="grid w-full max-w-6xl overflow-hidden rounded-2xl border border-brand-500/15 bg-raised/65 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid-cols-2"
         >
           {/* Left */}
           <div className="relative hidden overflow-hidden lg:flex">
@@ -367,7 +367,7 @@ const RegisterStep1 = () => {
               </div>
 
               <div className="grid gap-4">
-                <div className="rounded-2xl border border-fg/10 bg-fg/10 p-4">
+                <div className="rounded-2xl border border-line/65 bg-fg/10 p-4">
                   <div className="flex items-start gap-3">
                     <ShieldCheck className="mt-0.5 h-5 w-5 text-emerald-400" />
                     <div>
@@ -381,7 +381,7 @@ const RegisterStep1 = () => {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-fg/10 bg-fg/10 p-4">
+                <div className="rounded-2xl border border-line/65 bg-fg/10 p-4">
                   <div className="flex items-start gap-3">
                     <BadgeCheck className="mt-0.5 h-5 w-5 text-accent" />
                     <div>
@@ -426,7 +426,7 @@ const RegisterStep1 = () => {
                       className={`rounded-2xl border p-4 text-left transition ${
                         form.accountType === "company/business"
                           ? "border-brand-400/50 bg-brand-500/10 shadow-lg shadow-brand-500/10"
-                          : "border-fg/10 bg-fg/5 hover:border-brand-400/20"
+                          : "border-line/65 bg-raised/65 hover:border-brand-400/20"
                       }`}
                     >
                       <Building2
@@ -452,7 +452,7 @@ const RegisterStep1 = () => {
                       className={`rounded-2xl border p-4 text-left transition ${
                         form.accountType === "individual/proprietor"
                           ? "border-brand-400/50 bg-brand-500/10 shadow-lg shadow-brand-500/10"
-                          : "border-fg/10 bg-fg/5 hover:border-brand-400/20"
+                          : "border-line/65 bg-raised/65 hover:border-brand-400/20"
                       }`}
                     >
                       <User
@@ -484,7 +484,7 @@ const RegisterStep1 = () => {
                       placeholder="Name as per PAN"
                       value={form.fullName}
                       onChange={handleChange}
-                      className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3.5 pl-12 pr-4 text-fg outline-none transition placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/10 focus:ring-4 focus:ring-brand-500/10"
+                      className="w-full rounded-xl border border-line/65 bg-raised/65 py-3.5 pl-12 pr-4 text-fg outline-none transition placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/10 focus:ring-4 focus:ring-brand-500/10"
                     />
                   </div>
                   {state.errors.fullName && (
@@ -515,7 +515,7 @@ const RegisterStep1 = () => {
                         }
                         value={form.officialEmail}
                         onChange={handleChange}
-                        className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3.5 pl-12 pr-4 text-fg outline-none transition placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/10 focus:ring-4 focus:ring-brand-500/10"
+                        className="w-full rounded-xl border border-line/65 bg-raised/65 py-3.5 pl-12 pr-4 text-fg outline-none transition placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/10 focus:ring-4 focus:ring-brand-500/10"
                       />
                     </div>
 
@@ -563,7 +563,7 @@ const RegisterStep1 = () => {
                                   emailOtp: e.target.value,
                                 }))
                               }
-                              className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3.5 pl-12 pr-4 text-fg outline-none transition placeholder:text-muted focus:border-emerald-400/60 focus:bg-fg/10 focus:ring-4 focus:ring-emerald-500/10"
+                              className="w-full rounded-xl border border-line/65 bg-raised/65 py-3.5 pl-12 pr-4 text-fg outline-none transition placeholder:text-muted focus:border-emerald-400/60 focus:bg-fg/10 focus:ring-4 focus:ring-emerald-500/10"
                             />
                           </div>
 
@@ -612,7 +612,7 @@ const RegisterStep1 = () => {
                       placeholder="Create a strong password"
                       value={form.password}
                       onChange={handleChange}
-                      className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3.5 pl-12 pr-4 text-fg outline-none transition placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/10 focus:ring-4 focus:ring-brand-500/10"
+                      className="w-full rounded-xl border border-line/65 bg-raised/65 py-3.5 pl-12 pr-4 text-fg outline-none transition placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/10 focus:ring-4 focus:ring-brand-500/10"
                     />
                   </div>
 
@@ -628,7 +628,7 @@ const RegisterStep1 = () => {
                       className={`rounded-lg border px-3 py-2 ${
                         passwordChecks.length
                           ? "border-emerald-500/30 bg-emerald-500/10 text-positive"
-                          : "border-fg/10 bg-fg/5 text-muted"
+                          : "border-line/65 bg-raised/65 text-muted"
                       }`}
                     >
                       8+ characters
@@ -637,7 +637,7 @@ const RegisterStep1 = () => {
                       className={`rounded-lg border px-3 py-2 ${
                         passwordChecks.uppercase
                           ? "border-emerald-500/30 bg-emerald-500/10 text-positive"
-                          : "border-fg/10 bg-fg/5 text-muted"
+                          : "border-line/65 bg-raised/65 text-muted"
                       }`}
                     >
                       One uppercase
@@ -646,7 +646,7 @@ const RegisterStep1 = () => {
                       className={`rounded-lg border px-3 py-2 ${
                         passwordChecks.lowercase
                           ? "border-emerald-500/30 bg-emerald-500/10 text-positive"
-                          : "border-fg/10 bg-fg/5 text-muted"
+                          : "border-line/65 bg-raised/65 text-muted"
                       }`}
                     >
                       One lowercase
@@ -655,7 +655,7 @@ const RegisterStep1 = () => {
                       className={`rounded-lg border px-3 py-2 ${
                         passwordChecks.number
                           ? "border-emerald-500/30 bg-emerald-500/10 text-positive"
-                          : "border-fg/10 bg-fg/5 text-muted"
+                          : "border-line/65 bg-raised/65 text-muted"
                       }`}
                     >
                       One number

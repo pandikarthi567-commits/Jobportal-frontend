@@ -20,7 +20,7 @@ import { BASE_URL } from "../utils/apiPaths";
 const AnimatedBackground = () => {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(18,103,95,0.12),transparent_28%),radial-gradient(circle_at_bottom_right,rgba(16,185,129,0.12),transparent_28%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(181,31,36,0.12),transparent_28%),radial-gradient(circle_at_bottom_right,rgba(16,185,129,0.12),transparent_28%)]" />
 
       <motion.div
         animate={{ x: [0, 40, -20, 0], y: [0, -30, 20, 0] }}
@@ -184,14 +184,14 @@ const Login = () => {
 
   if (formState.success) {
     return (
-      <div className="relative flex items-center justify-center min-h-screen px-4 overflow-hidden bg-canvas">
+      <div className="portal-page relative flex items-center justify-center min-h-screen px-4 overflow-hidden bg-canvas">
         <AnimatedBackground />
 
         <motion.div
           initial={{ opacity: 0, scale: 0.88, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="relative z-10 w-full max-w-md overflow-hidden rounded-3xl border border-fg/10 bg-fg/10 p-8 text-center shadow-[0_25px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
+          className="relative z-10 w-full max-w-md overflow-hidden rounded-2xl border border-line/65 bg-fg/10 p-8 text-center shadow-[0_25px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
         >
           <motion.div
             initial={{ scale: 0.7, opacity: 0 }}
@@ -216,7 +216,7 @@ const Login = () => {
   }
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-canvas">
+    <div className="portal-page relative min-h-screen overflow-hidden bg-canvas">
       <AnimatedBackground />
 
       <div className="relative z-10 flex items-center justify-center min-h-screen px-4 py-10">
@@ -224,7 +224,7 @@ const Login = () => {
           initial={{ opacity: 0, y: 35 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="grid w-full max-w-6xl overflow-hidden rounded-4xl border border-fg/10 bg-fg/5 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid-cols-2"
+          className="grid w-full max-w-6xl overflow-hidden rounded-2xl border border-line/65 bg-raised/65 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid-cols-2"
         >
           <div className="relative hidden overflow-hidden lg:flex">
             <div className="absolute inset-0 bg-linear-to-br from-brand-500/20 via-brand-500/10 to-emerald-500/10" />
@@ -279,7 +279,7 @@ const Login = () => {
                 transition={{ delay: 0.45, duration: 0.7 }}
                 className="grid gap-4"
               >
-                <div className="p-4 border rounded-2xl border-fg/10 bg-fg/10">
+                <div className="p-4 border rounded-2xl border-line/65 bg-fg/10">
                   <div className="flex items-start gap-3">
                     <BadgeCheck className="mt-0.5 h-5 w-5 text-emerald-400" />
                     <div>
@@ -294,7 +294,7 @@ const Login = () => {
                   </div>
                 </div>
 
-                <div className="p-4 border rounded-2xl border-fg/10 bg-fg/10">
+                <div className="p-4 border rounded-2xl border-line/65 bg-fg/10">
                   <div className="flex items-start gap-3">
                     <Briefcase className="mt-0.5 h-5 w-5 text-accent" />
                     <div>
@@ -358,7 +358,7 @@ const Login = () => {
                       onChange={handleInputChange}
                       placeholder="Enter your email"
                       autoComplete="email"
-                      className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3.5 pl-12 pr-4 text-fg outline-none transition-all duration-300 placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/8 focus:ring-4 focus:ring-brand-500/10"
+                      className="w-full rounded-xl border border-line/65 bg-raised/65 py-3.5 pl-12 pr-4 text-fg outline-none transition-all duration-300 placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/8 focus:ring-4 focus:ring-brand-500/10"
                     />
                   </div>
 
@@ -405,7 +405,7 @@ const Login = () => {
                       onChange={handleInputChange}
                       placeholder="Enter your password"
                       autoComplete="current-password"
-                      className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3.5 pl-12 pr-12 text-fg outline-none transition-all duration-300 placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/8 focus:ring-4 focus:ring-brand-500/10"
+                      className="w-full rounded-xl border border-line/65 bg-raised/65 py-3.5 pl-12 pr-12 text-fg outline-none transition-all duration-300 placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/8 focus:ring-4 focus:ring-brand-500/10"
                     />
 
                     <button

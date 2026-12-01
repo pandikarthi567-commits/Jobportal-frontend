@@ -200,12 +200,12 @@ const AdminUsers = () => {
   }, [users, filteredUsers]);
 
   return (
-    <div className="min-h-screen bg-canvas text-fg">
+    <div className="portal-page min-h-screen bg-canvas text-fg">
       <AdminSidebar />
 
       <div className="ml-0 min-h-screen md:ml-64">
         <div className="relative overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(18,103,95,0.18),transparent_28%),radial-gradient(circle_at_left,rgba(168,85,247,0.14),transparent_24%),radial-gradient(circle_at_bottom,rgba(16,185,129,0.12),transparent_20%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(181,31,36,0.18),transparent_28%),radial-gradient(circle_at_left,rgba(181,31,36,0.14),transparent_24%),radial-gradient(circle_at_bottom,rgba(181,31,36,0.12),transparent_20%)]" />
           <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-size-[38px_38px]" />
 
           <div className="relative z-10 p-5 sm:p-6 md:p-8 lg:p-10">
@@ -213,7 +213,7 @@ const AdminUsers = () => {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="mb-8 flex flex-col gap-5 rounded-[28px] border border-fg/10 bg-fg/5 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)] backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between"
+              className="mb-8 flex flex-col gap-5 rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)] backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between"
             >
               <div>
                 <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-brand-400/20 bg-brand-500/10 px-4 py-1.5 text-sm text-accent">
@@ -234,7 +234,7 @@ const AdminUsers = () => {
                 whileHover={{ rotate: 90 }}
                 transition={{ duration: 0.35 }}
                 onClick={fetchUsers}
-                className="flex h-14 w-14 items-center justify-center self-start rounded-2xl border border-fg/10 bg-fg/10 text-accent lg:self-auto"
+                className="flex h-14 w-14 items-center justify-center self-start rounded-2xl border border-line/65 bg-fg/10 text-accent lg:self-auto"
                 title="Refresh users"
               >
                 <RefreshCw size={22} />
@@ -246,7 +246,7 @@ const AdminUsers = () => {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.05 }}
-                className="rounded-[26px] border border-fg/10 bg-fg/5 p-6 shadow-xl backdrop-blur-xl"
+                className="rounded-[26px] border border-line/65 bg-raised/65 p-6 shadow-xl backdrop-blur-xl"
               >
                 <div className="flex items-center justify-between">
                   <div>
@@ -265,7 +265,7 @@ const AdminUsers = () => {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.12 }}
-                className="rounded-[26px] border border-fg/10 bg-fg/5 p-6 shadow-xl backdrop-blur-xl"
+                className="rounded-[26px] border border-line/65 bg-raised/65 p-6 shadow-xl backdrop-blur-xl"
               >
                 <div className="flex items-center justify-between">
                   <div>
@@ -320,9 +320,9 @@ const AdminUsers = () => {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.18 }}
-              className="mb-6 rounded-[26px] border border-fg/10 bg-fg/5 p-4 shadow-lg backdrop-blur-xl"
+              className="mb-6 rounded-[26px] border border-line/65 bg-raised/65 p-4 shadow-lg backdrop-blur-xl"
             >
-              <div className="group flex items-center rounded-2xl border border-fg/10 bg-panel/40 px-4 transition-all duration-300 focus-within:border-brand-400/40 focus-within:shadow-[0_0_0_4px_rgba(18,103,95,0.08)]">
+              <div className="group flex items-center rounded-2xl border border-line/65 bg-panel/40 px-4 transition-all duration-300 focus-within:border-brand-400/40 focus-within:shadow-[0_0_0_4px_rgba(181,31,36,0.08)]">
                 <Search
                   className="mr-3 text-muted group-focus-within:text-accent"
                   size={20}
@@ -341,11 +341,11 @@ const AdminUsers = () => {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.22 }}
-              className="hidden overflow-hidden rounded-[28px] border border-fg/10 bg-fg/5 shadow-[0_10px_45px_rgba(0,0,0,0.24)] backdrop-blur-xl lg:block"
+              className="hidden overflow-hidden rounded-[28px] border border-line/65 bg-raised/65 shadow-[0_10px_45px_rgba(0,0,0,0.24)] backdrop-blur-xl lg:block"
             >
               <div className="overflow-x-auto">
                 <table className="min-w-full text-left">
-                  <thead className="border-b border-fg/10 bg-fg/5 text-sm text-secondary">
+                  <thead className="border-b border-line/65 bg-raised/65 text-sm text-secondary">
                     <tr>
                       <th className="px-6 py-4 font-semibold">User</th>
                       <th className="px-6 py-4 font-semibold">Email</th>
@@ -445,7 +445,7 @@ const AdminUsers = () => {
                 [...Array(4)].map((_, index) => (
                   <div
                     key={index}
-                    className="rounded-3xl border border-fg/10 bg-fg/5 p-5 backdrop-blur-xl"
+                    className="rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur-xl"
                   >
                     <div className="mb-4 h-5 w-40 animate-pulse rounded bg-fg/10" />
                     <div className="space-y-3">
@@ -466,7 +466,7 @@ const AdminUsers = () => {
                       initial={{ opacity: 0, y: 14 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: index * 0.05 }}
-                      className="rounded-3xl border border-fg/10 bg-fg/5 p-5 shadow-lg backdrop-blur-xl"
+                      className="rounded-2xl border border-line/65 bg-raised/65 p-5 shadow-lg backdrop-blur-xl"
                     >
                       <div className="mb-4 flex items-center gap-3">
                         <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500/20 text-accent">
@@ -513,7 +513,7 @@ const AdminUsers = () => {
                   );
                 })
               ) : (
-                <div className="rounded-3xl border border-fg/10 bg-fg/5 p-8 text-center text-muted backdrop-blur-xl">
+                <div className="rounded-2xl border border-line/65 bg-raised/65 p-8 text-center text-muted backdrop-blur-xl">
                   No users found.
                 </div>
               )}

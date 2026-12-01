@@ -335,7 +335,7 @@ const Header = () => {
       variants={headerReveal}
       initial="hidden"
       animate="visible"
-      className="fixed left-0 right-0 top-0 z-50 w-full max-w-[100vw] border-b border-line bg-panel/95 backdrop-blur-xl"
+      className="landing-masthead fixed left-0 right-0 top-0 z-50 w-full max-w-[100vw] border-b border-black/10 backdrop-blur-xl"
     >
       <div className="w-full px-4 mx-auto max-w-7xl md:px-6">
         <div className="relative flex items-center justify-between min-w-0 py-4">
@@ -348,7 +348,7 @@ const Header = () => {
             <motion.div
               whileHover={{ rotate: 6, scale: 1.06 }}
               transition={{ type: "spring", stiffness: 260, damping: 16 }}
-              className="flex items-center justify-center h-11 w-11 shrink-0 rounded-xl bg-action"
+              className="flex items-center justify-center h-11 w-11 shrink-0 rounded-xl bg-black"
             >
               <Briefcase className="w-5 h-5 text-white" />
             </motion.div>
@@ -436,7 +436,7 @@ const Header = () => {
                   whileTap={{ scale: 0.96 }}
                   transition={{ type: "spring", stiffness: 260, damping: 18 }}
                   onClick={() => navigate("/signup")}
-                  className="rounded-full bg-action px-6 py-2.5 text-sm font-semibold text-white hover:bg-action-hover"
+                  className="rounded-full bg-black px-6 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800"
                 >
                   Register
                 </motion.button>

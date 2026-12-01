@@ -112,7 +112,7 @@ export default function PaymentSuccess() {
   const isVerifying = status === "verifying";
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-panel text-fg">
+    <div className="portal-page relative min-h-screen overflow-hidden bg-panel text-fg">
       <RecruiterHeader
         active="billing"
         subtitle="Payment Status"
@@ -137,7 +137,7 @@ export default function PaymentSuccess() {
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
-          className="w-full rounded-4xl border border-fg/10 bg-fg/5 p-8 shadow-2xl backdrop-blur-xl"
+          className="w-full rounded-2xl border border-line/65 bg-raised/65 p-8 shadow-lg shadow-black/12 backdrop-blur-xl"
         >
           <div className="mb-6 flex justify-center">
             {isVerifying ? (
@@ -195,7 +195,7 @@ export default function PaymentSuccess() {
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <button
               onClick={() => navigate("/recruiter/dashboard")}
-              className="rounded-2xl border border-fg/10 bg-fg/5 px-5 py-3 font-medium transition hover:bg-fg/10"
+              className="rounded-2xl border border-line/65 bg-raised/65 px-5 py-3 font-medium transition hover:bg-fg/10"
             >
               Go to Dashboard
             </button>
@@ -215,7 +215,7 @@ export default function PaymentSuccess() {
 
 function InfoCard({ icon, label, value }) {
   return (
-    <div className="rounded-2xl border border-fg/10 bg-raised p-4">
+    <div className="rounded-2xl border border-line/65 bg-raised p-4">
       <div className="mb-2 flex items-center gap-2 text-accent">
         {icon}
         <span className="text-sm font-medium">{label}</span>

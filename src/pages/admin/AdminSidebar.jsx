@@ -68,14 +68,14 @@ const AdminSidebar = () => {
 
   return (
     <>
-      <aside className="fixed left-0 top-0 z-50 hidden h-screen w-64 overflow-hidden border-r border-fg/10 bg-canvas/95 text-fg backdrop-blur-xl md:flex md:flex-col">
+      <aside className="portal-navigation fixed left-0 top-0 z-50 hidden h-screen w-64 overflow-hidden border-r border-line/65 bg-canvas/95 text-fg backdrop-blur-xl md:flex md:flex-col">
         {/* Background glow */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(18,103,95,0.14),transparent_30%),radial-gradient(circle_at_bottom_right,rgba(168,85,247,0.12),transparent_28%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(181,31,36,0.14),transparent_30%),radial-gradient(circle_at_bottom_right,rgba(168,85,247,0.12),transparent_28%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-size-[32px_32px]" />
 
         <div className="relative z-10 flex h-full flex-col">
           {/* Top Branding */}
-          <div className="border-b border-fg/10 p-6">
+          <div className="border-b border-line/65 p-6">
             <motion.div
               initial={{ opacity: 0, y: -16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -115,8 +115,8 @@ const AdminSidebar = () => {
                     onClick={() => navigate(item.path)}
                     className={`group relative flex w-full items-center justify-between rounded-2xl border px-4 py-3 text-left transition-all duration-300 ${
                       active
-                        ? "border-brand-400/20 bg-brand-500/20 text-fg shadow-[0_8px_25px_rgba(18,103,95,0.12)]"
-                        : "border-transparent text-secondary hover:border-fg/10 hover:bg-fg/5 hover:text-fg"
+                        ? "border-brand-400/20 bg-brand-500/20 text-fg shadow-[0_8px_25px_rgba(181,31,36,0.12)]"
+                        : "border-transparent text-secondary hover:border-line/65 hover:bg-raised/65 hover:text-fg"
                     }`}
                   >
                     <div className="flex items-center gap-3">
@@ -124,7 +124,7 @@ const AdminSidebar = () => {
                         className={`flex h-10 w-10 items-center justify-center rounded-xl transition-all duration-300 ${
                           active
                             ? "bg-linear-to-br from-brand-500 to-brand-600 text-white"
-                            : "bg-fg/5 text-muted group-hover:bg-fg/10 group-hover:text-accent"
+                            : "bg-raised/65 text-muted group-hover:bg-fg/10 group-hover:text-accent"
                         }`}
                       >
                         <Icon size={20} />
@@ -153,7 +153,7 @@ const AdminSidebar = () => {
           </div>
 
           {/* Bottom User / Logout */}
-          <div className="border-t border-fg/10 p-4">
+          <div className="border-t border-line/65 p-4">
             <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.97 }}
@@ -168,7 +168,7 @@ const AdminSidebar = () => {
       </aside>
 
       {/* Mobile top bar */}
-      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-fg/10 bg-canvas/95 px-4 py-4 text-fg backdrop-blur-xl md:hidden">
+      <div className="portal-navigation sticky top-0 z-40 flex items-center justify-between border-b border-line/65 bg-canvas/95 px-4 py-4 text-fg backdrop-blur-xl md:hidden">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-brand-500 to-brand-600">
             <ShieldCheck size={20} />

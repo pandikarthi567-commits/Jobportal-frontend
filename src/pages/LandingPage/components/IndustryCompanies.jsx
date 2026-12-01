@@ -98,7 +98,7 @@ const IndustryCompanies = () => {
   }, [decodedIndustry]);
 
   return (
-    <section className="relative min-h-screen overflow-hidden bg-panel py-20">
+    <section className="portal-page relative min-h-screen overflow-hidden bg-panel py-20">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute left-10 top-10 h-72 w-72 rounded-full bg-violet-500/10 blur-3xl" />
         <div className="absolute right-10 bottom-10 h-80 w-80 rounded-full bg-brand-500/10 blur-3xl" />
@@ -113,7 +113,7 @@ const IndustryCompanies = () => {
         >
           <button
             onClick={() => navigate(-1)}
-            className="mb-5 inline-flex items-center gap-2 rounded-full border border-fg/10 bg-fg/5 px-4 py-2 text-sm text-secondary transition hover:border-violet-400/30 hover:text-info"
+            className="mb-5 inline-flex items-center gap-2 rounded-full border border-line/65 bg-raised/65 px-4 py-2 text-sm text-secondary transition hover:border-violet-400/30 hover:text-info"
           >
             <ArrowLeft className="h-4 w-4" />
             Back
@@ -134,21 +134,21 @@ const IndustryCompanies = () => {
         </motion.div>
 
         <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="rounded-3xl border border-fg/10 bg-fg/4 p-5">
+          <div className="rounded-2xl border border-line/65 bg-raised/65 p-5">
             <p className="text-sm text-muted">Industry</p>
             <h3 className="mt-2 text-2xl font-bold text-fg">
               {decodedIndustry || "N/A"}
             </h3>
           </div>
 
-          <div className="rounded-3xl border border-fg/10 bg-fg/4 p-5">
+          <div className="rounded-2xl border border-line/65 bg-raised/65 p-5">
             <p className="text-sm text-muted">Total Companies</p>
             <h3 className="mt-2 text-2xl font-bold text-fg">
               {loading ? "..." : companies.length}
             </h3>
           </div>
 
-          <div className="rounded-3xl border border-fg/10 bg-fg/4 p-5">
+          <div className="rounded-2xl border border-line/65 bg-raised/65 p-5">
             <p className="text-sm text-muted">Status</p>
             <h3 className="mt-2 text-2xl font-bold text-positive">
               {loading ? "Loading..." : "Active Listing"}
@@ -161,9 +161,9 @@ const IndustryCompanies = () => {
             Array.from({ length: 6 }).map((_, index) => (
               <div
                 key={index}
-                className="animate-pulse rounded-3xl border border-fg/10 bg-fg/4 p-5"
+                className="animate-pulse rounded-2xl border border-line/65 bg-raised/65 p-5"
               >
-                <div className="mb-5 h-28 rounded-3xl bg-fg/10" />
+                <div className="mb-5 h-28 rounded-2xl bg-fg/10" />
                 <div className="h-20 rounded-2xl bg-fg/10" />
                 <div className="mt-5 h-12 rounded-xl bg-fg/10" />
               </div>
@@ -179,9 +179,9 @@ const IndustryCompanies = () => {
                 initial="hidden"
                 animate="visible"
                 whileHover={{ y: -8 }}
-                className="rounded-3xl border border-fg/10 bg-fg/4 p-5 backdrop-blur-xl transition-all duration-300 hover:border-violet-400/30 hover:shadow-[0_18px_45px_rgba(0,0,0,0.35)]"
+                className="rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur-xl transition-all duration-300 hover:border-violet-400/30 hover:shadow-[0_18px_45px_rgba(0,0,0,0.35)]"
               >
-                <div className="mb-5 flex h-28 items-center justify-center rounded-3xl bg-panel p-4 text-fg">
+                <div className="mb-5 flex h-28 items-center justify-center rounded-2xl bg-panel p-4 text-fg">
                   <div className="text-center">
                     <img
                       src={company.logo}
@@ -197,7 +197,7 @@ const IndustryCompanies = () => {
                   </div>
                 </div>
 
-                <div className="rounded-2xl bg-fg/5 p-4">
+                <div className="rounded-2xl bg-raised/65 p-4">
                   <h3 className="line-clamp-1 text-xl font-semibold text-fg">
                     {company.companyName}
                   </h3>
@@ -257,7 +257,7 @@ const IndustryCompanies = () => {
         </div>
 
         {!loading && companies.length === 0 && (
-          <div className="mt-10 rounded-3xl border border-fg/10 bg-fg/4 p-10 text-center text-muted">
+          <div className="mt-10 rounded-2xl border border-line/65 bg-raised/65 p-10 text-center text-muted">
             No companies found for this industry.
           </div>
         )}

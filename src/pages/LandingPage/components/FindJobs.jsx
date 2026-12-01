@@ -611,7 +611,7 @@ const FindJobs = () => {
   };
 
   const SkeletonCard = () => (
-    <div className="animate-pulse rounded-[28px] border border-fg/10 bg-fg/4 p-6">
+    <div className="animate-pulse rounded-[28px] border border-line/65 bg-raised/65 p-6">
       <div className="flex flex-col gap-6 lg:flex-row lg:justify-between">
         <div className="flex flex-1 gap-4">
           <div className="h-16 w-16 rounded-2xl bg-slate-700" />
@@ -633,11 +633,11 @@ const FindJobs = () => {
   );
 
   return (
-    <div className="min-h-screen bg-panel text-fg">
-      <header className="sticky top-0 z-40 border-b border-fg/10 bg-canvas/95 backdrop-blur-xl">
+    <div className="portal-page min-h-screen bg-panel text-fg">
+      <header className="sticky top-0 z-40 border-b border-line/65 bg-canvas/95 backdrop-blur-xl">
         <div className="mx-auto flex max-w-387.5 items-center justify-between gap-4 px-4 py-5 md:px-6 lg:px-10">
           <div className="flex min-w-fit items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-400/15 shadow-[0_0_25px_rgba(18,103,95,0.18)]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-400/15 shadow-[0_0_25px_rgba(181,31,36,0.18)]">
               <BriefcaseBusiness className="h-6 w-6 text-accent" />
             </div>
 
@@ -655,7 +655,7 @@ const FindJobs = () => {
           </div>
 
           <div className="hidden flex-1 px-2 lg:block">
-            <div className="mx-auto flex max-w-3xl items-center gap-3 rounded-[22px] border border-fg/10 bg-panel px-5 py-4 text-muted shadow-inner">
+            <div className="mx-auto flex max-w-3xl items-center gap-3 rounded-[22px] border border-line/65 bg-panel px-5 py-4 text-muted shadow-inner">
               <Search className="h-5 w-5 shrink-0 text-muted" />
               <input
                 type="text"
@@ -674,7 +674,7 @@ const FindJobs = () => {
             <div className="flex min-w-fit items-center gap-3">
               <button
                 onClick={() => navigate(dashboardRoute)}
-                className="hidden items-center gap-2 rounded-full px-4 py-2 text-secondary transition hover:bg-fg/5 md:inline-flex"
+                className="hidden items-center gap-2 rounded-full px-4 py-2 text-secondary transition hover:bg-raised/65 md:inline-flex"
               >
                 <Home className="h-5 w-5" />
                 <span className="font-medium">Home</span>
@@ -686,7 +686,7 @@ const FindJobs = () => {
                     setProfileOpen(false);
                     setNotificationOpen((prev) => !prev);
                   }}
-                  className="relative flex h-12 w-12 items-center justify-center rounded-full border border-fg/10 bg-fg/5 text-secondary transition hover:bg-fg/10"
+                  className="relative flex h-12 w-12 items-center justify-center rounded-full border border-line/65 bg-raised/65 text-secondary transition hover:bg-fg/10"
                 >
                   <Bell className="h-5 w-5" />
                   <span className="absolute right-1 top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[11px] font-bold text-white">
@@ -701,9 +701,9 @@ const FindJobs = () => {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.98 }}
                       transition={{ duration: 0.16, ease: "easeOut" }}
-                      className="absolute right-0 top-14 z-50 w-80 overflow-hidden rounded-3xl border border-fg/10 bg-panel shadow-2xl"
+                      className="absolute right-0 top-14 z-50 w-80 overflow-hidden rounded-2xl border border-line/65 bg-panel shadow-lg shadow-black/12"
                     >
-                      <div className="border-b border-fg/10 px-4 py-3">
+                      <div className="border-b border-line/65 px-4 py-3">
                         <h3 className="text-sm font-semibold text-fg">
                           Notifications
                         </h3>
@@ -713,7 +713,7 @@ const FindJobs = () => {
                         {notifications.map((item) => (
                           <button
                             key={item.id}
-                            className="block w-full border-b border-fg/10 px-4 py-4 text-left transition last:border-b-0 hover:bg-fg/4"
+                            className="block w-full border-b border-line/65 px-4 py-4 text-left transition last:border-b-0 hover:bg-raised/65"
                           >
                             <p className="line-clamp-1 text-sm font-semibold text-fg">
                               {item.title}
@@ -735,12 +735,12 @@ const FindJobs = () => {
                     setNotificationOpen(false);
                     setProfileOpen((prev) => !prev);
                   }}
-                  className="flex items-center gap-3 rounded-[22px] border border-fg/10 bg-panel px-3 py-2"
+                  className="flex items-center gap-3 rounded-[22px] border border-line/65 bg-panel px-3 py-2"
                 >
                   <img
                     src={DEFAULT_PROFILE}
                     alt="profile"
-                    className="h-11 w-11 rounded-full border border-fg/10 bg-panel object-cover"
+                    className="h-11 w-11 rounded-full border border-line/65 bg-panel object-cover"
                   />
                   <div className="hidden md:block">
                     <p className="text-lg font-semibold capitalize text-fg">
@@ -758,14 +758,14 @@ const FindJobs = () => {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.98 }}
                       transition={{ duration: 0.16, ease: "easeOut" }}
-                      className="absolute right-0 top-16 z-50 w-60 overflow-hidden rounded-3xl border border-fg/10 bg-panel shadow-2xl"
+                      className="absolute right-0 top-16 z-50 w-60 overflow-hidden rounded-2xl border border-line/65 bg-panel shadow-lg shadow-black/12"
                     >
                       <button
                         onClick={() => {
                           setProfileOpen(false);
                           navigate("/profile");
                         }}
-                        className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-fg/4"
+                        className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-raised/65"
                       >
                         <User size={16} />
                         Profile
@@ -776,7 +776,7 @@ const FindJobs = () => {
                           setProfileOpen(false);
                           navigate("/saved-jobs");
                         }}
-                        className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-fg/4"
+                        className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-raised/65"
                       >
                         <Bookmark size={16} />
                         Saved Jobs
@@ -787,7 +787,7 @@ const FindJobs = () => {
                           setProfileOpen(false);
                           navigate("/applied-jobs");
                         }}
-                        className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-fg/4"
+                        className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-raised/65"
                       >
                         <CheckCircle2 size={16} />
                         Applied Jobs
@@ -798,7 +798,7 @@ const FindJobs = () => {
                           setProfileOpen(false);
                           navigate("/resume-builder");
                         }}
-                        className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-fg/4"
+                        className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-raised/65"
                       >
                         <FileText size={16} />
                         Resume Builder
@@ -820,7 +820,7 @@ const FindJobs = () => {
             <div className="flex min-w-fit items-center gap-3">
               <button
                 onClick={() => navigate("/login")}
-                className="rounded-[18px] border border-fg/10 bg-fg/4 px-6 py-3 font-medium text-fg transition hover:bg-fg/8"
+                className="rounded-[18px] border border-line/65 bg-raised/65 px-6 py-3 font-medium text-fg transition hover:bg-fg/8"
               >
                 Login
               </button>
@@ -835,7 +835,7 @@ const FindJobs = () => {
               <div className="relative" ref={employerMenuRef}>
                 <button
                   onClick={() => setEmployerMenuOpen((prev) => !prev)}
-                  className="flex items-center gap-2 rounded-[18px] border border-fg/10 bg-fg/4 px-6 py-3 font-medium text-fg transition hover:bg-fg/8"
+                  className="flex items-center gap-2 rounded-[18px] border border-line/65 bg-raised/65 px-6 py-3 font-medium text-fg transition hover:bg-fg/8"
                 >
                   For Employers
                   <ChevronDown
@@ -852,14 +852,14 @@ const FindJobs = () => {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.98 }}
                       transition={{ duration: 0.16, ease: "easeOut" }}
-                      className="absolute right-0 top-16 z-50 w-64 overflow-hidden rounded-3xl border border-fg/10 bg-panel shadow-2xl"
+                      className="absolute right-0 top-16 z-50 w-64 overflow-hidden rounded-2xl border border-line/65 bg-panel shadow-lg shadow-black/12"
                     >
                       <button
                         onClick={() => {
                           setEmployerMenuOpen(false);
                           navigate("/employer/login");
                         }}
-                        className="flex w-full items-center gap-3 px-5 py-4 text-left text-sm text-secondary transition hover:bg-fg/4"
+                        className="flex w-full items-center gap-3 px-5 py-4 text-left text-sm text-secondary transition hover:bg-raised/65"
                       >
                         <LogIn size={18} />
                         Employer Login
@@ -870,7 +870,7 @@ const FindJobs = () => {
                           setEmployerMenuOpen(false);
                           navigate("/employer/register");
                         }}
-                        className="flex w-full items-center gap-3 px-5 py-4 text-left text-sm text-secondary transition hover:bg-fg/4"
+                        className="flex w-full items-center gap-3 px-5 py-4 text-left text-sm text-secondary transition hover:bg-raised/65"
                       >
                         <UserPlus size={18} />
                         Employer Register
@@ -884,7 +884,7 @@ const FindJobs = () => {
         </div>
 
         <div className="px-4 pb-4 md:px-6 lg:hidden">
-          <div className="flex items-center gap-3 rounded-[20px] border border-fg/10 bg-panel px-4 py-3 text-muted">
+          <div className="flex items-center gap-3 rounded-[20px] border border-line/65 bg-panel px-4 py-3 text-muted">
             <Search className="h-5 w-5 shrink-0 text-muted" />
             <input
               type="text"
@@ -907,7 +907,7 @@ const FindJobs = () => {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -32, opacity: 0 }}
             transition={{ duration: 0.16, ease: "easeOut" }}
-            className="fixed left-1/2 top-5 z-50 -translate-x-1/2 rounded-full bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-2xl"
+            className="fixed left-1/2 top-5 z-50 -translate-x-1/2 rounded-full bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-black/12"
           >
             ✅ {toast}
           </motion.div>
@@ -925,7 +925,7 @@ const FindJobs = () => {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
-            className="mb-8 rounded-[30px] border border-fg/10 bg-linear-to-r from-panel via-panel to-canvas p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
+            className="mb-8 rounded-[30px] border border-line/65 bg-linear-to-r from-panel via-panel to-canvas p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
           >
             <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
               <div>
@@ -945,21 +945,21 @@ const FindJobs = () => {
               </div>
 
               <div className="grid gap-4 sm:grid-cols-3">
-                <div className="rounded-2xl border border-fg/10 bg-fg/4 px-5 py-4">
+                <div className="rounded-2xl border border-line/65 bg-raised/65 px-5 py-4">
                   <p className="text-sm text-muted">Results</p>
                   <h3 className="mt-1 text-2xl font-bold text-fg">
                     {loading ? "..." : stats.total}
                   </h3>
                 </div>
 
-                <div className="rounded-2xl border border-fg/10 bg-fg/4 px-5 py-4">
+                <div className="rounded-2xl border border-line/65 bg-raised/65 px-5 py-4">
                   <p className="text-sm text-muted">Remote Jobs</p>
                   <h3 className="mt-1 text-2xl font-bold text-accent">
                     {loading ? "..." : stats.remote}
                   </h3>
                 </div>
 
-                <div className="rounded-2xl border border-fg/10 bg-fg/4 px-5 py-4">
+                <div className="rounded-2xl border border-line/65 bg-raised/65 px-5 py-4">
                   <p className="text-sm text-muted">With Salary</p>
                   <h3 className="mt-1 text-2xl font-bold text-info">
                     {loading ? "..." : stats.salary}
@@ -985,7 +985,7 @@ const FindJobs = () => {
                   </span>
                 ))
               ) : (
-                <span className="rounded-full border border-fg/10 bg-fg/5 px-3 py-1.5 text-sm text-muted">
+                <span className="rounded-full border border-line/65 bg-raised/65 px-3 py-1.5 text-sm text-muted">
                   No filters applied
                 </span>
               )}
@@ -995,7 +995,7 @@ const FindJobs = () => {
           <div className="mb-6 flex items-center justify-between gap-3 md:hidden">
             <button
               onClick={() => navigate(isAuthenticated ? dashboardRoute : "/")}
-              className="inline-flex items-center gap-2 rounded-full border border-fg/10 bg-fg/5 px-4 py-2.5 text-sm font-medium text-secondary"
+              className="inline-flex items-center gap-2 rounded-full border border-line/65 bg-raised/65 px-4 py-2.5 text-sm font-medium text-secondary"
             >
               <ArrowLeft className="h-4 w-4" />
               Back
@@ -1003,7 +1003,7 @@ const FindJobs = () => {
 
             <button
               onClick={() => setShowMobileFilters(!showMobileFilters)}
-              className="inline-flex items-center gap-2 rounded-full border border-fg/10 bg-fg/5 px-4 py-2.5 text-sm font-medium text-secondary"
+              className="inline-flex items-center gap-2 rounded-full border border-line/65 bg-raised/65 px-4 py-2.5 text-sm font-medium text-secondary"
             >
               <SlidersHorizontal size={16} />
               Filters
@@ -1014,7 +1014,7 @@ const FindJobs = () => {
             <aside
               className={`${
                 showMobileFilters ? "block" : "hidden"
-              } sticky top-28 h-fit rounded-[28px] border border-fg/10 bg-fg/4 p-5 backdrop-blur-xl md:block`}
+              } sticky top-28 h-fit rounded-[28px] border border-line/65 bg-raised/65 p-5 backdrop-blur-xl md:block`}
             >
               <div className="mb-5 flex items-center justify-between">
                 <h2 className="flex items-center gap-2 text-lg font-semibold">
@@ -1041,7 +1041,7 @@ const FindJobs = () => {
                     onChange={(e) =>
                       setFilters({ ...filters, keyword: e.target.value })
                     }
-                    className="w-full rounded-xl border border-fg/10 bg-fg/5 px-4 py-3 text-fg outline-none placeholder:text-muted focus:border-brand-500"
+                    className="w-full rounded-xl border border-line/65 bg-raised/65 px-4 py-3 text-fg outline-none placeholder:text-muted focus:border-brand-500"
                     placeholder="e.g. React Developer"
                   />
                 </div>
@@ -1056,7 +1056,7 @@ const FindJobs = () => {
                     onChange={(e) =>
                       setFilters({ ...filters, location: e.target.value })
                     }
-                    className="w-full rounded-xl border border-fg/10 bg-fg/5 px-4 py-3 text-fg outline-none placeholder:text-muted focus:border-brand-500"
+                    className="w-full rounded-xl border border-line/65 bg-raised/65 px-4 py-3 text-fg outline-none placeholder:text-muted focus:border-brand-500"
                     placeholder="e.g. Chennai"
                   />
                 </div>
@@ -1071,7 +1071,7 @@ const FindJobs = () => {
                     onChange={(e) =>
                       setFilters({ ...filters, experience: e.target.value })
                     }
-                    className="w-full rounded-xl border border-fg/10 bg-fg/5 px-4 py-3 text-fg outline-none placeholder:text-muted focus:border-brand-500"
+                    className="w-full rounded-xl border border-line/65 bg-raised/65 px-4 py-3 text-fg outline-none placeholder:text-muted focus:border-brand-500"
                     placeholder="e.g. 2"
                   />
                 </div>
@@ -1085,7 +1085,7 @@ const FindJobs = () => {
                     onChange={(e) =>
                       setFilters({ ...filters, workMode: e.target.value })
                     }
-                    className="w-full rounded-xl border border-fg/10 bg-fg/5 px-4 py-3 text-fg outline-none focus:border-brand-500"
+                    className="w-full rounded-xl border border-line/65 bg-raised/65 px-4 py-3 text-fg outline-none focus:border-brand-500"
                   >
                     <option value="" className="text-fg">
                       All
@@ -1111,7 +1111,7 @@ const FindJobs = () => {
                     onChange={(e) =>
                       setFilters({ ...filters, companyType: e.target.value })
                     }
-                    className="w-full rounded-xl border border-fg/10 bg-fg/5 px-4 py-3 text-fg outline-none focus:border-brand-500"
+                    className="w-full rounded-xl border border-line/65 bg-raised/65 px-4 py-3 text-fg outline-none focus:border-brand-500"
                   >
                     <option value="" className="text-fg">
                       All
@@ -1138,7 +1138,7 @@ const FindJobs = () => {
                     onChange={(e) =>
                       setFilters({ ...filters, category: e.target.value })
                     }
-                    className="w-full rounded-xl border border-fg/10 bg-fg/5 px-4 py-3 text-fg outline-none placeholder:text-muted focus:border-brand-500"
+                    className="w-full rounded-xl border border-line/65 bg-raised/65 px-4 py-3 text-fg outline-none placeholder:text-muted focus:border-brand-500"
                     placeholder="e.g. Engineering"
                   />
                 </div>
@@ -1153,7 +1153,7 @@ const FindJobs = () => {
                     onChange={(e) =>
                       setFilters({ ...filters, company: e.target.value })
                     }
-                    className="w-full rounded-xl border border-fg/10 bg-fg/5 px-4 py-3 text-fg outline-none placeholder:text-muted focus:border-brand-500"
+                    className="w-full rounded-xl border border-line/65 bg-raised/65 px-4 py-3 text-fg outline-none placeholder:text-muted focus:border-brand-500"
                     placeholder="e.g. Infosys"
                   />
                 </div>
@@ -1168,7 +1168,7 @@ const FindJobs = () => {
                     onChange={(e) =>
                       setFilters({ ...filters, jobType: e.target.value })
                     }
-                    className="w-full rounded-xl border border-fg/10 bg-fg/5 px-4 py-3 text-fg outline-none placeholder:text-muted focus:border-brand-500"
+                    className="w-full rounded-xl border border-line/65 bg-raised/65 px-4 py-3 text-fg outline-none placeholder:text-muted focus:border-brand-500"
                     placeholder="e.g. Full Time"
                   />
                 </div>
@@ -1183,12 +1183,12 @@ const FindJobs = () => {
                     onChange={(e) =>
                       setFilters({ ...filters, minSalary: e.target.value })
                     }
-                    className="w-full rounded-xl border border-fg/10 bg-fg/5 px-4 py-3 text-fg outline-none placeholder:text-muted focus:border-brand-500"
+                    className="w-full rounded-xl border border-line/65 bg-raised/65 px-4 py-3 text-fg outline-none placeholder:text-muted focus:border-brand-500"
                     placeholder="e.g. 6"
                   />
                 </div>
 
-                <label className="flex items-center gap-3 rounded-xl border border-fg/10 bg-fg/5 px-4 py-3 text-sm text-secondary">
+                <label className="flex items-center gap-3 rounded-xl border border-line/65 bg-raised/65 px-4 py-3 text-sm text-secondary">
                   <input
                     type="checkbox"
                     checked={Boolean(filters.featured)}
@@ -1212,7 +1212,7 @@ const FindJobs = () => {
 
                 <button
                   onClick={() => setShowMobileFilters(false)}
-                  className="w-full rounded-xl border border-fg/10 bg-fg/5 py-3 font-medium text-secondary transition hover:bg-fg/10 md:hidden"
+                  className="w-full rounded-xl border border-line/65 bg-raised/65 py-3 font-medium text-secondary transition hover:bg-fg/10 md:hidden"
                 >
                   Close
                 </button>
@@ -1234,8 +1234,8 @@ const FindJobs = () => {
                   <SkeletonCard />
                 </div>
               ) : filteredJobs.length === 0 ? (
-                <div className="rounded-[30px] border border-fg/10 bg-fg/4 py-20 text-center">
-                  <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-fg/5">
+                <div className="rounded-[30px] border border-line/65 bg-raised/65 py-20 text-center">
+                  <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-raised/65">
                     <Search className="text-muted" size={32} />
                   </div>
                   <h2 className="text-2xl font-semibold">No jobs found</h2>
@@ -1267,7 +1267,7 @@ const FindJobs = () => {
                             transition: { duration: 0.08 },
                           }}
                           onClick={() => handleJobClick(job._id)}
-                          className="group cursor-pointer rounded-[28px] border border-fg/10 bg-linear-to-b from-fg/6 to-fg/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.28)] backdrop-blur-xl transition-colors duration-150 hover:border-brand-500/30"
+                          className="group cursor-pointer rounded-[28px] border border-line/65 bg-linear-to-b from-fg/6 to-fg/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.28)] backdrop-blur-xl transition-colors duration-150 hover:border-brand-500/30"
                         >
                           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
                             <div className="flex flex-1 flex-col gap-4">
@@ -1314,7 +1314,7 @@ const FindJobs = () => {
                               </div>
 
                               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                                <div className="rounded-2xl border border-fg/10 bg-fg/5 p-4">
+                                <div className="rounded-2xl border border-line/65 bg-raised/65 p-4">
                                   <div className="mb-2 flex items-center gap-2 text-accent">
                                     <Briefcase size={18} />
                                     <span className="text-xs text-muted">
@@ -1326,7 +1326,7 @@ const FindJobs = () => {
                                   </p>
                                 </div>
 
-                                <div className="rounded-2xl border border-fg/10 bg-fg/5 p-4">
+                                <div className="rounded-2xl border border-line/65 bg-raised/65 p-4">
                                   <div className="mb-2 flex items-center gap-2 text-info">
                                     <MapPin size={18} />
                                     <span className="text-xs text-muted">
@@ -1338,7 +1338,7 @@ const FindJobs = () => {
                                   </p>
                                 </div>
 
-                                <div className="rounded-2xl border border-fg/10 bg-fg/5 p-4">
+                                <div className="rounded-2xl border border-line/65 bg-raised/65 p-4">
                                   <div className="mb-2 flex items-center gap-2 text-positive">
                                     <IndianRupee size={18} />
                                     <span className="text-xs text-muted">
@@ -1350,7 +1350,7 @@ const FindJobs = () => {
                                   </p>
                                 </div>
 
-                                <div className="rounded-2xl border border-fg/10 bg-fg/5 p-4">
+                                <div className="rounded-2xl border border-line/65 bg-raised/65 p-4">
                                   <div className="mb-2 flex items-center gap-2 text-accent">
                                     <Clock3 size={18} />
                                     <span className="text-xs text-muted">
@@ -1379,7 +1379,7 @@ const FindJobs = () => {
                                     ))}
 
                                     {skills.length > 8 && (
-                                      <span className="rounded-full border border-fg/10 bg-fg/5 px-3 py-1.5 text-xs font-medium text-secondary">
+                                      <span className="rounded-full border border-line/65 bg-raised/65 px-3 py-1.5 text-xs font-medium text-secondary">
                                         +{skills.length - 8} more
                                       </span>
                                     )}
@@ -1388,16 +1388,16 @@ const FindJobs = () => {
                               )}
 
                               <div className="flex flex-wrap gap-2">
-                                <span className="rounded-full border border-fg/10 bg-fg/5 px-3 py-1 text-xs text-secondary">
+                                <span className="rounded-full border border-line/65 bg-raised/65 px-3 py-1 text-xs text-secondary">
                                   {job.companyType || "Company"}
                                 </span>
-                                <span className="rounded-full border border-fg/10 bg-fg/5 px-3 py-1 text-xs text-secondary">
+                                <span className="rounded-full border border-line/65 bg-raised/65 px-3 py-1 text-xs text-secondary">
                                   {job.jobType ||
                                     job.type ||
                                     job.employmentType ||
                                     "Job"}
                                 </span>
-                                <span className="rounded-full border border-fg/10 bg-fg/5 px-3 py-1 text-xs text-secondary">
+                                <span className="rounded-full border border-line/65 bg-raised/65 px-3 py-1 text-xs text-secondary">
                                   {job.category ||
                                     job.department ||
                                     job.roleCategory ||
@@ -1413,7 +1413,7 @@ const FindJobs = () => {
                                 className={`flex items-center gap-2 rounded-xl border px-4 py-2 text-sm transition duration-150 ${
                                   isJobSaved(job._id)
                                     ? "border-brand-600 bg-brand-600 text-white"
-                                    : "border-fg/10 bg-fg/5 text-secondary hover:border-brand-500/30 hover:text-accent"
+                                    : "border-line/65 bg-raised/65 text-secondary hover:border-brand-500/30 hover:text-accent"
                                 }`}
                               >
                                 <Bookmark
@@ -1449,7 +1449,7 @@ const FindJobs = () => {
                       <button
                         disabled={currentPage === 1}
                         onClick={() => setCurrentPage((prev) => prev - 1)}
-                        className="rounded-xl border border-fg/10 bg-fg/5 px-4 py-2 text-secondary disabled:opacity-40"
+                        className="rounded-xl border border-line/65 bg-raised/65 px-4 py-2 text-secondary disabled:opacity-40"
                       >
                         Previous
                       </button>
@@ -1462,7 +1462,7 @@ const FindJobs = () => {
                             className={`rounded-xl border px-4 py-2 ${
                               currentPage === page
                                 ? "border-brand-600 bg-brand-600 text-white"
-                                : "border-fg/10 bg-fg/5 text-secondary"
+                                : "border-line/65 bg-raised/65 text-secondary"
                             }`}
                           >
                             {page}
@@ -1473,7 +1473,7 @@ const FindJobs = () => {
                       <button
                         disabled={currentPage === totalPages}
                         onClick={() => setCurrentPage((prev) => prev + 1)}
-                        className="rounded-xl border border-fg/10 bg-fg/5 px-4 py-2 text-secondary disabled:opacity-40"
+                        className="rounded-xl border border-line/65 bg-raised/65 px-4 py-2 text-secondary disabled:opacity-40"
                       >
                         Next
                       </button>

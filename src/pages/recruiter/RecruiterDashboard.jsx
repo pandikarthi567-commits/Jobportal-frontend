@@ -158,7 +158,7 @@ const RecruiterDashboard = () => {
   const companyName = recruiter?.companyName || "Company Name";
 
   return (
-    <div className="min-h-screen overflow-hidden bg-panel text-fg">
+    <div className="portal-page min-h-screen overflow-hidden bg-panel text-fg">
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute -left-25 -top-25 h-80 w-80 rounded-full bg-brand-500/15 blur-3xl" />
         <div className="absolute -right-30 top-30 h-96 w-96 rounded-full bg-brand-500/10 blur-3xl" />
@@ -176,7 +176,7 @@ const RecruiterDashboard = () => {
           initial={{ opacity: 0, y: -18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35 }}
-          className="mb-8 rounded-4xl border border-fg/10 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-2xl"
+          className="mb-8 rounded-2xl border border-line/65 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-lg shadow-black/12"
         >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
@@ -212,7 +212,7 @@ const RecruiterDashboard = () => {
 
               <button
                 onClick={() => navigate("/recruiter/billing")}
-                className="rounded-2xl border border-fg/10 bg-fg/5 px-5 py-3 font-medium transition hover:bg-fg/10"
+                className="rounded-2xl border border-line/65 bg-raised/65 px-5 py-3 font-medium transition hover:bg-fg/10"
               >
                 Billing
               </button>
@@ -227,7 +227,7 @@ const RecruiterDashboard = () => {
             transition={{ duration: 0.35 }}
             className="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-[1.2fr_0.8fr]"
           >
-            <div className="rounded-3xl border border-fg/10 bg-fg/5 p-6 shadow-2xl">
+            <div className="rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12">
               <div className="mb-5 flex items-center gap-3">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500/15 text-accent">
                   <UserCircle2 size={24} />
@@ -278,7 +278,7 @@ const RecruiterDashboard = () => {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-fg/10 bg-fg/5 p-6 shadow-2xl">
+            <div className="rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12">
               <div className="mb-5 flex items-center gap-3">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15 text-positive">
                   <Building2 size={24} />
@@ -422,7 +422,7 @@ const RecruiterDashboard = () => {
 
         {loading ? (
           <div className="flex items-center justify-center py-24">
-            <div className="rounded-3xl border border-fg/10 bg-fg/5 px-8 py-6 text-lg shadow-2xl backdrop-blur-xl">
+            <div className="rounded-2xl border border-line/65 bg-raised/65 px-8 py-6 text-lg shadow-lg shadow-black/12 backdrop-blur-xl">
               Loading dashboard...
             </div>
           </div>
@@ -431,7 +431,7 @@ const RecruiterDashboard = () => {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.15 }}
-            className="rounded-3xl border border-fg/10 bg-fg/5 p-6 shadow-2xl backdrop-blur-2xl md:p-8"
+            className="rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12 backdrop-blur-2xl md:p-8"
           >
             <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
               <div>
@@ -443,7 +443,7 @@ const RecruiterDashboard = () => {
 
               <button
                 onClick={() => navigate("/manage-jobs")}
-                className="rounded-2xl border border-fg/10 bg-fg/5 px-5 py-3 font-medium transition hover:bg-fg/10"
+                className="rounded-2xl border border-line/65 bg-raised/65 px-5 py-3 font-medium transition hover:bg-fg/10"
               >
                 View All Jobs
               </button>
@@ -485,7 +485,7 @@ const RecruiterDashboard = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.35, delay: index * 0.05 }}
                     whileHover={{ y: -4 }}
-                    className="overflow-hidden rounded-3xl border border-fg/10 bg-linear-to-br from-raised to-raised shadow-xl transition hover:border-brand-400/30"
+                    className="overflow-hidden rounded-2xl border border-line/65 bg-linear-to-br from-raised to-raised shadow-xl transition hover:border-brand-400/30"
                   >
                     <div className="p-6">
                       <div className="flex items-start justify-between gap-4">
@@ -632,7 +632,7 @@ const RecruiterDashboard = () => {
                         </div>
                       </div>
 
-                      <div className="mt-5 border-t border-fg/10 pt-4">
+                      <div className="mt-5 border-t border-line/65 pt-4">
                         <div className="flex flex-wrap gap-3">
                           <button
                             onClick={() => navigate(`/applicants/${job._id}`)}
@@ -643,7 +643,7 @@ const RecruiterDashboard = () => {
 
                           <button
                             onClick={() => navigate(`/manage-jobs`)}
-                            className="rounded-xl border border-fg/10 bg-fg/5 px-4 py-2 text-sm font-medium text-secondary transition hover:bg-fg/10"
+                            className="rounded-xl border border-line/65 bg-raised/65 px-4 py-2 text-sm font-medium text-secondary transition hover:bg-fg/10"
                           >
                             Manage Job
                           </button>
@@ -668,7 +668,7 @@ const QuickActionCard = ({ title, subtitle, icon, onClick }) => {
     <motion.button
       whileHover={{ y: -4, scale: 1.01 }}
       onClick={onClick}
-      className="rounded-3xl border border-fg/10 bg-fg/5 p-6 text-left shadow-2xl backdrop-blur-2xl transition hover:border-brand-400/40"
+      className="rounded-2xl border border-line/65 bg-raised/65 p-6 text-left shadow-lg shadow-black/12 backdrop-blur-2xl transition hover:border-brand-400/40"
     >
       <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500/15 text-accent">
         {icon}
@@ -681,7 +681,7 @@ const QuickActionCard = ({ title, subtitle, icon, onClick }) => {
 
 const StatCard = ({ title, value, icon, small = false }) => {
   return (
-    <div className="rounded-3xl border border-fg/10 bg-fg/5 p-5 shadow-2xl backdrop-blur-2xl">
+    <div className="rounded-2xl border border-line/65 bg-raised/65 p-5 shadow-lg shadow-black/12 backdrop-blur-2xl">
       <div className="flex items-center justify-between gap-4">
         <div className="min-w-0">
           <p className="text-sm text-muted">{title}</p>
@@ -702,7 +702,7 @@ const StatCard = ({ title, value, icon, small = false }) => {
 
 const MiniInfo = ({ icon, label, value }) => {
   return (
-    <div className="rounded-2xl border border-fg/10 bg-fg/5 p-3">
+    <div className="rounded-2xl border border-line/65 bg-raised/65 p-3">
       <div className="mb-1 flex items-center gap-2 text-accent">
         {icon}
         <span className="text-sm font-medium">{label}</span>
@@ -714,7 +714,7 @@ const MiniInfo = ({ icon, label, value }) => {
 
 const DetailCard = ({ icon, label, value }) => {
   return (
-    <div className="rounded-2xl border border-fg/10 bg-raised p-4">
+    <div className="rounded-2xl border border-line/65 bg-raised p-4">
       <div className="mb-2 flex items-center gap-2 text-accent">
         {icon}
         <span className="text-sm font-medium">{label}</span>
@@ -730,11 +730,11 @@ const ActionBanner = ({ title, text, icon, buttonText, onClick, tone }) => {
       ? "from-brand-500/12 to-brand-500/8 border-brand-400/20"
       : tone === "emerald"
       ? "from-emerald-500/12 to-teal-500/8 border-emerald-400/20"
-      : "from-fg/8 to-fg/4 border-fg/10";
+      : "from-fg/8 to-fg/4 border-line/65";
 
   return (
     <div
-      className={`rounded-3xl border bg-linear-to-br ${toneClass} p-6 shadow-xl`}
+      className={`rounded-2xl border bg-linear-to-br ${toneClass} p-6 shadow-xl`}
     >
       <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-fg/10 text-accent">
         {icon}
@@ -743,7 +743,7 @@ const ActionBanner = ({ title, text, icon, buttonText, onClick, tone }) => {
       <p className="mt-2 text-sm leading-6 text-secondary">{text}</p>
       <button
         onClick={onClick}
-        className="mt-5 inline-flex items-center gap-2 rounded-2xl border border-fg/10 bg-fg/5 px-4 py-2 text-sm font-medium transition hover:bg-fg/10"
+        className="mt-5 inline-flex items-center gap-2 rounded-2xl border border-line/65 bg-raised/65 px-4 py-2 text-sm font-medium transition hover:bg-fg/10"
       >
         {buttonText}
         <ArrowRight size={16} />

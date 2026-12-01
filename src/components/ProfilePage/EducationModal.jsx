@@ -73,7 +73,7 @@ const EducationModal = ({
   if (!modals.education) return null;
 
   const inputClass =
-    "w-full rounded-2xl border border-fg/10 bg-fg/[0.03] p-3 text-fg outline-none placeholder:text-muted focus:border-brand-500";
+    "w-full rounded-xl border border-line/65 bg-fg/[0.03] p-3 text-fg outline-none placeholder:text-muted focus:border-brand-500";
 
   const handleChange = (e) => {
     const { name, value, files } = e.target;
@@ -160,7 +160,7 @@ const EducationModal = ({
           {label}
         </label>
 
-        <label className="flex cursor-pointer items-center justify-center gap-3 rounded-2xl border border-dashed border-fg/10 bg-fg/5 p-4 text-secondary transition hover:bg-fg/10">
+        <label className="flex cursor-pointer items-center justify-center gap-3 rounded-2xl border border-dashed border-line/65 bg-raised/65 p-4 text-secondary transition hover:bg-fg/10">
           <UploadCloud size={18} />
           <span className="text-sm">Upload file</span>
           <input
@@ -173,7 +173,7 @@ const EducationModal = ({
         </label>
 
         {file && (
-          <div className="flex items-center justify-between rounded-2xl border border-fg/10 bg-fg/5 p-4">
+          <div className="flex items-center justify-between rounded-2xl border border-line/65 bg-raised/65 p-4">
             <p className="truncate pr-4 text-sm text-secondary">
               {file.name || "Uploaded File"}
             </p>
@@ -219,7 +219,7 @@ const EducationModal = ({
   };
 
   const sectionCard =
-    "rounded-3xl border border-fg/10 bg-fg/[0.02] p-6 space-y-4";
+    "rounded-2xl border border-line/65 bg-fg/[0.02] p-6 space-y-4";
 
   return ReactDOM.createPortal(
     <motion.div className="fixed inset-0 z-200 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md">
@@ -228,12 +228,12 @@ const EducationModal = ({
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-fg/10 bg-raised p-8 shadow-2xl"
+        className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-line/65 bg-raised p-8 shadow-lg shadow-black/12"
       >
         <button
           type="button"
           onClick={handleClose}
-          className="absolute right-5 top-5 rounded-xl p-2 text-muted transition hover:bg-fg/5 hover:text-fg"
+          className="absolute right-5 top-5 rounded-xl p-2 text-muted transition hover:bg-raised/65 hover:text-fg"
         >
           <X size={24} />
         </button>
@@ -412,7 +412,7 @@ const EducationModal = ({
           </div>
         </div>
 
-        <div className="mt-8 flex items-center justify-end gap-4 border-t border-fg/10 pt-6">
+        <div className="mt-8 flex items-center justify-end gap-4 border-t border-line/65 pt-6">
           {editingEducationIndex !== null && (
             <button
               type="button"

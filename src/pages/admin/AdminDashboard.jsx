@@ -302,12 +302,12 @@ const AdminDashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-canvas text-fg">
+    <div className="portal-page min-h-screen bg-canvas text-fg">
       <AdminSidebar />
 
       <div className="ml-0 min-h-screen md:ml-64">
         <div className="relative overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(18,103,95,0.18),transparent_28%),radial-gradient(circle_at_left,rgba(168,85,247,0.14),transparent_24%),radial-gradient(circle_at_bottom,rgba(16,185,129,0.12),transparent_20%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(181,31,36,0.18),transparent_28%),radial-gradient(circle_at_left,rgba(181,31,36,0.14),transparent_24%),radial-gradient(circle_at_bottom,rgba(181,31,36,0.12),transparent_20%)]" />
           <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-size-[38px_38px]" />
 
           <div className="relative z-10 p-5 sm:p-6 md:p-8 lg:p-10">
@@ -315,7 +315,7 @@ const AdminDashboard = () => {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="mb-8 flex flex-col gap-5 rounded-[28px] border border-fg/10 bg-fg/5 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)] backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between"
+              className="mb-8 flex flex-col gap-5 rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)] backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between"
             >
               <div>
                 <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-brand-400/20 bg-brand-500/10 px-4 py-1.5 text-sm text-accent">
@@ -335,7 +335,7 @@ const AdminDashboard = () => {
               <button
                 type="button"
                 onClick={() => fetchDashboard(true)}
-                className="group flex h-14 w-14 items-center justify-center self-start rounded-2xl border border-fg/10 bg-fg/10 text-accent transition hover:bg-fg/15 lg:self-auto"
+                className="group flex h-14 w-14 items-center justify-center self-start rounded-2xl border border-line/65 bg-fg/10 text-accent transition hover:bg-fg/15 lg:self-auto"
                 title="Refresh dashboard"
               >
                 <motion.div
@@ -374,7 +374,7 @@ const AdminDashboard = () => {
                     initial="hidden"
                     animate="visible"
                     whileHover={{ y: -6, scale: 1.01 }}
-                    className={`group relative overflow-hidden rounded-[28px] border border-fg/10 bg-fg/5 p-6 shadow-2xl backdrop-blur-xl ${card.glow}`}
+                    className={`group relative overflow-hidden rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12 backdrop-blur-xl ${card.glow}`}
                   >
                     <div
                       className={`absolute inset-0 bg-linear-to-br ${card.gradient} opacity-[0.08] transition duration-500 group-hover:opacity-[0.14]`}
@@ -420,7 +420,7 @@ const AdminDashboard = () => {
                     initial="hidden"
                     animate="visible"
                     whileHover={{ y: -4 }}
-                    className="rounded-3xl border border-fg/10 bg-fg/5 p-5 shadow-[0_10px_35px_rgba(0,0,0,0.22)] backdrop-blur-xl"
+                    className="rounded-2xl border border-line/65 bg-raised/65 p-5 shadow-[0_10px_35px_rgba(0,0,0,0.22)] backdrop-blur-xl"
                   >
                     <div className="flex items-center gap-4">
                       <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-fg/10">
@@ -440,7 +440,7 @@ const AdminDashboard = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="mt-8 rounded-[28px] border border-fg/10 bg-fg/5 p-6 shadow-[0_10px_45px_rgba(0,0,0,0.22)] backdrop-blur-xl"
+              className="mt-8 rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-[0_10px_45px_rgba(0,0,0,0.22)] backdrop-blur-xl"
             >
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div>
@@ -450,13 +450,13 @@ const AdminDashboard = () => {
                   </p>
                 </div>
 
-                <div className="inline-flex items-center gap-2 rounded-2xl border border-fg/10 bg-panel/50 px-4 py-3 text-sm text-secondary">
+                <div className="inline-flex items-center gap-2 rounded-2xl border border-line/65 bg-panel/50 px-4 py-3 text-sm text-secondary">
                   <CreditCard size={16} />
                   Payment records
                 </div>
               </div>
 
-              <div className="mt-6 overflow-hidden rounded-2xl border border-fg/10">
+              <div className="mt-6 overflow-hidden rounded-2xl border border-line/65">
                 <div className="overflow-x-auto">
                   <table className="min-w-full text-left">
                     <thead className="bg-panel/70">
@@ -475,7 +475,7 @@ const AdminDashboard = () => {
                         recentPayments.map((payment) => (
                           <tr
                             key={payment.id}
-                            className="border-t border-fg/10 bg-fg/2 text-sm text-secondary transition hover:bg-fg/5"
+                            className="border-t border-line/65 bg-fg/2 text-sm text-secondary transition hover:bg-raised/65"
                           >
                             <td className="px-4 py-4">{payment.recruiterName}</td>
                             <td className="px-4 py-4">

@@ -281,13 +281,13 @@ const EditJob = () => {
   };
 
   const inputStyle =
-    "w-full rounded-xl border border-fg/10 bg-raised p-3 text-fg outline-none focus:border-brand-400 placeholder:text-muted";
+    "w-full rounded-xl border border-line/65 bg-raised p-3 text-fg outline-none focus:border-brand-400 placeholder:text-muted";
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-panel text-fg">
+      <div className="portal-page min-h-screen bg-panel text-fg">
         <div className="flex min-h-screen items-center justify-center px-4">
-          <div className="rounded-3xl border border-fg/10 bg-fg/5 px-8 py-10 text-lg shadow-2xl backdrop-blur-xl">
+          <div className="rounded-2xl border border-line/65 bg-raised/65 px-8 py-10 text-lg shadow-lg shadow-black/12 backdrop-blur-xl">
             Loading job...
           </div>
         </div>
@@ -297,9 +297,9 @@ const EditJob = () => {
 
   if (errorMessage) {
     return (
-      <div className="min-h-screen bg-panel text-fg">
+      <div className="portal-page min-h-screen bg-panel text-fg">
         <div className="mx-auto max-w-3xl px-4 py-20">
-          <div className="rounded-3xl border border-red-500/20 bg-red-500/10 p-8 text-center">
+          <div className="rounded-2xl border border-red-500/20 bg-red-500/10 p-8 text-center">
             <h2 className="text-2xl font-bold text-danger">Failed to load job</h2>
             <p className="mt-3 text-danger">{errorMessage}</p>
             <button
@@ -315,7 +315,7 @@ const EditJob = () => {
   }
 
   return (
-    <div className="min-h-screen bg-panel text-fg">
+    <div className="portal-page min-h-screen bg-panel text-fg">
       <RecruiterHeader
         active="manage-jobs"
         subtitle="Edit Job"
@@ -336,7 +336,7 @@ const EditJob = () => {
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="mb-8 rounded-3xl border border-fg/10 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-2xl"
+          className="mb-8 rounded-2xl border border-line/65 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-lg shadow-black/12"
         >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
@@ -356,7 +356,7 @@ const EditJob = () => {
               <button
                 type="button"
                 onClick={() => navigate("/manage-jobs")}
-                className="inline-flex items-center gap-2 rounded-2xl border border-fg/10 bg-fg/5 px-5 py-3 font-medium transition hover:bg-fg/10"
+                className="inline-flex items-center gap-2 rounded-2xl border border-line/65 bg-raised/65 px-5 py-3 font-medium transition hover:bg-fg/10"
               >
                 <ArrowLeft size={18} />
                 Back to Manage Jobs
@@ -369,7 +369,7 @@ const EditJob = () => {
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            className="w-full rounded-3xl border border-fg/10 bg-fg/5 p-6 shadow-2xl backdrop-blur-2xl md:p-8"
+            className="w-full rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12 backdrop-blur-2xl md:p-8"
           >
             <h1 className="mb-8 bg-linear-to-r from-brand-400 to-teal-400 bg-clip-text text-center text-3xl font-bold text-transparent">
               Edit Job
@@ -647,7 +647,7 @@ const EditJob = () => {
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              className="rounded-3xl border border-fg/10 bg-fg/5 p-6 shadow-2xl"
+              className="rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12"
             >
               <h3 className="mb-5 text-xl font-semibold">Quick Summary</h3>
 
@@ -673,17 +673,17 @@ const EditJob = () => {
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              className="rounded-3xl border border-fg/10 bg-fg/5 p-6 shadow-2xl"
+              className="rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12"
             >
               <h3 className="mb-4 text-xl font-semibold">Tips</h3>
               <div className="space-y-3 text-sm text-secondary">
-                <div className="rounded-2xl border border-fg/10 bg-raised p-3">
+                <div className="rounded-2xl border border-line/65 bg-raised p-3">
                   Keep salary and experience ranges realistic.
                 </div>
-                <div className="rounded-2xl border border-fg/10 bg-raised p-3">
+                <div className="rounded-2xl border border-line/65 bg-raised p-3">
                   Add only relevant skills to improve candidate matching.
                 </div>
-                <div className="rounded-2xl border border-fg/10 bg-raised p-3">
+                <div className="rounded-2xl border border-line/65 bg-raised p-3">
                   Use a clear description and responsibilities list.
                 </div>
               </div>
@@ -703,7 +703,7 @@ const MiniStat = ({ title, value, color = "cyan" }) => {
   };
 
   return (
-    <div className="flex items-center justify-between rounded-2xl border border-fg/10 bg-raised p-4">
+    <div className="flex items-center justify-between rounded-2xl border border-line/65 bg-raised p-4">
       <span className="text-sm text-secondary">{title}</span>
       <span
         className={`rounded-full px-3 py-1 text-sm font-semibold ${colorMap[color]}`}

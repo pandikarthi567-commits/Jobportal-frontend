@@ -312,10 +312,10 @@ const chipClass =
   "inline-flex items-center gap-2 rounded-full  px-3 py-1 text-sm font-medium text-fg";
 
 const panelClass =
-  "rounded-3xl border border-fg/10 bg-fg/5 p-6 shadow-2xl backdrop-blur-2xl md:p-8";
+  "rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12 backdrop-blur-2xl md:p-8";
 
 const inputClass =
-  "w-full rounded-2xl border border-fg/10 bg-raised px-4 py-3 text-fg outline-none transition focus:border-brand-400 focus:ring-1 focus:ring-brand-400";
+  "w-full rounded-xl border border-line/65 bg-raised px-4 py-3 text-fg outline-none transition focus:border-brand-400 focus:ring-1 focus:ring-brand-400";
 
 const labelClass = "mb-2 block text-sm font-medium text-secondary";
 
@@ -525,11 +525,11 @@ function RichTextEditor({ value, onChange, readOnly = false }) {
 
   return (
     <div
-      className={`overflow-hidden rounded-2xl border border-fg/10 bg-raised ${
+      className={`overflow-hidden rounded-2xl border border-line/65 bg-raised ${
         readOnly ? "opacity-80" : ""
       }`}
     >
-      <div className="flex flex-wrap gap-2 border-b border-fg/10 p-3">
+      <div className="flex flex-wrap gap-2 border-b border-line/65 p-3">
         {[
           ["Bold", () => exec("bold")],
           ["Italic", () => exec("italic")],
@@ -544,7 +544,7 @@ function RichTextEditor({ value, onChange, readOnly = false }) {
             type="button"
             onClick={fn}
             disabled={readOnly}
-            className="rounded-xl border border-fg/10 px-3 py-1.5 text-sm text-secondary transition hover:border-brand-400 hover:text-accent disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-xl border border-line/65 px-3 py-1.5 text-sm text-secondary transition hover:border-brand-400 hover:text-accent disabled:cursor-not-allowed disabled:opacity-50"
           >
             {text}
           </button>
@@ -646,7 +646,7 @@ function ComboField({
 
 function SummaryCard({ title, items }) {
   return (
-    <div className="rounded-3xl border border-fg/10 bg-raised p-5">
+    <div className="rounded-2xl border border-line/65 bg-raised p-5">
       <h3 className="mb-4 text-lg font-semibold text-fg">{title}</h3>
       <div className="space-y-3">
         {items.map(([label, value]) => (
@@ -662,7 +662,7 @@ function SummaryCard({ title, items }) {
 
 function SnapshotRow({ icon, label, value }) {
   return (
-    <div className="flex items-start gap-3 rounded-2xl border border-fg/10 bg-raised p-3">
+    <div className="flex items-start gap-3 rounded-2xl border border-line/65 bg-raised p-3">
       <div className="mt-0.5 text-accent">{icon}</div>
       <div className="min-w-0">
         <div className="text-xs uppercase tracking-wide text-muted">
@@ -676,7 +676,7 @@ function SnapshotRow({ icon, label, value }) {
 
 function UpgradeFeature({ text }) {
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-fg/10 bg-raised p-3 text-sm text-secondary">
+    <div className="flex items-center gap-3 rounded-2xl border border-line/65 bg-raised p-3 text-sm text-secondary">
       <CheckCircle2 size={16} className="text-accent" />
       <span>{text}</span>
     </div>
@@ -1107,9 +1107,9 @@ const PostJob = () => {
 
   if (loadingProfile) {
     return (
-      <div className="min-h-screen bg-panel text-fg">
+      <div className="portal-page min-h-screen bg-panel text-fg">
         <div className="flex min-h-screen items-center justify-center px-4">
-          <div className="rounded-3xl border border-fg/10 bg-fg/5 px-8 py-10 text-fg shadow-2xl backdrop-blur-2xl">
+          <div className="rounded-2xl border border-line/65 bg-raised/65 px-8 py-10 text-fg shadow-lg shadow-black/12 backdrop-blur-2xl">
             Loading job posting form...
           </div>
         </div>
@@ -1118,7 +1118,7 @@ const PostJob = () => {
   }
 
   return (
-    <div className="min-h-screen bg-panel text-fg">
+    <div className="portal-page min-h-screen bg-panel text-fg">
       <RecruiterHeader
         active="post-job"
         subtitle="Post Job"
@@ -1142,7 +1142,7 @@ const PostJob = () => {
           initial={{ opacity: 0, y: 36 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="mb-8 rounded-3xl border border-fg/10 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-2xl"
+          className="mb-8 rounded-2xl border border-line/65 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-lg shadow-black/12"
         >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
@@ -1173,7 +1173,7 @@ const PostJob = () => {
               <button
                 type="button"
                 onClick={() => navigate("/recruiter/dashboard")}
-                className="rounded-2xl border border-fg/10 bg-fg/5 px-5 py-3 font-medium transition hover:bg-fg/10"
+                className="rounded-2xl border border-line/65 bg-raised/65 px-5 py-3 font-medium transition hover:bg-fg/10"
               >
                 Back to Dashboard
               </button>
@@ -1193,7 +1193,7 @@ const PostJob = () => {
         </motion.div>
 
         {!canPostJob && (
-          <div className="mb-6 rounded-3xl border border-amber-500/20 bg-amber-500/10 p-5">
+          <div className="mb-6 rounded-2xl border border-amber-500/20 bg-amber-500/10 p-5">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div>
                 <div className="mb-2 flex items-center gap-2 text-caution">
@@ -1220,7 +1220,7 @@ const PostJob = () => {
           </div>
         )}
 
-        <div className="mb-6 rounded-3xl border border-fg/10 bg-fg/5 p-5 backdrop-blur-xl">
+        <div className="mb-6 rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur-xl">
           <div className="grid grid-cols-2 gap-3 md:grid-cols-6">
             {steps.map((item, index) => {
               const active = index === step;
@@ -1234,7 +1234,7 @@ const PostJob = () => {
                       ? "border-brand-400 bg-brand-500/15 text-accent"
                       : done
                       ? "border-emerald-500/40 bg-emerald-500/10 text-positive"
-                      : "border-fg/10 bg-raised text-muted"
+                      : "border-line/65 bg-raised text-muted"
                   }`}
                 >
                   <div className="mb-1">
@@ -1499,7 +1499,7 @@ const PostJob = () => {
                         <label className={labelClass}>
                           Experience Range: {form.minExp} to {form.maxExp} years
                         </label>
-                        <div className="space-y-4 rounded-2xl border border-fg/10 bg-raised p-4">
+                        <div className="space-y-4 rounded-2xl border border-line/65 bg-raised p-4">
                           <div>
                             <div className="mb-2 text-sm text-muted">
                               Minimum Experience
@@ -1557,7 +1557,7 @@ const PostJob = () => {
                         <label className={labelClass}>
                           Salary Range: ₹{form.minSalary} LPA to ₹{form.maxSalary} LPA
                         </label>
-                        <div className="space-y-4 rounded-2xl border border-fg/10 bg-raised p-4">
+                        <div className="space-y-4 rounded-2xl border border-line/65 bg-raised p-4">
                           <div>
                             <div className="mb-2 text-sm text-muted">
                               Minimum Salary
@@ -1649,7 +1649,7 @@ const PostJob = () => {
                             key={perk}
                             type="button"
                             onClick={() => addPerk(perk)}
-                            className="rounded-xl border border-fg/10 px-3 py-1.5 text-sm text-secondary transition hover:border-teal-400 hover:bg-teal-500 hover:text-fg"
+                            className="rounded-xl border border-line/65 px-3 py-1.5 text-sm text-secondary transition hover:border-teal-400 hover:bg-teal-500 hover:text-fg"
                           >
                             + {perk}
                           </button>
@@ -1706,14 +1706,14 @@ const PostJob = () => {
                               jobDescription: "",
                             }))
                           }
-                          className="inline-flex items-center gap-2 rounded-2xl border border-fg/10 px-5 py-3 font-medium text-secondary transition hover:border-slate-400"
+                          className="inline-flex items-center gap-2 rounded-2xl border border-line/65 px-5 py-3 font-medium text-secondary transition hover:border-slate-400"
                         >
                           <Wand2 size={18} />
                           Clear Editor
                         </button>
                       </div>
                     ) : (
-                      <div className="mb-5 rounded-3xl border border-amber-500/20 bg-amber-500/10 p-4">
+                      <div className="mb-5 rounded-2xl border border-amber-500/20 bg-amber-500/10 p-4">
                         <div className="mb-2 flex items-center gap-2 text-caution">
                           <Lock size={18} />
                           <span className="font-semibold">
@@ -1735,7 +1735,7 @@ const PostJob = () => {
                                 jobDescription: generateDescriptionTemplate(),
                               }))
                             }
-                            className="inline-flex items-center gap-2 rounded-2xl border border-fg/10 px-5 py-3 font-medium text-secondary transition hover:border-brand-400 hover:text-accent"
+                            className="inline-flex items-center gap-2 rounded-2xl border border-line/65 px-5 py-3 font-medium text-secondary transition hover:border-brand-400 hover:text-accent"
                           >
                             <FileText size={18} />
                             Use Basic Template
@@ -1794,7 +1794,7 @@ const PostJob = () => {
                         {form.responsibilities.map((item) => (
                           <div
                             key={item}
-                            className="flex items-center justify-between rounded-2xl border border-fg/10 bg-raised px-4 py-3"
+                            className="flex items-center justify-between rounded-2xl border border-line/65 bg-raised px-4 py-3"
                           >
                             <span className="text-secondary">{item}</span>
                             <button
@@ -1876,7 +1876,7 @@ const PostJob = () => {
                       />
                     </div>
 
-                    <div className="mt-6 rounded-3xl border border-fg/10 bg-raised p-5">
+                    <div className="mt-6 rounded-2xl border border-line/65 bg-raised p-5">
                       <h3 className="mb-3 text-lg font-semibold text-fg">
                         Company Description Preview
                       </h3>
@@ -1886,7 +1886,7 @@ const PostJob = () => {
                       </p>
                     </div>
 
-                    <div className="mt-6 rounded-3xl border border-fg/10 bg-raised p-5">
+                    <div className="mt-6 rounded-2xl border border-line/65 bg-raised p-5">
                       <h3 className="mb-3 text-lg font-semibold text-fg">
                         Description Preview
                       </h3>
@@ -1909,7 +1909,7 @@ const PostJob = () => {
                 type="button"
                 onClick={prevStep}
                 disabled={step === 0}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-fg/10 px-5 py-3 font-medium text-secondary transition hover:border-brand-400 hover:text-accent disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-line/65 px-5 py-3 font-medium text-secondary transition hover:border-brand-400 hover:text-accent disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <ChevronLeft size={18} />
                 Previous
@@ -1951,21 +1951,21 @@ const PostJob = () => {
               />
 
               <div className="space-y-4 text-sm text-secondary">
-                <div className="rounded-2xl border border-fg/10 bg-raised p-4">
+                <div className="rounded-2xl border border-line/65 bg-raised p-4">
                   <div className="mb-1 font-semibold text-fg">
                     Skill Entry
                   </div>
                   Add only the important skills manually for this role.
                 </div>
 
-                <div className="rounded-2xl border border-fg/10 bg-raised p-4">
+                <div className="rounded-2xl border border-line/65 bg-raised p-4">
                   <div className="mb-1 font-semibold text-fg">
                     Salary Slider
                   </div>
                   Keep a realistic range to improve candidate conversion.
                 </div>
 
-                <div className="rounded-2xl border border-fg/10 bg-raised p-4">
+                <div className="rounded-2xl border border-line/65 bg-raised p-4">
                   <div className="mb-1 font-semibold text-fg">
                     Company Description
                   </div>
@@ -1973,7 +1973,7 @@ const PostJob = () => {
                   trust with candidates.
                 </div>
 
-                <div className="rounded-2xl border border-fg/10 bg-raised p-4">
+                <div className="rounded-2xl border border-line/65 bg-raised p-4">
                   <div className="mb-1 font-semibold text-fg">
                     Job Description
                   </div>

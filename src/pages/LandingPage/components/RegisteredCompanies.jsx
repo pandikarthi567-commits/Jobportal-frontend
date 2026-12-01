@@ -219,7 +219,7 @@ const RegisteredCompanies = () => {
                 <motion.button
                   variants={slideLeft}
                   onClick={() => scrollRow(industryScrollRef, "left", 300)}
-                  className="absolute left-0 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-fg/10 bg-panel/90 text-fg shadow-xl transition hover:border-violet-400/40 hover:text-info md:flex"
+                  className="absolute left-0 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line/65 bg-panel/90 text-fg shadow-xl transition hover:border-violet-400/40 hover:text-info md:flex"
                 >
                   <ChevronLeft size={20} />
                 </motion.button>
@@ -235,7 +235,7 @@ const RegisteredCompanies = () => {
                       key={index}
                       variants={fadeUp}
                       custom={index}
-                      className="min-w-62.5 animate-pulse rounded-3xl border border-fg/10 bg-fg/4 p-5"
+                      className="min-w-62.5 animate-pulse rounded-2xl border border-line/65 bg-raised/65 p-5"
                     >
                       <div className="h-16 rounded-2xl bg-fg/10" />
                       <div className="mt-4 h-12 rounded-xl bg-fg/10" />
@@ -257,7 +257,7 @@ const RegisteredCompanies = () => {
                           `/industries/${encodeURIComponent(item.industry)}`
                         )
                       }
-                      className="min-w-62.5 cursor-pointer rounded-3xl border border-fg/10 bg-fg/4 p-5 backdrop-blur-xl transition-all duration-300 hover:border-violet-400/30 hover:shadow-[0_18px_40px_rgba(0,0,0,0.28)]"
+                      className="min-w-62.5 cursor-pointer rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur-xl transition-all duration-300 hover:border-violet-400/30 hover:shadow-[0_18px_40px_rgba(0,0,0,0.28)]"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-violet-500/10 text-info">
@@ -289,7 +289,7 @@ const RegisteredCompanies = () => {
                 <motion.button
                   variants={slideRight}
                   onClick={() => scrollRow(industryScrollRef, "right", 300)}
-                  className="absolute right-0 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-fg/10 bg-panel/90 text-fg shadow-xl transition hover:border-violet-400/40 hover:text-info md:flex"
+                  className="absolute right-0 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line/65 bg-panel/90 text-fg shadow-xl transition hover:border-violet-400/40 hover:text-info md:flex"
                 >
                   <ChevronRight size={20} />
                 </motion.button>
@@ -332,7 +332,7 @@ const RegisteredCompanies = () => {
                 <motion.button
                   variants={slideLeft}
                   onClick={() => scrollRow(companyScrollRef, "left", 320)}
-                  className="absolute left-0 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-fg/10 bg-panel/90 text-fg shadow-xl transition hover:border-brand-400/40 hover:text-accent md:flex"
+                  className="absolute left-0 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line/65 bg-panel/90 text-fg shadow-xl transition hover:border-brand-400/40 hover:text-accent md:flex"
                 >
                   <ChevronLeft size={20} />
                 </motion.button>
@@ -348,9 +348,9 @@ const RegisteredCompanies = () => {
                       key={index}
                       variants={fadeUp}
                       custom={index}
-                      className="min-w-70 animate-pulse rounded-3xl border border-fg/10 bg-fg/4 p-5 backdrop-blur-xl"
+                      className="min-w-70 animate-pulse rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur-xl"
                     >
-                      <div className="mb-5 h-28 rounded-3xl bg-fg/10" />
+                      <div className="mb-5 h-28 rounded-2xl bg-fg/10" />
                       <div className="h-20 rounded-2xl bg-fg/10" />
                       <div className="mt-5 h-12 rounded-xl bg-fg/10" />
                       <div className="mt-6 h-10 rounded-xl bg-fg/10" />
@@ -367,9 +367,9 @@ const RegisteredCompanies = () => {
                       whileInView="visible"
                       viewport={{ once: true }}
                       whileHover={{ y: -8, scale: 1.01 }}
-                      className="min-w-70 rounded-3xl border border-fg/10 bg-fg/4 p-5 backdrop-blur-xl transition-all duration-300 hover:border-brand-400/30 hover:shadow-[0_18px_45px_rgba(0,0,0,0.35)]"
+                      className="min-w-70 rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur-xl transition-all duration-300 hover:border-brand-400/30 hover:shadow-[0_18px_45px_rgba(0,0,0,0.35)]"
                     >
-                      <div className="mb-5 flex h-28 items-center justify-center rounded-3xl bg-panel p-4 text-fg">
+                      <div className="mb-5 flex h-28 items-center justify-center rounded-2xl bg-panel p-4 text-fg">
                         <div className="text-center">
                           <img
                             src={company.logo}
@@ -385,7 +385,7 @@ const RegisteredCompanies = () => {
                         </div>
                       </div>
 
-                      <div className="rounded-2xl bg-fg/5 p-4 text-center">
+                      <div className="rounded-2xl bg-raised/65 p-4 text-center">
                         <h3 className="line-clamp-1 text-xl font-semibold text-fg">
                           {company.companyName}
                         </h3>
@@ -448,7 +448,7 @@ const RegisteredCompanies = () => {
                 <motion.button
                   variants={slideRight}
                   onClick={() => scrollRow(companyScrollRef, "right", 320)}
-                  className="absolute right-0 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-fg/10 bg-panel/90 text-fg shadow-xl transition hover:border-brand-400/40 hover:text-accent md:flex"
+                  className="absolute right-0 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line/65 bg-panel/90 text-fg shadow-xl transition hover:border-brand-400/40 hover:text-accent md:flex"
                 >
                   <ChevronRight size={20} />
                 </motion.button>

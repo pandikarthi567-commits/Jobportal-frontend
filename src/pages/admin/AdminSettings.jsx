@@ -160,15 +160,15 @@ const AdminSettings = () => {
   };
 
   const inputClass =
-    "w-full rounded-2xl border border-fg/10 bg-panel/40 px-4 py-4 text-fg placeholder:text-muted outline-none transition-all duration-300 focus:border-brand-400/40 focus:shadow-[0_0_0_4px_rgba(18,103,95,0.08)]";
+    "w-full rounded-xl border border-line/65 bg-panel/40 px-4 py-4 text-fg placeholder:text-muted outline-none transition-all duration-300 focus:border-brand-400/40 focus:shadow-[0_0_0_4px_rgba(181,31,36,0.08)]";
 
   return (
-    <div className="min-h-screen bg-canvas text-fg">
+    <div className="portal-page min-h-screen bg-canvas text-fg">
       <AdminSidebar />
 
       <div className="ml-0 min-h-screen md:ml-64">
         <div className="relative overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(18,103,95,0.18),transparent_28%),radial-gradient(circle_at_left,rgba(168,85,247,0.14),transparent_24%),radial-gradient(circle_at_bottom,rgba(16,185,129,0.12),transparent_20%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(181,31,36,0.18),transparent_28%),radial-gradient(circle_at_left,rgba(181,31,36,0.14),transparent_24%),radial-gradient(circle_at_bottom,rgba(181,31,36,0.12),transparent_20%)]" />
           <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-size-[38px_38px]" />
 
           <div className="relative z-10 p-5 sm:p-6 md:p-8 lg:p-10">
@@ -177,7 +177,7 @@ const AdminSettings = () => {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="mb-8 flex flex-col gap-5 rounded-[28px] border border-fg/10 bg-fg/5 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)] backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between"
+              className="mb-8 flex flex-col gap-5 rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)] backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between"
             >
               <div>
                 <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-brand-400/20 bg-brand-500/10 px-4 py-1.5 text-sm text-accent">
@@ -194,7 +194,7 @@ const AdminSettings = () => {
                 </p>
               </div>
 
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-fg/10 bg-fg/10 text-accent">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-line/65 bg-fg/10 text-accent">
                 <ShieldCheck size={28} />
               </div>
             </motion.div>
@@ -241,7 +241,7 @@ const AdminSettings = () => {
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.05 }}
-                  className="rounded-[28px] border border-fg/10 bg-fg/5 p-6 shadow-xl backdrop-blur-xl"
+                  className="rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-xl backdrop-blur-xl"
                 >
                   <div className="mb-6 flex items-center gap-3">
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-brand-500 to-brand-600">
@@ -317,7 +317,7 @@ const AdminSettings = () => {
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.12 }}
-                  className="rounded-[28px] border border-fg/10 bg-fg/5 p-6 shadow-xl backdrop-blur-xl"
+                  className="rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-xl backdrop-blur-xl"
                 >
                   <div className="mb-6 flex items-center gap-3">
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-violet-500 to-fuchsia-600">
@@ -406,7 +406,7 @@ const AdminSettings = () => {
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.18 }}
-                  className="rounded-[28px] border border-fg/10 bg-fg/5 p-6 shadow-xl backdrop-blur-xl"
+                  className="rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-xl backdrop-blur-xl"
                 >
                   <div className="flex flex-col items-center text-center">
                     <div className="flex h-24 w-24 items-center justify-center rounded-full bg-linear-to-br from-brand-500/20 to-brand-600/20 text-accent">
@@ -429,7 +429,7 @@ const AdminSettings = () => {
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.24 }}
-                  className="rounded-[28px] border border-fg/10 bg-fg/5 p-6 shadow-xl backdrop-blur-xl"
+                  className="rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-xl backdrop-blur-xl"
                 >
                   <div className="mb-6 flex items-center gap-3">
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-emerald-500 to-teal-600">
@@ -473,10 +473,10 @@ const AdminSettings = () => {
                       return (
                         <div
                           key={item.key}
-                          className="flex items-center justify-between rounded-2xl border border-fg/10 bg-panel/40 p-4"
+                          className="flex items-center justify-between rounded-2xl border border-line/65 bg-panel/40 p-4"
                         >
                           <div className="flex items-center gap-3">
-                            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-fg/5">
+                            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-raised/65">
                               <Icon size={20} className={item.color} />
                             </div>
                             <div>
@@ -527,7 +527,7 @@ const AdminSettings = () => {
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3 }}
-                  className="rounded-[28px] border border-fg/10 bg-fg/5 p-6 shadow-xl backdrop-blur-xl"
+                  className="rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-xl backdrop-blur-xl"
                 >
                   <div className="mb-4 flex items-center gap-3">
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-brand-500 to-amber-500">
@@ -542,13 +542,13 @@ const AdminSettings = () => {
                   </div>
 
                   <div className="space-y-3 text-sm text-secondary">
-                    <div className="rounded-2xl border border-fg/10 bg-panel/40 px-4 py-3">
+                    <div className="rounded-2xl border border-line/65 bg-panel/40 px-4 py-3">
                       Use a strong password with letters, numbers, and symbols.
                     </div>
-                    <div className="rounded-2xl border border-fg/10 bg-panel/40 px-4 py-3">
+                    <div className="rounded-2xl border border-line/65 bg-panel/40 px-4 py-3">
                       Update your password regularly for better account security.
                     </div>
-                    <div className="rounded-2xl border border-fg/10 bg-panel/40 px-4 py-3">
+                    <div className="rounded-2xl border border-line/65 bg-panel/40 px-4 py-3">
                       Review dashboard alerts and admin actions frequently.
                     </div>
                   </div>

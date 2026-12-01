@@ -214,7 +214,7 @@ const ManageJobs = () => {
   };
 
   return (
-    <div className="min-h-screen bg-panel text-fg">
+    <div className="portal-page min-h-screen bg-panel text-fg">
       <RecruiterHeader
         active="manage-jobs"
         subtitle="Manage Jobs"
@@ -234,7 +234,7 @@ const ManageJobs = () => {
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="mb-8 rounded-3xl border border-fg/10 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-2xl"
+          className="mb-8 rounded-2xl border border-line/65 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-lg shadow-black/12"
         >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
@@ -255,7 +255,7 @@ const ManageJobs = () => {
             <div className="flex flex-wrap gap-3">
               <button
                 onClick={() => navigate("/recruiter/dashboard")}
-                className="rounded-2xl border border-fg/10 bg-fg/5 px-5 py-3 font-medium transition hover:bg-fg/10"
+                className="rounded-2xl border border-line/65 bg-raised/65 px-5 py-3 font-medium transition hover:bg-fg/10"
               >
                 Recruiter Dashboard
               </button>
@@ -295,7 +295,7 @@ const ManageJobs = () => {
 
         {loading && (
           <div className="flex items-center justify-center py-24">
-            <div className="rounded-3xl border border-fg/10 bg-fg/5 px-8 py-6 text-lg shadow-2xl backdrop-blur-xl">
+            <div className="rounded-2xl border border-line/65 bg-raised/65 px-8 py-6 text-lg shadow-lg shadow-black/12 backdrop-blur-xl">
               Loading jobs...
             </div>
           </div>
@@ -316,7 +316,7 @@ const ManageJobs = () => {
                   exit={{ opacity: 0, y: 16 }}
                   transition={{ duration: 0.35, delay: index * 0.04 }}
                   whileHover={{ y: -4 }}
-                  className="relative overflow-hidden rounded-3xl border border-fg/10 bg-linear-to-br from-raised to-raised shadow-2xl"
+                  className="relative overflow-hidden rounded-2xl border border-line/65 bg-linear-to-br from-raised to-raised shadow-lg shadow-black/12"
                 >
                   <div className="p-6 md:p-7">
                     <div className="flex items-start justify-between gap-4">
@@ -386,7 +386,7 @@ const ManageJobs = () => {
                       <DetailRow label="Education" value={job.education || "-"} />
                     </div>
 
-                    <div className="mt-5 rounded-2xl border border-fg/10 bg-fg/5 p-4">
+                    <div className="mt-5 rounded-2xl border border-line/65 bg-raised/65 p-4">
                       <p className="mb-2 text-sm font-semibold text-accent">
                         Job Description
                       </p>
@@ -452,7 +452,7 @@ const ManageJobs = () => {
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mx-auto max-w-2xl rounded-3xl border border-fg/10 bg-fg/5 p-10 text-center shadow-2xl backdrop-blur-2xl"
+            className="mx-auto max-w-2xl rounded-2xl border border-line/65 bg-raised/65 p-10 text-center shadow-lg shadow-black/12 backdrop-blur-2xl"
           >
             <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-brand-500/20">
               <FaBriefcase className="text-3xl text-accent" />
@@ -488,9 +488,9 @@ const ManageJobs = () => {
               exit={{ scale: 0.92, opacity: 0, y: 24 }}
               transition={{ duration: 0.25 }}
               onClick={(e) => e.stopPropagation()}
-              className="max-h-[92vh] w-full max-w-5xl overflow-hidden rounded-3xl border border-fg/10 bg-panel/95 text-fg shadow-[0_20px_80px_rgba(0,0,0,0.55)]"
+              className="max-h-[92vh] w-full max-w-5xl overflow-hidden rounded-2xl border border-line/65 bg-panel/95 text-fg shadow-[0_20px_80px_rgba(0,0,0,0.55)]"
             >
-              <div className="sticky top-0 z-10 border-b border-fg/10 bg-panel/95 backdrop-blur-md">
+              <div className="sticky top-0 z-10 border-b border-line/65 bg-panel/95 backdrop-blur-md">
                 <div className="flex items-start justify-between gap-4 p-6">
                   <div className="min-w-0">
                     <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-brand-500/20 bg-brand-500/10 px-3 py-1 text-xs font-medium text-accent">
@@ -608,7 +608,7 @@ const ManageJobs = () => {
                       {selectedJob.responsibilities.map((item, idx) => (
                         <div
                           key={idx}
-                          className="flex items-start gap-3 rounded-2xl border border-fg/10 bg-fg/5 p-3"
+                          className="flex items-start gap-3 rounded-2xl border border-line/65 bg-raised/65 p-3"
                         >
                           <div className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-brand-400" />
                           <p className="leading-6 text-secondary">{item}</p>
@@ -624,7 +624,7 @@ const ManageJobs = () => {
                   title="Job Description"
                   subtitle="Detailed overview of the role, expectations, and qualifications."
                 >
-                  <div className="rounded-2xl border border-fg/10 bg-fg/5 p-4 leading-7 text-secondary">
+                  <div className="rounded-2xl border border-line/65 bg-raised/65 p-4 leading-7 text-secondary">
                     {selectedJob.jobDescription ? (
                       <div
                         className="prose prose-invert max-w-none prose-p:text-secondary prose-li:text-secondary prose-headings:text-fg"
@@ -648,7 +648,7 @@ const ManageJobs = () => {
 
 const StatCard = ({ title, value, icon }) => {
   return (
-    <div className="rounded-3xl border border-fg/10 bg-fg/5 p-5 shadow-2xl backdrop-blur-2xl">
+    <div className="rounded-2xl border border-line/65 bg-raised/65 p-5 shadow-lg shadow-black/12 backdrop-blur-2xl">
       <div className="flex items-center justify-between">
         <div>
           <p className="text-sm text-muted">{title}</p>
@@ -685,7 +685,7 @@ const ActionButton = ({ title, color, onClick, icon, disabled = false }) => {
 
 const InfoMiniCard = ({ icon, label, value }) => {
   return (
-    <div className="rounded-2xl border border-fg/10 bg-fg/5 p-4">
+    <div className="rounded-2xl border border-line/65 bg-raised/65 p-4">
       <div className="flex items-center gap-3">
         <div className="text-accent">{icon}</div>
         <div>
@@ -699,7 +699,7 @@ const InfoMiniCard = ({ icon, label, value }) => {
 
 const DetailRow = ({ label, value }) => {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-xl border border-fg/10 bg-fg/5 p-3">
+    <div className="flex items-center justify-between gap-4 rounded-xl border border-line/65 bg-raised/65 p-3">
       <span className="text-sm text-muted">{label}</span>
       <span className="text-right text-sm font-medium text-fg">
         {value || "-"}
@@ -717,7 +717,7 @@ const SummaryTile = ({ icon, label, value, color = "cyan" }) => {
   };
 
   return (
-    <div className="rounded-2xl border border-fg/10 bg-fg/5 p-4">
+    <div className="rounded-2xl border border-line/65 bg-raised/65 p-4">
       <div
         className={`mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl ${colorMap[color]}`}
       >
@@ -733,7 +733,7 @@ const SummaryTile = ({ icon, label, value, color = "cyan" }) => {
 
 const ModalInfo = ({ label, value }) => {
   return (
-    <div className="rounded-2xl border border-fg/10 bg-fg/5 p-4">
+    <div className="rounded-2xl border border-line/65 bg-raised/65 p-4">
       <p className="mb-1 text-sm text-muted">{label}</p>
       <p className="wrap-break-word font-medium text-fg">{value || "-"}</p>
     </div>
@@ -742,7 +742,7 @@ const ModalInfo = ({ label, value }) => {
 
 const SectionBlock = ({ title, subtitle, children }) => {
   return (
-    <div className="mt-6 rounded-3xl border border-fg/10 bg-raised/70 p-5">
+    <div className="mt-6 rounded-2xl border border-line/65 bg-raised/70 p-5">
       <h3 className="text-lg font-semibold text-accent">{title}</h3>
       {subtitle && <p className="mb-4 mt-1 text-sm text-muted">{subtitle}</p>}
       {children}

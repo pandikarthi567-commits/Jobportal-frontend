@@ -57,7 +57,7 @@ const ProfilePageHeader = () => {
         initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.4 }}
-        className="fixed left-0 right-0 top-0 z-50 border-b border-fg/10 bg-panel/85 backdrop-blur-xl"
+        className="fixed left-0 right-0 top-0 z-50 border-b border-line/65 bg-panel/85 backdrop-blur-xl"
       >
         <div className="mx-auto flex max-w-375 items-center justify-between gap-6 px-4 py-4 md:px-8">
           {/* LEFT */}
@@ -98,7 +98,7 @@ const ProfilePageHeader = () => {
                 placeholder="Search jobs, companies, skills..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full rounded-2xl border border-fg/10 bg-fg/5 px-5 py-3 pr-12 text-sm text-fg outline-none placeholder:text-muted focus:border-brand-500/60"
+                className="w-full rounded-xl border border-line/65 bg-raised/65 px-5 py-3 pr-12 text-sm text-fg outline-none placeholder:text-muted focus:border-brand-500/60"
               />
               <Search
                 className="absolute right-4 top-1/2 -translate-y-1/2 text-muted"
@@ -109,7 +109,7 @@ const ProfilePageHeader = () => {
 
           {/* RIGHT */}
           <div className="flex items-center gap-3">
-            <button className="relative rounded-2xl border border-fg/10 bg-fg/5 p-3 transition hover:bg-fg/10">
+            <button className="relative rounded-2xl border border-line/65 bg-raised/65 p-3 transition hover:bg-fg/10">
               <Bell size={18} className="text-secondary" />
               <span className="absolute -right-1 -top-1 rounded-full bg-red-500 px-1.5 text-[10px] font-semibold text-white">
                 1
@@ -119,7 +119,7 @@ const ProfilePageHeader = () => {
             <div ref={menuRef} className="relative">
               <button
                 onClick={() => setMenuOpen((prev) => !prev)}
-                className="flex items-center gap-3 rounded-2xl border border-fg/10 bg-fg/5 px-3 py-2 transition hover:bg-fg/10"
+                className="flex items-center gap-3 rounded-2xl border border-line/65 bg-raised/65 px-3 py-2 transition hover:bg-fg/10"
               >
                 <div className="flex h-9 w-9 items-center justify-center rounded-full bg-linear-to-br from-slate-700 to-panel">
                   <User size={16} className="text-secondary" />
@@ -142,11 +142,11 @@ const ProfilePageHeader = () => {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 10, scale: 0.98 }}
                     transition={{ duration: 0.2 }}
-                    className="absolute right-0 mt-3 w-60 overflow-hidden rounded-2xl border border-fg/10 bg-raised shadow-2xl shadow-black/40"
+                    className="absolute right-0 mt-3 w-60 overflow-hidden rounded-2xl border border-line/65 bg-raised shadow-lg shadow-black/12 shadow-black/40"
                   >
                     <button
                       onClick={goDashboard}
-                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-fg/5"
+                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-raised/65"
                     >
                       <LayoutDashboard size={17} />
                       Return to Dashboard
@@ -154,7 +154,7 @@ const ProfilePageHeader = () => {
 
                     <button
                       onClick={() => navigate("/profile")}
-                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-fg/5"
+                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-raised/65"
                     >
                       <User size={17} />
                       My Profile

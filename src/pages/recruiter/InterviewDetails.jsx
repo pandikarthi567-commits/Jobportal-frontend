@@ -104,8 +104,8 @@ const InterviewDetails = () => {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-panel text-fg">
-        <div className="rounded-3xl border border-fg/10 bg-fg/5 px-8 py-6">
+      <div className="portal-page flex min-h-screen items-center justify-center bg-panel text-fg">
+        <div className="rounded-2xl border border-line/65 bg-raised/65 px-8 py-6">
           Loading interview details...
         </div>
       </div>
@@ -114,8 +114,8 @@ const InterviewDetails = () => {
 
   if (!interview) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-panel text-fg">
-        <div className="rounded-3xl border border-fg/10 bg-fg/5 px-8 py-6">
+      <div className="portal-page flex min-h-screen items-center justify-center bg-panel text-fg">
+        <div className="rounded-2xl border border-line/65 bg-raised/65 px-8 py-6">
           Interview not found
         </div>
       </div>
@@ -123,14 +123,14 @@ const InterviewDetails = () => {
   }
 
   return (
-    <div className="min-h-screen bg-panel text-fg">
+    <div className="portal-page min-h-screen bg-panel text-fg">
       <RecruiterHeader active="interviews" subtitle="Interview Details" />
 
       <div className="mx-auto max-w-5xl px-4 py-8 md:px-8">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-8 rounded-3xl border border-fg/10 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-2xl"
+          className="mb-8 rounded-2xl border border-line/65 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-lg shadow-black/12"
         >
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
@@ -152,7 +152,7 @@ const InterviewDetails = () => {
             <div className="flex flex-wrap gap-3">
               <button
                 onClick={() => navigate(`/recruiter/interviews/edit/${interview?._id}`)}
-                className="inline-flex items-center gap-2 rounded-2xl border border-fg/10 bg-fg/5 px-5 py-3 font-medium transition hover:bg-fg/10"
+                className="inline-flex items-center gap-2 rounded-2xl border border-line/65 bg-raised/65 px-5 py-3 font-medium transition hover:bg-fg/10"
               >
                 <Settings size={18} />
                 Edit
@@ -160,7 +160,7 @@ const InterviewDetails = () => {
 
               <button
                 onClick={() => navigate(-1)}
-                className="inline-flex items-center gap-2 rounded-2xl border border-fg/10 bg-fg/5 px-5 py-3 font-medium transition hover:bg-fg/10"
+                className="inline-flex items-center gap-2 rounded-2xl border border-line/65 bg-raised/65 px-5 py-3 font-medium transition hover:bg-fg/10"
               >
                 <ArrowLeft size={18} />
                 Back
@@ -217,7 +217,7 @@ const SectionCard = ({ title, icon, children }) => {
     <motion.div
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      className="rounded-3xl border border-fg/10 bg-fg/5 p-6 shadow-2xl"
+      className="rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12"
     >
       <div className="mb-4 flex items-center gap-2 text-accent">
         {icon}
@@ -230,7 +230,7 @@ const SectionCard = ({ title, icon, children }) => {
 
 const InfoRow = ({ label, value }) => {
   return (
-    <div className="rounded-2xl border border-fg/10 bg-raised p-4">
+    <div className="rounded-2xl border border-line/65 bg-raised p-4">
       <p className="text-sm text-muted">{label}</p>
       <p className="mt-1 wrap-break-word text-sm font-medium text-fg">{value}</p>
     </div>

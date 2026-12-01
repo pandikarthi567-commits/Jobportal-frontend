@@ -32,7 +32,7 @@ const ExamModal = ({ isOpen, onClose, onSave, initialData }) => {
   };
 
   const inputClass =
-    "w-full rounded-2xl border border-fg/10 bg-fg/[0.03] p-3 text-secondary outline-none placeholder:text-muted focus:border-brand-500";
+    "w-full rounded-xl border border-line/65 bg-fg/[0.03] p-3 text-secondary outline-none placeholder:text-muted focus:border-brand-500";
 
   return (
     <AnimatePresence>
@@ -44,14 +44,14 @@ const ExamModal = ({ isOpen, onClose, onSave, initialData }) => {
           exit={{ opacity: 0 }}
         >
           <motion.div
-            className="relative w-full max-w-xl rounded-3xl border border-fg/10 bg-raised p-8 shadow-2xl"
+            className="relative w-full max-w-xl rounded-2xl border border-line/65 bg-raised p-8 shadow-lg shadow-black/12"
             initial={{ scale: 0.96, opacity: 0, y: 25 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.96, opacity: 0, y: 25 }}
           >
             <button
               onClick={onClose}
-              className="absolute right-5 top-5 rounded-xl p-2 text-muted transition hover:bg-fg/5 hover:text-fg"
+              className="absolute right-5 top-5 rounded-xl p-2 text-muted transition hover:bg-raised/65 hover:text-fg"
             >
               <X size={22} />
             </button>
@@ -78,7 +78,7 @@ const ExamModal = ({ isOpen, onClose, onSave, initialData }) => {
               ))}
             </div>
 
-            <div className="mt-8 flex justify-end gap-4 border-t border-fg/10 pt-6">
+            <div className="mt-8 flex justify-end gap-4 border-t border-line/65 pt-6">
               <button
                 className="px-5 py-2.5 text-sm font-medium text-muted transition hover:text-fg"
                 onClick={onClose}

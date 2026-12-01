@@ -173,7 +173,7 @@ const SearchAutocomplete = ({
 }) => {
   return (
     <div className={`relative ${containerClassName}`}>
-      <div className="flex items-center gap-3 rounded-[22px] border border-fg/10 bg-panel px-5 py-4 text-muted shadow-inner">
+      <div className="flex items-center gap-3 rounded-[22px] border border-line/65 bg-panel px-5 py-4 text-muted shadow-inner">
         <Search className="h-5 w-5 shrink-0 text-muted" />
         <input
           ref={inputRef}
@@ -195,9 +195,9 @@ const SearchAutocomplete = ({
             initial={{ opacity: 0, y: 8, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
-            className={`absolute left-0 right-0 top-[calc(100%+10px)] z-70 overflow-hidden rounded-2xl border border-fg/10 bg-canvas shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl ${dropdownClassName}`}
+            className={`absolute left-0 right-0 top-[calc(100%+10px)] z-70 overflow-hidden rounded-2xl border border-line/65 bg-canvas shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl ${dropdownClassName}`}
           >
-            <div className="border-b border-fg/10 px-4 py-3">
+            <div className="border-b border-line/65 px-4 py-3">
               <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted">
                 Suggestions
               </p>
@@ -213,10 +213,10 @@ const SearchAutocomplete = ({
                   className={`flex w-full items-start gap-3 px-4 py-3 text-left transition ${
                     highlightedIndex === index
                       ? "bg-brand-400/10"
-                      : "hover:bg-fg/5"
+                      : "hover:bg-raised/65"
                   }`}
                 >
-                  <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-fg/5">
+                  <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-raised/65">
                     <SuggestionIcon type={item.type} />
                   </div>
 
@@ -229,7 +229,7 @@ const SearchAutocomplete = ({
                     </p>
                   </div>
 
-                  <span className="rounded-full border border-fg/10 bg-fg/5 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-secondary">
+                  <span className="rounded-full border border-line/65 bg-raised/65 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-secondary">
                     {item.type}
                   </span>
                 </button>
@@ -457,10 +457,10 @@ const JobPortalHeader = ({
   const isLoggedIn = !!getToken();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-fg/10 bg-canvas/95 backdrop-blur-xl print:hidden">
+    <header className="portal-navigation sticky top-0 z-40 border-b border-line/65 bg-canvas/95 backdrop-blur-xl print:hidden">
       <div className="mx-auto flex max-w-387.5 items-center justify-between gap-4 px-4 py-5 md:px-6 lg:px-10">
         <div className="min-w-fit flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-400/15 shadow-[0_0_25px_rgba(18,103,95,0.18)]">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-400/15 shadow-[0_0_25px_rgba(181,31,36,0.18)]">
             <BriefcaseBusiness className="h-6 w-6 text-accent" />
           </div>
 
@@ -500,7 +500,7 @@ const JobPortalHeader = ({
         <div className="min-w-fit flex items-center gap-3">
           <button
             onClick={() => navigate(dashboardRoute)}
-            className="hidden items-center gap-2 rounded-full px-4 py-2 text-secondary transition hover:bg-fg/5 md:inline-flex"
+            className="hidden items-center gap-2 rounded-full px-4 py-2 text-secondary transition hover:bg-raised/65 md:inline-flex"
           >
             <Home className="h-5 w-5" />
             <span className="font-medium">Home</span>
@@ -509,7 +509,7 @@ const JobPortalHeader = ({
           <div className="relative" ref={notificationRef}>
             <button
               onClick={() => setNotificationOpen((prev) => !prev)}
-              className="relative flex h-12 w-12 items-center justify-center rounded-full border border-fg/10 bg-fg/5 text-secondary transition hover:bg-fg/10"
+              className="relative flex h-12 w-12 items-center justify-center rounded-full border border-line/65 bg-raised/65 text-secondary transition hover:bg-fg/10"
             >
               <Bell className="h-5 w-5" />
               {notificationsEnabled && notifications.length > 0 && (
@@ -525,7 +525,7 @@ const JobPortalHeader = ({
                   initial={{ opacity: 0, y: 8, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                  className="absolute right-0 top-14 z-50 w-80 overflow-hidden rounded-2xl border border-slate-700 bg-canvas shadow-2xl"
+                  className="absolute right-0 top-14 z-50 w-80 overflow-hidden rounded-2xl border border-slate-700 bg-canvas shadow-lg shadow-black/12"
                 >
                   <div className="border-b border-slate-800 px-4 py-3">
                     <h3 className="text-sm font-semibold text-fg">
@@ -571,12 +571,12 @@ const JobPortalHeader = ({
           <div className="relative" ref={profileRef}>
             <button
               onClick={() => setProfileOpen((prev) => !prev)}
-              className="flex items-center gap-3 rounded-[22px] border border-fg/10 bg-panel px-3 py-2 transition hover:bg-raised"
+              className="flex items-center gap-3 rounded-[22px] border border-line/65 bg-panel px-3 py-2 transition hover:bg-raised"
             >
               <img
                 src={user.profilePic || DEFAULT_PROFILE}
                 alt="profile"
-                className="h-11 w-11 rounded-full border border-fg/10 bg-panel object-cover"
+                className="h-11 w-11 rounded-full border border-line/65 bg-panel object-cover"
                 onError={(e) => {
                   e.currentTarget.src = DEFAULT_PROFILE;
                 }}
@@ -596,7 +596,7 @@ const JobPortalHeader = ({
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 8 }}
-                  className="absolute right-0 top-16 z-50 w-56 overflow-hidden rounded-2xl border border-slate-700 bg-canvas shadow-2xl"
+                  className="absolute right-0 top-16 z-50 w-56 overflow-hidden rounded-2xl border border-slate-700 bg-canvas shadow-lg shadow-black/12"
                 >
                   <button
                     onClick={() => {

@@ -311,7 +311,7 @@ const AuthPage = () => {
           initial={{ opacity: 0, scale: 0.86 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5 }}
-          className="w-full max-w-md rounded-[28px] border border-primary/40 bg-raised p-8 text-center shadow-[0_0_45px_rgba(18,103,95,0.18)]"
+          className="w-full max-w-md rounded-[28px] border border-primary/40 bg-raised p-8 text-center shadow-[0_0_45px_rgba(181,31,36,0.18)]"
         >
           <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 ring-1 ring-primary/40">
             <CheckCircle2 className="h-10 w-10 text-accent" />
@@ -339,9 +339,9 @@ const AuthPage = () => {
 
         <motion.div
           layout
-          className="relative mx-auto min-h-180 w-full overflow-hidden border border-primary bg-panel shadow-[0_0_30px_rgba(18,103,95,0.35)] md:min-h-162.5"
+          className="relative mx-auto min-h-180 w-full overflow-hidden border border-primary bg-panel shadow-[0_0_30px_rgba(181,31,36,0.35)] md:min-h-162.5"
         >
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(18,103,95,0.12),transparent_30%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(181,31,36,0.12),transparent_30%)]" />
 
           {/* Animated orange diagonal panel */}
           <motion.div
@@ -482,7 +482,7 @@ const AuthPage = () => {
                     whileHover={{ scale: 1.02 }}
                     type="submit"
                     disabled={ui.loginLoading}
-                    className="w-full rounded-full border border-brand-400/60 bg-linear-to-b from-brand-500 to-brand-600 py-3 font-semibold text-white shadow-[0_0_20px_rgba(18,103,95,0.35)] disabled:opacity-70"
+                    className="w-full rounded-full border border-brand-400/60 bg-linear-to-b from-brand-500 to-brand-600 py-3 font-semibold text-white shadow-[0_0_20px_rgba(181,31,36,0.35)] disabled:opacity-70"
                   >
                     {ui.loginLoading ? (
                       <span className="flex items-center justify-center gap-2">
@@ -645,7 +645,7 @@ const AuthPage = () => {
                       className={`rounded border px-2 py-1 ${
                         passwordChecks.length
                           ? "border-green-400/40 bg-green-400/10 text-positive"
-                          : "border-fg/10 text-fg/45"
+                          : "border-line/65 text-fg/45"
                       }`}
                     >
                       8+ chars
@@ -654,7 +654,7 @@ const AuthPage = () => {
                       className={`rounded border px-2 py-1 ${
                         passwordChecks.uppercase
                           ? "border-green-400/40 bg-green-400/10 text-positive"
-                          : "border-fg/10 text-fg/45"
+                          : "border-line/65 text-fg/45"
                       }`}
                     >
                       Uppercase
@@ -663,7 +663,7 @@ const AuthPage = () => {
                       className={`rounded border px-2 py-1 ${
                         passwordChecks.lowercase
                           ? "border-green-400/40 bg-green-400/10 text-positive"
-                          : "border-fg/10 text-fg/45"
+                          : "border-line/65 text-fg/45"
                       }`}
                     >
                       Lowercase
@@ -672,7 +672,7 @@ const AuthPage = () => {
                       className={`rounded border px-2 py-1 ${
                         passwordChecks.number
                           ? "border-green-400/40 bg-green-400/10 text-positive"
-                          : "border-fg/10 text-fg/45"
+                          : "border-line/65 text-fg/45"
                       }`}
                     >
                       Number
@@ -749,7 +749,7 @@ const AuthPage = () => {
                     whileHover={{ scale: 1.02 }}
                     type="submit"
                     disabled={ui.signupLoading}
-                    className="w-full rounded-full border border-brand-400/60 bg-linear-to-b from-brand-500 to-brand-600 py-3 font-semibold text-white shadow-[0_0_20px_rgba(18,103,95,0.35)] disabled:opacity-70"
+                    className="w-full rounded-full border border-brand-400/60 bg-linear-to-b from-brand-500 to-brand-600 py-3 font-semibold text-white shadow-[0_0_20px_rgba(181,31,36,0.35)] disabled:opacity-70"
                   >
                     {ui.signupLoading ? (
                       <span className="flex items-center justify-center gap-2">

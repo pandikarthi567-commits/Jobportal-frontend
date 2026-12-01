@@ -169,7 +169,7 @@ export default function RecruiterHeader({
               : "inline-flex items-center gap-2 rounded-xl border border-brand-500/20 bg-brand-500/15 px-4 py-2 text-sm font-medium text-accent"
             : mobile
             ? "flex items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium text-secondary transition hover:bg-fg/10"
-            : "inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-secondary transition hover:bg-fg/5"
+            : "inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-secondary transition hover:bg-raised/65"
         }
       >
         <Icon size={16} />
@@ -179,7 +179,7 @@ export default function RecruiterHeader({
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-fg/10 bg-panel/90 backdrop-blur-2xl">
+    <header className="portal-navigation sticky top-0 z-50 border-b border-line/65 bg-panel/90 backdrop-blur-2xl">
       <div className="mx-auto max-w-7xl px-4 py-4 md:px-8">
         <div className="flex items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-4 lg:gap-8">
@@ -215,7 +215,7 @@ export default function RecruiterHeader({
 
             <button
               onClick={() => setMobileMenu((prev) => !prev)}
-              className="flex h-11 w-11 items-center justify-center rounded-2xl border border-fg/10 bg-fg/5 text-secondary xl:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-2xl border border-line/65 bg-raised/65 text-secondary xl:hidden"
             >
               {mobileMenu ? <X size={20} /> : <Menu size={20} />}
             </button>
@@ -224,7 +224,7 @@ export default function RecruiterHeader({
               <motion.button
                 whileHover={{ scale: 1.02 }}
                 onClick={() => setDropdownOpen((prev) => !prev)}
-                className="flex items-center gap-3 rounded-2xl border border-fg/10 bg-fg/5 px-4 py-3 shadow-xl backdrop-blur-xl transition hover:border-brand-400/30"
+                className="flex items-center gap-3 rounded-2xl border border-line/65 bg-raised/65 px-4 py-3 shadow-xl backdrop-blur-xl transition hover:border-brand-400/30"
               >
                 {logoUrl ? (
                   <img
@@ -257,7 +257,7 @@ export default function RecruiterHeader({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.2 }}
-                    className="absolute right-0 z-30 mt-3 w-64 overflow-hidden rounded-2xl border border-fg/10 bg-panel/95 shadow-2xl backdrop-blur-xl"
+                    className="absolute right-0 z-30 mt-3 w-64 overflow-hidden rounded-2xl border border-line/65 bg-panel/95 shadow-lg shadow-black/12 backdrop-blur-xl"
                   >
                     <button
                       onClick={() => {
@@ -348,7 +348,7 @@ export default function RecruiterHeader({
               transition={{ duration: 0.22 }}
               className="overflow-hidden xl:hidden"
             >
-              <div className="mt-4 grid grid-cols-1 gap-2 rounded-2xl border border-fg/10 bg-fg/5 p-3">
+              <div className="mt-4 grid grid-cols-1 gap-2 rounded-2xl border border-line/65 bg-raised/65 p-3">
                 {navItems.map((item) => renderNavButton(item, true))}
 
                 {rightAction ? <div className="pt-2">{rightAction}</div> : null}

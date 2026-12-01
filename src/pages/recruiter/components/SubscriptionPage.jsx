@@ -174,7 +174,7 @@ export default function RecruiterSubscription() {
   };
 
   return (
-    <div className="min-h-screen overflow-hidden bg-panel text-fg">
+    <div className="portal-page min-h-screen overflow-hidden bg-panel text-fg">
       <RecruiterHeader
         active="subscriptions"
         subtitle="Recruiter Subscription Plans"
@@ -249,12 +249,12 @@ export default function RecruiterSubscription() {
                 key={plan.key}
                 variants={cardVariants}
                 whileHover={{ y: -8 }}
-                className={`group relative overflow-hidden rounded-[30px] border p-8 shadow-2xl transition-all duration-300 ${
+                className={`group relative overflow-hidden rounded-[30px] border p-8 shadow-lg shadow-black/12 transition-all duration-300 ${
                   isHighlighted
                     ? "border-yellow-400/70 bg-linear-to-b from-yellow-400/10 to-fg/5 shadow-yellow-500/10"
                     : plan.popular
                     ? "border-brand-400/50 bg-linear-to-b from-brand-500/12 to-fg/5 shadow-brand-500/10"
-                    : "border-fg/10 bg-fg/5 hover:border-fg/20"
+                    : "border-line/65 bg-raised/65 hover:border-fg/20"
                 }`}
               >
                 <div className="absolute inset-0 opacity-0 transition duration-500 group-hover:opacity-100">
@@ -310,7 +310,7 @@ export default function RecruiterSubscription() {
                     {plan.features.map((feature) => (
                       <div
                         key={feature}
-                        className="flex items-start gap-3 rounded-xl bg-fg/5 px-3 py-2"
+                        className="flex items-start gap-3 rounded-xl bg-raised/65 px-3 py-2"
                       >
                         <CheckCircle2
                           size={18}
@@ -379,7 +379,7 @@ export default function RecruiterSubscription() {
               <motion.div
                 key={item.title}
                 variants={fadeUp}
-                className="rounded-[28px] border border-fg/10 bg-fg/5 p-6 shadow-xl backdrop-blur-sm"
+                className="rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-xl backdrop-blur-sm"
               >
                 <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-400/10 text-accent">
                   <Icon size={22} />

@@ -52,7 +52,7 @@ const LocationFilterPopup = ({
         exit={{ x: -400, opacity: 0 }}
         transition={{ duration: 0.3 }}
         onClick={(e) => e.stopPropagation()}
-        className="absolute left-6 top-20 w-105 max-w-[92vw] rounded-2xl border border-slate-700 bg-panel p-5 text-fg shadow-2xl"
+        className="absolute left-6 top-20 w-105 max-w-[92vw] rounded-2xl border border-slate-700 bg-panel p-5 text-fg shadow-lg shadow-black/12"
       >
         <div className="mb-4 flex items-center justify-between">
           <div>

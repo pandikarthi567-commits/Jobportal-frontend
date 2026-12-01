@@ -26,7 +26,7 @@ fetchCompanies();
 
 return(
 
-<div className="min-h-screen bg-panel p-10">
+<div className="portal-page min-h-screen bg-panel p-10">
 
 <h1 className="text-3xl text-fg mb-10">
 {industry} Companies
@@ -37,7 +37,7 @@ return(
 {companies.map((company)=>(
 <div
 key={company._id}
-className="rounded-3xl border border-fg/10 bg-fg/4 p-6"
+className="rounded-2xl border border-line/65 bg-raised/65 p-6"
 >
 
 <img

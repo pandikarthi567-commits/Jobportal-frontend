@@ -256,7 +256,7 @@ const AppliedJobs = () => {
   };
 
   return (
-    <div className="min-h-screen bg-panel text-fg">
+    <div className="portal-page min-h-screen bg-panel text-fg">
       <JobPortalHeader
         searchTerm={searchTerm}
         setSearchTerm={setSearchTerm}
@@ -272,7 +272,7 @@ const AppliedJobs = () => {
             initial={{ y: -40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -40, opacity: 0 }}
-            className="fixed z-50 px-6 py-3 text-sm font-semibold text-white -translate-x-1/2 rounded-full shadow-2xl left-1/2 top-5 bg-emerald-600"
+            className="fixed z-50 px-6 py-3 text-sm font-semibold text-white -translate-x-1/2 rounded-full shadow-lg shadow-black/12 left-1/2 top-5 bg-emerald-600"
           >
             ✅ {successToast}
           </motion.div>
@@ -284,7 +284,7 @@ const AppliedJobs = () => {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="mb-8 rounded-[30px] border border-fg/10 bg-linear-to-r from-panel via-panel to-canvas p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
+          className="mb-8 rounded-[30px] border border-line/65 bg-linear-to-r from-panel via-panel to-canvas p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
         >
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
@@ -305,21 +305,21 @@ const AppliedJobs = () => {
             </div>
 
             <div className="grid gap-4 sm:grid-cols-3">
-              <div className="rounded-2xl border border-fg/10 bg-fg/4 px-5 py-4">
+              <div className="rounded-2xl border border-line/65 bg-raised/65 px-5 py-4">
                 <p className="text-sm text-muted">Total Applied</p>
                 <h3 className="mt-1 text-2xl font-bold text-fg">
                   {stats.total}
                 </h3>
               </div>
 
-              <div className="rounded-2xl border border-fg/10 bg-fg/4 px-5 py-4">
+              <div className="rounded-2xl border border-line/65 bg-raised/65 px-5 py-4">
                 <p className="text-sm text-muted">Showing</p>
                 <h3 className="mt-1 text-2xl font-bold text-accent">
                   {stats.showing}
                 </h3>
               </div>
 
-              <div className="rounded-2xl border border-fg/10 bg-fg/4 px-5 py-4">
+              <div className="rounded-2xl border border-line/65 bg-raised/65 px-5 py-4">
                 <p className="text-sm text-muted">Locations</p>
                 <h3 className="mt-1 text-2xl font-bold text-info">
                   {stats.locations}
@@ -332,7 +332,7 @@ const AppliedJobs = () => {
         <div className="mb-6">
           <button
             onClick={() => navigate(dashboardRoute)}
-            className="inline-flex items-center gap-2 rounded-full border border-fg/10 bg-fg/5 px-4 py-2.5 text-sm font-medium text-secondary transition hover:border-brand-400/30 hover:text-accent"
+            className="inline-flex items-center gap-2 rounded-full border border-line/65 bg-raised/65 px-4 py-2.5 text-sm font-medium text-secondary transition hover:border-brand-400/30 hover:text-accent"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to {isEmployer ? "Employer Dashboard" : "Dashboard"}
@@ -341,7 +341,7 @@ const AppliedJobs = () => {
 
         {loading && (
           <div className="py-20 text-center">
-            <div className="inline-flex items-center gap-3 rounded-2xl border border-fg/10 bg-fg/4 px-6 py-4 text-secondary">
+            <div className="inline-flex items-center gap-3 rounded-2xl border border-line/65 bg-raised/65 px-6 py-4 text-secondary">
               <div className="w-3 h-3 rounded-full animate-pulse bg-emerald-400" />
               Loading applied jobs...
             </div>
@@ -349,7 +349,7 @@ const AppliedJobs = () => {
         )}
 
         {!loading && errorMessage && (
-          <div className="p-5 text-danger border rounded-3xl border-red-500/20 bg-red-500/10">
+          <div className="p-5 text-danger border rounded-2xl border-red-500/20 bg-red-500/10">
             {errorMessage}
           </div>
         )}
@@ -361,7 +361,7 @@ const AppliedJobs = () => {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="rounded-[30px] border border-fg/10 bg-fg/4 px-6 py-16 text-center"
+              className="rounded-[30px] border border-line/65 bg-raised/65 px-6 py-16 text-center"
             >
               <div className="flex items-center justify-center w-16 h-16 mx-auto rounded-2xl bg-emerald-400/10">
                 <CheckCircle2 className="w-8 h-8 text-positive" />
@@ -389,7 +389,7 @@ const AppliedJobs = () => {
           !errorMessage &&
           appliedJobs.length > 0 &&
           filteredJobs.length === 0 && (
-            <div className="rounded-[28px] border border-fg/10 bg-fg/4 px-6 py-14 text-center">
+            <div className="rounded-[28px] border border-line/65 bg-raised/65 px-6 py-14 text-center">
               <h3 className="text-2xl font-semibold text-fg">
                 No matching applied jobs found
               </h3>
@@ -414,7 +414,7 @@ const AppliedJobs = () => {
                   whileHover={{ y: -6 }}
                   exit={{ opacity: 0, y: 20 }}
                   onClick={() => navigate(`/find-job/${job._id}`)}
-                  className="group cursor-pointer rounded-[28px] border border-fg/10 bg-linear-to-b from-fg/6 to-fg/3 p-5 shadow-[0_18px_45px_rgba(0,0,0,0.28)] backdrop-blur-xl transition-all duration-300 hover:border-emerald-400/25"
+                  className="group cursor-pointer rounded-[28px] border border-line/65 bg-linear-to-b from-fg/6 to-fg/3 p-5 shadow-[0_18px_45px_rgba(0,0,0,0.28)] backdrop-blur-xl transition-all duration-300 hover:border-emerald-400/25"
                 >
                   <div className="flex items-start justify-between gap-4 mb-5">
                     <div className="flex items-center min-w-0 gap-4">
@@ -527,13 +527,13 @@ const AppliedJobs = () => {
                       job.skills.slice(0, 4).map((skill, index) => (
                         <span
                           key={index}
-                          className="rounded-full border border-fg/10 bg-fg/5 px-3 py-1 text-xs text-secondary"
+                          className="rounded-full border border-line/65 bg-raised/65 px-3 py-1 text-xs text-secondary"
                         >
                           {skill}
                         </span>
                       ))
                     ) : (
-                      <span className="rounded-full border border-fg/10 bg-fg/5 px-3 py-1 text-xs text-secondary">
+                      <span className="rounded-full border border-line/65 bg-raised/65 px-3 py-1 text-xs text-secondary">
                         General Role
                       </span>
                     )}

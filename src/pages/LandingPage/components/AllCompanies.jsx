@@ -248,11 +248,11 @@ const AllCompanies = () => {
   };
 
   return (
-    <div className="min-h-screen bg-panel text-fg">
-      <header className="sticky top-0 z-40 border-b border-fg/10 bg-canvas/95 backdrop-blur-xl">
+    <div className="portal-page min-h-screen bg-panel text-fg">
+      <header className="sticky top-0 z-40 border-b border-line/65 bg-canvas/95 backdrop-blur-xl">
         <div className="mx-auto flex max-w-387.5 items-center justify-between gap-4 px-4 py-5 md:px-6 lg:px-10">
           <div className="flex items-center gap-3 min-w-fit">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-400/15 shadow-[0_0_25px_rgba(18,103,95,0.18)]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-400/15 shadow-[0_0_25px_rgba(181,31,36,0.18)]">
               <BriefcaseBusiness className="w-6 h-6 text-accent" />
             </div>
 
@@ -270,7 +270,7 @@ const AllCompanies = () => {
           </div>
 
           <div className="flex-1 hidden px-2 lg:block">
-            <div className="mx-auto flex max-w-3xl items-center gap-3 rounded-[22px] border border-fg/10 bg-panel px-5 py-4 text-muted shadow-inner">
+            <div className="mx-auto flex max-w-3xl items-center gap-3 rounded-[22px] border border-line/65 bg-panel px-5 py-4 text-muted shadow-inner">
               <Search className="w-5 h-5 shrink-0 text-muted" />
               <input
                 type="text"
@@ -289,7 +289,7 @@ const AllCompanies = () => {
             <div className="flex items-center gap-3 min-w-fit">
               <button
                 onClick={() => navigate(dashboardRoute)}
-                className="items-center hidden gap-2 px-4 py-2 transition rounded-full text-secondary hover:bg-fg/5 md:inline-flex"
+                className="items-center hidden gap-2 px-4 py-2 transition rounded-full text-secondary hover:bg-raised/65 md:inline-flex"
               >
                 <Home className="w-5 h-5" />
                 <span className="font-medium">Home</span>
@@ -301,7 +301,7 @@ const AllCompanies = () => {
                     setProfileOpen(false);
                     setNotificationOpen((prev) => !prev);
                   }}
-                  className="relative flex items-center justify-center w-12 h-12 transition border rounded-full border-fg/10 bg-fg/5 text-secondary hover:bg-fg/10"
+                  className="relative flex items-center justify-center w-12 h-12 transition border rounded-full border-line/65 bg-raised/65 text-secondary hover:bg-fg/10"
                 >
                   <Bell className="w-5 h-5" />
                   <span className="absolute right-1 top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[11px] font-bold text-white">
@@ -315,9 +315,9 @@ const AllCompanies = () => {
                       initial={{ opacity: 0, y: 8, scale: 0.98 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                      className="absolute right-0 top-14 z-50 w-72 overflow-hidden rounded-3xl border border-fg/10 bg-panel shadow-2xl"
+                      className="absolute right-0 top-14 z-50 w-72 overflow-hidden rounded-2xl border border-line/65 bg-panel shadow-lg shadow-black/12"
                     >
-                      <div className="px-4 py-3 border-b border-fg/10">
+                      <div className="px-4 py-3 border-b border-line/65">
                         <h3 className="text-sm font-semibold text-fg">
                           Notifications
                         </h3>
@@ -336,12 +336,12 @@ const AllCompanies = () => {
                     setNotificationOpen(false);
                     setProfileOpen((prev) => !prev);
                   }}
-                  className="flex items-center gap-3 rounded-[22px] border border-fg/10 bg-panel px-3 py-2"
+                  className="flex items-center gap-3 rounded-[22px] border border-line/65 bg-panel px-3 py-2"
                 >
                   <img
                     src={DEFAULT_PROFILE}
                     alt="profile"
-                    className="object-cover bg-panel border rounded-full h-11 w-11 border-fg/10"
+                    className="object-cover bg-panel border rounded-full h-11 w-11 border-line/65"
                   />
                   <div className="hidden md:block">
                     <p className="text-lg font-semibold text-fg capitalize">
@@ -358,14 +358,14 @@ const AllCompanies = () => {
                       initial={{ opacity: 0, y: 8, scale: 0.98 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                      className="absolute right-0 top-16 z-50 w-60 overflow-hidden rounded-3xl border border-fg/10 bg-panel shadow-2xl"
+                      className="absolute right-0 top-16 z-50 w-60 overflow-hidden rounded-2xl border border-line/65 bg-panel shadow-lg shadow-black/12"
                     >
                       <button
                         onClick={() => {
                           setProfileOpen(false);
                           navigate("/profile");
                         }}
-                        className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-fg/4"
+                        className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-raised/65"
                       >
                         <User size={16} />
                         Profile
@@ -376,7 +376,7 @@ const AllCompanies = () => {
                           setProfileOpen(false);
                           navigate("/saved-jobs");
                         }}
-                        className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-fg/4"
+                        className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-raised/65"
                       >
                         <Bookmark size={16} />
                         Saved Jobs
@@ -387,7 +387,7 @@ const AllCompanies = () => {
                           setProfileOpen(false);
                           navigate("/applied-jobs");
                         }}
-                        className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-fg/4"
+                        className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-raised/65"
                       >
                         <CheckCircle2 size={16} />
                         Applied Jobs
@@ -398,7 +398,7 @@ const AllCompanies = () => {
                           setProfileOpen(false);
                           navigate("/resume-builder");
                         }}
-                        className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-fg/4"
+                        className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-raised/65"
                       >
                         <FileText size={16} />
                         Resume Builder
@@ -420,7 +420,7 @@ const AllCompanies = () => {
             <div className="flex items-center gap-3 min-w-fit">
               <button
                 onClick={() => navigate("/login")}
-                className="rounded-[18px] border border-fg/10 bg-fg/4 px-6 py-3 font-medium text-fg transition hover:bg-fg/8"
+                className="rounded-[18px] border border-line/65 bg-raised/65 px-6 py-3 font-medium text-fg transition hover:bg-fg/8"
               >
                 Login
               </button>
@@ -435,7 +435,7 @@ const AllCompanies = () => {
               <div className="relative" ref={employerMenuRef}>
                 <button
                   onClick={() => setEmployerMenuOpen((prev) => !prev)}
-                  className="flex items-center gap-2 rounded-[18px] border border-fg/10 bg-fg/4 px-6 py-3 font-medium text-fg transition hover:bg-fg/8"
+                  className="flex items-center gap-2 rounded-[18px] border border-line/65 bg-raised/65 px-6 py-3 font-medium text-fg transition hover:bg-fg/8"
                 >
                   For Employers
                   <ChevronDown
@@ -451,14 +451,14 @@ const AllCompanies = () => {
                       initial={{ opacity: 0, y: 8, scale: 0.98 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                      className="absolute right-0 top-16 z-50 w-64 overflow-hidden rounded-3xl border border-fg/10 bg-panel shadow-2xl"
+                      className="absolute right-0 top-16 z-50 w-64 overflow-hidden rounded-2xl border border-line/65 bg-panel shadow-lg shadow-black/12"
                     >
                       <button
                         onClick={() => {
                           setEmployerMenuOpen(false);
                           navigate("/employer/login");
                         }}
-                        className="flex w-full items-center gap-3 px-5 py-4 text-left text-sm text-secondary transition hover:bg-fg/4"
+                        className="flex w-full items-center gap-3 px-5 py-4 text-left text-sm text-secondary transition hover:bg-raised/65"
                       >
                         <LogIn size={18} />
                         Employer Login
@@ -469,7 +469,7 @@ const AllCompanies = () => {
                           setEmployerMenuOpen(false);
                           navigate("/employer/register");
                         }}
-                        className="flex w-full items-center gap-3 px-5 py-4 text-left text-sm text-secondary transition hover:bg-fg/4"
+                        className="flex w-full items-center gap-3 px-5 py-4 text-left text-sm text-secondary transition hover:bg-raised/65"
                       >
                         <UserPlus size={18} />
                         Employer Register
@@ -483,7 +483,7 @@ const AllCompanies = () => {
         </div>
 
         <div className="px-4 pb-4 lg:hidden md:px-6">
-          <div className="flex items-center gap-3 rounded-[20px] border border-fg/10 bg-panel px-4 py-3 text-muted">
+          <div className="flex items-center gap-3 rounded-[20px] border border-line/65 bg-panel px-4 py-3 text-muted">
             <Search className="w-5 h-5 shrink-0 text-muted" />
             <input
               type="text"
@@ -515,7 +515,7 @@ const AllCompanies = () => {
             <div>
               <button
                 onClick={() => navigate(-1)}
-                className="inline-flex items-center gap-2 px-4 py-2 mb-5 text-sm transition border rounded-full border-fg/10 bg-fg/5 text-secondary hover:border-brand-400/30 hover:text-accent"
+                className="inline-flex items-center gap-2 px-4 py-2 mb-5 text-sm transition border rounded-full border-line/65 bg-raised/65 text-secondary hover:border-brand-400/30 hover:text-accent"
               >
                 <ArrowLeft className="w-4 h-4" />
                 Back
@@ -535,7 +535,7 @@ const AllCompanies = () => {
             </div>
 
             <div className="w-full max-w-md">
-              <div className="flex items-center gap-3 px-4 py-3 border rounded-2xl border-fg/10 bg-fg/5 backdrop-blur-xl">
+              <div className="flex items-center gap-3 px-4 py-3 border rounded-2xl border-line/65 bg-raised/65 backdrop-blur-xl">
                 <Search className="w-5 h-5 text-muted" />
                 <input
                   type="text"
@@ -554,7 +554,7 @@ const AllCompanies = () => {
             transition={{ delay: 0.08, duration: 0.6 }}
             className="grid gap-4 mb-10 sm:grid-cols-2 lg:grid-cols-3"
           >
-            <div className="rounded-3xl border border-fg/10 bg-fg/4 p-5 backdrop-blur-xl">
+            <div className="rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur-xl">
               <div className="flex items-center gap-3">
                 <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-brand-500/10 text-accent">
                   <Building2 className="w-5 h-5" />
@@ -568,7 +568,7 @@ const AllCompanies = () => {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-fg/10 bg-fg/4 p-5 backdrop-blur-xl">
+            <div className="rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur-xl">
               <div className="flex items-center gap-3">
                 <div className="flex items-center justify-center w-12 h-12 text-positive rounded-2xl bg-teal-500/10">
                   <BriefcaseBusiness className="w-5 h-5" />
@@ -582,7 +582,7 @@ const AllCompanies = () => {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-fg/10 bg-fg/4 p-5 backdrop-blur-xl">
+            <div className="rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur-xl">
               <div className="flex items-center gap-3">
                 <div className="flex items-center justify-center w-12 h-12 text-caution rounded-2xl bg-yellow-500/10">
                   <Star className="w-5 h-5" />
@@ -602,9 +602,9 @@ const AllCompanies = () => {
               Array.from({ length: 6 }).map((_, index) => (
                 <div
                   key={index}
-                  className="animate-pulse rounded-3xl border border-fg/10 bg-fg/4 p-5 backdrop-blur-xl"
+                  className="animate-pulse rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur-xl"
                 >
-                  <div className="mb-5 h-28 rounded-3xl bg-fg/10" />
+                  <div className="mb-5 h-28 rounded-2xl bg-fg/10" />
                   <div className="h-24 rounded-2xl bg-fg/10" />
                   <div className="h-12 mt-5 rounded-xl bg-fg/10" />
                   <div className="h-12 mt-4 rounded-xl bg-fg/10" />
@@ -620,9 +620,9 @@ const AllCompanies = () => {
                   initial="hidden"
                   animate="visible"
                   whileHover={{ y: -8 }}
-                  className="rounded-3xl border border-fg/10 bg-fg/4 p-5 backdrop-blur-xl transition-all duration-300 hover:border-brand-400/30 hover:shadow-[0_18px_45px_rgba(0,0,0,0.35)]"
+                  className="rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur-xl transition-all duration-300 hover:border-brand-400/30 hover:shadow-[0_18px_45px_rgba(0,0,0,0.35)]"
                 >
-                  <div className="mb-5 flex min-h-30 items-center justify-center rounded-3xl bg-panel p-4 text-fg">
+                  <div className="mb-5 flex min-h-30 items-center justify-center rounded-2xl bg-panel p-4 text-fg">
                     <div className="text-center">
                       <img
                         src={company.logo}
@@ -638,7 +638,7 @@ const AllCompanies = () => {
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-fg/5">
+                  <div className="p-4 rounded-2xl bg-raised/65">
                     <div className="flex items-start justify-between gap-3">
                       <h3 className="text-xl font-semibold text-fg line-clamp-1">
                         {company.companyName}
@@ -709,7 +709,7 @@ const AllCompanies = () => {
                           )}`
                         )
                       }
-                      className="px-5 py-3 text-sm font-medium transition border rounded-2xl border-fg/10 bg-fg/5 text-secondary hover:border-brand-400/30 hover:text-accent"
+                      className="px-5 py-3 text-sm font-medium transition border rounded-2xl border-line/65 bg-raised/65 text-secondary hover:border-brand-400/30 hover:text-accent"
                     >
                       Explore company
                     </button>
@@ -719,7 +719,7 @@ const AllCompanies = () => {
           </div>
 
           {!loadingCompanies && filteredCompanies.length === 0 && (
-            <div className="mt-10 rounded-3xl border border-fg/10 bg-fg/4 p-10 text-center">
+            <div className="mt-10 rounded-2xl border border-line/65 bg-raised/65 p-10 text-center">
               <h3 className="text-xl font-semibold text-fg">
                 No companies found
               </h3>

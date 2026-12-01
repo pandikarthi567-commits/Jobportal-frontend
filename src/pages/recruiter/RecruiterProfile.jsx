@@ -231,9 +231,9 @@ const RecruiterProfile = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-canvas">
+      <div className="portal-page min-h-screen bg-canvas">
         <div className="flex min-h-screen items-center justify-center px-4">
-          <div className="rounded-3xl border border-fg/10 bg-fg/5 px-8 py-10 text-lg text-fg shadow-2xl backdrop-blur-xl">
+          <div className="rounded-2xl border border-line/65 bg-raised/65 px-8 py-10 text-lg text-fg shadow-lg shadow-black/12 backdrop-blur-xl">
             Loading recruiter profile...
           </div>
         </div>
@@ -242,7 +242,7 @@ const RecruiterProfile = () => {
   }
 
   return (
-    <div className="min-h-screen bg-canvas text-fg">
+    <div className="portal-page min-h-screen bg-canvas text-fg">
       <RecruiterHeader active="profile" subtitle="Recruiter Profile" />
 
       <div className="mx-auto max-w-7xl px-4 py-8 md:px-8">
@@ -250,7 +250,7 @@ const RecruiterProfile = () => {
           initial={{ opacity: 0, y: 35 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="mb-8 rounded-3xl border border-fg/10 bg-gradient-to-r from-raised via-raised to-raised p-6 shadow-2xl"
+          className="mb-8 rounded-2xl border border-line/65 bg-gradient-to-r from-raised via-raised to-raised p-6 shadow-lg shadow-black/12"
         >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
@@ -272,7 +272,7 @@ const RecruiterProfile = () => {
               <button
                 type="button"
                 onClick={() => navigate("/recruiter/dashboard")}
-                className="inline-flex items-center gap-2 rounded-2xl border border-fg/10 bg-fg/5 px-5 py-3 font-medium transition hover:bg-fg/10"
+                className="inline-flex items-center gap-2 rounded-2xl border border-line/65 bg-raised/65 px-5 py-3 font-medium transition hover:bg-fg/10"
               >
                 <ArrowLeft size={18} />
                 Back to Dashboard
@@ -286,7 +286,7 @@ const RecruiterProfile = () => {
             initial={{ opacity: 0, x: -25 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.45, delay: 0.1 }}
-            className="rounded-3xl border border-fg/10 bg-fg/5 p-6 text-fg shadow-2xl backdrop-blur-xl lg:col-span-1"
+            className="rounded-2xl border border-line/65 bg-raised/65 p-6 text-fg shadow-lg shadow-black/12 backdrop-blur-xl lg:col-span-1"
           >
             <div className="flex flex-col items-center text-center">
               <div className="relative">
@@ -297,7 +297,7 @@ const RecruiterProfile = () => {
                     className="h-32 w-32 rounded-2xl border-4 border-brand-400 object-cover shadow-lg"
                   />
                 ) : (
-                  <div className="flex h-32 w-32 items-center justify-center rounded-2xl border-4 border-brand-400 bg-fg/5 shadow-lg">
+                  <div className="flex h-32 w-32 items-center justify-center rounded-2xl border-4 border-brand-400 bg-raised/65 shadow-lg">
                     <Building2 size={50} className="text-accent" />
                   </div>
                 )}
@@ -352,7 +352,7 @@ const RecruiterProfile = () => {
               </label>
             </div>
 
-            <div className="mt-6 border-t border-fg/10 pt-6">
+            <div className="mt-6 border-t border-line/65 pt-6">
               <h3 className="mb-4 text-lg font-semibold text-fg">
                 Company Overview
               </h3>
@@ -391,11 +391,11 @@ const RecruiterProfile = () => {
             initial={{ opacity: 0, x: 25 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.45, delay: 0.15 }}
-            className="rounded-3xl border border-fg/10 bg-fg/5 p-6 text-fg shadow-2xl backdrop-blur-xl lg:col-span-2 md:p-8"
+            className="rounded-2xl border border-line/65 bg-raised/65 p-6 text-fg shadow-lg shadow-black/12 backdrop-blur-xl lg:col-span-2 md:p-8"
           >
             <form onSubmit={handleSubmit} className="space-y-8">
               <div>
-                <h3 className="mb-4 border-b border-fg/10 pb-3 text-xl font-semibold">
+                <h3 className="mb-4 border-b border-line/65 pb-3 text-xl font-semibold">
                   Recruiter Information
                 </h3>
 
@@ -441,7 +441,7 @@ const RecruiterProfile = () => {
               </div>
 
               <div>
-                <h3 className="mb-4 border-b border-fg/10 pb-3 text-xl font-semibold">
+                <h3 className="mb-4 border-b border-line/65 pb-3 text-xl font-semibold">
                   Company Information
                 </h3>
 
@@ -517,7 +517,7 @@ const RecruiterProfile = () => {
               </div>
 
               <div>
-                <h3 className="mb-4 border-b border-fg/10 pb-3 text-xl font-semibold">
+                <h3 className="mb-4 border-b border-line/65 pb-3 text-xl font-semibold">
                   Profile Summary
                 </h3>
 
@@ -559,7 +559,7 @@ const RecruiterProfile = () => {
                 <button
                   type="button"
                   onClick={() => navigate("/recruiter/dashboard")}
-                  className="rounded-xl border border-fg/10 bg-fg/5 px-6 py-3 transition hover:bg-fg/10"
+                  className="rounded-xl border border-line/65 bg-raised/65 px-6 py-3 transition hover:bg-fg/10"
                 >
                   Cancel
                 </button>
@@ -583,7 +583,7 @@ const RecruiterProfile = () => {
 
 const ProfileItem = ({ icon, text }) => {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-fg/10 bg-raised p-3">
+    <div className="flex items-center gap-3 rounded-xl border border-line/65 bg-raised p-3">
       {icon}
       <span className="text-sm">{text}</span>
     </div>
@@ -592,7 +592,7 @@ const ProfileItem = ({ icon, text }) => {
 
 const MiniOverviewRow = ({ icon, label, value }) => {
   return (
-    <div className="flex items-start gap-3 rounded-xl border border-fg/10 bg-raised p-3">
+    <div className="flex items-start gap-3 rounded-xl border border-line/65 bg-raised p-3">
       <div className="mt-0.5 text-accent">{icon}</div>
       <div>
         <p className="text-xs text-muted">{label}</p>
@@ -604,7 +604,7 @@ const MiniOverviewRow = ({ icon, label, value }) => {
 
 const SummaryInfoCard = ({ icon, label, value }) => {
   return (
-    <div className="rounded-2xl border border-fg/10 bg-raised p-4">
+    <div className="rounded-2xl border border-line/65 bg-raised p-4">
       <div className="mb-2 flex items-center gap-2 text-accent">
         {icon}
         <span className="text-sm font-medium">{label}</span>
@@ -634,7 +634,7 @@ const InputField = ({
         className={`flex items-center gap-3 rounded-2xl border bg-raised px-4 py-3 ${
           readOnly
             ? "border-gray-600 opacity-80"
-            : "border-fg/10 focus-within:border-brand-400"
+            : "border-line/65 focus-within:border-brand-400"
         } transition`}
       >
         <span className="text-accent">{icon}</span>
@@ -673,7 +673,7 @@ const TextAreaField = ({
         className={`flex items-start gap-3 rounded-2xl border bg-raised px-4 py-3 ${
           readOnly
             ? "border-gray-600 opacity-80"
-            : "border-fg/10 focus-within:border-brand-400"
+            : "border-line/65 focus-within:border-brand-400"
         } transition`}
       >
         <span className="mt-1 text-accent">{icon}</span>

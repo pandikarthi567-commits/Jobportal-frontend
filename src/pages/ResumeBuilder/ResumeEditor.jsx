@@ -609,7 +609,7 @@ const ResumeEditor = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-panel">
+      <div className="portal-page min-h-screen bg-panel">
         <JobPortalHeader
           searchTerm={headerSearch}
           setSearchTerm={setHeaderSearch}
@@ -630,7 +630,7 @@ const ResumeEditor = () => {
   }
 
   return (
-    <div className="min-h-screen bg-panel text-fg print:bg-panel">
+    <div className="portal-page min-h-screen bg-panel text-fg print:bg-panel">
       <div className="print:hidden">
         <JobPortalHeader
           searchTerm={headerSearch}
@@ -662,14 +662,14 @@ const ResumeEditor = () => {
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3 print:hidden">
             <button
               onClick={() => navigate("/resume-builder")}
-              className="inline-flex items-center gap-2 rounded-2xl border border-fg/10 bg-fg/5 px-4 py-2.5 text-sm font-medium text-secondary shadow-sm backdrop-blur transition hover:bg-fg/10"
+              className="inline-flex items-center gap-2 rounded-2xl border border-line/65 bg-raised/65 px-4 py-2.5 text-sm font-medium text-secondary shadow-sm backdrop-blur transition hover:bg-fg/10"
             >
               <ArrowLeft size={16} />
               Back
             </button>
 
             <div className="flex flex-wrap items-center gap-3">
-              <div className="rounded-2xl border border-fg/10 bg-fg/5 px-4 py-2 text-xs text-secondary">
+              <div className="rounded-2xl border border-line/65 bg-raised/65 px-4 py-2 text-xs text-secondary">
                 {autoSaving
                   ? "Autosaving..."
                   : lastSavedAt
@@ -698,7 +698,7 @@ const ResumeEditor = () => {
 
           <div className="grid gap-6 xl:grid-cols-[260px_1fr_0.9fr] print:grid-cols-1">
             <aside className="hidden xl:block print:hidden">
-              <div className="sticky top-24 rounded-[28px] border border-fg/10 bg-fg/5 p-5 shadow-xl backdrop-blur">
+              <div className="sticky top-24 rounded-[28px] border border-line/65 bg-raised/65 p-5 shadow-xl backdrop-blur">
                 <div className="mb-5 flex items-center gap-2">
                   <Sparkles size={18} className="text-accent" />
                   <h3 className="text-lg font-bold text-fg">Editor Steps</h3>
@@ -716,12 +716,12 @@ const ResumeEditor = () => {
                         className={`flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left transition ${
                           isActive
                             ? "bg-brand-500/15 text-accent"
-                            : "text-secondary hover:bg-fg/5"
+                            : "text-secondary hover:bg-raised/65"
                         }`}
                       >
                         <div
                           className={`flex h-9 w-9 items-center justify-center rounded-xl ${
-                            isActive ? "bg-brand-500/20" : "bg-fg/5"
+                            isActive ? "bg-brand-500/20" : "bg-raised/65"
                           }`}
                         >
                           <Icon size={16} />
@@ -739,7 +739,7 @@ const ResumeEditor = () => {
                   })}
                 </div>
 
-                <div className="mt-6 rounded-2xl border border-fg/10 bg-panel p-4">
+                <div className="mt-6 rounded-2xl border border-line/65 bg-panel p-4">
                   <div className="mb-2 flex items-center justify-between">
                     <span className="text-sm font-medium text-secondary">
                       Completion
@@ -783,7 +783,7 @@ const ResumeEditor = () => {
                     <select
                       value={selectedTemplateId}
                       onChange={(e) => setSelectedTemplateId(e.target.value)}
-                      className="w-full rounded-2xl border border-fg/10 bg-fg/5 px-4 py-4 text-sm text-fg outline-none transition focus:border-brand-400 focus:bg-fg/[0.07]"
+                      className="w-full rounded-xl border border-line/65 bg-raised/65 px-4 py-4 text-sm text-fg outline-none transition focus:border-brand-400 focus:bg-fg/[0.07]"
                     >
                       {TEMPLATE_OPTIONS.map((template) => (
                         <option
@@ -799,7 +799,7 @@ const ResumeEditor = () => {
                     <button
                       onClick={handleTemplateChange}
                       disabled={changingTemplate}
-                      className="rounded-2xl border border-fg/10 bg-fg/5 px-4 py-4 text-sm font-semibold text-secondary shadow-sm transition hover:bg-fg/10 disabled:opacity-70"
+                      className="rounded-2xl border border-line/65 bg-raised/65 px-4 py-4 text-sm font-semibold text-secondary shadow-sm transition hover:bg-fg/10 disabled:opacity-70"
                     >
                       {changingTemplate ? "Changing..." : "Apply Template"}
                     </button>
@@ -1219,7 +1219,7 @@ const ResumeEditor = () => {
             </div>
 
             <div ref={sectionRefs.preview} className="print:w-full">
-              <div className="mb-4 rounded-3xl border border-fg/10 bg-fg/5 p-4 print:hidden">
+              <div className="mb-4 rounded-2xl border border-line/65 bg-raised/65 p-4 print:hidden">
                 <div className="mb-3 flex items-center justify-between gap-3">
                   <p className="text-sm font-medium text-secondary">
                     Resume Strength{" "}
@@ -1258,7 +1258,7 @@ const ResumeEditor = () => {
                 </p>
               </div>
 
-              <div className="sticky top-24 rounded-[28px] border border-fg/10 bg-fg/5 p-4 shadow-sm backdrop-blur print:static print:rounded-none print:border-0 print:bg-transparent print:p-0 print:shadow-none">
+              <div className="sticky top-24 rounded-[28px] border border-line/65 bg-raised/65 p-4 shadow-sm backdrop-blur print:static print:rounded-none print:border-0 print:bg-transparent print:p-0 print:shadow-none">
                 <ResumePreview resume={form} />
               </div>
             </div>
@@ -1282,7 +1282,7 @@ const MotionSection = ({ children, innerRef }) => (
 );
 
 const SectionCard = ({ title, icon, children }) => (
-  <section className="rounded-[28px] border border-fg/10 bg-fg/5 p-6 shadow-sm backdrop-blur">
+  <section className="rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-sm backdrop-blur">
     <div className="mb-4 flex items-center gap-2">
       {icon}
       <h2 className="text-2xl font-bold text-fg">{title}</h2>
@@ -1292,7 +1292,7 @@ const SectionCard = ({ title, icon, children }) => (
 );
 
 const SectionRepeater = ({ title, icon, buttonText, onAdd, children }) => (
-  <section className="rounded-[28px] border border-fg/10 bg-fg/5 p-6 shadow-sm backdrop-blur">
+  <section className="rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-sm backdrop-blur">
     <div className="mb-4 flex items-center justify-between">
       <div className="flex items-center gap-2">
         {icon}
@@ -1316,7 +1316,7 @@ const RepeatCard = ({ children, onRemove }) => (
   <motion.div
     initial={{ opacity: 0, y: 10 }}
     animate={{ opacity: 1, y: 0 }}
-    className="rounded-3xl border border-fg/10 bg-panel p-4"
+    className="rounded-2xl border border-line/65 bg-panel p-4"
   >
     {children}
     <button
@@ -1346,7 +1346,7 @@ const FloatingInput = ({
         value={value}
         onChange={onChange}
         placeholder=" "
-        className="peer w-full rounded-2xl border border-fg/10 bg-fg/5 px-4 pb-3 pt-6 text-sm text-fg outline-none transition placeholder:text-transparent focus:border-brand-400 focus:bg-fg/[0.07]"
+        className="peer w-full rounded-xl border border-line/65 bg-raised/65 px-4 pb-3 pt-6 text-sm text-fg outline-none transition placeholder:text-transparent focus:border-brand-400 focus:bg-fg/[0.07]"
       />
       <label
         className={`pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-muted transition-all duration-200
@@ -1376,7 +1376,7 @@ const FloatingTextarea = ({
         value={value}
         onChange={onChange}
         placeholder=" "
-        className="peer w-full rounded-2xl border border-fg/10 bg-fg/5 px-4 pb-3 pt-6 text-sm text-fg outline-none transition placeholder:text-transparent focus:border-brand-400 focus:bg-fg/[0.07]"
+        className="peer w-full rounded-xl border border-line/65 bg-raised/65 px-4 pb-3 pt-6 text-sm text-fg outline-none transition placeholder:text-transparent focus:border-brand-400 focus:bg-fg/[0.07]"
       />
       <label
         className={`pointer-events-none absolute left-4 top-6 text-sm text-muted transition-all duration-200

@@ -264,7 +264,7 @@ const SavedJobs = () => {
   };
 
   return (
-    <div className="min-h-screen bg-canvas text-fg">
+    <div className="portal-page min-h-screen bg-canvas text-fg">
       <JobPortalHeader
         searchTerm={searchTerm}
         setSearchTerm={setSearchTerm}
@@ -289,7 +289,7 @@ const SavedJobs = () => {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="mb-8 rounded-[30px] border border-fg/10 bg-gradient-to-r from-panel via-panel to-canvas p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
+          className="mb-8 rounded-[30px] border border-line/65 bg-gradient-to-r from-panel via-panel to-canvas p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
         >
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
@@ -310,21 +310,21 @@ const SavedJobs = () => {
             </div>
 
             <div className="grid gap-4 sm:grid-cols-3">
-              <div className="rounded-2xl border border-fg/10 bg-fg/[0.04] px-5 py-4">
+              <div className="rounded-2xl border border-line/65 bg-fg/[0.04] px-5 py-4">
                 <p className="text-sm text-muted">Total Saved</p>
                 <h3 className="mt-1 text-2xl font-bold text-fg">
                   {stats.total}
                 </h3>
               </div>
 
-              <div className="rounded-2xl border border-fg/10 bg-fg/[0.04] px-5 py-4">
+              <div className="rounded-2xl border border-line/65 bg-fg/[0.04] px-5 py-4">
                 <p className="text-sm text-muted">Showing</p>
                 <h3 className="mt-1 text-2xl font-bold text-accent">
                   {stats.showing}
                 </h3>
               </div>
 
-              <div className="rounded-2xl border border-fg/10 bg-fg/[0.04] px-5 py-4">
+              <div className="rounded-2xl border border-line/65 bg-fg/[0.04] px-5 py-4">
                 <p className="text-sm text-muted">Locations</p>
                 <h3 className="mt-1 text-2xl font-bold text-info">
                   {stats.locations}
@@ -337,7 +337,7 @@ const SavedJobs = () => {
         <div className="mb-6">
           <button
             onClick={() => navigate(dashboardRoute)}
-            className="inline-flex items-center gap-2 rounded-full border border-fg/10 bg-fg/5 px-4 py-2.5 text-sm font-medium text-secondary transition hover:border-brand-400/30 hover:text-accent"
+            className="inline-flex items-center gap-2 rounded-full border border-line/65 bg-raised/65 px-4 py-2.5 text-sm font-medium text-secondary transition hover:border-brand-400/30 hover:text-accent"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to {isEmployer ? "Employer Dashboard" : "Dashboard"}
@@ -346,7 +346,7 @@ const SavedJobs = () => {
 
         {loading && (
           <div className="py-20 text-center">
-            <div className="inline-flex items-center gap-3 rounded-2xl border border-fg/10 bg-fg/[0.04] px-6 py-4 text-secondary">
+            <div className="inline-flex items-center gap-3 rounded-2xl border border-line/65 bg-fg/[0.04] px-6 py-4 text-secondary">
               <div className="h-3 w-3 animate-pulse rounded-full bg-brand-400" />
               Loading saved jobs...
             </div>
@@ -354,7 +354,7 @@ const SavedJobs = () => {
         )}
 
         {!loading && errorMessage && (
-          <div className="rounded-3xl border border-red-500/20 bg-red-500/10 p-5 text-danger">
+          <div className="rounded-2xl border border-red-500/20 bg-red-500/10 p-5 text-danger">
             {errorMessage}
           </div>
         )}
@@ -366,7 +366,7 @@ const SavedJobs = () => {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="rounded-[30px] border border-fg/10 bg-fg/[0.04] px-6 py-16 text-center"
+              className="rounded-[30px] border border-line/65 bg-fg/[0.04] px-6 py-16 text-center"
             >
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-400/10">
                 <Bookmark className="h-8 w-8 text-accent" />
@@ -395,7 +395,7 @@ const SavedJobs = () => {
           !errorMessage &&
           savedJobs.length > 0 &&
           filteredJobs.length === 0 && (
-            <div className="rounded-[28px] border border-fg/10 bg-fg/[0.04] px-6 py-14 text-center">
+            <div className="rounded-[28px] border border-line/65 bg-fg/[0.04] px-6 py-14 text-center">
               <h3 className="text-2xl font-semibold text-fg">
                 No matching jobs found
               </h3>
@@ -420,7 +420,7 @@ const SavedJobs = () => {
                   variants={card}
                   whileHover={{ y: -6 }}
                   exit={{ opacity: 0, y: 20 }}
-                  className="group rounded-[28px] border border-fg/10 bg-gradient-to-b from-fg/[0.06] to-fg/[0.03] p-5 shadow-[0_18px_45px_rgba(0,0,0,0.28)] backdrop-blur-xl transition-all duration-300 hover:border-brand-400/25"
+                  className="group rounded-[28px] border border-line/65 bg-gradient-to-b from-fg/[0.06] to-fg/[0.03] p-5 shadow-[0_18px_45px_rgba(0,0,0,0.28)] backdrop-blur-xl transition-all duration-300 hover:border-brand-400/25"
                 >
                   <div className="mb-5 flex items-start justify-between gap-4">
                     <div className="flex min-w-0 items-center gap-4">
@@ -488,13 +488,13 @@ const SavedJobs = () => {
                       job.skills.slice(0, 4).map((skill, index) => (
                         <span
                           key={index}
-                          className="rounded-full border border-fg/10 bg-fg/[0.05] px-3 py-1 text-xs text-secondary"
+                          className="rounded-full border border-line/65 bg-fg/[0.05] px-3 py-1 text-xs text-secondary"
                         >
                           {skill}
                         </span>
                       ))
                     ) : (
-                      <span className="rounded-full border border-fg/10 bg-fg/[0.05] px-3 py-1 text-xs text-secondary">
+                      <span className="rounded-full border border-line/65 bg-fg/[0.05] px-3 py-1 text-xs text-secondary">
                         General Role
                       </span>
                     )}

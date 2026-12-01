@@ -141,12 +141,12 @@ const AcademicAchievements = ({
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.96, opacity: 0, y: 30 }}
             transition={{ duration: 0.25 }}
-            className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-fg/10 bg-raised p-8 shadow-2xl"
+            className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-line/65 bg-raised p-8 shadow-lg shadow-black/12"
           >
             <button
               type="button"
               onClick={() => closeModal("accomplishments")}
-              className="absolute right-5 top-5 rounded-xl p-2 text-muted transition hover:bg-fg/5 hover:text-fg"
+              className="absolute right-5 top-5 rounded-xl p-2 text-muted transition hover:bg-raised/65 hover:text-fg"
             >
               <X size={22} />
             </button>
@@ -165,7 +165,7 @@ const AcademicAchievements = ({
                 Selected achievements
               </label>
 
-              <div className="flex min-h-17.5 flex-wrap gap-3 rounded-2xl border border-fg/10 bg-fg/5 p-4">
+              <div className="flex min-h-17.5 flex-wrap gap-3 rounded-2xl border border-line/65 bg-raised/65 p-4">
                 {selectedAchievements.length > 0 ? (
                   selectedAchievements.map((item) => (
                     <span
@@ -207,7 +207,7 @@ const AcademicAchievements = ({
                       className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm transition ${
                         active
                           ? "border-brand-500 bg-brand-600 text-white"
-                          : "border-fg/10 bg-fg/5 text-secondary hover:bg-fg/10"
+                          : "border-line/65 bg-raised/65 text-secondary hover:bg-fg/10"
                       }`}
                     >
                       {!active && <Plus size={14} />}
@@ -229,7 +229,7 @@ const AcademicAchievements = ({
                   value={otherAchievement || ""}
                   onChange={(e) => setOtherAchievement(e.target.value)}
                   placeholder="Enter custom achievement"
-                  className="w-full rounded-2xl border border-fg/10 bg-fg/5 p-3 text-fg outline-none placeholder:text-muted focus:border-brand-500"
+                  className="w-full rounded-xl border border-line/65 bg-raised/65 p-3 text-fg outline-none placeholder:text-muted focus:border-brand-500"
                 />
                 <button
                   type="button"
@@ -250,7 +250,7 @@ const AcademicAchievements = ({
                 {selectedAchievements.map((item) => (
                   <div
                     key={item.title}
-                    className="rounded-2xl border border-fg/10 bg-fg/5 p-5"
+                    className="rounded-2xl border border-line/65 bg-raised/65 p-5"
                   >
                     <p className="mb-4 text-base font-semibold text-accent">
                       {item.title}
@@ -271,7 +271,7 @@ const AcademicAchievements = ({
                             )
                           }
                           placeholder="Describe this achievement"
-                          className="min-h-25 w-full rounded-2xl border border-fg/10 bg-fg/5 p-3 text-fg outline-none placeholder:text-muted focus:border-brand-500"
+                          className="min-h-25 w-full rounded-xl border border-line/65 bg-raised/65 p-3 text-fg outline-none placeholder:text-muted focus:border-brand-500"
                         />
                       </div>
 
@@ -290,7 +290,7 @@ const AcademicAchievements = ({
                             )
                           }
                           placeholder="e.g. 2025"
-                          className="w-full rounded-2xl border border-fg/10 bg-fg/5 p-3 text-fg outline-none placeholder:text-muted focus:border-brand-500"
+                          className="w-full rounded-xl border border-line/65 bg-raised/65 p-3 text-fg outline-none placeholder:text-muted focus:border-brand-500"
                         />
                       </div>
                     </div>
@@ -299,7 +299,7 @@ const AcademicAchievements = ({
               </div>
             )}
 
-            <div className="mt-10 flex items-center justify-end gap-4 border-t border-fg/10 pt-6">
+            <div className="mt-10 flex items-center justify-end gap-4 border-t border-line/65 pt-6">
               <button
                 type="button"
                 className="px-5 py-2.5 text-sm font-medium text-muted transition hover:text-fg"

@@ -257,10 +257,10 @@ const DashboardHeader = ({
   handleLogout,
 }) => {
   return (
-    <header className="sticky top-0 z-40 border-b border-fg/10 bg-canvas/95 backdrop-blur-xl">
+    <header className="portal-navigation sticky top-0 z-40 border-b border-line/65 bg-canvas/95 backdrop-blur-xl">
       <div className="mx-auto flex max-w-387.5 items-center justify-between gap-4 px-4 py-5 md:px-6 lg:px-10">
         <div className="flex min-w-fit items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-400/15 shadow-[0_0_25px_rgba(18,103,95,0.18)]">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-400/15 shadow-[0_0_25px_rgba(181,31,36,0.18)]">
             <BriefcaseBusiness className="h-6 w-6 text-accent" />
           </div>
 
@@ -278,7 +278,7 @@ const DashboardHeader = ({
         </div>
 
         <div className="hidden flex-1 px-2 lg:block">
-          <div className="mx-auto flex max-w-3xl items-center gap-3 rounded-[22px] border border-fg/10 bg-panel px-5 py-4 text-muted shadow-inner">
+          <div className="mx-auto flex max-w-3xl items-center gap-3 rounded-[22px] border border-line/65 bg-panel px-5 py-4 text-muted shadow-inner">
             <Search className="h-5 w-5 shrink-0 text-muted" />
             <input
               type="text"
@@ -293,7 +293,7 @@ const DashboardHeader = ({
         <div className="flex min-w-fit items-center gap-3">
           <button
             onClick={() => navigate(dashboardRoute)}
-            className="hidden items-center gap-2 rounded-full px-4 py-2 text-secondary transition hover:bg-fg/5 md:inline-flex"
+            className="hidden items-center gap-2 rounded-full px-4 py-2 text-secondary transition hover:bg-raised/65 md:inline-flex"
           >
             <Home className="h-5 w-5" />
             <span className="font-medium">Home</span>
@@ -305,7 +305,7 @@ const DashboardHeader = ({
                 setProfileOpen(false);
                 setNotificationOpen((prev) => !prev);
               }}
-              className="relative flex h-12 w-12 items-center justify-center rounded-full border border-fg/10 bg-fg/5 text-secondary transition hover:bg-fg/10"
+              className="relative flex h-12 w-12 items-center justify-center rounded-full border border-line/65 bg-raised/65 text-secondary transition hover:bg-fg/10"
             >
               <Bell className="h-5 w-5" />
               {notifications.length > 0 && (
@@ -321,9 +321,9 @@ const DashboardHeader = ({
                   initial={{ opacity: 0, y: 8, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                  className="absolute right-0 top-14 z-50 w-80 overflow-hidden rounded-3xl border border-fg/10 bg-panel shadow-2xl"
+                  className="absolute right-0 top-14 z-50 w-80 overflow-hidden rounded-2xl border border-line/65 bg-panel shadow-lg shadow-black/12"
                 >
-                  <div className="border-b border-fg/10 px-4 py-3">
+                  <div className="border-b border-line/65 px-4 py-3">
                     <h3 className="text-sm font-semibold text-fg">
                       Notifications
                     </h3>
@@ -346,7 +346,7 @@ const DashboardHeader = ({
                             setNotificationOpen(false);
                             navigate(`/find-job/${job._id}`);
                           }}
-                          className="block w-full border-b border-fg/10 px-4 py-4 text-left transition last:border-b-0 hover:bg-fg/4"
+                          className="block w-full border-b border-line/65 px-4 py-4 text-left transition last:border-b-0 hover:bg-raised/65"
                         >
                           <p className="line-clamp-1 text-sm font-semibold text-fg">
                             {job.title}
@@ -370,12 +370,12 @@ const DashboardHeader = ({
                 setNotificationOpen(false);
                 setProfileOpen((prev) => !prev);
               }}
-              className="flex items-center gap-3 rounded-[22px] border border-fg/10 bg-panel px-3 py-2"
+              className="flex items-center gap-3 rounded-[22px] border border-line/65 bg-panel px-3 py-2"
             >
               <img
                 src={user.profilePic || DEFAULT_AVATAR}
                 alt="profile"
-                className="h-11 w-11 rounded-full border border-fg/10 bg-panel object-cover"
+                className="h-11 w-11 rounded-full border border-line/65 bg-panel object-cover"
                 onError={(e) => {
                   e.currentTarget.src = DEFAULT_AVATAR;
                 }}
@@ -395,14 +395,14 @@ const DashboardHeader = ({
                   initial={{ opacity: 0, y: 8, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                  className="absolute right-0 top-16 z-50 w-60 overflow-hidden rounded-3xl border border-fg/10 bg-panel shadow-2xl"
+                  className="absolute right-0 top-16 z-50 w-60 overflow-hidden rounded-2xl border border-line/65 bg-panel shadow-lg shadow-black/12"
                 >
                   <button
                     onClick={() => {
                       setProfileOpen(false);
                       navigate("/profile");
                     }}
-                    className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-fg/4"
+                    className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-raised/65"
                   >
                     <User size={16} />
                     Profile
@@ -413,7 +413,7 @@ const DashboardHeader = ({
                       setProfileOpen(false);
                       navigate("/saved-jobs");
                     }}
-                    className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-fg/4"
+                    className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-raised/65"
                   >
                     <Briefcase size={16} />
                     Saved Jobs
@@ -424,7 +424,7 @@ const DashboardHeader = ({
                       setProfileOpen(false);
                       navigate("/applied-jobs");
                     }}
-                    className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-fg/4"
+                    className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-raised/65"
                   >
                     <CheckCircle2 size={16} />
                     Applied Jobs
@@ -435,7 +435,7 @@ const DashboardHeader = ({
                       setProfileOpen(false);
                       navigate("/resume-builder");
                     }}
-                    className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-fg/4"
+                    className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-raised/65"
                   >
                     <FileText size={16} />
                     Resume Builder
@@ -456,7 +456,7 @@ const DashboardHeader = ({
       </div>
 
       <div className="px-4 pb-4 md:px-6 lg:hidden">
-        <div className="flex items-center gap-3 rounded-[20px] border border-fg/10 bg-panel px-4 py-3 text-muted">
+        <div className="flex items-center gap-3 rounded-[20px] border border-line/65 bg-panel px-4 py-3 text-muted">
           <Search className="h-5 w-5 shrink-0 text-muted" />
           <input
             type="text"
@@ -473,7 +473,7 @@ const DashboardHeader = ({
 
 const StatCard = ({ label, value, valueClassName = "text-fg" }) => {
   return (
-    <div className="rounded-2xl border border-fg/10 bg-fg/4 px-5 py-4">
+    <div className="rounded-2xl border border-line/65 bg-raised/65 px-5 py-4">
       <p className="text-sm text-muted">{label}</p>
       <h3 className={`mt-1 text-2xl font-bold ${valueClassName}`}>{value}</h3>
     </div>
@@ -974,7 +974,7 @@ const JobSeekerDashboard = () => {
   }, [userLocation.latitude, userLocation.longitude]);
 
   return (
-    <div className="min-h-screen bg-panel text-fg">
+    <div className="portal-page min-h-screen bg-panel text-fg">
       <DashboardHeader
         search={search}
         setSearch={setSearch}
@@ -995,7 +995,7 @@ const JobSeekerDashboard = () => {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="mb-8 rounded-[30px] border border-fg/10 bg-linear-to-r from-panel via-panel to-canvas p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
+          className="mb-8 rounded-[30px] border border-line/65 bg-linear-to-r from-panel via-panel to-canvas p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
         >
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
@@ -1036,7 +1036,7 @@ const JobSeekerDashboard = () => {
         </motion.div>
 
         <div className="grid gap-6 xl:grid-cols-[320px_minmax(0,1fr)_300px]">
-          <aside className="h-fit rounded-[30px] border border-fg/10 bg-linear-to-b from-fg/5 to-fg/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.25)] xl:sticky xl:top-28">
+          <aside className="h-fit rounded-[30px] border border-line/65 bg-linear-to-b from-fg/5 to-fg/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.25)] xl:sticky xl:top-28">
             <h2 className="mb-5 text-xl font-bold text-fg">Filters</h2>
 
             <div className="mb-6">
@@ -1112,7 +1112,7 @@ const JobSeekerDashboard = () => {
                 <p className="mb-3 text-sm font-medium text-secondary">
                   Your Location
                 </p>
-                <div className="overflow-hidden rounded-2xl border border-fg/10">
+                <div className="overflow-hidden rounded-2xl border border-line/65">
                   <MapContainer
                     key={`${safeMapCenter[0]}-${safeMapCenter[1]}`}
                     center={safeMapCenter}
@@ -1129,7 +1129,7 @@ const JobSeekerDashboard = () => {
               </div>
             )}
 
-            <div className="mt-6 rounded-2xl border border-fg/10 bg-fg/4 p-4">
+            <div className="mt-6 rounded-2xl border border-line/65 bg-raised/65 p-4">
               <p className="text-sm text-muted">Filtered Jobs</p>
               <p className="mt-1 text-2xl font-bold text-fg">
                 {filteredJobs.length}
@@ -1164,7 +1164,7 @@ const JobSeekerDashboard = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.04 }}
                     whileHover={{ y: -3 }}
-                    className="cursor-pointer rounded-[28px] border border-fg/10 bg-linear-to-b from-fg/6 to-fg/3 p-5 shadow-[0_18px_45px_rgba(0,0,0,0.28)] transition-all duration-300 hover:border-brand-400/25"
+                    className="cursor-pointer rounded-[28px] border border-line/65 bg-linear-to-b from-fg/6 to-fg/3 p-5 shadow-[0_18px_45px_rgba(0,0,0,0.28)] transition-all duration-300 hover:border-brand-400/25"
                   >
                     <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
                       <div className="min-w-0 flex-1">
@@ -1193,7 +1193,7 @@ const JobSeekerDashboard = () => {
                             {job.companyName || job.consultancyName || "Company"}
                           </span>
 
-                          <span className="inline-flex items-center gap-1 rounded-full bg-fg/5 px-3 py-1 text-caution">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-raised/65 px-3 py-1 text-caution">
                             <Star size={15} fill="currentColor" />
                             <span>{rating}</span>
                           </span>
@@ -1250,7 +1250,7 @@ const JobSeekerDashboard = () => {
                               job.skills.slice(0, 8).map((skill, i) => (
                                 <span
                                   key={i}
-                                  className="rounded-full border border-fg/10 bg-fg/5 px-3 py-1 text-xs text-secondary"
+                                  className="rounded-full border border-line/65 bg-raised/65 px-3 py-1 text-xs text-secondary"
                                 >
                                   {skill}
                                 </span>
@@ -1265,7 +1265,7 @@ const JobSeekerDashboard = () => {
                       </div>
 
                       <div className="flex flex-row items-center justify-between gap-4 lg:w-45 lg:flex-col lg:items-end">
-                        <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-fg/10 bg-panel p-2">
+                        <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-line/65 bg-panel p-2">
                           <img
                             src={getCompanyLogo(job)}
                             alt="Company Logo"
@@ -1282,7 +1282,7 @@ const JobSeekerDashboard = () => {
                             className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
                               saved
                                 ? "border-brand-400/30 bg-brand-400/10 text-accent"
-                                : "border-fg/10 bg-fg/4 text-secondary hover:border-brand-400/30 hover:text-accent"
+                                : "border-line/65 bg-raised/65 text-secondary hover:border-brand-400/30 hover:text-accent"
                             }`}
                           >
                             <Bookmark
@@ -1310,7 +1310,7 @@ const JobSeekerDashboard = () => {
               })}
 
               {displayJobs.length === 0 && (
-                <div className="rounded-[30px] border border-fg/10 bg-fg/4 p-10 text-center">
+                <div className="rounded-[30px] border border-line/65 bg-raised/65 p-10 text-center">
                   <h3 className="text-xl font-semibold text-fg">
                     No jobs found
                   </h3>
@@ -1324,7 +1324,7 @@ const JobSeekerDashboard = () => {
             </div>
           </section>
 
-          <aside className="h-fit rounded-[30px] border border-fg/10 bg-linear-to-b from-fg/5 to-fg/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.25)] xl:sticky xl:top-28">
+          <aside className="h-fit rounded-[30px] border border-line/65 bg-linear-to-b from-fg/5 to-fg/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.25)] xl:sticky xl:top-28">
             <div className="mb-5 flex items-center gap-2">
               <Bell size={18} className="text-secondary" />
               <h2 className="text-lg font-semibold text-fg">
@@ -1344,7 +1344,7 @@ const JobSeekerDashboard = () => {
                   <button
                     key={job._id}
                     onClick={() => navigate(`/find-job/${job._id}`)}
-                    className="block w-full rounded-2xl border border-fg/10 bg-fg/4 p-4 text-left transition hover:bg-fg/6"
+                    className="block w-full rounded-2xl border border-line/65 bg-raised/65 p-4 text-left transition hover:bg-fg/6"
                   >
                     <p className="line-clamp-1 text-sm font-semibold text-fg">
                       {job.title}

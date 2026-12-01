@@ -32,7 +32,7 @@ const LoadingScreen = ({ onFinish }) => {
           initial={{ opacity: 0, scale: 0.82 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.1, ease: "easeOut" }}
-          className="rounded-4xl border border-fg/10 bg-fg/4 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl"
+          className="rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl"
         >
           <motion.img
             src={Logo}

@@ -342,12 +342,12 @@ const SignUp = () => {
 
   if (formState.success) {
     return (
-      <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-canvas px-4">
+      <div className="portal-page relative flex min-h-screen items-center justify-center overflow-hidden bg-canvas px-4">
         <motion.div
           initial={{ opacity: 0, scale: 0.88, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="relative z-10 w-full max-w-md rounded-3xl border border-fg/10 bg-fg/10 p-8 text-center shadow-[0_25px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
+          className="relative z-10 w-full max-w-md rounded-2xl border border-line/65 bg-fg/10 p-8 text-center shadow-[0_25px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
         >
           <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-emerald-500/15 ring-1 ring-emerald-400/30">
             <CheckCircle2 className="h-10 w-10 text-emerald-400" />
@@ -370,16 +370,16 @@ const SignUp = () => {
     "group flex w-full items-center justify-center gap-3 rounded-2xl border px-4 py-3.5 text-sm font-medium transition-all duration-300";
 
   const inputClass =
-    "w-full rounded-2xl border border-fg/10 bg-fg/5 py-3.5 pl-12 pr-4 text-fg outline-none transition-all duration-300 placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/8 focus:ring-4 focus:ring-brand-500/10";
+    "w-full rounded-xl border border-line/65 bg-raised/65 py-3.5 pl-12 pr-4 text-fg outline-none transition-all duration-300 placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/8 focus:ring-4 focus:ring-brand-500/10";
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-canvas">
+    <div className="portal-page relative min-h-screen overflow-hidden bg-canvas">
       <div className="relative z-10 flex min-h-screen items-center justify-center px-4 py-10">
         <motion.div
           initial={{ opacity: 0, y: 35 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="grid w-full max-w-7xl overflow-hidden rounded-4xl border border-fg/10 bg-fg/5 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid-cols-2"
+          className="grid w-full max-w-7xl overflow-hidden rounded-2xl border border-line/65 bg-raised/65 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid-cols-2"
         >
           <div className="relative hidden overflow-hidden lg:flex">
             <div className="absolute inset-0 bg-linear-to-br from-brand-500/20 via-brand-500/10 to-emerald-500/10" />
@@ -413,7 +413,7 @@ const SignUp = () => {
               </div>
 
               <div className="grid gap-4">
-                <div className="rounded-2xl border border-fg/10 bg-fg/10 p-4">
+                <div className="rounded-2xl border border-line/65 bg-fg/10 p-4">
                   <div className="flex items-start gap-3">
                     <ShieldCheck className="mt-0.5 h-5 w-5 text-emerald-400" />
                     <div>
@@ -428,7 +428,7 @@ const SignUp = () => {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-fg/10 bg-fg/10 p-4">
+                <div className="rounded-2xl border border-line/65 bg-fg/10 p-4">
                   <div className="flex items-start gap-3">
                     <Sparkles className="mt-0.5 h-5 w-5 text-accent" />
                     <div>
@@ -571,7 +571,7 @@ const SignUp = () => {
                       value={formData.password}
                       onChange={handleInputChange}
                       placeholder="Create a strong password"
-                      className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3.5 pl-12 pr-12 text-fg outline-none transition-all duration-300 placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/8 focus:ring-4 focus:ring-brand-500/10"
+                      className="w-full rounded-xl border border-line/65 bg-raised/65 py-3.5 pl-12 pr-12 text-fg outline-none transition-all duration-300 placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/8 focus:ring-4 focus:ring-brand-500/10"
                       autoComplete="new-password"
                     />
                     <button
@@ -611,7 +611,7 @@ const SignUp = () => {
                       className={`rounded-lg border px-3 py-2 ${
                         passwordChecks.length
                           ? "border-emerald-500/30 bg-emerald-500/10 text-positive"
-                          : "border-fg/10 bg-fg/5 text-muted"
+                          : "border-line/65 bg-raised/65 text-muted"
                       }`}
                     >
                       8+ characters
@@ -620,7 +620,7 @@ const SignUp = () => {
                       className={`rounded-lg border px-3 py-2 ${
                         passwordChecks.uppercase
                           ? "border-emerald-500/30 bg-emerald-500/10 text-positive"
-                          : "border-fg/10 bg-fg/5 text-muted"
+                          : "border-line/65 bg-raised/65 text-muted"
                       }`}
                     >
                       One uppercase
@@ -629,7 +629,7 @@ const SignUp = () => {
                       className={`rounded-lg border px-3 py-2 ${
                         passwordChecks.lowercase
                           ? "border-emerald-500/30 bg-emerald-500/10 text-positive"
-                          : "border-fg/10 bg-fg/5 text-muted"
+                          : "border-line/65 bg-raised/65 text-muted"
                       }`}
                     >
                       One lowercase
@@ -638,7 +638,7 @@ const SignUp = () => {
                       className={`rounded-lg border px-3 py-2 ${
                         passwordChecks.number
                           ? "border-emerald-500/30 bg-emerald-500/10 text-positive"
-                          : "border-fg/10 bg-fg/5 text-muted"
+                          : "border-line/65 bg-raised/65 text-muted"
                       }`}
                     >
                       One number
@@ -660,7 +660,7 @@ const SignUp = () => {
                       className={`rounded-2xl border p-5 text-left transition ${
                         formData.role === "JobSeeker"
                           ? "border-brand-400/50 bg-brand-500/10 shadow-lg shadow-brand-500/10"
-                          : "border-fg/10 bg-fg/5 hover:border-brand-400/20"
+                          : "border-line/65 bg-raised/65 hover:border-brand-400/20"
                       }`}
                     >
                       <UserCheck
@@ -684,7 +684,7 @@ const SignUp = () => {
                       className={`rounded-2xl border p-5 text-left transition ${
                         formData.role === "Employer"
                           ? "border-emerald-400/50 bg-emerald-500/10 shadow-lg shadow-emerald-500/10"
-                          : "border-fg/10 bg-fg/5 hover:border-emerald-400/20"
+                          : "border-line/65 bg-raised/65 hover:border-emerald-400/20"
                       }`}
                     >
                       <Building2
@@ -839,7 +839,7 @@ const SignUp = () => {
                   whileHover={{ scale: 1.01 }}
                   whileTap={{ scale: 0.985 }}
                   onClick={() => setShowMoreOptions((prev) => !prev)}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl border border-fg/10 bg-fg/5 px-4 py-3.5 font-medium text-fg transition hover:border-brand-400/30 hover:bg-fg/10"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl border border-line/65 bg-raised/65 px-4 py-3.5 font-medium text-fg transition hover:border-brand-400/30 hover:bg-fg/10"
                 >
                   Other signup options
                   {showMoreOptions ? (
@@ -865,7 +865,7 @@ const SignUp = () => {
                           whileTap={{ scale: 0.99 }}
                           onClick={() => handleSocialSignup("google")}
                           disabled={formState.socialLoading === "google"}
-                          className={`${socialBtnBase} border-fg/10 bg-panel text-fg hover:bg-raised disabled:cursor-not-allowed disabled:opacity-70`}
+                          className={`${socialBtnBase} border-line/65 bg-panel text-fg hover:bg-raised disabled:cursor-not-allowed disabled:opacity-70`}
                         >
                           {formState.socialLoading === "google" ? (
                             <Loader2 className="h-5 w-5 animate-spin" />
@@ -896,7 +896,7 @@ const SignUp = () => {
                           whileHover={{ y: -2, scale: 1.01 }}
                           whileTap={{ scale: 0.99 }}
                           onClick={() => handleSocialSignup("email")}
-                          className={`${socialBtnBase} border-fg/10 bg-fg/5 text-fg hover:border-brand-400/30 hover:bg-fg/10`}
+                          className={`${socialBtnBase} border-line/65 bg-raised/65 text-fg hover:border-brand-400/30 hover:bg-fg/10`}
                         >
                           <EmailIcon className="text-accent" />
                           Continue with Email
