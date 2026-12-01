@@ -256,7 +256,7 @@ const ResumeDashboard = () => {
   }, [resumes, combinedSearchTerm, sortBy]);
 
   return (
-    <div className="min-h-screen bg-dark-2 text-white">
+    <div className="min-h-screen bg-panel text-fg">
       <JobPortalHeader
         searchTerm={headerSearchTerm}
         setSearchTerm={setHeaderSearchTerm}
@@ -268,9 +268,9 @@ const ResumeDashboard = () => {
 
       <div className="relative px-4 py-8 sm:px-6 lg:px-10">
         <div className="pointer-events-none fixed inset-0 overflow-hidden">
-          <div className="absolute -left-25 -top-25 h-72 w-72 rounded-full bg-coral-500/10 blur-3xl" />
+          <div className="absolute -left-25 -top-25 h-72 w-72 rounded-full bg-brand-500/10 blur-3xl" />
           <div className="absolute -bottom-30 -right-25 h-80 w-80 rounded-full bg-indigo-500/10 blur-3xl" />
-          <div className="absolute left-1/2 top-1/3 h-72 w-72 -translate-x-1/2 rounded-full bg-coral-400/5 blur-3xl" />
+          <div className="absolute left-1/2 top-1/3 h-72 w-72 -translate-x-1/2 rounded-full bg-brand-400/5 blur-3xl" />
         </div>
 
         <motion.div
@@ -279,19 +279,19 @@ const ResumeDashboard = () => {
           animate="visible"
           className="relative mx-auto max-w-7xl"
         >
-          <div className="overflow-hidden rounded-[34px] border border-white/10 bg-white/5 shadow-2xl backdrop-blur-xl">
+          <div className="overflow-hidden rounded-[34px] border border-fg/10 bg-fg/5 shadow-2xl backdrop-blur-xl">
             <div className="grid gap-0 lg:grid-cols-[1.25fr_0.75fr]">
               <div className="p-8 md:p-10">
-                <div className="inline-flex items-center gap-2 rounded-full border border-coral-400/20 bg-coral-500/10 px-4 py-2 text-sm font-semibold text-coral-300">
+                <div className="inline-flex items-center gap-2 rounded-full border border-brand-400/20 bg-brand-500/10 px-4 py-2 text-sm font-semibold text-accent">
                   <FileText size={16} />
                   Resume Builder
                 </div>
 
-                <h1 className="mt-5 text-4xl font-bold tracking-tight text-white">
+                <h1 className="mt-5 text-4xl font-bold tracking-tight text-fg">
                   Build, edit and manage resumes in one place
                 </h1>
 
-                <p className="mt-4 max-w-2xl text-base leading-7 text-slate-300">
+                <p className="mt-4 max-w-2xl text-base leading-7 text-secondary">
                   Create multiple resumes for different job roles, preview
                   details, switch templates, duplicate versions, and download
                   polished PDF resumes for job applications.
@@ -302,7 +302,7 @@ const ResumeDashboard = () => {
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={() => navigate("/resume-builder/templates")}
-                    className="inline-flex items-center gap-2 rounded-2xl bg-coral-600 px-6 py-3.5 font-semibold text-white shadow-lg transition hover:bg-coral-700"
+                    className="inline-flex items-center gap-2 rounded-2xl bg-brand-600 px-6 py-3.5 font-semibold text-white shadow-lg transition hover:bg-brand-700"
                   >
                     <Plus size={18} />
                     Create New Resume
@@ -310,8 +310,8 @@ const ResumeDashboard = () => {
                 </div>
               </div>
 
-              <div className="bg-linear-to-br from-slate-950 via-slate-900 to-coral-950 p-8 text-white">
-                <div className="flex items-center gap-2 text-sm font-semibold text-coral-300">
+              <div className="bg-linear-to-br from-canvas via-panel to-brand-500/12 p-8 text-fg">
+                <div className="flex items-center gap-2 text-sm font-semibold text-accent">
                   <Sparkles size={16} />
                   Smart Resume Tip
                 </div>
@@ -320,70 +320,70 @@ const ResumeDashboard = () => {
                   Keep one resume for each target role
                 </h2>
 
-                <p className="mt-3 text-sm leading-7 text-slate-300">
+                <p className="mt-3 text-sm leading-7 text-secondary">
                   Maintain separate resumes for frontend, backend, full-stack,
                   internships, fresher roles, and campus placements.
                 </p>
 
                 <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur">
-                    <p className="text-sm text-slate-300">Total resumes</p>
-                    <p className="mt-2 text-4xl font-bold text-white">
+                  <div className="rounded-3xl border border-fg/10 bg-fg/5 p-5 backdrop-blur">
+                    <p className="text-sm text-secondary">Total resumes</p>
+                    <p className="mt-2 text-4xl font-bold text-fg">
                       {resumes.length}
                     </p>
                   </div>
 
-                  <div className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur">
-                    <p className="text-sm text-slate-300">Templates available</p>
-                    <p className="mt-2 text-4xl font-bold text-white">12+</p>
+                  <div className="rounded-3xl border border-fg/10 bg-fg/5 p-5 backdrop-blur">
+                    <p className="text-sm text-secondary">Templates available</p>
+                    <p className="mt-2 text-4xl font-bold text-fg">12+</p>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="mt-8 grid gap-4 rounded-[28px] border border-white/10 bg-white/5 p-4 backdrop-blur md:grid-cols-[1fr_auto_auto]">
+          <div className="mt-8 grid gap-4 rounded-[28px] border border-fg/10 bg-fg/5 p-4 backdrop-blur md:grid-cols-[1fr_auto_auto]">
             <div className="relative">
               <Search
                 size={18}
-                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted"
               />
               <input
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search by title, name, role or template"
-                className="w-full rounded-2xl border border-white/10 bg-white/5 py-3 pl-11 pr-4 text-sm text-white outline-none placeholder:text-slate-500 focus:border-coral-400"
+                className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3 pl-11 pr-4 text-sm text-fg outline-none placeholder:text-muted focus:border-brand-400"
               />
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-slate-300">
+              <div className="inline-flex items-center gap-2 rounded-2xl border border-fg/10 bg-fg/5 px-4 py-3 text-secondary">
                 <Filter size={16} />
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
                   className="bg-transparent text-sm outline-none"
                 >
-                  <option value="updated" className="bg-slate-900">
+                  <option value="updated" className="bg-panel">
                     Sort: Updated
                   </option>
-                  <option value="title" className="bg-slate-900">
+                  <option value="title" className="bg-panel">
                     Sort: Title
                   </option>
-                  <option value="template" className="bg-slate-900">
+                  <option value="template" className="bg-panel">
                     Sort: Template
                   </option>
                 </select>
               </div>
             </div>
 
-            <div className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-1">
+            <div className="inline-flex items-center gap-2 rounded-2xl border border-fg/10 bg-fg/5 p-1">
               <button
                 onClick={() => setViewMode("grid")}
                 className={`rounded-xl px-3 py-2 ${
                   viewMode === "grid"
-                    ? "bg-coral-600 text-white"
-                    : "text-slate-300 hover:bg-white/5"
+                    ? "bg-brand-600 text-white"
+                    : "text-secondary hover:bg-fg/5"
                 }`}
               >
                 <LayoutGrid size={16} />
@@ -392,8 +392,8 @@ const ResumeDashboard = () => {
                 onClick={() => setViewMode("list")}
                 className={`rounded-xl px-3 py-2 ${
                   viewMode === "list"
-                    ? "bg-coral-600 text-white"
-                    : "text-slate-300 hover:bg-white/5"
+                    ? "bg-brand-600 text-white"
+                    : "text-secondary hover:bg-fg/5"
                 }`}
               >
                 <List size={16} />
@@ -402,24 +402,24 @@ const ResumeDashboard = () => {
           </div>
 
           {loading ? (
-            <div className="mt-10 rounded-3xl border border-white/10 bg-white/5 p-10 text-center shadow-xl backdrop-blur">
-              <p className="text-lg font-medium text-slate-300">
+            <div className="mt-10 rounded-3xl border border-fg/10 bg-fg/5 p-10 text-center shadow-xl backdrop-blur">
+              <p className="text-lg font-medium text-secondary">
                 Loading resumes...
               </p>
             </div>
           ) : filteredResumes.length === 0 ? (
-            <div className="mt-10 rounded-[30px] border border-dashed border-white/15 bg-white/5 p-14 text-center shadow-xl backdrop-blur">
-              <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-coral-500/10 text-coral-300">
+            <div className="mt-10 rounded-[30px] border border-dashed border-fg/15 bg-fg/5 p-14 text-center shadow-xl backdrop-blur">
+              <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-brand-500/10 text-accent">
                 <FileText size={34} />
               </div>
 
-              <h2 className="mt-5 text-2xl font-bold text-white">
+              <h2 className="mt-5 text-2xl font-bold text-fg">
                 {resumes.length === 0
                   ? "No resumes created yet"
                   : "No matching resumes found"}
               </h2>
 
-              <p className="mt-3 text-slate-400">
+              <p className="mt-3 text-muted">
                 {resumes.length === 0
                   ? "Start by choosing a template and build your first professional resume."
                   : "Try a different search term or sorting option."}
@@ -427,7 +427,7 @@ const ResumeDashboard = () => {
 
               <button
                 onClick={() => navigate("/resume-builder/templates")}
-                className="mt-6 rounded-2xl bg-coral-600 px-6 py-3 font-semibold text-white hover:bg-coral-700"
+                className="mt-6 rounded-2xl bg-brand-600 px-6 py-3 font-semibold text-white hover:bg-brand-700"
               >
                 Create Resume
               </button>
@@ -442,49 +442,49 @@ const ResumeDashboard = () => {
                   initial="hidden"
                   animate="visible"
                   whileHover={{ y: -6 }}
-                  className="rounded-[28px] border border-white/10 bg-white/5 p-6 shadow-xl backdrop-blur-md transition hover:border-coral-400/30 hover:bg-white/[0.07]"
+                  className="rounded-[28px] border border-fg/10 bg-fg/5 p-6 shadow-xl backdrop-blur-md transition hover:border-brand-400/30 hover:bg-fg/[0.07]"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <span className="inline-flex rounded-full border border-coral-400/20 bg-coral-500/10 px-3 py-1 text-xs font-semibold text-coral-300">
+                      <span className="inline-flex rounded-full border border-brand-400/20 bg-brand-500/10 px-3 py-1 text-xs font-semibold text-accent">
                         {getTemplateLabel(resume.templateId)}
                       </span>
 
-                      <h3 className="mt-4 text-2xl font-bold text-white">
+                      <h3 className="mt-4 text-2xl font-bold text-fg">
                         {resume.title}
                       </h3>
                     </div>
 
-                    <div className="rounded-2xl bg-white/10 p-3 text-slate-200">
+                    <div className="rounded-2xl bg-fg/10 p-3 text-secondary">
                       <Layers3 size={22} />
                     </div>
                   </div>
 
-                  <div className="mt-5 space-y-2 text-sm text-slate-300">
+                  <div className="mt-5 space-y-2 text-sm text-secondary">
                     <p className="line-clamp-3">
-                      <span className="font-semibold text-white">Summary:</span>{" "}
+                      <span className="font-semibold text-fg">Summary:</span>{" "}
                       {getResumeSummary(resume)}
                     </p>
 
                     <p className="flex items-center gap-2">
-                      <User size={14} className="text-coral-400" />
+                      <User size={14} className="text-accent" />
                       {resume?.personalInfo?.fullName || "Not added"}
                     </p>
 
                     <p className="flex items-center gap-2">
-                      <Briefcase size={14} className="text-coral-400" />
+                      <Briefcase size={14} className="text-accent" />
                       {resume?.personalInfo?.jobTitle || "No role added"}
                     </p>
 
                     <p>
-                      <span className="font-semibold text-white">Skills:</span>{" "}
+                      <span className="font-semibold text-fg">Skills:</span>{" "}
                       {Array.isArray(resume?.skills) && resume.skills.length > 0
                         ? resume.skills.slice(0, 3).join(", ")
                         : "No skills added"}
                     </p>
 
                     <p className="flex items-center gap-2">
-                      <Clock3 size={14} className="text-coral-400" />
+                      <Clock3 size={14} className="text-accent" />
                       {resume.updatedAt
                         ? new Date(resume.updatedAt).toLocaleString()
                         : "N/A"}
@@ -494,7 +494,7 @@ const ResumeDashboard = () => {
                   <div className="mt-6 grid grid-cols-2 gap-3">
                     <button
                       onClick={() => setSelectedResume(resume)}
-                      className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 font-semibold text-slate-200 hover:bg-white/10"
+                      className="inline-flex items-center justify-center gap-2 rounded-2xl border border-fg/10 bg-fg/5 px-4 py-3 font-semibold text-secondary hover:bg-fg/10"
                     >
                       <Eye size={16} />
                       View
@@ -504,7 +504,7 @@ const ResumeDashboard = () => {
                       onClick={() =>
                         navigate(`/resume-builder/edit/${resume._id}`)
                       }
-                      className="inline-flex items-center justify-center gap-2 rounded-2xl bg-coral-600 px-4 py-3 font-semibold text-white hover:bg-coral-700"
+                      className="inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-600 px-4 py-3 font-semibold text-white hover:bg-brand-700"
                     >
                       <Pencil size={16} />
                       Edit
@@ -521,7 +521,7 @@ const ResumeDashboard = () => {
 
                     <button
                       onClick={() => handleDuplicate(resume._id)}
-                      className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 font-semibold text-slate-200 hover:bg-white/10"
+                      className="inline-flex items-center justify-center gap-2 rounded-2xl border border-fg/10 bg-fg/5 px-4 py-3 font-semibold text-secondary hover:bg-fg/10"
                     >
                       <Copy size={16} />
                       Duplicate
@@ -529,7 +529,7 @@ const ResumeDashboard = () => {
 
                     <button
                       onClick={() => handleDelete(resume._id)}
-                      className="col-span-2 inline-flex items-center justify-center gap-2 rounded-2xl border border-red-400/20 bg-red-500/10 px-4 py-3 font-semibold text-red-300 hover:bg-red-500/20"
+                      className="col-span-2 inline-flex items-center justify-center gap-2 rounded-2xl border border-red-400/20 bg-red-500/10 px-4 py-3 font-semibold text-danger hover:bg-red-500/20"
                     >
                       <Trash2 size={16} />
                       Delete
@@ -547,36 +547,36 @@ const ResumeDashboard = () => {
                   variants={cardVariants}
                   initial="hidden"
                   animate="visible"
-                  className="rounded-[28px] border border-white/10 bg-white/5 p-5 shadow-xl backdrop-blur-md"
+                  className="rounded-[28px] border border-fg/10 bg-fg/5 p-5 shadow-xl backdrop-blur-md"
                 >
                   <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
                     <div className="min-w-0 flex-1">
                       <div className="mb-3 flex flex-wrap items-center gap-3">
-                        <span className="inline-flex rounded-full border border-coral-400/20 bg-coral-500/10 px-3 py-1 text-xs font-semibold text-coral-300">
+                        <span className="inline-flex rounded-full border border-brand-400/20 bg-brand-500/10 px-3 py-1 text-xs font-semibold text-accent">
                           {getTemplateLabel(resume.templateId)}
                         </span>
-                        <span className="text-xs text-slate-400">
+                        <span className="text-xs text-muted">
                           {resume.updatedAt
                             ? new Date(resume.updatedAt).toLocaleString()
                             : "N/A"}
                         </span>
                       </div>
 
-                      <h3 className="text-2xl font-bold text-white">
+                      <h3 className="text-2xl font-bold text-fg">
                         {resume.title}
                       </h3>
 
-                      <div className="mt-3 grid gap-2 text-sm text-slate-300 md:grid-cols-2">
+                      <div className="mt-3 grid gap-2 text-sm text-secondary md:grid-cols-2">
                         <p>
-                          <span className="font-semibold text-white">Name:</span>{" "}
+                          <span className="font-semibold text-fg">Name:</span>{" "}
                           {resume?.personalInfo?.fullName || "Not added"}
                         </p>
                         <p>
-                          <span className="font-semibold text-white">Role:</span>{" "}
+                          <span className="font-semibold text-fg">Role:</span>{" "}
                           {resume?.personalInfo?.jobTitle || "Not added"}
                         </p>
                         <p className="md:col-span-2">
-                          <span className="font-semibold text-white">
+                          <span className="font-semibold text-fg">
                             Summary:
                           </span>{" "}
                           {getResumeSummary(resume)}
@@ -587,7 +587,7 @@ const ResumeDashboard = () => {
                     <div className="grid grid-cols-2 gap-3 lg:w-82.5">
                       <button
                         onClick={() => setSelectedResume(resume)}
-                        className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 font-semibold text-slate-200 hover:bg-white/10"
+                        className="inline-flex items-center justify-center gap-2 rounded-2xl border border-fg/10 bg-fg/5 px-4 py-3 font-semibold text-secondary hover:bg-fg/10"
                       >
                         <Eye size={16} />
                         View
@@ -597,7 +597,7 @@ const ResumeDashboard = () => {
                         onClick={() =>
                           navigate(`/resume-builder/edit/${resume._id}`)
                         }
-                        className="inline-flex items-center justify-center gap-2 rounded-2xl bg-coral-600 px-4 py-3 font-semibold text-white hover:bg-coral-700"
+                        className="inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-600 px-4 py-3 font-semibold text-white hover:bg-brand-700"
                       >
                         <Pencil size={16} />
                         Edit
@@ -614,7 +614,7 @@ const ResumeDashboard = () => {
 
                       <button
                         onClick={() => handleDuplicate(resume._id)}
-                        className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 font-semibold text-slate-200 hover:bg-white/10"
+                        className="inline-flex items-center justify-center gap-2 rounded-2xl border border-fg/10 bg-fg/5 px-4 py-3 font-semibold text-secondary hover:bg-fg/10"
                       >
                         <Copy size={16} />
                         Duplicate
@@ -622,7 +622,7 @@ const ResumeDashboard = () => {
 
                       <button
                         onClick={() => handleDelete(resume._id)}
-                        className="col-span-2 inline-flex items-center justify-center gap-2 rounded-2xl border border-red-400/20 bg-red-500/10 px-4 py-3 font-semibold text-red-300 hover:bg-red-500/20"
+                        className="col-span-2 inline-flex items-center justify-center gap-2 rounded-2xl border border-red-400/20 bg-red-500/10 px-4 py-3 font-semibold text-danger hover:bg-red-500/20"
                       >
                         <Trash2 size={16} />
                         Delete
@@ -647,74 +647,74 @@ const ResumeDashboard = () => {
                 initial={{ opacity: 0, scale: 0.96, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: 20 }}
-                className="max-h-[90vh] w-full max-w-5xl overflow-y-auto rounded-4xl border border-white/10 bg-dark-3 p-6 text-white shadow-2xl"
+                className="max-h-[90vh] w-full max-w-5xl overflow-y-auto rounded-4xl border border-fg/10 bg-raised p-6 text-fg shadow-2xl"
               >
                 <div className="mb-6 flex items-start justify-between gap-4">
                   <div>
-                    <span className="inline-flex rounded-full border border-coral-400/20 bg-coral-500/10 px-3 py-1 text-xs font-semibold text-coral-300">
+                    <span className="inline-flex rounded-full border border-brand-400/20 bg-brand-500/10 px-3 py-1 text-xs font-semibold text-accent">
                       {getTemplateLabel(selectedResume.templateId)}
                     </span>
 
-                    <h2 className="mt-3 text-3xl font-bold text-white">
+                    <h2 className="mt-3 text-3xl font-bold text-fg">
                       {selectedResume.title}
                     </h2>
 
-                    <p className="mt-2 text-sm text-slate-400">
+                    <p className="mt-2 text-sm text-muted">
                       Preview of selected resume details
                     </p>
                   </div>
 
                   <button
                     onClick={() => setSelectedResume(null)}
-                    className="rounded-2xl border border-white/10 bg-white/5 p-3 text-slate-300 hover:bg-white/10"
+                    className="rounded-2xl border border-fg/10 bg-fg/5 p-3 text-secondary hover:bg-fg/10"
                   >
                     <X size={20} />
                   </button>
                 </div>
 
                 <div className="grid gap-6 md:grid-cols-2">
-                  <div className="rounded-3xl border border-white/10 bg-white/5 p-5">
+                  <div className="rounded-3xl border border-fg/10 bg-fg/5 p-5">
                     <div className="mb-4 flex items-center gap-2">
-                      <User size={18} className="text-coral-400" />
-                      <h3 className="text-lg font-bold text-white">
+                      <User size={18} className="text-accent" />
+                      <h3 className="text-lg font-bold text-fg">
                         Personal Details
                       </h3>
                     </div>
 
-                    <div className="space-y-3 text-sm text-slate-300">
+                    <div className="space-y-3 text-sm text-secondary">
                       <p>
-                        <span className="font-semibold text-white">Name:</span>{" "}
+                        <span className="font-semibold text-fg">Name:</span>{" "}
                         {selectedResume?.personalInfo?.fullName || "Not added"}
                       </p>
                       <p>
-                        <span className="font-semibold text-white">
+                        <span className="font-semibold text-fg">
                           Job Title:
                         </span>{" "}
                         {selectedResume?.personalInfo?.jobTitle || "Not added"}
                       </p>
                       <p className="flex items-center gap-2">
-                        <Mail size={15} className="text-coral-400" />
+                        <Mail size={15} className="text-accent" />
                         {selectedResume?.personalInfo?.email || "Not added"}
                       </p>
                       <p className="flex items-center gap-2">
-                        <Phone size={15} className="text-coral-400" />
+                        <Phone size={15} className="text-accent" />
                         {selectedResume?.personalInfo?.phone || "Not added"}
                       </p>
                       <p className="flex items-center gap-2">
-                        <MapPin size={15} className="text-coral-400" />
+                        <MapPin size={15} className="text-accent" />
                         {selectedResume?.personalInfo?.location || "Not added"}
                       </p>
-                      <p className="pt-2 text-slate-300">
-                        <span className="font-semibold text-white">Summary:</span>{" "}
+                      <p className="pt-2 text-secondary">
+                        <span className="font-semibold text-fg">Summary:</span>{" "}
                         {getResumeSummary(selectedResume)}
                       </p>
                     </div>
                   </div>
 
-                  <div className="rounded-3xl border border-white/10 bg-white/5 p-5">
+                  <div className="rounded-3xl border border-fg/10 bg-fg/5 p-5">
                     <div className="mb-4 flex items-center gap-2">
-                      <Wrench size={18} className="text-coral-400" />
-                      <h3 className="text-lg font-bold text-white">
+                      <Wrench size={18} className="text-accent" />
+                      <h3 className="text-lg font-bold text-fg">
                         Skills & Counts
                       </h3>
                     </div>
@@ -725,22 +725,22 @@ const ResumeDashboard = () => {
                         selectedResume.skills.map((skill, index) => (
                           <span
                             key={index}
-                            className="rounded-full border border-coral-400/20 bg-coral-500/10 px-3 py-1 text-xs font-medium text-coral-300"
+                            className="rounded-full border border-brand-400/20 bg-brand-500/10 px-3 py-1 text-xs font-medium text-accent"
                           >
                             {skill}
                           </span>
                         ))
                       ) : (
-                        <p className="text-sm text-slate-400">
+                        <p className="text-sm text-muted">
                           No skills added yet
                         </p>
                       )}
                     </div>
 
                     <div className="grid grid-cols-3 gap-3">
-                      <div className="rounded-2xl border border-white/10 bg-dark-2 p-4 text-center">
-                        <p className="text-xs text-slate-400">Education</p>
-                        <p className="mt-2 text-2xl font-bold text-white">
+                      <div className="rounded-2xl border border-fg/10 bg-panel p-4 text-center">
+                        <p className="text-xs text-muted">Education</p>
+                        <p className="mt-2 text-2xl font-bold text-fg">
                           {Array.isArray(selectedResume?.education)
                             ? selectedResume.education.filter(
                                 (item) =>
@@ -752,9 +752,9 @@ const ResumeDashboard = () => {
                         </p>
                       </div>
 
-                      <div className="rounded-2xl border border-white/10 bg-dark-2 p-4 text-center">
-                        <p className="text-xs text-slate-400">Experience</p>
-                        <p className="mt-2 text-2xl font-bold text-white">
+                      <div className="rounded-2xl border border-fg/10 bg-panel p-4 text-center">
+                        <p className="text-xs text-muted">Experience</p>
+                        <p className="mt-2 text-2xl font-bold text-fg">
                           {Array.isArray(selectedResume?.experience)
                             ? selectedResume.experience.filter(
                                 (item) => item?.role || item?.company
@@ -763,9 +763,9 @@ const ResumeDashboard = () => {
                         </p>
                       </div>
 
-                      <div className="rounded-2xl border border-white/10 bg-dark-2 p-4 text-center">
-                        <p className="text-xs text-slate-400">Projects</p>
-                        <p className="mt-2 text-2xl font-bold text-white">
+                      <div className="rounded-2xl border border-fg/10 bg-panel p-4 text-center">
+                        <p className="text-xs text-muted">Projects</p>
+                        <p className="mt-2 text-2xl font-bold text-fg">
                           {Array.isArray(selectedResume?.projects)
                             ? selectedResume.projects.filter(
                                 (item) => item?.title || item?.techStack
@@ -782,7 +782,7 @@ const ResumeDashboard = () => {
                     onClick={() =>
                       navigate(`/resume-builder/edit/${selectedResume._id}`)
                     }
-                    className="inline-flex items-center gap-2 rounded-2xl bg-coral-600 px-5 py-3 font-semibold text-white hover:bg-coral-700"
+                    className="inline-flex items-center gap-2 rounded-2xl bg-brand-600 px-5 py-3 font-semibold text-white hover:bg-brand-700"
                   >
                     <Pencil size={16} />
                     Edit Resume

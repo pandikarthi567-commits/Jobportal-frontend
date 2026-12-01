@@ -609,7 +609,7 @@ const ResumeEditor = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-dark-2">
+      <div className="min-h-screen bg-panel">
         <JobPortalHeader
           searchTerm={headerSearch}
           setSearchTerm={setHeaderSearch}
@@ -622,7 +622,7 @@ const ResumeEditor = () => {
           appliedJobsRoute="/applied-jobs"
           resumeBuilderRoute="/resume-builder"
         />
-        <div className="flex min-h-[calc(100vh-88px)] items-center justify-center px-4 text-lg font-semibold text-slate-300">
+        <div className="flex min-h-[calc(100vh-88px)] items-center justify-center px-4 text-lg font-semibold text-secondary">
           Loading resume editor...
         </div>
       </div>
@@ -630,7 +630,7 @@ const ResumeEditor = () => {
   }
 
   return (
-    <div className="min-h-screen bg-dark-2 text-white print:bg-white">
+    <div className="min-h-screen bg-panel text-fg print:bg-panel">
       <div className="print:hidden">
         <JobPortalHeader
           searchTerm={headerSearch}
@@ -648,9 +648,9 @@ const ResumeEditor = () => {
 
       <div className="px-4 py-6 print:px-0 print:py-0">
         <div className="pointer-events-none fixed inset-0 overflow-hidden print:hidden">
-          <div className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-coral-500/10 blur-3xl" />
+          <div className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-brand-500/10 blur-3xl" />
           <div className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-indigo-500/10 blur-3xl" />
-          <div className="absolute left-1/2 top-1/4 h-80 w-80 -translate-x-1/2 rounded-full bg-coral-400/5 blur-3xl" />
+          <div className="absolute left-1/2 top-1/4 h-80 w-80 -translate-x-1/2 rounded-full bg-brand-400/5 blur-3xl" />
         </div>
 
         <motion.div
@@ -662,14 +662,14 @@ const ResumeEditor = () => {
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3 print:hidden">
             <button
               onClick={() => navigate("/resume-builder")}
-              className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-200 shadow-sm backdrop-blur transition hover:bg-white/10"
+              className="inline-flex items-center gap-2 rounded-2xl border border-fg/10 bg-fg/5 px-4 py-2.5 text-sm font-medium text-secondary shadow-sm backdrop-blur transition hover:bg-fg/10"
             >
               <ArrowLeft size={16} />
               Back
             </button>
 
             <div className="flex flex-wrap items-center gap-3">
-              <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-2 text-xs text-slate-300">
+              <div className="rounded-2xl border border-fg/10 bg-fg/5 px-4 py-2 text-xs text-secondary">
                 {autoSaving
                   ? "Autosaving..."
                   : lastSavedAt
@@ -680,7 +680,7 @@ const ResumeEditor = () => {
               <button
                 onClick={handleSave}
                 disabled={saving}
-                className="inline-flex items-center gap-2 rounded-2xl bg-coral-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-coral-700 disabled:opacity-70"
+                className="inline-flex items-center gap-2 rounded-2xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700 disabled:opacity-70"
               >
                 <Save size={16} />
                 {saving ? "Saving..." : "Save"}
@@ -698,10 +698,10 @@ const ResumeEditor = () => {
 
           <div className="grid gap-6 xl:grid-cols-[260px_1fr_0.9fr] print:grid-cols-1">
             <aside className="hidden xl:block print:hidden">
-              <div className="sticky top-24 rounded-[28px] border border-white/10 bg-white/5 p-5 shadow-xl backdrop-blur">
+              <div className="sticky top-24 rounded-[28px] border border-fg/10 bg-fg/5 p-5 shadow-xl backdrop-blur">
                 <div className="mb-5 flex items-center gap-2">
-                  <Sparkles size={18} className="text-coral-400" />
-                  <h3 className="text-lg font-bold text-white">Editor Steps</h3>
+                  <Sparkles size={18} className="text-accent" />
+                  <h3 className="text-lg font-bold text-fg">Editor Steps</h3>
                 </div>
 
                 <div className="space-y-2">
@@ -715,13 +715,13 @@ const ResumeEditor = () => {
                         onClick={() => scrollToSection(step.id)}
                         className={`flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left transition ${
                           isActive
-                            ? "bg-coral-500/15 text-coral-300"
-                            : "text-slate-300 hover:bg-white/5"
+                            ? "bg-brand-500/15 text-accent"
+                            : "text-secondary hover:bg-fg/5"
                         }`}
                       >
                         <div
                           className={`flex h-9 w-9 items-center justify-center rounded-xl ${
-                            isActive ? "bg-coral-500/20" : "bg-white/5"
+                            isActive ? "bg-brand-500/20" : "bg-fg/5"
                           }`}
                         >
                           <Icon size={16} />
@@ -730,18 +730,18 @@ const ResumeEditor = () => {
                           {step.label}
                         </div>
                         {isActive ? (
-                          <CheckCircle2 size={16} className="text-coral-300" />
+                          <CheckCircle2 size={16} className="text-accent" />
                         ) : (
-                          <Circle size={14} className="text-slate-500" />
+                          <Circle size={14} className="text-muted" />
                         )}
                       </button>
                     );
                   })}
                 </div>
 
-                <div className="mt-6 rounded-2xl border border-white/10 bg-dark-2 p-4">
+                <div className="mt-6 rounded-2xl border border-fg/10 bg-panel p-4">
                   <div className="mb-2 flex items-center justify-between">
-                    <span className="text-sm font-medium text-slate-300">
+                    <span className="text-sm font-medium text-secondary">
                       Completion
                     </span>
                     <span
@@ -757,16 +757,16 @@ const ResumeEditor = () => {
                     </span>
                   </div>
 
-                  <div className="h-3 overflow-hidden rounded-full bg-white/10">
+                  <div className="h-3 overflow-hidden rounded-full bg-fg/10">
                     <motion.div
                       initial={{ width: 0 }}
                       animate={{ width: `${completionPercentage}%` }}
                       transition={{ duration: 0.6, ease: "easeOut" }}
-                      className="h-full rounded-full bg-linear-to-r from-coral-500 via-coral-400 to-emerald-400"
+                      className="h-full rounded-full bg-linear-to-r from-brand-500 via-brand-400 to-emerald-400"
                     />
                   </div>
 
-                  <p className="mt-2 text-xs text-slate-400">
+                  <p className="mt-2 text-xs text-muted">
                     {completionPercentage}% profile completed
                   </p>
                 </div>
@@ -777,19 +777,19 @@ const ResumeEditor = () => {
               <MotionSection innerRef={sectionRefs.template}>
                 <SectionCard
                   title="Template Selection"
-                  icon={<LayoutTemplate size={18} className="text-coral-400" />}
+                  icon={<LayoutTemplate size={18} className="text-accent" />}
                 >
                   <div className="grid gap-4 md:grid-cols-[1fr_auto]">
                     <select
                       value={selectedTemplateId}
                       onChange={(e) => setSelectedTemplateId(e.target.value)}
-                      className="w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-4 text-sm text-white outline-none transition focus:border-coral-400 focus:bg-white/[0.07]"
+                      className="w-full rounded-2xl border border-fg/10 bg-fg/5 px-4 py-4 text-sm text-fg outline-none transition focus:border-brand-400 focus:bg-fg/[0.07]"
                     >
                       {TEMPLATE_OPTIONS.map((template) => (
                         <option
                           key={template.id}
                           value={template.id}
-                          className="bg-slate-900 text-white"
+                          className="bg-panel text-fg"
                         >
                           {template.label}
                         </option>
@@ -799,13 +799,13 @@ const ResumeEditor = () => {
                     <button
                       onClick={handleTemplateChange}
                       disabled={changingTemplate}
-                      className="rounded-2xl border border-white/10 bg-white/5 px-4 py-4 text-sm font-semibold text-slate-200 shadow-sm transition hover:bg-white/10 disabled:opacity-70"
+                      className="rounded-2xl border border-fg/10 bg-fg/5 px-4 py-4 text-sm font-semibold text-secondary shadow-sm transition hover:bg-fg/10 disabled:opacity-70"
                     >
                       {changingTemplate ? "Changing..." : "Apply Template"}
                     </button>
                   </div>
 
-                  <p className="mt-3 text-sm text-slate-400">
+                  <p className="mt-3 text-sm text-muted">
                     Selected layout stays fixed until you apply another template.
                   </p>
                 </SectionCard>
@@ -814,7 +814,7 @@ const ResumeEditor = () => {
               <MotionSection innerRef={sectionRefs.personal}>
                 <SectionCard
                   title="Personal Details"
-                  icon={<User size={18} className="text-coral-400" />}
+                  icon={<User size={18} className="text-accent" />}
                 >
                   <div className="grid gap-4 md:grid-cols-2">
                     <FloatingInput
@@ -897,7 +897,7 @@ const ResumeEditor = () => {
               <MotionSection innerRef={sectionRefs.education}>
                 <SectionRepeater
                   title="Education"
-                  icon={<GraduationCap size={18} className="text-coral-400" />}
+                  icon={<GraduationCap size={18} className="text-accent" />}
                   buttonText="Add Education"
                   onAdd={() => addArrayItem("education")}
                 >
@@ -1015,7 +1015,7 @@ const ResumeEditor = () => {
               <MotionSection innerRef={sectionRefs.experience}>
                 <SectionRepeater
                   title="Experience"
-                  icon={<Briefcase size={18} className="text-coral-400" />}
+                  icon={<Briefcase size={18} className="text-accent" />}
                   buttonText="Add Experience"
                   onAdd={() => addArrayItem("experience")}
                 >
@@ -1109,7 +1109,7 @@ const ResumeEditor = () => {
               <MotionSection innerRef={sectionRefs.projects}>
                 <SectionRepeater
                   title="Projects"
-                  icon={<FolderKanban size={18} className="text-coral-400" />}
+                  icon={<FolderKanban size={18} className="text-accent" />}
                   buttonText="Add Project"
                   onAdd={() => addArrayItem("projects")}
                 >
@@ -1179,7 +1179,7 @@ const ResumeEditor = () => {
               <MotionSection innerRef={sectionRefs.skills}>
                 <SectionCard
                   title="Skills"
-                  icon={<Wrench size={18} className="text-coral-400" />}
+                  icon={<Wrench size={18} className="text-accent" />}
                 >
                   <FloatingInput
                     value={form.skills.join(", ")}
@@ -1192,7 +1192,7 @@ const ResumeEditor = () => {
               <MotionSection innerRef={sectionRefs.languages}>
                 <SectionCard
                   title="Languages"
-                  icon={<Languages size={18} className="text-coral-400" />}
+                  icon={<Languages size={18} className="text-accent" />}
                 >
                   <FloatingInput
                     value={form.languages.join(", ")}
@@ -1205,7 +1205,7 @@ const ResumeEditor = () => {
               <MotionSection innerRef={sectionRefs.certifications}>
                 <SectionCard
                   title="Certifications"
-                  icon={<Award size={18} className="text-coral-400" />}
+                  icon={<Award size={18} className="text-accent" />}
                 >
                   <FloatingInput
                     value={form.certifications.join(", ")}
@@ -1219,9 +1219,9 @@ const ResumeEditor = () => {
             </div>
 
             <div ref={sectionRefs.preview} className="print:w-full">
-              <div className="mb-4 rounded-3xl border border-white/10 bg-white/5 p-4 print:hidden">
+              <div className="mb-4 rounded-3xl border border-fg/10 bg-fg/5 p-4 print:hidden">
                 <div className="mb-3 flex items-center justify-between gap-3">
-                  <p className="text-sm font-medium text-slate-300">
+                  <p className="text-sm font-medium text-secondary">
                     Resume Strength{" "}
                     <span
                       className={`font-bold ${
@@ -1236,29 +1236,29 @@ const ResumeEditor = () => {
                     </span>
                   </p>
 
-                  <p className="text-sm font-medium text-slate-300">
+                  <p className="text-sm font-medium text-secondary">
                     Template:{" "}
-                    <span className="font-bold text-white">
+                    <span className="font-bold text-fg">
                       {getTemplateLabel(form.templateId)}
                     </span>
                   </p>
                 </div>
 
-                <div className="h-3 overflow-hidden rounded-full bg-white/10">
+                <div className="h-3 overflow-hidden rounded-full bg-fg/10">
                   <motion.div
                     initial={{ width: 0 }}
                     animate={{ width: `${completionPercentage}%` }}
                     transition={{ duration: 0.6, ease: "easeOut" }}
-                    className="h-full rounded-full bg-linear-to-r from-coral-500 via-coral-400 to-emerald-400"
+                    className="h-full rounded-full bg-linear-to-r from-brand-500 via-brand-400 to-emerald-400"
                   />
                 </div>
 
-                <p className="mt-2 text-xs text-slate-400">
+                <p className="mt-2 text-xs text-muted">
                   Completion: {completionPercentage}%
                 </p>
               </div>
 
-              <div className="sticky top-24 rounded-[28px] border border-white/10 bg-white/5 p-4 shadow-sm backdrop-blur print:static print:rounded-none print:border-0 print:bg-transparent print:p-0 print:shadow-none">
+              <div className="sticky top-24 rounded-[28px] border border-fg/10 bg-fg/5 p-4 shadow-sm backdrop-blur print:static print:rounded-none print:border-0 print:bg-transparent print:p-0 print:shadow-none">
                 <ResumePreview resume={form} />
               </div>
             </div>
@@ -1282,26 +1282,26 @@ const MotionSection = ({ children, innerRef }) => (
 );
 
 const SectionCard = ({ title, icon, children }) => (
-  <section className="rounded-[28px] border border-white/10 bg-white/5 p-6 shadow-sm backdrop-blur">
+  <section className="rounded-[28px] border border-fg/10 bg-fg/5 p-6 shadow-sm backdrop-blur">
     <div className="mb-4 flex items-center gap-2">
       {icon}
-      <h2 className="text-2xl font-bold text-white">{title}</h2>
+      <h2 className="text-2xl font-bold text-fg">{title}</h2>
     </div>
     {children}
   </section>
 );
 
 const SectionRepeater = ({ title, icon, buttonText, onAdd, children }) => (
-  <section className="rounded-[28px] border border-white/10 bg-white/5 p-6 shadow-sm backdrop-blur">
+  <section className="rounded-[28px] border border-fg/10 bg-fg/5 p-6 shadow-sm backdrop-blur">
     <div className="mb-4 flex items-center justify-between">
       <div className="flex items-center gap-2">
         {icon}
-        <h2 className="text-2xl font-bold text-white">{title}</h2>
+        <h2 className="text-2xl font-bold text-fg">{title}</h2>
       </div>
 
       <button
         onClick={onAdd}
-        className="inline-flex items-center gap-2 rounded-2xl bg-coral-500/10 px-4 py-2 text-sm font-semibold text-coral-300 transition hover:bg-coral-500/20"
+        className="inline-flex items-center gap-2 rounded-2xl bg-brand-500/10 px-4 py-2 text-sm font-semibold text-accent transition hover:bg-brand-500/20"
       >
         <Plus size={16} />
         {buttonText}
@@ -1316,12 +1316,12 @@ const RepeatCard = ({ children, onRemove }) => (
   <motion.div
     initial={{ opacity: 0, y: 10 }}
     animate={{ opacity: 1, y: 0 }}
-    className="rounded-3xl border border-white/10 bg-dark-2 p-4"
+    className="rounded-3xl border border-fg/10 bg-panel p-4"
   >
     {children}
     <button
       onClick={onRemove}
-      className="mt-4 inline-flex items-center gap-2 rounded-xl bg-red-500/10 px-4 py-2 text-sm font-semibold text-red-300 transition hover:bg-red-500/20"
+      className="mt-4 inline-flex items-center gap-2 rounded-xl bg-red-500/10 px-4 py-2 text-sm font-semibold text-danger transition hover:bg-red-500/20"
     >
       <Trash2 size={14} />
       Remove
@@ -1346,12 +1346,12 @@ const FloatingInput = ({
         value={value}
         onChange={onChange}
         placeholder=" "
-        className="peer w-full rounded-2xl border border-white/10 bg-white/5 px-4 pb-3 pt-6 text-sm text-white outline-none transition placeholder:text-transparent focus:border-coral-400 focus:bg-white/[0.07]"
+        className="peer w-full rounded-2xl border border-fg/10 bg-fg/5 px-4 pb-3 pt-6 text-sm text-fg outline-none transition placeholder:text-transparent focus:border-brand-400 focus:bg-fg/[0.07]"
       />
       <label
-        className={`pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-slate-400 transition-all duration-200
-          peer-focus:top-3 peer-focus:text-xs peer-focus:text-coral-300
-          ${hasValue ? "top-3 text-xs text-coral-300" : ""}`}
+        className={`pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-muted transition-all duration-200
+          peer-focus:top-3 peer-focus:text-xs peer-focus:text-accent
+          ${hasValue ? "top-3 text-xs text-accent" : ""}`}
       >
         {label}
       </label>
@@ -1376,12 +1376,12 @@ const FloatingTextarea = ({
         value={value}
         onChange={onChange}
         placeholder=" "
-        className="peer w-full rounded-2xl border border-white/10 bg-white/5 px-4 pb-3 pt-6 text-sm text-white outline-none transition placeholder:text-transparent focus:border-coral-400 focus:bg-white/[0.07]"
+        className="peer w-full rounded-2xl border border-fg/10 bg-fg/5 px-4 pb-3 pt-6 text-sm text-fg outline-none transition placeholder:text-transparent focus:border-brand-400 focus:bg-fg/[0.07]"
       />
       <label
-        className={`pointer-events-none absolute left-4 top-6 text-sm text-slate-400 transition-all duration-200
-          peer-focus:top-3 peer-focus:text-xs peer-focus:text-coral-300
-          ${hasValue ? "top-3 text-xs text-coral-300" : ""}`}
+        className={`pointer-events-none absolute left-4 top-6 text-sm text-muted transition-all duration-200
+          peer-focus:top-3 peer-focus:text-xs peer-focus:text-accent
+          ${hasValue ? "top-3 text-xs text-accent" : ""}`}
       >
         {label}
       </label>
@@ -1840,15 +1840,15 @@ const BlueProfessionalPreview = ({ resume }) => {
 
   return (
     <div className="mx-auto min-h-280.75 w-full max-w-198.5 overflow-hidden bg-white text-[13px] text-slate-900 shadow-[0_10px_35px_rgba(15,23,42,0.08)] print:min-h-0 print:shadow-none">
-      <div className="bg-coral-800 px-8 py-7 text-white">
+      <div className="bg-[#6e231e] px-8 py-7 text-white">
         <h1 className="text-3xl font-bold">
           {personalInfo.fullName || "Your Name"}
         </h1>
-        <p className="mt-1 text-sm text-coral-100">
+        <p className="mt-1 text-sm text-[#ffe5df]">
           {personalInfo.jobTitle || "Professional Title"}
         </p>
 
-        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-coral-100">
+        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#ffe5df]">
           {[personalInfo.email, personalInfo.phone, personalInfo.location]
             .filter(Boolean)
             .map((item, index) => (
@@ -1856,7 +1856,7 @@ const BlueProfessionalPreview = ({ resume }) => {
             ))}
         </div>
 
-        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-coral-200">
+        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#ffc9bf]">
           {[personalInfo.linkedin, personalInfo.github, personalInfo.portfolio]
             .filter(Boolean)
             .map((item, index) => (
@@ -1882,7 +1882,7 @@ const BlueProfessionalPreview = ({ resume }) => {
               {skills.map((skill, idx) => (
                 <span
                   key={idx}
-                  className="rounded-full bg-coral-50 px-3 py-1 text-xs font-medium text-coral-700"
+                  className="rounded-full bg-[#fff4f1] px-3 py-1 text-xs font-medium text-[#89261e]"
                 >
                   {skill}
                 </span>

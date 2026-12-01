@@ -173,35 +173,35 @@ const DashboardHeader = ({
   handleLogout,
 }) => {
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-dark/95 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-fg/10 bg-canvas/95 backdrop-blur-xl">
       <div className="mx-auto flex max-w-387.5 items-center justify-between gap-4 px-4 py-5 md:px-6 lg:px-10">
         <div className="flex items-center gap-3 min-w-fit">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-coral-400/15 shadow-[0_0_25px_rgba(255,75,50,0.18)]">
-            <BriefcaseBusiness className="w-6 h-6 text-coral-400" />
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-400/15 shadow-[0_0_25px_rgba(18,103,95,0.18)]">
+            <BriefcaseBusiness className="w-6 h-6 text-accent" />
           </div>
 
           <div>
             <h1
               onClick={() => navigate(dashboardRoute)}
-              className="text-2xl font-bold tracking-tight cursor-pointer text-coral-400"
+              className="text-2xl font-bold tracking-tight cursor-pointer text-accent"
             >
               Job Portal
             </h1>
-            <p className="hidden text-xs text-slate-400 sm:block">
+            <p className="hidden text-xs text-muted sm:block">
               Professional Hiring Platform
             </p>
           </div>
         </div>
 
         <div className="flex-1 hidden px-2 lg:block">
-          <div className="mx-auto flex max-w-3xl items-center gap-3 rounded-[22px] border border-white/10 bg-dark-2 px-5 py-4 text-slate-400 shadow-inner">
-            <Search className="w-5 h-5 shrink-0 text-slate-400" />
+          <div className="mx-auto flex max-w-3xl items-center gap-3 rounded-[22px] border border-fg/10 bg-panel px-5 py-4 text-muted shadow-inner">
+            <Search className="w-5 h-5 shrink-0 text-muted" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search jobs, companies, location, skills..."
-              className="w-full bg-transparent text-[17px] text-white outline-none placeholder:text-slate-500"
+              className="w-full bg-transparent text-[17px] text-fg outline-none placeholder:text-muted"
             />
           </div>
         </div>
@@ -209,7 +209,7 @@ const DashboardHeader = ({
         <div className="flex items-center gap-3 min-w-fit">
           <button
             onClick={() => navigate(dashboardRoute)}
-            className="items-center hidden gap-2 px-4 py-2 transition rounded-full text-slate-200 hover:bg-white/5 md:inline-flex"
+            className="items-center hidden gap-2 px-4 py-2 transition rounded-full text-secondary hover:bg-fg/5 md:inline-flex"
           >
             <Home className="w-5 h-5" />
             <span className="font-medium">Home</span>
@@ -221,7 +221,7 @@ const DashboardHeader = ({
                 setProfileOpen(false);
                 setNotificationOpen((prev) => !prev);
               }}
-              className="relative flex items-center justify-center w-12 h-12 transition border rounded-full border-white/10 bg-white/5 text-slate-200 hover:bg-white/10"
+              className="relative flex items-center justify-center w-12 h-12 transition border rounded-full border-fg/10 bg-fg/5 text-secondary hover:bg-fg/10"
             >
               <Bell className="w-5 h-5" />
               {notifications.length > 0 && (
@@ -237,21 +237,21 @@ const DashboardHeader = ({
                   initial={{ opacity: 0, y: 8, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                  className="absolute right-0 top-14 z-50 w-80 overflow-hidden rounded-3xl border border-white/10 bg-dark-2 shadow-2xl"
+                  className="absolute right-0 top-14 z-50 w-80 overflow-hidden rounded-3xl border border-fg/10 bg-panel shadow-2xl"
                 >
-                  <div className="px-4 py-3 border-b border-white/10">
-                    <h3 className="text-sm font-semibold text-white">
+                  <div className="px-4 py-3 border-b border-fg/10">
+                    <h3 className="text-sm font-semibold text-fg">
                       Notifications
                     </h3>
                   </div>
 
                   <div className="overflow-y-auto max-h-96">
                     {!notificationsEnabled ? (
-                      <p className="px-4 py-5 text-sm text-slate-400">
+                      <p className="px-4 py-5 text-sm text-muted">
                         Notifications are temporarily unavailable
                       </p>
                     ) : notifications.length === 0 ? (
-                      <p className="px-4 py-5 text-sm text-slate-400">
+                      <p className="px-4 py-5 text-sm text-muted">
                         No new job notifications
                       </p>
                     ) : (
@@ -262,12 +262,12 @@ const DashboardHeader = ({
                             setNotificationOpen(false);
                             navigate(`/find-job/${job._id}`);
                           }}
-                          className="block w-full border-b border-white/10 px-4 py-4 text-left transition last:border-b-0 hover:bg-white/4"
+                          className="block w-full border-b border-fg/10 px-4 py-4 text-left transition last:border-b-0 hover:bg-fg/4"
                         >
-                          <p className="text-sm font-semibold text-white line-clamp-1">
+                          <p className="text-sm font-semibold text-fg line-clamp-1">
                             {job.title}
                           </p>
-                          <p className="mt-1 text-xs text-slate-400">
+                          <p className="mt-1 text-xs text-muted">
                             {job.companyName || "Company"} •{" "}
                             {formatPostedDate(job.createdAt)}
                           </p>
@@ -286,23 +286,23 @@ const DashboardHeader = ({
                 setNotificationOpen(false);
                 setProfileOpen((prev) => !prev);
               }}
-              className="flex items-center gap-3 rounded-[22px] border border-white/10 bg-dark-2 px-3 py-2"
+              className="flex items-center gap-3 rounded-[22px] border border-fg/10 bg-panel px-3 py-2"
             >
               <img
                 src={user.profilePic || DEFAULT_AVATAR}
                 alt="profile"
-                className="object-cover bg-white border rounded-full h-11 w-11 border-white/10"
+                className="object-cover bg-panel border rounded-full h-11 w-11 border-fg/10"
                 onError={(e) => {
                   e.currentTarget.src = DEFAULT_AVATAR;
                 }}
               />
               <div className="hidden md:block">
-                <p className="max-w-35 truncate text-lg font-semibold capitalize text-white">
+                <p className="max-w-35 truncate text-lg font-semibold capitalize text-fg">
                   {user.fullName}
                 </p>
-                <p className="text-xs text-slate-400">Job Seeker</p>
+                <p className="text-xs text-muted">Job Seeker</p>
               </div>
-              <ChevronDown className="hidden w-4 h-4 text-slate-400 md:block" />
+              <ChevronDown className="hidden w-4 h-4 text-muted md:block" />
             </button>
 
             <AnimatePresence>
@@ -311,14 +311,14 @@ const DashboardHeader = ({
                   initial={{ opacity: 0, y: 8, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                  className="absolute right-0 top-16 z-50 w-60 overflow-hidden rounded-3xl border border-white/10 bg-dark-2 shadow-2xl"
+                  className="absolute right-0 top-16 z-50 w-60 overflow-hidden rounded-3xl border border-fg/10 bg-panel shadow-2xl"
                 >
                   <button
                     onClick={() => {
                       setProfileOpen(false);
                       navigate("/profile");
                     }}
-                    className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-slate-200 transition hover:bg-white/4"
+                    className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-fg/4"
                   >
                     <User size={16} />
                     Profile
@@ -329,7 +329,7 @@ const DashboardHeader = ({
                       setProfileOpen(false);
                       navigate("/saved-jobs");
                     }}
-                    className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-slate-200 transition hover:bg-white/4"
+                    className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-fg/4"
                   >
                     <Briefcase size={16} />
                     Saved Jobs
@@ -340,7 +340,7 @@ const DashboardHeader = ({
                       setProfileOpen(false);
                       navigate("/applied-jobs");
                     }}
-                    className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-slate-200 transition hover:bg-white/4"
+                    className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-fg/4"
                   >
                     <CheckCircle2 size={16} />
                     Applied Jobs
@@ -351,7 +351,7 @@ const DashboardHeader = ({
                       setProfileOpen(false);
                       navigate("/resume-builder");
                     }}
-                    className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-slate-200 transition hover:bg-white/4"
+                    className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-fg/4"
                   >
                     <FileText size={16} />
                     Resume Builder
@@ -372,14 +372,14 @@ const DashboardHeader = ({
       </div>
 
       <div className="px-4 pb-4 lg:hidden md:px-6">
-        <div className="flex items-center gap-3 rounded-[20px] border border-white/10 bg-dark-2 px-4 py-3 text-slate-400">
-          <Search className="w-5 h-5 shrink-0 text-slate-400" />
+        <div className="flex items-center gap-3 rounded-[20px] border border-fg/10 bg-panel px-4 py-3 text-muted">
+          <Search className="w-5 h-5 shrink-0 text-muted" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search jobs..."
-            className="w-full text-white bg-transparent outline-none placeholder:text-slate-500"
+            className="w-full text-fg bg-transparent outline-none placeholder:text-muted"
           />
         </div>
       </div>
@@ -387,10 +387,10 @@ const DashboardHeader = ({
   );
 };
 
-const StatCard = ({ label, value, valueClassName = "text-white" }) => {
+const StatCard = ({ label, value, valueClassName = "text-fg" }) => {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/4 px-5 py-4">
-      <p className="text-sm text-slate-400">{label}</p>
+    <div className="rounded-2xl border border-fg/10 bg-fg/4 px-5 py-4">
+      <p className="text-sm text-muted">{label}</p>
       <h3 className={`mt-1 text-2xl font-bold ${valueClassName}`}>{value}</h3>
     </div>
   );
@@ -771,7 +771,7 @@ const JobSeekerDashboard = () => {
   }, [jobs.length, filteredJobs, savedJobs.length]);
 
   return (
-    <div className="min-h-screen bg-dark-2 text-white">
+    <div className="min-h-screen bg-panel text-fg">
       <DashboardHeader
         search={search}
         setSearch={setSearch}
@@ -792,20 +792,20 @@ const JobSeekerDashboard = () => {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="mb-8 rounded-[30px] border border-white/10 bg-linear-to-r from-dark-2 via-dark-2 to-dark p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
+          className="mb-8 rounded-[30px] border border-fg/10 bg-linear-to-r from-panel via-panel to-canvas p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
         >
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-coral-400/20 bg-coral-400/10 px-4 py-1.5 text-sm font-medium text-coral-300">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-brand-400/20 bg-brand-400/10 px-4 py-1.5 text-sm font-medium text-accent">
                 <BriefcaseBusiness className="w-4 h-4" />
                 Job Discovery Dashboard
               </div>
 
-              <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">
+              <h2 className="text-3xl font-bold tracking-tight text-fg md:text-4xl">
                 Available Jobs
               </h2>
 
-              <p className="max-w-2xl mt-3 text-slate-400">
+              <p className="max-w-2xl mt-3 text-muted">
                 Discover jobs that match your skills, filter opportunities by
                 industry and work mode, and save the roles you want to revisit.
               </p>
@@ -816,17 +816,17 @@ const JobSeekerDashboard = () => {
               <StatCard
                 label="Showing"
                 value={stats.showing}
-                valueClassName="text-coral-300"
+                valueClassName="text-accent"
               />
               <StatCard
                 label="Saved Jobs"
                 value={stats.saved}
-                valueClassName="text-amber-300"
+                valueClassName="text-caution"
               />
               <StatCard
                 label="Remote Jobs"
                 value={stats.remote}
-                valueClassName="text-emerald-300"
+                valueClassName="text-positive"
               />
             </div>
           </div>
@@ -834,11 +834,11 @@ const JobSeekerDashboard = () => {
 
         <div className="grid gap-6 xl:grid-cols-[320px_minmax(0,1fr)_300px]">
           {/* LEFT SIDEBAR */}
-          <aside className="h-fit rounded-[30px] border border-white/10 bg-linear-to-b from-white/5 to-white/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.25)] xl:sticky xl:top-28">
-            <h2 className="mb-5 text-xl font-bold text-white">Filters</h2>
+          <aside className="h-fit rounded-[30px] border border-fg/10 bg-linear-to-b from-fg/5 to-fg/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.25)] xl:sticky xl:top-28">
+            <h2 className="mb-5 text-xl font-bold text-fg">Filters</h2>
 
             <div className="mb-6">
-              <p className="mb-2 text-sm font-medium text-slate-300">
+              <p className="mb-2 text-sm font-medium text-secondary">
                 Experience: {experience} years
               </p>
               <input
@@ -847,7 +847,7 @@ const JobSeekerDashboard = () => {
                 max="20"
                 value={experience}
                 onChange={(e) => setExperience(Number(e.target.value))}
-                className="w-full accent-coral-500"
+                className="w-full accent-brand-500"
               />
             </div>
 
@@ -898,10 +898,10 @@ const JobSeekerDashboard = () => {
 
             {userLocation.lat && userLocation.lng && (
               <div className="mt-6">
-                <p className="mb-3 text-sm font-medium text-slate-300">
+                <p className="mb-3 text-sm font-medium text-secondary">
                   Your Location
                 </p>
-                <div className="overflow-hidden border rounded-2xl border-white/10">
+                <div className="overflow-hidden border rounded-2xl border-fg/10">
                   <MapContainer
                     center={[userLocation.lat, userLocation.lng]}
                     zoom={13}
@@ -916,9 +916,9 @@ const JobSeekerDashboard = () => {
               </div>
             )}
 
-            <div className="mt-6 rounded-2xl border border-white/10 bg-white/4 p-4">
-              <p className="text-sm text-slate-400">Filtered Jobs</p>
-              <p className="mt-1 text-2xl font-bold text-white">
+            <div className="mt-6 rounded-2xl border border-fg/10 bg-fg/4 p-4">
+              <p className="text-sm text-muted">Filtered Jobs</p>
+              <p className="mt-1 text-2xl font-bold text-fg">
                 {filteredJobs.length}
               </p>
             </div>
@@ -928,8 +928,8 @@ const JobSeekerDashboard = () => {
           <section className="min-w-0">
             <div className="flex flex-col gap-2 mb-6 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h1 className="text-3xl font-bold text-white">Recommended Jobs</h1>
-                <p className="mt-1 text-sm text-slate-400">
+                <h1 className="text-3xl font-bold text-fg">Recommended Jobs</h1>
+                <p className="mt-1 text-sm text-muted">
                   Showing {displayJobs.length} of {filteredJobs.length} jobs
                 </p>
               </div>
@@ -950,76 +950,76 @@ const JobSeekerDashboard = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.04 }}
                     whileHover={{ y: -3 }}
-                    className="cursor-pointer rounded-[28px] border border-white/10 bg-linear-to-b from-white/6 to-white/3 p-5 shadow-[0_18px_45px_rgba(0,0,0,0.28)] transition-all duration-300 hover:border-coral-400/25"
+                    className="cursor-pointer rounded-[28px] border border-fg/10 bg-linear-to-b from-fg/6 to-fg/3 p-5 shadow-[0_18px_45px_rgba(0,0,0,0.28)] transition-all duration-300 hover:border-brand-400/25"
                   >
                     <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
                       <div className="flex-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-3 mb-3">
-                          <span className="px-3 py-1 text-xs font-medium border rounded-full border-coral-400/20 bg-coral-400/10 text-coral-300">
+                          <span className="px-3 py-1 text-xs font-medium border rounded-full border-brand-400/20 bg-brand-400/10 text-accent">
                             {job.workMode || "Walk-in"}
                           </span>
 
                           {matchScore > 0 && (
-                            <span className="px-3 py-1 text-xs font-medium border rounded-full border-emerald-400/20 bg-emerald-400/10 text-emerald-300">
+                            <span className="px-3 py-1 text-xs font-medium border rounded-full border-emerald-400/20 bg-emerald-400/10 text-positive">
                               {matchScore}% skill match
                             </span>
                           )}
 
-                          <span className="text-xs text-slate-400">
+                          <span className="text-xs text-muted">
                             {formatPostedDate(job.createdAt)}
                           </span>
                         </div>
 
-                        <h2 className="line-clamp-1 text-2xl font-semibold leading-tight text-white md:text-[28px]">
+                        <h2 className="line-clamp-1 text-2xl font-semibold leading-tight text-fg md:text-[28px]">
                           {job.title || "Untitled Job"}
                         </h2>
 
-                        <div className="flex flex-wrap items-center gap-3 mt-2 text-sm text-slate-300 md:text-base">
-                          <span className="font-medium text-slate-100">
+                        <div className="flex flex-wrap items-center gap-3 mt-2 text-sm text-secondary md:text-base">
+                          <span className="font-medium text-secondary">
                             {job.companyName || job.consultancyName || "Company"}
                           </span>
 
-                          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/5 text-amber-300">
+                          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-fg/5 text-caution">
                             <Star size={15} fill="currentColor" />
                             <span>{rating}</span>
                           </span>
 
-                          <span className="text-slate-400">{reviews} Reviews</span>
+                          <span className="text-muted">{reviews} Reviews</span>
                         </div>
 
-                        <div className="mt-5 flex flex-wrap items-center gap-4 text-sm text-slate-300 md:text-[15px]">
+                        <div className="mt-5 flex flex-wrap items-center gap-4 text-sm text-secondary md:text-[15px]">
                           <span className="inline-flex items-center gap-2">
-                            <CalendarDays size={16} className="text-slate-400" />
+                            <CalendarDays size={16} className="text-muted" />
                             {formatCardDate(job.createdAt)}
                           </span>
 
                           <span className="inline-flex items-center gap-2">
-                            <IndianRupee size={16} className="text-slate-400" />
+                            <IndianRupee size={16} className="text-muted" />
                             {formatSalary(job.minSalary, job.maxSalary)}
                           </span>
 
                           <span className="inline-flex items-center gap-2">
-                            <MapPin size={16} className="text-slate-400" />
+                            <MapPin size={16} className="text-muted" />
                             {job.location || "Location not specified"}
                           </span>
                         </div>
 
                         <div className="flex flex-wrap items-center gap-2 mt-4 text-sm">
-                          <span className="px-3 py-1 font-medium rounded-full bg-coral-500/10 text-coral-300">
+                          <span className="px-3 py-1 font-medium rounded-full bg-brand-500/10 text-accent">
                             {formatExperience(job.minExp, job.maxExp)}
                           </span>
 
-                          <span className="px-3 py-1 font-medium rounded-full bg-violet-500/10 text-violet-300">
+                          <span className="px-3 py-1 font-medium rounded-full bg-violet-500/10 text-info">
                             {job.department || "General"}
                           </span>
 
-                          <span className="px-3 py-1 font-medium text-coral-300 rounded-full bg-coral-500/10">
+                          <span className="px-3 py-1 font-medium text-accent rounded-full bg-brand-500/10">
                             {job.roleCategory || "Role"}
                           </span>
                         </div>
 
                         <div className="mt-5">
-                          <p className="mb-2 text-sm font-semibold text-slate-200">
+                          <p className="mb-2 text-sm font-semibold text-secondary">
                             Required Skills
                           </p>
 
@@ -1028,13 +1028,13 @@ const JobSeekerDashboard = () => {
                               job.skills.slice(0, 8).map((skill, i) => (
                                 <span
                                   key={i}
-                                  className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-300"
+                                  className="rounded-full border border-fg/10 bg-fg/5 px-3 py-1 text-xs text-secondary"
                                 >
                                   {skill}
                                 </span>
                               ))
                             ) : (
-                              <span className="text-sm text-slate-500">
+                              <span className="text-sm text-muted">
                                 No skills listed
                               </span>
                             )}
@@ -1043,7 +1043,7 @@ const JobSeekerDashboard = () => {
                       </div>
 
                       <div className="flex flex-row items-center justify-between gap-4 lg:w-45 lg:flex-col lg:items-end">
-                        <div className="flex items-center justify-center w-16 h-16 p-2 overflow-hidden bg-white border rounded-2xl border-white/10">
+                        <div className="flex items-center justify-center w-16 h-16 p-2 overflow-hidden bg-panel border rounded-2xl border-fg/10">
                           <img
                             src={getCompanyLogo(job)}
                             alt="Company Logo"
@@ -1059,8 +1059,8 @@ const JobSeekerDashboard = () => {
                             onClick={(e) => handleSaveJob(e, job._id)}
                             className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
                               saved
-                                ? "border-coral-400/30 bg-coral-400/10 text-coral-300"
-                                : "border-white/10 bg-white/4 text-slate-300 hover:border-coral-400/30 hover:text-coral-300"
+                                ? "border-brand-400/30 bg-brand-400/10 text-accent"
+                                : "border-fg/10 bg-fg/4 text-secondary hover:border-brand-400/30 hover:text-accent"
                             }`}
                           >
                             <Bookmark
@@ -1075,7 +1075,7 @@ const JobSeekerDashboard = () => {
                               e.stopPropagation();
                               navigate(`/find-job/${job._id}`);
                             }}
-                            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold transition rounded-full bg-coral-400 text-slate-950 hover:bg-coral-300"
+                            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold transition rounded-full bg-brand-400 text-on-bright hover:bg-brand-300"
                           >
                             <Eye size={16} />
                             View
@@ -1088,11 +1088,11 @@ const JobSeekerDashboard = () => {
               })}
 
               {displayJobs.length === 0 && (
-                <div className="rounded-[30px] border border-white/10 bg-white/4 p-10 text-center">
-                  <h3 className="text-xl font-semibold text-white">
+                <div className="rounded-[30px] border border-fg/10 bg-fg/4 p-10 text-center">
+                  <h3 className="text-xl font-semibold text-fg">
                     No jobs found
                   </h3>
-                  <p className="mt-2 text-sm text-slate-400">
+                  <p className="mt-2 text-sm text-muted">
                     Try changing filters or search keywords.
                   </p>
                 </div>
@@ -1103,16 +1103,16 @@ const JobSeekerDashboard = () => {
           </section>
 
           {/* RIGHT PANEL */}
-          <aside className="h-fit rounded-[30px] border border-white/10 bg-linear-to-b from-white/5 to-white/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.25)] xl:sticky xl:top-28">
+          <aside className="h-fit rounded-[30px] border border-fg/10 bg-linear-to-b from-fg/5 to-fg/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.25)] xl:sticky xl:top-28">
             <div className="flex items-center gap-2 mb-5">
-              <Bell size={18} className="text-slate-200" />
-              <h2 className="text-lg font-semibold text-white">
+              <Bell size={18} className="text-secondary" />
+              <h2 className="text-lg font-semibold text-fg">
                 Latest Notifications
               </h2>
             </div>
 
             {notifications.length === 0 ? (
-              <p className="text-sm text-slate-400">
+              <p className="text-sm text-muted">
                 {!notificationsEnabled
                   ? "Notifications unavailable"
                   : "No new jobs"}
@@ -1123,15 +1123,15 @@ const JobSeekerDashboard = () => {
                   <button
                     key={job._id}
                     onClick={() => navigate(`/find-job/${job._id}`)}
-                    className="block w-full rounded-2xl border border-white/10 bg-white/4 p-4 text-left transition hover:bg-white/6"
+                    className="block w-full rounded-2xl border border-fg/10 bg-fg/4 p-4 text-left transition hover:bg-fg/6"
                   >
-                    <p className="text-sm font-semibold text-white line-clamp-1">
+                    <p className="text-sm font-semibold text-fg line-clamp-1">
                       {job.title}
                     </p>
-                    <p className="mt-1 text-xs text-slate-400">
+                    <p className="mt-1 text-xs text-muted">
                       {job.companyName || "Company"}
                     </p>
-                    <p className="mt-1 text-xs text-slate-500">
+                    <p className="mt-1 text-xs text-muted">
                       {formatPostedDate(job.createdAt)}
                     </p>
                   </button>
@@ -1139,9 +1139,9 @@ const JobSeekerDashboard = () => {
               </div>
             )}
 
-            <div className="mt-6 rounded-2xl border border-coral-400/10 bg-coral-400/4 p-5">
-              <h3 className="text-lg font-bold text-white">Quick Tips</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-300">
+            <div className="mt-6 rounded-2xl border border-brand-400/10 bg-brand-400/4 p-5">
+              <h3 className="text-lg font-bold text-fg">Quick Tips</h3>
+              <p className="mt-3 text-sm leading-7 text-secondary">
                 Use filters to narrow jobs by work mode, salary, industry, and
                 education. Keep your profile and resume updated to improve your
                 application success.

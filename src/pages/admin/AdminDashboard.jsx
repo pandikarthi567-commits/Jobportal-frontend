@@ -232,8 +232,8 @@ const AdminDashboard = () => {
       value: stats.users,
       icon: Users,
       subtitle: "Registered job seekers",
-      gradient: "from-coral-500 to-coral-500",
-      glow: "shadow-coral-500/20",
+      gradient: "from-brand-500 to-brand-500",
+      glow: "shadow-brand-500/20",
     },
     {
       title: "Recruiters",
@@ -256,7 +256,7 @@ const AdminDashboard = () => {
       value: currencyFormat(subscriptionSummary.totalRevenue),
       icon: Wallet,
       subtitle: "Recruiter subscription earnings",
-      gradient: "from-amber-500 to-coral-500",
+      gradient: "from-amber-500 to-brand-500",
       glow: "shadow-amber-500/20",
     },
   ];
@@ -266,25 +266,25 @@ const AdminDashboard = () => {
       label: "Platform Growth",
       value: `${stats.users + stats.recruiters + stats.jobs}`,
       icon: TrendingUp,
-      color: "text-coral-300",
+      color: "text-accent",
     },
     {
       label: "Active Subscriptions",
       value: `${subscriptionSummary.activeSubscriptions}`,
       icon: CheckCircle2,
-      color: "text-emerald-300",
+      color: "text-positive",
     },
     {
       label: "Expired Subscriptions",
       value: `${subscriptionSummary.expiredSubscriptions}`,
       icon: Clock3,
-      color: "text-amber-300",
+      color: "text-caution",
     },
     {
       label: "System Status",
       value: "Healthy",
       icon: ShieldCheck,
-      color: "text-violet-300",
+      color: "text-info",
     },
   ];
 
@@ -302,12 +302,12 @@ const AdminDashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen bg-canvas text-fg">
       <AdminSidebar />
 
       <div className="ml-0 min-h-screen md:ml-64">
         <div className="relative overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,75,50,0.18),transparent_28%),radial-gradient(circle_at_left,rgba(168,85,247,0.14),transparent_24%),radial-gradient(circle_at_bottom,rgba(16,185,129,0.12),transparent_20%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(18,103,95,0.18),transparent_28%),radial-gradient(circle_at_left,rgba(168,85,247,0.14),transparent_24%),radial-gradient(circle_at_bottom,rgba(16,185,129,0.12),transparent_20%)]" />
           <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-size-[38px_38px]" />
 
           <div className="relative z-10 p-5 sm:p-6 md:p-8 lg:p-10">
@@ -315,10 +315,10 @@ const AdminDashboard = () => {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="mb-8 flex flex-col gap-5 rounded-[28px] border border-white/10 bg-white/5 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)] backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between"
+              className="mb-8 flex flex-col gap-5 rounded-[28px] border border-fg/10 bg-fg/5 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)] backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between"
             >
               <div>
-                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-coral-400/20 bg-coral-500/10 px-4 py-1.5 text-sm text-coral-300">
+                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-brand-400/20 bg-brand-500/10 px-4 py-1.5 text-sm text-accent">
                   <ShieldCheck size={16} />
                   Admin Control Center
                 </div>
@@ -326,7 +326,7 @@ const AdminDashboard = () => {
                 <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
                   Dashboard Overview
                 </h1>
-                <p className="mt-2 max-w-3xl text-sm text-slate-300 sm:text-base">
+                <p className="mt-2 max-w-3xl text-sm text-secondary sm:text-base">
                   Monitor users, recruiters, jobs, recruiter subscriptions, and
                   payment performance from one professional admin dashboard.
                 </p>
@@ -335,7 +335,7 @@ const AdminDashboard = () => {
               <button
                 type="button"
                 onClick={() => fetchDashboard(true)}
-                className="group flex h-14 w-14 items-center justify-center self-start rounded-2xl border border-white/10 bg-white/10 text-coral-300 transition hover:bg-white/15 lg:self-auto"
+                className="group flex h-14 w-14 items-center justify-center self-start rounded-2xl border border-fg/10 bg-fg/10 text-accent transition hover:bg-fg/15 lg:self-auto"
                 title="Refresh dashboard"
               >
                 <motion.div
@@ -355,7 +355,7 @@ const AdminDashboard = () => {
               <motion.div
                 initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mb-6 flex items-center gap-3 rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300"
+                className="mb-6 flex items-center gap-3 rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-danger"
               >
                 <AlertCircle size={18} />
                 <span>{error}</span>
@@ -374,20 +374,20 @@ const AdminDashboard = () => {
                     initial="hidden"
                     animate="visible"
                     whileHover={{ y: -6, scale: 1.01 }}
-                    className={`group relative overflow-hidden rounded-[28px] border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur-xl ${card.glow}`}
+                    className={`group relative overflow-hidden rounded-[28px] border border-fg/10 bg-fg/5 p-6 shadow-2xl backdrop-blur-xl ${card.glow}`}
                   >
                     <div
                       className={`absolute inset-0 bg-linear-to-br ${card.gradient} opacity-[0.08] transition duration-500 group-hover:opacity-[0.14]`}
                     />
                     <div className="relative z-10 flex items-start justify-between gap-4">
                       <div>
-                        <p className="text-sm font-medium text-slate-300">
+                        <p className="text-sm font-medium text-secondary">
                           {card.title}
                         </p>
                         <h2 className="mt-3 wrap-break-word text-3xl font-bold tracking-tight sm:text-4xl">
                           {loading ? "..." : card.value}
                         </h2>
-                        <p className="mt-2 text-sm text-slate-400">
+                        <p className="mt-2 text-sm text-muted">
                           {card.subtitle}
                         </p>
                       </div>
@@ -399,7 +399,7 @@ const AdminDashboard = () => {
                       </div>
                     </div>
 
-                    <div className="relative z-10 mt-6 flex items-center gap-2 text-sm text-coral-300">
+                    <div className="relative z-10 mt-6 flex items-center gap-2 text-sm text-accent">
                       <ArrowUpRight size={16} />
                       Platform insight
                     </div>
@@ -420,14 +420,14 @@ const AdminDashboard = () => {
                     initial="hidden"
                     animate="visible"
                     whileHover={{ y: -4 }}
-                    className="rounded-3xl border border-white/10 bg-white/5 p-5 shadow-[0_10px_35px_rgba(0,0,0,0.22)] backdrop-blur-xl"
+                    className="rounded-3xl border border-fg/10 bg-fg/5 p-5 shadow-[0_10px_35px_rgba(0,0,0,0.22)] backdrop-blur-xl"
                   >
                     <div className="flex items-center gap-4">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-fg/10">
                         <Icon className={item.color} size={22} />
                       </div>
                       <div>
-                        <p className="text-sm text-slate-400">{item.label}</p>
+                        <p className="text-sm text-muted">{item.label}</p>
                         <h3 className="text-xl font-semibold">{item.value}</h3>
                       </div>
                     </div>
@@ -440,27 +440,27 @@ const AdminDashboard = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="mt-8 rounded-[28px] border border-white/10 bg-white/5 p-6 shadow-[0_10px_45px_rgba(0,0,0,0.22)] backdrop-blur-xl"
+              className="mt-8 rounded-[28px] border border-fg/10 bg-fg/5 p-6 shadow-[0_10px_45px_rgba(0,0,0,0.22)] backdrop-blur-xl"
             >
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div>
                   <h3 className="text-xl font-semibold">Recent Recruiter Payments</h3>
-                  <p className="mt-1 text-sm text-slate-400">
+                  <p className="mt-1 text-sm text-muted">
                     Latest recruiter subscription payment activity
                   </p>
                 </div>
 
-                <div className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-slate-900/50 px-4 py-3 text-sm text-slate-300">
+                <div className="inline-flex items-center gap-2 rounded-2xl border border-fg/10 bg-panel/50 px-4 py-3 text-sm text-secondary">
                   <CreditCard size={16} />
                   Payment records
                 </div>
               </div>
 
-              <div className="mt-6 overflow-hidden rounded-2xl border border-white/10">
+              <div className="mt-6 overflow-hidden rounded-2xl border border-fg/10">
                 <div className="overflow-x-auto">
                   <table className="min-w-full text-left">
-                    <thead className="bg-slate-900/70">
-                      <tr className="text-sm text-slate-300">
+                    <thead className="bg-panel/70">
+                      <tr className="text-sm text-secondary">
                         <th className="px-4 py-4 font-medium">Recruiter</th>
                         <th className="px-4 py-4 font-medium">Plan</th>
                         <th className="px-4 py-4 font-medium">Amount</th>
@@ -475,15 +475,15 @@ const AdminDashboard = () => {
                         recentPayments.map((payment) => (
                           <tr
                             key={payment.id}
-                            className="border-t border-white/10 bg-white/2 text-sm text-slate-200 transition hover:bg-white/5"
+                            className="border-t border-fg/10 bg-fg/2 text-sm text-secondary transition hover:bg-fg/5"
                           >
                             <td className="px-4 py-4">{payment.recruiterName}</td>
                             <td className="px-4 py-4">
-                              <span className="rounded-full border border-violet-500/20 bg-violet-500/10 px-3 py-1 text-xs text-violet-300">
+                              <span className="rounded-full border border-violet-500/20 bg-violet-500/10 px-3 py-1 text-xs text-info">
                                 {payment.plan}
                               </span>
                             </td>
-                            <td className="px-4 py-4 font-semibold text-emerald-300">
+                            <td className="px-4 py-4 font-semibold text-positive">
                               {currencyFormat(payment.amount)}
                             </td>
                             <td className="px-4 py-4">{payment.method}</td>
@@ -492,8 +492,8 @@ const AdminDashboard = () => {
                                 className={`rounded-full px-3 py-1 text-xs font-medium ${
                                   payment.status?.toLowerCase() === "paid" ||
                                   payment.status?.toLowerCase() === "success"
-                                    ? "border border-emerald-500/20 bg-emerald-500/10 text-emerald-300"
-                                    : "border border-amber-500/20 bg-amber-500/10 text-amber-300"
+                                    ? "border border-emerald-500/20 bg-emerald-500/10 text-positive"
+                                    : "border border-amber-500/20 bg-amber-500/10 text-caution"
                                 }`}
                               >
                                 {payment.status}
@@ -501,11 +501,11 @@ const AdminDashboard = () => {
                             </td>
                             <td className="px-4 py-4">
                               <div className="flex items-center gap-2">
-                                <CalendarDays size={14} className="text-slate-400" />
+                                <CalendarDays size={14} className="text-muted" />
                                 {formatDate(payment.paidAt)}
                               </div>
                             </td>
-                            <td className="px-4 py-4 text-slate-400">
+                            <td className="px-4 py-4 text-muted">
                               {payment.txnId}
                             </td>
                           </tr>
@@ -514,7 +514,7 @@ const AdminDashboard = () => {
                         <tr>
                           <td
                             colSpan="7"
-                            className="px-4 py-10 text-center text-slate-400"
+                            className="px-4 py-10 text-center text-muted"
                           >
                             No payment records available.
                           </td>

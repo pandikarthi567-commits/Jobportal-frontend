@@ -281,13 +281,13 @@ const EditJob = () => {
   };
 
   const inputStyle =
-    "w-full rounded-xl border border-white/10 bg-dark-3 p-3 text-white outline-none focus:border-coral-400 placeholder:text-slate-400";
+    "w-full rounded-xl border border-fg/10 bg-raised p-3 text-fg outline-none focus:border-brand-400 placeholder:text-muted";
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-dark-2 text-white">
+      <div className="min-h-screen bg-panel text-fg">
         <div className="flex min-h-screen items-center justify-center px-4">
-          <div className="rounded-3xl border border-white/10 bg-white/5 px-8 py-10 text-lg shadow-2xl backdrop-blur-xl">
+          <div className="rounded-3xl border border-fg/10 bg-fg/5 px-8 py-10 text-lg shadow-2xl backdrop-blur-xl">
             Loading job...
           </div>
         </div>
@@ -297,14 +297,14 @@ const EditJob = () => {
 
   if (errorMessage) {
     return (
-      <div className="min-h-screen bg-dark-2 text-white">
+      <div className="min-h-screen bg-panel text-fg">
         <div className="mx-auto max-w-3xl px-4 py-20">
           <div className="rounded-3xl border border-red-500/20 bg-red-500/10 p-8 text-center">
-            <h2 className="text-2xl font-bold text-red-300">Failed to load job</h2>
-            <p className="mt-3 text-red-200">{errorMessage}</p>
+            <h2 className="text-2xl font-bold text-danger">Failed to load job</h2>
+            <p className="mt-3 text-danger">{errorMessage}</p>
             <button
               onClick={() => navigate("/manage-jobs")}
-              className="mt-6 rounded-xl bg-coral-600 px-6 py-3 font-medium text-white hover:bg-coral-700"
+              className="mt-6 rounded-xl bg-brand-600 px-6 py-3 font-medium text-white hover:bg-brand-700"
             >
               Back to Manage Jobs
             </button>
@@ -315,7 +315,7 @@ const EditJob = () => {
   }
 
   return (
-    <div className="min-h-screen bg-dark-2 text-white">
+    <div className="min-h-screen bg-panel text-fg">
       <RecruiterHeader
         active="manage-jobs"
         subtitle="Edit Job"
@@ -323,7 +323,7 @@ const EditJob = () => {
           <button
             type="button"
             onClick={() => navigate("/manage-jobs")}
-            className="inline-flex items-center gap-2 rounded-2xl  px-5 py-3 font-semibold text-black transition hover:bg-coral-400"
+            className="inline-flex items-center gap-2 rounded-2xl  px-5 py-3 font-semibold text-fg transition hover:bg-brand-400"
           >
             <Crown size={18} />
             Manage Jobs
@@ -336,17 +336,17 @@ const EditJob = () => {
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="mb-8 rounded-3xl border border-white/10 bg-linear-to-r from-dark-3 via-dark-3 to-dark-3 p-6 shadow-2xl"
+          className="mb-8 rounded-3xl border border-fg/10 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-2xl"
         >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-coral-500/20 bg-coral-500/10 px-3 py-1 text-xs font-medium text-coral-300">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-brand-500/20 bg-brand-500/10 px-3 py-1 text-xs font-medium text-accent">
                 <Settings size={13} />
                 Job Update Panel
               </div>
 
               <h2 className="text-2xl font-bold md:text-3xl">Edit Job Details</h2>
-              <p className="mt-2 max-w-2xl text-slate-300">
+              <p className="mt-2 max-w-2xl text-secondary">
                 Update the role, salary, skills, perks, and description to keep
                 your job listing accurate and attractive.
               </p>
@@ -356,7 +356,7 @@ const EditJob = () => {
               <button
                 type="button"
                 onClick={() => navigate("/manage-jobs")}
-                className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-5 py-3 font-medium transition hover:bg-white/10"
+                className="inline-flex items-center gap-2 rounded-2xl border border-fg/10 bg-fg/5 px-5 py-3 font-medium transition hover:bg-fg/10"
               >
                 <ArrowLeft size={18} />
                 Back to Manage Jobs
@@ -369,9 +369,9 @@ const EditJob = () => {
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            className="w-full rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur-2xl md:p-8"
+            className="w-full rounded-3xl border border-fg/10 bg-fg/5 p-6 shadow-2xl backdrop-blur-2xl md:p-8"
           >
-            <h1 className="mb-8 bg-linear-to-r from-coral-400 to-teal-400 bg-clip-text text-center text-3xl font-bold text-transparent">
+            <h1 className="mb-8 bg-linear-to-r from-brand-400 to-teal-400 bg-clip-text text-center text-3xl font-bold text-transparent">
               Edit Job
             </h1>
 
@@ -541,7 +541,7 @@ const EditJob = () => {
                 {jobData.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="flex items-center gap-2 rounded-full  px-3 py-1 font-medium text-black"
+                    className="flex items-center gap-2 rounded-full  px-3 py-1 font-medium text-fg"
                   >
                     {skill}
                     <button
@@ -574,7 +574,7 @@ const EditJob = () => {
                 {jobData.perks.map((perk) => (
                   <span
                     key={perk}
-                    className="flex items-center gap-2 rounded-full bg-green-500 px-3 py-1 font-medium text-black"
+                    className="flex items-center gap-2 rounded-full bg-green-500 px-3 py-1 font-medium text-on-bright"
                   >
                     {perk}
                     <button
@@ -633,7 +633,7 @@ const EditJob = () => {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 disabled={saving}
-                className="mt-6 w-full rounded-xl bg-linear-to-r  to-teal-500 py-3 font-bold text-black disabled:opacity-60"
+                className="mt-6 w-full rounded-xl bg-linear-to-r  to-teal-500 py-3 font-bold text-on-bright disabled:opacity-60"
               >
                 <span className="inline-flex items-center gap-2">
                   <Save size={18} />
@@ -647,7 +647,7 @@ const EditJob = () => {
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              className="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl"
+              className="rounded-3xl border border-fg/10 bg-fg/5 p-6 shadow-2xl"
             >
               <h3 className="mb-5 text-xl font-semibold">Quick Summary</h3>
 
@@ -673,17 +673,17 @@ const EditJob = () => {
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              className="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl"
+              className="rounded-3xl border border-fg/10 bg-fg/5 p-6 shadow-2xl"
             >
               <h3 className="mb-4 text-xl font-semibold">Tips</h3>
-              <div className="space-y-3 text-sm text-slate-300">
-                <div className="rounded-2xl border border-white/10 bg-dark-3 p-3">
+              <div className="space-y-3 text-sm text-secondary">
+                <div className="rounded-2xl border border-fg/10 bg-raised p-3">
                   Keep salary and experience ranges realistic.
                 </div>
-                <div className="rounded-2xl border border-white/10 bg-dark-3 p-3">
+                <div className="rounded-2xl border border-fg/10 bg-raised p-3">
                   Add only relevant skills to improve candidate matching.
                 </div>
-                <div className="rounded-2xl border border-white/10 bg-dark-3 p-3">
+                <div className="rounded-2xl border border-fg/10 bg-raised p-3">
                   Use a clear description and responsibilities list.
                 </div>
               </div>
@@ -697,14 +697,14 @@ const EditJob = () => {
 
 const MiniStat = ({ title, value, color = "cyan" }) => {
   const colorMap = {
-    cyan: "bg-coral-500/15 text-coral-300",
-    emerald: "bg-emerald-500/15 text-emerald-300",
-    purple: "bg-purple-500/15 text-purple-300",
+    cyan: "bg-brand-500/15 text-accent",
+    emerald: "bg-emerald-500/15 text-positive",
+    purple: "bg-purple-500/15 text-info",
   };
 
   return (
-    <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-dark-3 p-4">
-      <span className="text-sm text-slate-300">{title}</span>
+    <div className="flex items-center justify-between rounded-2xl border border-fg/10 bg-raised p-4">
+      <span className="text-sm text-secondary">{title}</span>
       <span
         className={`rounded-full px-3 py-1 text-sm font-semibold ${colorMap[color]}`}
       >

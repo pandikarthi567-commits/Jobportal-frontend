@@ -325,41 +325,41 @@ const RegisterStep1 = () => {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-slate-950">
+    <div className="relative min-h-screen overflow-hidden bg-canvas">
       <div className="relative z-10 flex min-h-screen items-center justify-center px-4 py-10">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55 }}
-          className="grid w-full max-w-6xl overflow-hidden rounded-4xl border border-coral-500/15 bg-white/5 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid-cols-2"
+          className="grid w-full max-w-6xl overflow-hidden rounded-4xl border border-brand-500/15 bg-fg/5 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid-cols-2"
         >
           {/* Left */}
           <div className="relative hidden overflow-hidden lg:flex">
-            <div className="absolute inset-0 bg-linear-to-br from-coral-500/20 via-coral-500/10 to-teal-500/10" />
-            <div className="absolute -left-10 top-10 h-72 w-72 rounded-full bg-coral-500/20 blur-3xl" />
-            <div className="absolute bottom-8 right-8 h-72 w-72 rounded-full bg-coral-500/20 blur-3xl" />
+            <div className="absolute inset-0 bg-linear-to-br from-brand-500/20 via-brand-500/10 to-teal-500/10" />
+            <div className="absolute -left-10 top-10 h-72 w-72 rounded-full bg-brand-500/20 blur-3xl" />
+            <div className="absolute bottom-8 right-8 h-72 w-72 rounded-full bg-brand-500/20 blur-3xl" />
 
             <div className="relative z-10 flex w-full flex-col justify-between p-10">
               <div>
                 <div className="mb-8 flex items-center gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/15">
-                    <Building2 className="h-6 w-6 text-coral-300" />
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-fg/10 ring-1 ring-fg/15">
+                    <Building2 className="h-6 w-6 text-accent" />
                   </div>
                   <div>
-                    <h1 className="text-xl font-bold tracking-wide text-white">
+                    <h1 className="text-xl font-bold tracking-wide text-fg">
                       Recruiter Registration
                     </h1>
-                    <p className="text-sm text-slate-300">
+                    <p className="text-sm text-secondary">
                       Step 1 of 2 · Basic details
                     </p>
                   </div>
                 </div>
 
-                <h2 className="max-w-md text-4xl font-bold leading-tight text-white">
+                <h2 className="max-w-md text-4xl font-bold leading-tight text-fg">
                   Create your recruiter account with verified company access.
                 </h2>
 
-                <p className="mt-5 max-w-lg text-base leading-7 text-slate-300">
+                <p className="mt-5 max-w-lg text-base leading-7 text-secondary">
                   Start by adding your personal and official email details.
                   Company / Business must use official company email and
                   Individual / Proprietor can use personal email.
@@ -367,28 +367,28 @@ const RegisterStep1 = () => {
               </div>
 
               <div className="grid gap-4">
-                <div className="rounded-2xl border border-white/10 bg-white/10 p-4">
+                <div className="rounded-2xl border border-fg/10 bg-fg/10 p-4">
                   <div className="flex items-start gap-3">
                     <ShieldCheck className="mt-0.5 h-5 w-5 text-emerald-400" />
                     <div>
-                      <h3 className="font-semibold text-white">
+                      <h3 className="font-semibold text-fg">
                         Verified recruiter onboarding
                       </h3>
-                      <p className="mt-1 text-sm text-slate-300">
+                      <p className="mt-1 text-sm text-secondary">
                         OTP verification ensures trusted account creation.
                       </p>
                     </div>
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-white/10 p-4">
+                <div className="rounded-2xl border border-fg/10 bg-fg/10 p-4">
                   <div className="flex items-start gap-3">
-                    <BadgeCheck className="mt-0.5 h-5 w-5 text-coral-400" />
+                    <BadgeCheck className="mt-0.5 h-5 w-5 text-accent" />
                     <div>
-                      <h3 className="font-semibold text-white">
+                      <h3 className="font-semibold text-fg">
                         Professional hiring access
                       </h3>
-                      <p className="mt-1 text-sm text-slate-300">
+                      <p className="mt-1 text-sm text-secondary">
                         Build your recruiter profile and continue to company
                         setup.
                       </p>
@@ -403,17 +403,17 @@ const RegisterStep1 = () => {
           <div className="flex items-center justify-center px-5 py-8 sm:px-8 md:px-10">
             <div className="w-full max-w-xl">
               <div className="mb-8">
-                <h2 className="text-3xl font-bold text-white">
+                <h2 className="text-3xl font-bold text-fg">
                   Basic Details
                 </h2>
-                <p className="mt-2 text-sm text-slate-400">
+                <p className="mt-2 text-sm text-muted">
                   Create your recruiter account securely
                 </p>
               </div>
 
               <form onSubmit={handleNext} className="space-y-5">
                 <div>
-                  <label className="mb-3 block text-sm font-medium text-slate-200">
+                  <label className="mb-3 block text-sm font-medium text-secondary">
                     You&apos;re creating account as
                   </label>
 
@@ -425,21 +425,21 @@ const RegisterStep1 = () => {
                       }
                       className={`rounded-2xl border p-4 text-left transition ${
                         form.accountType === "company/business"
-                          ? "border-coral-400/50 bg-coral-500/10 shadow-lg shadow-coral-500/10"
-                          : "border-white/10 bg-white/5 hover:border-coral-400/20"
+                          ? "border-brand-400/50 bg-brand-500/10 shadow-lg shadow-brand-500/10"
+                          : "border-fg/10 bg-fg/5 hover:border-brand-400/20"
                       }`}
                     >
                       <Building2
                         className={`mb-3 h-6 w-6 ${
                           form.accountType === "company/business"
-                            ? "text-coral-400"
-                            : "text-slate-400"
+                            ? "text-accent"
+                            : "text-muted"
                         }`}
                       />
-                      <h3 className="font-semibold text-white">
+                      <h3 className="font-semibold text-fg">
                         Company / Business
                       </h3>
-                      <p className="mt-1 text-sm text-slate-400">
+                      <p className="mt-1 text-sm text-muted">
                         Register on behalf of an organization
                       </p>
                     </button>
@@ -451,21 +451,21 @@ const RegisterStep1 = () => {
                       }
                       className={`rounded-2xl border p-4 text-left transition ${
                         form.accountType === "individual/proprietor"
-                          ? "border-coral-400/50 bg-coral-500/10 shadow-lg shadow-coral-500/10"
-                          : "border-white/10 bg-white/5 hover:border-coral-400/20"
+                          ? "border-brand-400/50 bg-brand-500/10 shadow-lg shadow-brand-500/10"
+                          : "border-fg/10 bg-fg/5 hover:border-brand-400/20"
                       }`}
                     >
                       <User
                         className={`mb-3 h-6 w-6 ${
                           form.accountType === "individual/proprietor"
-                            ? "text-coral-400"
-                            : "text-slate-400"
+                            ? "text-accent"
+                            : "text-muted"
                         }`}
                       />
-                      <h3 className="font-semibold text-white">
+                      <h3 className="font-semibold text-fg">
                         Individual / Proprietor
                       </h3>
-                      <p className="mt-1 text-sm text-slate-400">
+                      <p className="mt-1 text-sm text-muted">
                         Register as an independent recruiter
                       </p>
                     </button>
@@ -473,18 +473,18 @@ const RegisterStep1 = () => {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-slate-200">
+                  <label className="mb-2 block text-sm font-medium text-secondary">
                     Full Name
                   </label>
                   <div className="group relative">
-                    <User className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition group-focus-within:text-coral-400" />
+                    <User className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted transition group-focus-within:text-accent" />
                     <input
                       type="text"
                       name="fullName"
                       placeholder="Name as per PAN"
                       value={form.fullName}
                       onChange={handleChange}
-                      className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-4 text-white outline-none transition placeholder:text-slate-500 focus:border-coral-400/60 focus:bg-white/10 focus:ring-4 focus:ring-coral-500/10"
+                      className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3.5 pl-12 pr-4 text-fg outline-none transition placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/10 focus:ring-4 focus:ring-brand-500/10"
                     />
                   </div>
                   {state.errors.fullName && (
@@ -496,7 +496,7 @@ const RegisterStep1 = () => {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-slate-200">
+                  <label className="mb-2 block text-sm font-medium text-secondary">
                     {form.accountType === "company/business"
                       ? "Official Email ID"
                       : "Email ID"}
@@ -504,7 +504,7 @@ const RegisterStep1 = () => {
 
                   <div className="flex flex-col gap-3 sm:flex-row">
                     <div className="group relative flex-1">
-                      <Mail className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition group-focus-within:text-coral-400" />
+                      <Mail className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted transition group-focus-within:text-accent" />
                       <input
                         type="email"
                         name="officialEmail"
@@ -515,7 +515,7 @@ const RegisterStep1 = () => {
                         }
                         value={form.officialEmail}
                         onChange={handleChange}
-                        className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-4 text-white outline-none transition placeholder:text-slate-500 focus:border-coral-400/60 focus:bg-white/10 focus:ring-4 focus:ring-coral-500/10"
+                        className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3.5 pl-12 pr-4 text-fg outline-none transition placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/10 focus:ring-4 focus:ring-brand-500/10"
                       />
                     </div>
 
@@ -523,7 +523,7 @@ const RegisterStep1 = () => {
                       type="button"
                       onClick={sendEmailOtp}
                       disabled={state.sendOtpLoading}
-                      className="inline-flex items-center justify-center gap-2 rounded-2xl bg-coral-500 px-5 py-3.5 font-semibold text-white transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-70"
+                      className="inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-500 px-5 py-3.5 font-semibold text-white transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-70"
                     >
                       {state.sendOtpLoading ? (
                         <Loader2 className="h-5 w-5 animate-spin" />
@@ -551,7 +551,7 @@ const RegisterStep1 = () => {
                       >
                         <div className="flex flex-col gap-3 sm:flex-row">
                           <div className="group relative flex-1">
-                            <KeyRound className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition group-focus-within:text-emerald-400" />
+                            <KeyRound className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted transition group-focus-within:text-emerald-400" />
                             <input
                               type="text"
                               name="emailOtp"
@@ -563,7 +563,7 @@ const RegisterStep1 = () => {
                                   emailOtp: e.target.value,
                                 }))
                               }
-                              className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-4 text-white outline-none transition placeholder:text-slate-500 focus:border-emerald-400/60 focus:bg-white/10 focus:ring-4 focus:ring-emerald-500/10"
+                              className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3.5 pl-12 pr-4 text-fg outline-none transition placeholder:text-muted focus:border-emerald-400/60 focus:bg-fg/10 focus:ring-4 focus:ring-emerald-500/10"
                             />
                           </div>
 
@@ -593,7 +593,7 @@ const RegisterStep1 = () => {
                   </AnimatePresence>
 
                   {state.emailVerified && (
-                    <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-sm text-emerald-300">
+                    <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-sm text-positive">
                       <CheckCircle2 className="h-4 w-4" />
                       Email verified successfully
                     </div>
@@ -601,18 +601,18 @@ const RegisterStep1 = () => {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-slate-200">
+                  <label className="mb-2 block text-sm font-medium text-secondary">
                     Create Password
                   </label>
                   <div className="group relative">
-                    <Lock className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition group-focus-within:text-coral-400" />
+                    <Lock className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted transition group-focus-within:text-accent" />
                     <input
                       type="password"
                       name="password"
                       placeholder="Create a strong password"
                       value={form.password}
                       onChange={handleChange}
-                      className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-4 text-white outline-none transition placeholder:text-slate-500 focus:border-coral-400/60 focus:bg-white/10 focus:ring-4 focus:ring-coral-500/10"
+                      className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3.5 pl-12 pr-4 text-fg outline-none transition placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/10 focus:ring-4 focus:ring-brand-500/10"
                     />
                   </div>
 
@@ -627,8 +627,8 @@ const RegisterStep1 = () => {
                     <div
                       className={`rounded-lg border px-3 py-2 ${
                         passwordChecks.length
-                          ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-                          : "border-white/10 bg-white/5 text-slate-400"
+                          ? "border-emerald-500/30 bg-emerald-500/10 text-positive"
+                          : "border-fg/10 bg-fg/5 text-muted"
                       }`}
                     >
                       8+ characters
@@ -636,8 +636,8 @@ const RegisterStep1 = () => {
                     <div
                       className={`rounded-lg border px-3 py-2 ${
                         passwordChecks.uppercase
-                          ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-                          : "border-white/10 bg-white/5 text-slate-400"
+                          ? "border-emerald-500/30 bg-emerald-500/10 text-positive"
+                          : "border-fg/10 bg-fg/5 text-muted"
                       }`}
                     >
                       One uppercase
@@ -645,8 +645,8 @@ const RegisterStep1 = () => {
                     <div
                       className={`rounded-lg border px-3 py-2 ${
                         passwordChecks.lowercase
-                          ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-                          : "border-white/10 bg-white/5 text-slate-400"
+                          ? "border-emerald-500/30 bg-emerald-500/10 text-positive"
+                          : "border-fg/10 bg-fg/5 text-muted"
                       }`}
                     >
                       One lowercase
@@ -654,8 +654,8 @@ const RegisterStep1 = () => {
                     <div
                       className={`rounded-lg border px-3 py-2 ${
                         passwordChecks.number
-                          ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-                          : "border-white/10 bg-white/5 text-slate-400"
+                          ? "border-emerald-500/30 bg-emerald-500/10 text-positive"
+                          : "border-fg/10 bg-fg/5 text-muted"
                       }`}
                     >
                       One number
@@ -669,7 +669,7 @@ const RegisterStep1 = () => {
                       initial={{ opacity: 0, y: -6 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
-                      className="rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-300"
+                      className="rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-danger"
                     >
                       <div className="flex items-start gap-2">
                         <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -684,7 +684,7 @@ const RegisterStep1 = () => {
                   whileTap={{ scale: 0.985 }}
                   type="submit"
                   disabled={!state.emailVerified}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-coral-500 px-4 py-3.5 font-semibold text-white shadow-lg shadow-coral-500/20 transition disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-brand-500 px-4 py-3.5 font-semibold text-white shadow-lg shadow-brand-500/20 transition disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Continue to Company Details
                 </motion.button>

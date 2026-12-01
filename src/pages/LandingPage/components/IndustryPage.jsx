@@ -26,9 +26,9 @@ fetchCompanies();
 
 return(
 
-<div className="min-h-screen bg-dark-2 p-10">
+<div className="min-h-screen bg-panel p-10">
 
-<h1 className="text-3xl text-white mb-10">
+<h1 className="text-3xl text-fg mb-10">
 {industry} Companies
 </h1>
 
@@ -37,7 +37,7 @@ return(
 {companies.map((company)=>(
 <div
 key={company._id}
-className="rounded-3xl border border-white/10 bg-white/4 p-6"
+className="rounded-3xl border border-fg/10 bg-fg/4 p-6"
 >
 
 <img
@@ -45,11 +45,11 @@ src={`${BASE_URL}${company.logo}`}
 className="w-16 h-16 object-contain mb-4"
 />
 
-<h3 className="text-white text-xl font-semibold">
+<h3 className="text-fg text-xl font-semibold">
 {company.companyName}
 </h3>
 
-<p className="text-slate-400">
+<p className="text-muted">
 {company.employeesRange}
 </p>
 

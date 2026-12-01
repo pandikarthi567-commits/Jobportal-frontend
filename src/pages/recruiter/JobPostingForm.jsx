@@ -309,22 +309,22 @@ const emptyForm = {
 };
 
 const chipClass =
-  "inline-flex items-center gap-2 rounded-full  px-3 py-1 text-sm font-medium text-black";
+  "inline-flex items-center gap-2 rounded-full  px-3 py-1 text-sm font-medium text-fg";
 
 const panelClass =
-  "rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur-2xl md:p-8";
+  "rounded-3xl border border-fg/10 bg-fg/5 p-6 shadow-2xl backdrop-blur-2xl md:p-8";
 
 const inputClass =
-  "w-full rounded-2xl border border-white/10 bg-dark-3 px-4 py-3 text-white outline-none transition focus:border-coral-400 focus:ring-1 focus:ring-coral-400";
+  "w-full rounded-2xl border border-fg/10 bg-raised px-4 py-3 text-fg outline-none transition focus:border-brand-400 focus:ring-1 focus:ring-brand-400";
 
-const labelClass = "mb-2 block text-sm font-medium text-slate-300";
+const labelClass = "mb-2 block text-sm font-medium text-secondary";
 
 const PLAN_META = {
   free: {
     key: "free",
     label: "Free Plan",
     badgeClass:
-      "border border-slate-500/30 bg-slate-500/10 text-slate-200",
+      "border border-slate-500/30 bg-slate-500/10 text-secondary",
     aiEnabled: false,
     locationLimit: 1,
     applicantsLimit: 50,
@@ -335,7 +335,7 @@ const PLAN_META = {
     key: "standard",
     label: "Standard",
     badgeClass:
-      "border border-coral-500/30 bg-coral-500/10 text-coral-300",
+      "border border-brand-500/30 bg-brand-500/10 text-accent",
     aiEnabled: false,
     locationLimit: 1,
     applicantsLimit: 200,
@@ -346,7 +346,7 @@ const PLAN_META = {
     key: "classified",
     label: "Classified",
     badgeClass:
-      "border border-violet-500/30 bg-violet-500/10 text-violet-300",
+      "border border-violet-500/30 bg-violet-500/10 text-info",
     aiEnabled: true,
     locationLimit: 3,
     applicantsLimit: 500,
@@ -357,7 +357,7 @@ const PLAN_META = {
     key: "hot-vacancy",
     label: "Hot Vacancy",
     badgeClass:
-      "border border-amber-500/30 bg-amber-500/10 text-amber-300",
+      "border border-amber-500/30 bg-amber-500/10 text-caution",
     aiEnabled: true,
     locationLimit: 5,
     applicantsLimit: Infinity,
@@ -525,11 +525,11 @@ function RichTextEditor({ value, onChange, readOnly = false }) {
 
   return (
     <div
-      className={`overflow-hidden rounded-2xl border border-white/10 bg-dark-3 ${
+      className={`overflow-hidden rounded-2xl border border-fg/10 bg-raised ${
         readOnly ? "opacity-80" : ""
       }`}
     >
-      <div className="flex flex-wrap gap-2 border-b border-white/10 p-3">
+      <div className="flex flex-wrap gap-2 border-b border-fg/10 p-3">
         {[
           ["Bold", () => exec("bold")],
           ["Italic", () => exec("italic")],
@@ -544,7 +544,7 @@ function RichTextEditor({ value, onChange, readOnly = false }) {
             type="button"
             onClick={fn}
             disabled={readOnly}
-            className="rounded-xl border border-white/10 px-3 py-1.5 text-sm text-slate-200 transition hover:border-coral-400 hover:text-coral-300 disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-xl border border-fg/10 px-3 py-1.5 text-sm text-secondary transition hover:border-brand-400 hover:text-accent disabled:cursor-not-allowed disabled:opacity-50"
           >
             {text}
           </button>
@@ -556,7 +556,7 @@ function RichTextEditor({ value, onChange, readOnly = false }) {
         contentEditable={!readOnly}
         suppressContentEditableWarning
         onInput={() => onChange(editorRef.current?.innerHTML || "")}
-        className="min-h-56 w-full px-4 py-4 text-white outline-none"
+        className="min-h-56 w-full px-4 py-4 text-fg outline-none"
         style={{ whiteSpace: "pre-wrap" }}
       />
     </div>
@@ -568,12 +568,12 @@ function SectionTitle({ icon, title, subtitle, rightNode }) {
     <div className="mb-5 flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
       <div>
         <div className="mb-2 flex items-center gap-3">
-          <div className="rounded-2xl bg-coral-500/15 p-2 text-coral-300">
+          <div className="rounded-2xl bg-brand-500/15 p-2 text-accent">
             {icon}
           </div>
-          <h2 className="text-xl font-semibold text-white">{title}</h2>
+          <h2 className="text-xl font-semibold text-fg">{title}</h2>
         </div>
-        {subtitle && <p className="text-sm text-slate-400">{subtitle}</p>}
+        {subtitle && <p className="text-sm text-muted">{subtitle}</p>}
       </div>
       {rightNode}
     </div>
@@ -646,13 +646,13 @@ function ComboField({
 
 function SummaryCard({ title, items }) {
   return (
-    <div className="rounded-3xl border border-white/10 bg-dark-3 p-5">
-      <h3 className="mb-4 text-lg font-semibold text-white">{title}</h3>
+    <div className="rounded-3xl border border-fg/10 bg-raised p-5">
+      <h3 className="mb-4 text-lg font-semibold text-fg">{title}</h3>
       <div className="space-y-3">
         {items.map(([label, value]) => (
           <div key={label} className="flex justify-between gap-4 text-sm">
-            <span className="text-slate-400">{label}</span>
-            <span className="text-right text-slate-200">{value || "-"}</span>
+            <span className="text-muted">{label}</span>
+            <span className="text-right text-secondary">{value || "-"}</span>
           </div>
         ))}
       </div>
@@ -662,13 +662,13 @@ function SummaryCard({ title, items }) {
 
 function SnapshotRow({ icon, label, value }) {
   return (
-    <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-dark-3 p-3">
-      <div className="mt-0.5 text-coral-300">{icon}</div>
+    <div className="flex items-start gap-3 rounded-2xl border border-fg/10 bg-raised p-3">
+      <div className="mt-0.5 text-accent">{icon}</div>
       <div className="min-w-0">
-        <div className="text-xs uppercase tracking-wide text-slate-500">
+        <div className="text-xs uppercase tracking-wide text-muted">
           {label}
         </div>
-        <div className="wrap-break-word text-slate-200">{value}</div>
+        <div className="wrap-break-word text-secondary">{value}</div>
       </div>
     </div>
   );
@@ -676,8 +676,8 @@ function SnapshotRow({ icon, label, value }) {
 
 function UpgradeFeature({ text }) {
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-dark-3 p-3 text-sm text-slate-200">
-      <CheckCircle2 size={16} className="text-coral-300" />
+    <div className="flex items-center gap-3 rounded-2xl border border-fg/10 bg-raised p-3 text-sm text-secondary">
+      <CheckCircle2 size={16} className="text-accent" />
       <span>{text}</span>
     </div>
   );
@@ -1107,9 +1107,9 @@ const PostJob = () => {
 
   if (loadingProfile) {
     return (
-      <div className="min-h-screen bg-dark-2 text-white">
+      <div className="min-h-screen bg-panel text-fg">
         <div className="flex min-h-screen items-center justify-center px-4">
-          <div className="rounded-3xl border border-white/10 bg-white/5 px-8 py-10 text-white shadow-2xl backdrop-blur-2xl">
+          <div className="rounded-3xl border border-fg/10 bg-fg/5 px-8 py-10 text-fg shadow-2xl backdrop-blur-2xl">
             Loading job posting form...
           </div>
         </div>
@@ -1118,7 +1118,7 @@ const PostJob = () => {
   }
 
   return (
-    <div className="min-h-screen bg-dark-2 text-white">
+    <div className="min-h-screen bg-panel text-fg">
       <RecruiterHeader
         active="post-job"
         subtitle="Post Job"
@@ -1128,7 +1128,7 @@ const PostJob = () => {
             <button
               type="button"
               onClick={goToUpgradePlans}
-              className="inline-flex items-center gap-2 rounded-2xl  px-5 py-3 font-semibold text-black transition hover:bg-coral-400"
+              className="inline-flex items-center gap-2 rounded-2xl  px-5 py-3 font-semibold text-fg transition hover:bg-brand-400"
             >
               <Crown size={18} />
               Upgrade Plans
@@ -1142,12 +1142,12 @@ const PostJob = () => {
           initial={{ opacity: 0, y: 36 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="mb-8 rounded-3xl border border-white/10 bg-linear-to-r from-dark-3 via-dark-3 to-dark-3 p-6 shadow-2xl"
+          className="mb-8 rounded-3xl border border-fg/10 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-2xl"
         >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <div className="mb-3 flex flex-wrap items-center gap-2">
-                <div className="inline-flex items-center gap-2 rounded-full border border-coral-500/20 bg-coral-500/10 px-3 py-1 text-xs font-medium text-coral-300">
+                <div className="inline-flex items-center gap-2 rounded-full border border-brand-500/20 bg-brand-500/10 px-3 py-1 text-xs font-medium text-accent">
                   <Briefcase size={13} />
                   Smart Job Posting Wizard
                 </div>
@@ -1163,7 +1163,7 @@ const PostJob = () => {
               <h2 className="text-2xl font-bold md:text-3xl">
                 Create a New Job Opening
               </h2>
-              <p className="mt-2 max-w-2xl text-slate-300">
+              <p className="mt-2 max-w-2xl text-secondary">
                 Build a polished job listing with guided steps and recruiter
                 details already filled in.
               </p>
@@ -1173,7 +1173,7 @@ const PostJob = () => {
               <button
                 type="button"
                 onClick={() => navigate("/recruiter/dashboard")}
-                className="rounded-2xl border border-white/10 bg-white/5 px-5 py-3 font-medium transition hover:bg-white/10"
+                className="rounded-2xl border border-fg/10 bg-fg/5 px-5 py-3 font-medium transition hover:bg-fg/10"
               >
                 Back to Dashboard
               </button>
@@ -1182,7 +1182,7 @@ const PostJob = () => {
                 <button
                   type="button"
                   onClick={goToUpgradePlans}
-                  className="inline-flex items-center gap-2 rounded-2xl  px-5 py-3 font-semibold text-black transition hover:bg-coral-400"
+                  className="inline-flex items-center gap-2 rounded-2xl  px-5 py-3 font-semibold text-fg transition hover:bg-brand-400"
                 >
                   <Crown size={18} />
                   Activate Subscription
@@ -1196,13 +1196,13 @@ const PostJob = () => {
           <div className="mb-6 rounded-3xl border border-amber-500/20 bg-amber-500/10 p-5">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div>
-                <div className="mb-2 flex items-center gap-2 text-amber-300">
+                <div className="mb-2 flex items-center gap-2 text-caution">
                   <Lock size={18} />
                   <span className="font-semibold">
                     Active Subscription Required
                   </span>
                 </div>
-                <p className="text-sm text-slate-200">
+                <p className="text-sm text-secondary">
                   Your backend requires an active subscription before posting a
                   job. Upgrade or activate a plan to continue.
                 </p>
@@ -1211,7 +1211,7 @@ const PostJob = () => {
               <button
                 type="button"
                 onClick={goToUpgradePlans}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-amber-400 px-5 py-3 font-semibold text-black transition hover:bg-amber-300"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-amber-400 px-5 py-3 font-semibold text-on-bright transition hover:bg-amber-300"
               >
                 <Crown size={18} />
                 View Plans
@@ -1220,7 +1220,7 @@ const PostJob = () => {
           </div>
         )}
 
-        <div className="mb-6 rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl">
+        <div className="mb-6 rounded-3xl border border-fg/10 bg-fg/5 p-5 backdrop-blur-xl">
           <div className="grid grid-cols-2 gap-3 md:grid-cols-6">
             {steps.map((item, index) => {
               const active = index === step;
@@ -1231,10 +1231,10 @@ const PostJob = () => {
                   key={item}
                   className={`rounded-2xl border px-4 py-3 text-center text-sm font-medium transition ${
                     active
-                      ? "border-coral-400 bg-coral-500/15 text-coral-300"
+                      ? "border-brand-400 bg-brand-500/15 text-accent"
                       : done
-                      ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
-                      : "border-white/10 bg-dark-3 text-slate-400"
+                      ? "border-emerald-500/40 bg-emerald-500/10 text-positive"
+                      : "border-fg/10 bg-raised text-muted"
                   }`}
                 >
                   <div className="mb-1">
@@ -1323,7 +1323,7 @@ const PostJob = () => {
                           placeholder="Enter company description"
                           className={`${inputClass} min-h-35 resize-none`}
                         />
-                        <p className="mt-2 text-xs text-slate-400">
+                        <p className="mt-2 text-xs text-muted">
                           Add a short overview about the company, culture,
                           services, and growth.
                         </p>
@@ -1339,7 +1339,7 @@ const PostJob = () => {
                       title="Job Basics"
                       subtitle="Define the role and how candidates will work."
                       rightNode={
-                        <div className="rounded-2xl border border-coral-500/20 bg-coral-500/10 px-4 py-2 text-xs text-coral-300">
+                        <div className="rounded-2xl border border-brand-500/20 bg-brand-500/10 px-4 py-2 text-xs text-accent">
                           Location limit: {activePlan.locationLimit}
                         </div>
                       }
@@ -1381,7 +1381,7 @@ const PostJob = () => {
                           options={locationSuggestions}
                           placeholder="Select or type location"
                         />
-                        <p className="mt-2 flex items-center gap-2 text-xs text-slate-400">
+                        <p className="mt-2 flex items-center gap-2 text-xs text-muted">
                           <MapPin size={13} />
                           {activePlan.locationLimit === 1
                             ? "Current plan supports one location only."
@@ -1457,7 +1457,7 @@ const PostJob = () => {
                         <button
                           type="button"
                           onClick={() => addSkill(skillInput)}
-                          className="rounded-2xl  px-5 py-3 font-semibold text-black transition hover:bg-coral-400"
+                          className="rounded-2xl  px-5 py-3 font-semibold text-fg transition hover:bg-brand-400"
                         >
                           Add Skill
                         </button>
@@ -1477,7 +1477,7 @@ const PostJob = () => {
                             </span>
                           ))
                         ) : (
-                          <p className="text-sm text-slate-400">
+                          <p className="text-sm text-muted">
                             No skills added yet.
                           </p>
                         )}
@@ -1499,9 +1499,9 @@ const PostJob = () => {
                         <label className={labelClass}>
                           Experience Range: {form.minExp} to {form.maxExp} years
                         </label>
-                        <div className="space-y-4 rounded-2xl border border-white/10 bg-dark-3 p-4">
+                        <div className="space-y-4 rounded-2xl border border-fg/10 bg-raised p-4">
                           <div>
-                            <div className="mb-2 text-sm text-slate-400">
+                            <div className="mb-2 text-sm text-muted">
                               Minimum Experience
                             </div>
                             <input
@@ -1527,7 +1527,7 @@ const PostJob = () => {
                           </div>
 
                           <div>
-                            <div className="mb-2 text-sm text-slate-400">
+                            <div className="mb-2 text-sm text-muted">
                               Maximum Experience
                             </div>
                             <input
@@ -1557,9 +1557,9 @@ const PostJob = () => {
                         <label className={labelClass}>
                           Salary Range: ₹{form.minSalary} LPA to ₹{form.maxSalary} LPA
                         </label>
-                        <div className="space-y-4 rounded-2xl border border-white/10 bg-dark-3 p-4">
+                        <div className="space-y-4 rounded-2xl border border-fg/10 bg-raised p-4">
                           <div>
-                            <div className="mb-2 text-sm text-slate-400">
+                            <div className="mb-2 text-sm text-muted">
                               Minimum Salary
                             </div>
                             <input
@@ -1585,7 +1585,7 @@ const PostJob = () => {
                           </div>
 
                           <div>
-                            <div className="mb-2 text-sm text-slate-400">
+                            <div className="mb-2 text-sm text-muted">
                               Maximum Salary
                             </div>
                             <input
@@ -1637,7 +1637,7 @@ const PostJob = () => {
                         <button
                           type="button"
                           onClick={() => addPerk(perkInput)}
-                          className="rounded-2xl bg-teal-500 px-5 py-3 font-semibold text-black transition hover:bg-teal-400"
+                          className="rounded-2xl bg-teal-500 px-5 py-3 font-semibold text-on-bright transition hover:bg-teal-400"
                         >
                           Add Perk
                         </button>
@@ -1649,7 +1649,7 @@ const PostJob = () => {
                             key={perk}
                             type="button"
                             onClick={() => addPerk(perk)}
-                            className="rounded-xl border border-white/10 px-3 py-1.5 text-sm text-slate-300 transition hover:border-teal-400 hover:bg-teal-500 hover:text-black"
+                            className="rounded-xl border border-fg/10 px-3 py-1.5 text-sm text-secondary transition hover:border-teal-400 hover:bg-teal-500 hover:text-fg"
                           >
                             + {perk}
                           </button>
@@ -1660,7 +1660,7 @@ const PostJob = () => {
                         {form.perks.map((perk) => (
                           <span
                             key={perk}
-                            className="inline-flex items-center gap-2 rounded-full bg-teal-500 px-3 py-1 text-sm font-medium text-black"
+                            className="inline-flex items-center gap-2 rounded-full bg-teal-500 px-3 py-1 text-sm font-medium text-on-bright"
                           >
                             {perk}
                             <button
@@ -1690,7 +1690,7 @@ const PostJob = () => {
                           type="button"
                           onClick={handleAIGenerate}
                           disabled={aiLoading}
-                          className="inline-flex items-center gap-2 rounded-2xl  px-5 py-3 font-semibold text-black transition hover:bg-coral-400 disabled:opacity-60"
+                          className="inline-flex items-center gap-2 rounded-2xl  px-5 py-3 font-semibold text-fg transition hover:bg-brand-400 disabled:opacity-60"
                         >
                           <Sparkles size={18} />
                           {aiLoading
@@ -1706,7 +1706,7 @@ const PostJob = () => {
                               jobDescription: "",
                             }))
                           }
-                          className="inline-flex items-center gap-2 rounded-2xl border border-white/10 px-5 py-3 font-medium text-slate-200 transition hover:border-slate-400"
+                          className="inline-flex items-center gap-2 rounded-2xl border border-fg/10 px-5 py-3 font-medium text-secondary transition hover:border-slate-400"
                         >
                           <Wand2 size={18} />
                           Clear Editor
@@ -1714,13 +1714,13 @@ const PostJob = () => {
                       </div>
                     ) : (
                       <div className="mb-5 rounded-3xl border border-amber-500/20 bg-amber-500/10 p-4">
-                        <div className="mb-2 flex items-center gap-2 text-amber-300">
+                        <div className="mb-2 flex items-center gap-2 text-caution">
                           <Lock size={18} />
                           <span className="font-semibold">
                             AI Job Description Hidden
                           </span>
                         </div>
-                        <p className="text-sm text-slate-200">
+                        <p className="text-sm text-secondary">
                           AI job description is not available on free and
                           standard plans. Upgrade to Classified or Hot Vacancy
                           to unlock smart AI job content.
@@ -1735,7 +1735,7 @@ const PostJob = () => {
                                 jobDescription: generateDescriptionTemplate(),
                               }))
                             }
-                            className="inline-flex items-center gap-2 rounded-2xl border border-white/10 px-5 py-3 font-medium text-slate-200 transition hover:border-coral-400 hover:text-coral-300"
+                            className="inline-flex items-center gap-2 rounded-2xl border border-fg/10 px-5 py-3 font-medium text-secondary transition hover:border-brand-400 hover:text-accent"
                           >
                             <FileText size={18} />
                             Use Basic Template
@@ -1744,7 +1744,7 @@ const PostJob = () => {
                           <button
                             type="button"
                             onClick={goToUpgradePlans}
-                            className="inline-flex items-center gap-2 rounded-2xl  px-5 py-3 font-semibold text-black transition hover:bg-coral-400"
+                            className="inline-flex items-center gap-2 rounded-2xl  px-5 py-3 font-semibold text-fg transition hover:bg-brand-400"
                           >
                             <Crown size={18} />
                             Upgrade Plans
@@ -1784,7 +1784,7 @@ const PostJob = () => {
                         <button
                           type="button"
                           onClick={addResponsibility}
-                          className="rounded-2xl  px-5 py-3 font-semibold text-black transition hover:bg-coral-400"
+                          className="rounded-2xl  px-5 py-3 font-semibold text-fg transition hover:bg-brand-400"
                         >
                           Add
                         </button>
@@ -1794,13 +1794,13 @@ const PostJob = () => {
                         {form.responsibilities.map((item) => (
                           <div
                             key={item}
-                            className="flex items-center justify-between rounded-2xl border border-white/10 bg-dark-3 px-4 py-3"
+                            className="flex items-center justify-between rounded-2xl border border-fg/10 bg-raised px-4 py-3"
                           >
-                            <span className="text-slate-200">{item}</span>
+                            <span className="text-secondary">{item}</span>
                             <button
                               type="button"
                               onClick={() => removeResponsibility(item)}
-                              className="text-slate-400 transition hover:text-red-400"
+                              className="text-muted transition hover:text-red-400"
                             >
                               <X size={16} />
                             </button>
@@ -1876,22 +1876,22 @@ const PostJob = () => {
                       />
                     </div>
 
-                    <div className="mt-6 rounded-3xl border border-white/10 bg-dark-3 p-5">
-                      <h3 className="mb-3 text-lg font-semibold text-white">
+                    <div className="mt-6 rounded-3xl border border-fg/10 bg-raised p-5">
+                      <h3 className="mb-3 text-lg font-semibold text-fg">
                         Company Description Preview
                       </h3>
-                      <p className="whitespace-pre-line text-slate-200">
+                      <p className="whitespace-pre-line text-secondary">
                         {form.companyDescription ||
                           "No company description added yet."}
                       </p>
                     </div>
 
-                    <div className="mt-6 rounded-3xl border border-white/10 bg-dark-3 p-5">
-                      <h3 className="mb-3 text-lg font-semibold text-white">
+                    <div className="mt-6 rounded-3xl border border-fg/10 bg-raised p-5">
+                      <h3 className="mb-3 text-lg font-semibold text-fg">
                         Description Preview
                       </h3>
                       <div
-                        className="prose prose-invert max-w-none text-slate-200"
+                        className="prose prose-invert max-w-none text-secondary"
                         dangerouslySetInnerHTML={{
                           __html:
                             form.jobDescription ||
@@ -1909,7 +1909,7 @@ const PostJob = () => {
                 type="button"
                 onClick={prevStep}
                 disabled={step === 0}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/10 px-5 py-3 font-medium text-slate-200 transition hover:border-coral-400 hover:text-coral-300 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-fg/10 px-5 py-3 font-medium text-secondary transition hover:border-brand-400 hover:text-accent disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <ChevronLeft size={18} />
                 Previous
@@ -1919,7 +1919,7 @@ const PostJob = () => {
                 <button
                   type="button"
                   onClick={nextStep}
-                  className="inline-flex items-center justify-center gap-2 rounded-2xl  px-6 py-3 font-semibold text-black transition hover:bg-coral-400"
+                  className="inline-flex items-center justify-center gap-2 rounded-2xl  px-6 py-3 font-semibold text-fg transition hover:bg-brand-400"
                 >
                   Next
                   <ChevronRight size={18} />
@@ -1929,7 +1929,7 @@ const PostJob = () => {
                   type="button"
                   onClick={handleSubmit}
                   disabled={posting || !canPostJob}
-                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-linear-to-r  to-teal-500 px-6 py-3 font-semibold text-black transition hover:from-coral-400 hover:to-teal-400 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-linear-to-r  to-teal-500 px-6 py-3 font-semibold text-on-bright transition hover:from-brand-400 hover:to-teal-400 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <CheckCircle2 size={18} />
                   {posting
@@ -1950,31 +1950,31 @@ const PostJob = () => {
                 subtitle="Quick tips to create a strong job listing."
               />
 
-              <div className="space-y-4 text-sm text-slate-300">
-                <div className="rounded-2xl border border-white/10 bg-dark-3 p-4">
-                  <div className="mb-1 font-semibold text-white">
+              <div className="space-y-4 text-sm text-secondary">
+                <div className="rounded-2xl border border-fg/10 bg-raised p-4">
+                  <div className="mb-1 font-semibold text-fg">
                     Skill Entry
                   </div>
                   Add only the important skills manually for this role.
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-dark-3 p-4">
-                  <div className="mb-1 font-semibold text-white">
+                <div className="rounded-2xl border border-fg/10 bg-raised p-4">
+                  <div className="mb-1 font-semibold text-fg">
                     Salary Slider
                   </div>
                   Keep a realistic range to improve candidate conversion.
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-dark-3 p-4">
-                  <div className="mb-1 font-semibold text-white">
+                <div className="rounded-2xl border border-fg/10 bg-raised p-4">
+                  <div className="mb-1 font-semibold text-fg">
                     Company Description
                   </div>
                   Write a short and clear overview of your company to build
                   trust with candidates.
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-dark-3 p-4">
-                  <div className="mb-1 font-semibold text-white">
+                <div className="rounded-2xl border border-fg/10 bg-raised p-4">
+                  <div className="mb-1 font-semibold text-fg">
                     Job Description
                   </div>
                   {canUseAI
@@ -2055,7 +2055,7 @@ const PostJob = () => {
                 <button
                   type="button"
                   onClick={goToUpgradePlans}
-                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl  px-5 py-3 font-semibold text-black transition hover:bg-coral-400"
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl  px-5 py-3 font-semibold text-fg transition hover:bg-brand-400"
                 >
                   <Crown size={18} />
                   Go to Upgrade Plans

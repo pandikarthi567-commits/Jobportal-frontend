@@ -45,7 +45,7 @@ const Jobs = () => {
 
   return (
     <div className="min-h-screen px-6 py-10 bg-[#f9f6f1]">
-      <h2 className="mb-6 text-3xl font-bold text-black">
+      <h2 className="mb-6 text-3xl font-bold text-fg">
         Available Jobs
       </h2>
 
@@ -56,7 +56,7 @@ const Jobs = () => {
           className={`px-4 py-2 rounded-full border ${
             selectedCategory === "All"
               ? "bg-black text-white"
-              : "bg-white text-black"
+              : "bg-panel text-fg"
           }`}
         >
           All
@@ -69,7 +69,7 @@ const Jobs = () => {
             className={`px-4 py-2 rounded-full border ${
               selectedCategory === cat.name
                 ? "bg-black text-white"
-                : "bg-white text-black"
+                : "bg-panel text-fg"
             }`}
           >
             {cat.name}

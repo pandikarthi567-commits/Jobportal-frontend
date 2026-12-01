@@ -1,9 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=Urbanist:wght@100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@100..900&display=swap");
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Urbanist", sans-serif;
-  --color-primary: #ff4b32;
+  --font-display: "DM Sans", sans-serif;
+  --color-primary: #12675f;
   --color-dark: #17191c;
   --color-dark-2: #1e2125;
   --color-dark-3: #272b30;
@@ -21,17 +21,17 @@
   --color-slate-900: #272b30;
   --color-slate-950: #17191c;
 
-  --color-coral-50: #fff4f1;
-  --color-coral-100: #ffe5df;
-  --color-coral-200: #ffc9bf;
-  --color-coral-300: #ffa395;
-  --color-coral-400: #ff4b32;
-  --color-coral-500: #c03728;
-  --color-coral-600: #a62d22;
-  --color-coral-700: #89261e;
-  --color-coral-800: #6e231e;
-  --color-coral-900: #54201c;
-  --color-coral-950: #341713;
+  --color-brand-50: #edf9f5;
+  --color-brand-100: #d9f4eb;
+  --color-brand-200: #bae8dc;
+  --color-brand-300: #92d5c7;
+  --color-brand-400: #67c1af;
+  --color-brand-500: #12675f;
+  --color-brand-600: #105952;
+  --color-brand-700: #104942;
+  --color-brand-800: #133c36;
+  --color-brand-900: #11302c;
+  --color-brand-950: #0d2421;
 }
 
 @layer base {
@@ -59,9 +59,9 @@
 
   body {
     font-family: var(--font-display);
-    background: var(--color-dark);
+    background: light-dark(#f6f5f0, #101a1b);
     accent-color: var(--color-primary);
-    color: #ffffff;
+    color: light-dark(#152725, #f2f6f3);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -89,8 +89,8 @@
   }
 
   ::selection {
-    background: rgba(255, 75, 50, 0.25);
-    color: #ffffff;
+    background: rgba(18, 103, 95, 0.25);
+    color: light-dark(#152725, #f2f6f3);
   }
 }
 
@@ -113,17 +113,17 @@
     box-shadow:
       0 0 0 1px rgba(255, 255, 255, 0.04),
       0 20px 80px rgba(0, 0, 0, 0.45),
-      0 0 80px rgba(255, 75, 50, 0.08);
+      0 0 80px rgba(18, 103, 95, 0.08);
   }
 
   .section-glow {
     box-shadow:
       0 10px 40px rgba(0, 0, 0, 0.35),
-      0 0 40px rgba(255, 75, 50, 0.05);
+      0 0 40px rgba(18, 103, 95, 0.05);
   }
 
   .text-gradient {
-    background: linear-gradient(90deg, #ffffff 0%, #ffc9bf 45%, #ff4b32 100%);
+    background: linear-gradient(90deg, light-dark(#12675f, #92d5c7), light-dark(#785012, #edc47c));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -143,7 +143,7 @@
     background: linear-gradient(
       135deg,
       rgba(255, 255, 255, 0.18),
-      rgba(255, 75, 50, 0.15),
+      rgba(18, 103, 95, 0.15),
       rgba(255, 255, 255, 0.08)
     );
     -webkit-mask:
@@ -161,15 +161,54 @@
     background-size: 42px 42px;
   }
 }
+
+@theme inline {
+  --color-canvas: light-dark(#f6f5f0, #101a1b);
+  --color-panel: light-dark(#fffefa, #172425);
+  --color-raised: light-dark(#eeefea, #203031);
+  --color-fg: light-dark(#152725, #f2f6f3);
+  --color-secondary: light-dark(#3d514e, #c4d2cd);
+  --color-muted: light-dark(#526762, #9bb0aa);
+  --color-line: light-dark(#b9c8bf, #415954);
+  --color-accent: light-dark(#12675f, #92d5c7);
+  --color-action: #12675f;
+  --color-action-hover: #105952;
+  --color-on-bright: #102320;
+  --color-positive: light-dark(#087357, #87dbb7);
+  --color-danger: light-dark(#ac303b, #ffabb2);
+  --color-caution: light-dark(#785012, #edc47c);
+  --color-info: light-dark(#514697, #c1b8ff);
+}
+
+@layer base {
+  :root { color-scheme: light dark; }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+
+  :focus-visible {
+    outline: 2px solid light-dark(#12675f, #92d5c7);
+    outline-offset: 3px;
+  }
+}
+
 @layer components {
   .landing-hero {
     background:
-      radial-gradient(ellipse at 16% 24%, rgb(255 255 255 / 44%), transparent 60%),
-      linear-gradient(166deg, #b0b8c0 0%, #cdd1d5 34%, #ffb5a8 63%, var(--color-primary) 100%);
+      radial-gradient(ellipse at 90% 0%, light-dark(#dceee5, #233c36), transparent 58%),
+      light-dark(#f6f5f0, #101a1b);
   }
 
-  .landing-hero :is(input, select, button):focus-visible {
-    outline: 2px solid var(--color-dark);
-    outline-offset: 3px;
+  .hero-photo {
+    animation: photo-reveal 650ms ease-out both;
   }
+}
+
+@keyframes photo-reveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-photo { animation: none; }
 }

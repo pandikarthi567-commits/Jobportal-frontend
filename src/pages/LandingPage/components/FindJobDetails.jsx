@@ -52,7 +52,7 @@ const item = {
 };
 
 const panelClass =
-  "rounded-[30px] border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.03] backdrop-blur-xl shadow-[0_18px_45px_rgba(0,0,0,0.25)]";
+  "rounded-[30px] border border-fg/10 bg-gradient-to-b from-fg/[0.05] to-fg/[0.03] backdrop-blur-xl shadow-[0_18px_45px_rgba(0,0,0,0.25)]";
 
 const FindJobDetails = () => {
   const { id } = useParams();
@@ -464,7 +464,7 @@ const FindJobDetails = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-dark-2 text-white">
+      <div className="min-h-screen bg-panel text-fg">
         <HeaderBar
           topSearch={topSearch}
           setTopSearch={setTopSearch}
@@ -489,23 +489,23 @@ const FindJobDetails = () => {
 
         <div className="px-4 py-10 mx-auto max-w-7xl md:px-6 lg:px-10">
           <div className="space-y-6 animate-pulse">
-            <div className="rounded-[30px] border border-white/10 bg-white/4 p-8">
-              <div className="w-40 h-6 mb-4 rounded-lg bg-slate-800" />
-              <div className="w-2/3 h-10 mb-5 rounded-lg bg-slate-800" />
+            <div className="rounded-[30px] border border-fg/10 bg-fg/4 p-8">
+              <div className="w-40 h-6 mb-4 rounded-lg bg-raised" />
+              <div className="w-2/3 h-10 mb-5 rounded-lg bg-raised" />
               <div className="grid gap-4 sm:grid-cols-3">
-                <div className="h-24 rounded-2xl bg-slate-800" />
-                <div className="h-24 rounded-2xl bg-slate-800" />
-                <div className="h-24 rounded-2xl bg-slate-800" />
+                <div className="h-24 rounded-2xl bg-raised" />
+                <div className="h-24 rounded-2xl bg-raised" />
+                <div className="h-24 rounded-2xl bg-raised" />
               </div>
             </div>
 
             <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
               <div className="space-y-6">
-                <div className="h-72 rounded-[30px] bg-dark-3" />
-                <div className="h-60 rounded-[30px] bg-dark-3" />
-                <div className="h-56 rounded-[30px] bg-dark-3" />
+                <div className="h-72 rounded-[30px] bg-raised" />
+                <div className="h-60 rounded-[30px] bg-raised" />
+                <div className="h-56 rounded-[30px] bg-raised" />
               </div>
-              <div className="h-96 rounded-[30px] bg-dark-3" />
+              <div className="h-96 rounded-[30px] bg-raised" />
             </div>
           </div>
         </div>
@@ -515,7 +515,7 @@ const FindJobDetails = () => {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-dark-2 text-white">
+      <div className="min-h-screen bg-panel text-fg">
         <HeaderBar
           topSearch={topSearch}
           setTopSearch={setTopSearch}
@@ -540,13 +540,13 @@ const FindJobDetails = () => {
 
         <div className="max-w-4xl px-4 py-12 mx-auto md:px-6 lg:px-10">
           <div className="rounded-[30px] border border-red-500/20 bg-red-500/10 p-8 text-center">
-            <h2 className="text-2xl font-bold text-red-300">
+            <h2 className="text-2xl font-bold text-danger">
               Failed to load job
             </h2>
-            <p className="mt-3 text-red-200">{error}</p>
+            <p className="mt-3 text-danger">{error}</p>
             <button
               onClick={() => navigate("/find-jobs")}
-              className="px-6 py-3 mt-6 font-semibold transition rounded-full bg-coral-400 text-slate-900 hover:bg-coral-300"
+              className="px-6 py-3 mt-6 font-semibold transition rounded-full bg-brand-400 text-on-bright hover:bg-brand-300"
             >
               Back to Jobs
             </button>
@@ -558,7 +558,7 @@ const FindJobDetails = () => {
 
   if (!job) {
     return (
-      <div className="min-h-screen bg-dark-2 text-white">
+      <div className="min-h-screen bg-panel text-fg">
         <HeaderBar
           topSearch={topSearch}
           setTopSearch={setTopSearch}
@@ -582,11 +582,11 @@ const FindJobDetails = () => {
         />
 
         <div className="max-w-4xl px-4 py-12 mx-auto md:px-6 lg:px-10">
-          <div className="rounded-[30px] border border-white/10 bg-white/4 p-8 text-center">
+          <div className="rounded-[30px] border border-fg/10 bg-fg/4 p-8 text-center">
             <h2 className="text-2xl font-bold">No job found</h2>
             <button
               onClick={() => navigate("/find-jobs")}
-              className="px-6 py-3 mt-6 font-semibold transition rounded-full bg-coral-400 text-slate-900 hover:bg-coral-300"
+              className="px-6 py-3 mt-6 font-semibold transition rounded-full bg-brand-400 text-on-bright hover:bg-brand-300"
             >
               Back to Jobs
             </button>
@@ -597,7 +597,7 @@ const FindJobDetails = () => {
   }
 
   return (
-    <div className="min-h-screen overflow-hidden bg-dark-2 text-white">
+    <div className="min-h-screen overflow-hidden bg-panel text-fg">
       <HeaderBar
         topSearch={topSearch}
         setTopSearch={setTopSearch}
@@ -634,8 +634,8 @@ const FindJobDetails = () => {
       </AnimatePresence>
 
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute left-0 rounded-full top-24 h-80 w-80 bg-coral-500/10 blur-3xl" />
-        <div className="absolute bottom-0 right-0 rounded-full h-96 w-96 bg-coral-500/10 blur-3xl" />
+        <div className="absolute left-0 rounded-full top-24 h-80 w-80 bg-brand-500/10 blur-3xl" />
+        <div className="absolute bottom-0 right-0 rounded-full h-96 w-96 bg-brand-500/10 blur-3xl" />
       </div>
 
       <motion.div
@@ -646,35 +646,35 @@ const FindJobDetails = () => {
       >
         <motion.div
           variants={item}
-          className="mb-8 rounded-[30px] border border-white/10 bg-linear-to-r from-dark-2 via-dark-2 to-dark p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
+          className="mb-8 rounded-[30px] border border-fg/10 bg-linear-to-r from-panel via-panel to-canvas p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
         >
           <div className="flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
             <div className="flex-1 min-w-0">
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-coral-500/20 bg-coral-500/10 px-4 py-1.5 text-sm font-medium text-coral-300">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-brand-500/20 bg-brand-500/10 px-4 py-1.5 text-sm font-medium text-accent">
                 <Sparkles className="w-4 h-4" />
                 Job Overview
               </div>
 
-              <h1 className="text-3xl font-bold tracking-tight text-white md:text-4xl">
+              <h1 className="text-3xl font-bold tracking-tight text-fg md:text-4xl">
                 {job.title || "Untitled Job"}
               </h1>
 
-              <div className="flex flex-wrap items-center gap-3 mt-4 text-sm text-slate-300">
-                <span className="inline-flex items-center gap-2 font-medium text-slate-100">
-                  <Building2 size={16} className="text-coral-400" />
+              <div className="flex flex-wrap items-center gap-3 mt-4 text-sm text-secondary">
+                <span className="inline-flex items-center gap-2 font-medium text-secondary">
+                  <Building2 size={16} className="text-accent" />
                   {job.companyName || job.consultancyName || "Unknown Company"}
                 </span>
 
-                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/5 text-amber-300">
+                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-fg/5 text-caution">
                   <Star size={15} fill="currentColor" />
                   <span>{job.rating || "3.9"}</span>
                 </span>
 
-                <span className="text-slate-400">
+                <span className="text-muted">
                   {job.reviews || "4704"} Reviews
                 </span>
 
-                <span className="px-3 py-1 border rounded-full border-emerald-400/20 bg-emerald-400/10 text-emerald-300">
+                <span className="px-3 py-1 border rounded-full border-emerald-400/20 bg-emerald-400/10 text-positive">
                   Actively Hiring
                 </span>
               </div>
@@ -702,7 +702,7 @@ const FindJobDetails = () => {
                 />
               </div>
 
-              <div className="flex flex-wrap gap-4 mt-5 text-sm text-slate-400">
+              <div className="flex flex-wrap gap-4 mt-5 text-sm text-muted">
                 <div className="flex items-center gap-2">
                   <CalendarDays size={16} />
                   Posted: {formatDate(job.createdAt)}
@@ -721,7 +721,7 @@ const FindJobDetails = () => {
             </div>
 
             <div className="flex flex-col items-center gap-4 xl:w-62.5">
-              <div className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-[28px] border border-white/10 bg-white p-3 shadow-inner">
+              <div className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-[28px] border border-fg/10 bg-panel p-3 shadow-inner">
                 <img
                   src={getLogo(job.companyLogo)}
                   alt={job.companyName || "Company logo"}
@@ -738,8 +738,8 @@ const FindJobDetails = () => {
                   disabled={savingJobId === job._id}
                   className={`rounded-full border px-5 py-3 font-semibold transition ${
                     isSaved(job._id)
-                      ? "border-coral-400/30 bg-coral-400/10 text-coral-300"
-                      : "border-white/10 bg-white/4 text-slate-200 hover:border-coral-400/30 hover:text-coral-300"
+                      ? "border-brand-400/30 bg-brand-400/10 text-accent"
+                      : "border-fg/10 bg-fg/4 text-secondary hover:border-brand-400/30 hover:text-accent"
                   }`}
                 >
                   {savingJobId === job._id
@@ -753,7 +753,7 @@ const FindJobDetails = () => {
                   <button
                     onClick={handleApply}
                     disabled={applying}
-                    className="px-5 py-3 font-semibold transition rounded-full bg-coral-400 text-slate-950 hover:bg-coral-300 disabled:cursor-not-allowed disabled:opacity-70"
+                    className="px-5 py-3 font-semibold transition rounded-full bg-brand-400 text-on-bright hover:bg-brand-300 disabled:cursor-not-allowed disabled:opacity-70"
                   >
                     {applying ? "Applying..." : "Apply Now"}
                   </button>
@@ -761,14 +761,14 @@ const FindJobDetails = () => {
                   <>
                     <button
                       onClick={() => navigate("/login")}
-                      className="px-5 py-3 font-semibold transition rounded-full bg-coral-400 text-slate-950 hover:bg-coral-300"
+                      className="px-5 py-3 font-semibold transition rounded-full bg-brand-400 text-on-bright hover:bg-brand-300"
                     >
                       Login to Apply
                     </button>
 
                     <button
                       onClick={() => navigate("/register")}
-                      className="px-5 py-3 font-semibold text-coral-300 transition border rounded-full border-coral-500/30 bg-coral-500/10 hover:bg-coral-500 hover:text-white"
+                      className="px-5 py-3 font-semibold text-accent transition border rounded-full border-brand-500/30 bg-brand-500/10 hover:bg-brand-500 hover:text-fg"
                     >
                       Create Account
                     </button>
@@ -782,7 +782,7 @@ const FindJobDetails = () => {
         <div className="mb-6">
           <button
             onClick={() => navigate("/find-jobs")}
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-300 transition hover:border-coral-400/30 hover:text-coral-300"
+            className="inline-flex items-center gap-2 rounded-full border border-fg/10 bg-fg/5 px-4 py-2.5 text-sm font-medium text-secondary transition hover:border-brand-400/30 hover:text-accent"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Jobs
@@ -793,7 +793,7 @@ const FindJobDetails = () => {
           <div className="space-y-6">
             <motion.div variants={item} className={`${panelClass} p-6 md:p-8`}>
               <SectionTitle title="Job Description" />
-              <p className="leading-8 whitespace-pre-line text-slate-300">
+              <p className="leading-8 whitespace-pre-line text-secondary">
                 {stripHtml(job.jobDescription || job.description) ||
                   "No job description available."}
               </p>
@@ -842,7 +842,7 @@ const FindJobDetails = () => {
                   {job.skills.map((skill, index) => (
                     <span
                       key={index}
-                      className="rounded-full border border-coral-500/20 bg-coral-500/10 px-3 py-1.5 text-sm font-medium text-coral-300"
+                      className="rounded-full border border-brand-500/20 bg-brand-500/10 px-3 py-1.5 text-sm font-medium text-accent"
                     >
                       {skill}
                     </span>
@@ -859,11 +859,11 @@ const FindJobDetails = () => {
                     {job.responsibilities.map((responsibility, index) => (
                       <div
                         key={index}
-                        className="flex items-start gap-3 text-slate-300"
+                        className="flex items-start gap-3 text-secondary"
                       >
                         <ChevronRight
                           size={18}
-                          className="mt-0.5 shrink-0 text-coral-400"
+                          className="mt-0.5 shrink-0 text-accent"
                         />
                         <p>{responsibility}</p>
                       </div>
@@ -874,7 +874,7 @@ const FindJobDetails = () => {
 
             <motion.div variants={item} className={`${panelClass} p-6 md:p-8`}>
               <SectionTitle title="About Company" />
-              <p className="leading-8 text-slate-300">
+              <p className="leading-8 text-secondary">
                 {job.companyDescription || "Company description not available."}
               </p>
             </motion.div>
@@ -884,7 +884,7 @@ const FindJobDetails = () => {
 
               <div className="space-y-4">
                 {similarJobs.length === 0 && (
-                  <p className="text-sm text-slate-400">No similar jobs found.</p>
+                  <p className="text-sm text-muted">No similar jobs found.</p>
                 )}
 
                 {similarJobs.map((itemJob) => (
@@ -892,21 +892,21 @@ const FindJobDetails = () => {
                     key={itemJob._id}
                     whileHover={{ y: -4, scale: 1.01 }}
                     onClick={() => navigate(`/find-job/${itemJob._id}`)}
-                    className="cursor-pointer rounded-3xl border border-white/10 bg-white/3 p-5 transition hover:border-coral-500/30"
+                    className="cursor-pointer rounded-3xl border border-fg/10 bg-fg/3 p-5 transition hover:border-brand-500/30"
                   >
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                       <div className="flex-1">
-                        <h4 className="text-lg font-semibold text-coral-400">
+                        <h4 className="text-lg font-semibold text-accent">
                           {itemJob.title || "Untitled Job"}
                         </h4>
 
-                        <p className="mt-1 text-sm text-slate-300">
+                        <p className="mt-1 text-sm text-secondary">
                           {itemJob.companyName ||
                             itemJob.consultancyName ||
                             "Unknown Company"}
                         </p>
 
-                        <div className="flex flex-wrap gap-4 mt-3 text-sm text-slate-400">
+                        <div className="flex flex-wrap gap-4 mt-3 text-sm text-muted">
                           <span>
                             🧳 {formatExperience(itemJob.minExp, itemJob.maxExp)}
                           </span>
@@ -918,7 +918,7 @@ const FindJobDetails = () => {
                       </div>
 
                       <div className="flex items-center gap-3">
-                        <div className="flex items-center justify-center p-1 bg-white h-14 w-14 rounded-xl">
+                        <div className="flex items-center justify-center p-1 bg-panel h-14 w-14 rounded-xl">
                           <img
                             src={getLogo(itemJob.companyLogo)}
                             alt={itemJob.companyName || "Company logo"}
@@ -934,8 +934,8 @@ const FindJobDetails = () => {
                           disabled={savingJobId === itemJob._id}
                           className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs transition ${
                             isSaved(itemJob._id)
-                              ? "border-coral-600 bg-coral-600 text-white"
-                              : "border-white/10 bg-white/5 text-slate-300 hover:border-coral-500/30 hover:text-coral-400"
+                              ? "border-brand-600 bg-brand-600 text-white"
+                              : "border-fg/10 bg-fg/5 text-secondary hover:border-brand-500/30 hover:text-accent"
                           }`}
                         >
                           <Bookmark
@@ -972,10 +972,10 @@ const FindJobDetails = () => {
                   label="Role Category"
                   value={job.roleCategory || "N/A"}
                 />
-                <div className="p-4 rounded-2xl bg-white/5">
-                  <p className="text-xs text-slate-400">Contact Email</p>
-                  <div className="flex items-center gap-2 mt-1 font-medium text-white break-all">
-                    <Mail size={15} className="text-coral-300" />
+                <div className="p-4 rounded-2xl bg-fg/5">
+                  <p className="text-xs text-muted">Contact Email</p>
+                  <div className="flex items-center gap-2 mt-1 font-medium text-fg break-all">
+                    <Mail size={15} className="text-accent" />
                     {job.contactEmail || "N/A"}
                   </div>
                 </div>
@@ -988,7 +988,7 @@ const FindJobDetails = () => {
                     <button
                       onClick={handleApply}
                       disabled={applying}
-                      className="w-full py-3 font-medium text-white transition bg-coral-600 rounded-xl hover:bg-coral-700 disabled:cursor-not-allowed disabled:opacity-70"
+                      className="w-full py-3 font-medium text-white transition bg-brand-600 rounded-xl hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-70"
                     >
                       {applying ? "Applying..." : "Apply Now"}
                     </button>
@@ -998,8 +998,8 @@ const FindJobDetails = () => {
                       disabled={savingJobId === job._id}
                       className={`w-full rounded-xl border py-3 font-medium transition ${
                         isSaved(job._id)
-                          ? "border-coral-400/30 bg-coral-400/10 text-coral-300"
-                          : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10"
+                          ? "border-brand-400/30 bg-brand-400/10 text-accent"
+                          : "border-fg/10 bg-fg/5 text-secondary hover:bg-fg/10"
                       }`}
                     >
                       {savingJobId === job._id
@@ -1013,14 +1013,14 @@ const FindJobDetails = () => {
                   <>
                     <button
                       onClick={() => navigate("/login")}
-                      className="w-full py-3 font-medium text-white transition bg-coral-600 rounded-xl hover:bg-coral-700"
+                      className="w-full py-3 font-medium text-white transition bg-brand-600 rounded-xl hover:bg-brand-700"
                     >
                       Login to Apply
                     </button>
 
                     <button
                       onClick={() => navigate("/register")}
-                      className="w-full py-3 font-medium text-coral-300 transition border rounded-xl border-coral-500/30 bg-coral-500/10 hover:bg-coral-500 hover:text-white"
+                      className="w-full py-3 font-medium text-accent transition border rounded-xl border-brand-500/30 bg-brand-500/10 hover:bg-brand-500 hover:text-fg"
                     >
                       Create Account
                     </button>
@@ -1029,7 +1029,7 @@ const FindJobDetails = () => {
 
                 <button
                   onClick={() => navigate("/find-jobs")}
-                  className="w-full py-3 font-medium transition border rounded-xl border-white/10 bg-white/5 text-slate-300 hover:bg-white/10"
+                  className="w-full py-3 font-medium transition border rounded-xl border-fg/10 bg-fg/5 text-secondary hover:bg-fg/10"
                 >
                   Browse More Jobs
                 </button>
@@ -1064,29 +1064,29 @@ const HeaderBar = ({
   employerMenuRef,
 }) => {
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-dark/95 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-fg/10 bg-canvas/95 backdrop-blur-xl">
       <div className="mx-auto flex max-w-387.5 items-center justify-between gap-4 px-4 py-5 md:px-6 lg:px-10">
         <div className="flex items-center gap-3 min-w-fit">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-coral-400/15 shadow-[0_0_25px_rgba(255,75,50,0.18)]">
-            <BriefcaseBusiness className="w-6 h-6 text-coral-400" />
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-400/15 shadow-[0_0_25px_rgba(18,103,95,0.18)]">
+            <BriefcaseBusiness className="w-6 h-6 text-accent" />
           </div>
 
           <div>
             <h1
               onClick={() => navigate(isAuthenticated ? dashboardRoute : "/")}
-              className="text-2xl font-bold tracking-tight cursor-pointer text-coral-400"
+              className="text-2xl font-bold tracking-tight cursor-pointer text-accent"
             >
               Job Portal
             </h1>
-            <p className="hidden text-xs text-slate-400 sm:block">
+            <p className="hidden text-xs text-muted sm:block">
               Professional Hiring Platform
             </p>
           </div>
         </div>
 
         <div className="flex-1 hidden px-2 lg:block">
-          <div className="mx-auto flex max-w-3xl items-center gap-3 rounded-[22px] border border-white/10 bg-dark-2 px-5 py-4 text-slate-400 shadow-inner">
-            <Search className="w-5 h-5 shrink-0 text-slate-400" />
+          <div className="mx-auto flex max-w-3xl items-center gap-3 rounded-[22px] border border-fg/10 bg-panel px-5 py-4 text-muted shadow-inner">
+            <Search className="w-5 h-5 shrink-0 text-muted" />
             <input
               type="text"
               value={topSearch}
@@ -1095,7 +1095,7 @@ const HeaderBar = ({
                 if (e.key === "Enter") handleTopSearchSubmit();
               }}
               placeholder="Search jobs, companies, location, skills..."
-              className="w-full bg-transparent text-[17px] text-white outline-none placeholder:text-slate-500"
+              className="w-full bg-transparent text-[17px] text-fg outline-none placeholder:text-muted"
             />
           </div>
         </div>
@@ -1104,7 +1104,7 @@ const HeaderBar = ({
           <div className="flex items-center gap-3 min-w-fit">
             <button
               onClick={() => navigate(dashboardRoute)}
-              className="items-center hidden gap-2 px-4 py-2 transition rounded-full text-slate-200 hover:bg-white/5 md:inline-flex"
+              className="items-center hidden gap-2 px-4 py-2 transition rounded-full text-secondary hover:bg-fg/5 md:inline-flex"
             >
               <Home className="w-5 h-5" />
               <span className="font-medium">Home</span>
@@ -1116,7 +1116,7 @@ const HeaderBar = ({
                   setProfileOpen(false);
                   setNotificationOpen((prev) => !prev);
                 }}
-                className="relative flex items-center justify-center w-12 h-12 transition border rounded-full border-white/10 bg-white/5 text-slate-200 hover:bg-white/10"
+                className="relative flex items-center justify-center w-12 h-12 transition border rounded-full border-fg/10 bg-fg/5 text-secondary hover:bg-fg/10"
               >
                 <Bell className="w-5 h-5" />
                 <span className="absolute right-1 top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[11px] font-bold text-white">
@@ -1130,14 +1130,14 @@ const HeaderBar = ({
                     initial={{ opacity: 0, y: 8, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                    className="absolute right-0 top-14 z-50 w-72 overflow-hidden rounded-3xl border border-white/10 bg-dark-2 shadow-2xl"
+                    className="absolute right-0 top-14 z-50 w-72 overflow-hidden rounded-3xl border border-fg/10 bg-panel shadow-2xl"
                   >
-                    <div className="px-4 py-3 border-b border-white/10">
-                      <h3 className="text-sm font-semibold text-white">
+                    <div className="px-4 py-3 border-b border-fg/10">
+                      <h3 className="text-sm font-semibold text-fg">
                         Notifications
                       </h3>
                     </div>
-                    <div className="p-4 text-sm text-slate-400">
+                    <div className="p-4 text-sm text-muted">
                       No new notifications
                     </div>
                   </motion.div>
@@ -1151,20 +1151,20 @@ const HeaderBar = ({
                   setNotificationOpen(false);
                   setProfileOpen((prev) => !prev);
                 }}
-                className="flex items-center gap-3 rounded-[22px] border border-white/10 bg-dark-2 px-3 py-2"
+                className="flex items-center gap-3 rounded-[22px] border border-fg/10 bg-panel px-3 py-2"
               >
                 <img
                   src={DEFAULT_PROFILE}
                   alt="profile"
-                  className="object-cover bg-white border rounded-full h-11 w-11 border-white/10"
+                  className="object-cover bg-panel border rounded-full h-11 w-11 border-fg/10"
                 />
                 <div className="hidden md:block">
-                  <p className="text-lg font-semibold text-white capitalize">
+                  <p className="text-lg font-semibold text-fg capitalize">
                     {profileName}
                   </p>
-                  <p className="text-xs text-slate-400">{displayRole}</p>
+                  <p className="text-xs text-muted">{displayRole}</p>
                 </div>
-                <ChevronDown className="hidden w-4 h-4 text-slate-400 md:block" />
+                <ChevronDown className="hidden w-4 h-4 text-muted md:block" />
               </button>
 
               <AnimatePresence>
@@ -1173,14 +1173,14 @@ const HeaderBar = ({
                     initial={{ opacity: 0, y: 8, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                    className="absolute right-0 top-16 z-50 w-60 overflow-hidden rounded-3xl border border-white/10 bg-dark-2 shadow-2xl"
+                    className="absolute right-0 top-16 z-50 w-60 overflow-hidden rounded-3xl border border-fg/10 bg-panel shadow-2xl"
                   >
                     <button
                       onClick={() => {
                         setProfileOpen(false);
                         navigate("/profile");
                       }}
-                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-slate-200 transition hover:bg-white/4"
+                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-fg/4"
                     >
                       <User size={16} />
                       Profile
@@ -1191,7 +1191,7 @@ const HeaderBar = ({
                         setProfileOpen(false);
                         navigate("/saved-jobs");
                       }}
-                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-slate-200 transition hover:bg-white/4"
+                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-fg/4"
                     >
                       <Bookmark size={16} />
                       Saved Jobs
@@ -1202,7 +1202,7 @@ const HeaderBar = ({
                         setProfileOpen(false);
                         navigate("/applied-jobs");
                       }}
-                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-slate-200 transition hover:bg-white/4"
+                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-fg/4"
                     >
                       <CheckCircle2 size={16} />
                       Applied Jobs
@@ -1213,7 +1213,7 @@ const HeaderBar = ({
                         setProfileOpen(false);
                         navigate("/resume-builder");
                       }}
-                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-slate-200 transition hover:bg-white/4"
+                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-secondary transition hover:bg-fg/4"
                     >
                       <FileText size={16} />
                       Resume Builder
@@ -1235,14 +1235,14 @@ const HeaderBar = ({
           <div className="flex items-center gap-3 min-w-fit">
             <button
               onClick={() => navigate("/login")}
-              className="rounded-[18px] border border-white/10 bg-white/4 px-6 py-3 font-medium text-white transition hover:bg-white/8"
+              className="rounded-[18px] border border-fg/10 bg-fg/4 px-6 py-3 font-medium text-fg transition hover:bg-fg/8"
             >
               Login
             </button>
 
             <button
               onClick={() => navigate("/register")}
-              className="rounded-[18px] bg-coral-400 px-7 py-3 font-medium text-slate-950 transition hover:bg-coral-300"
+              className="rounded-[18px] bg-brand-400 px-7 py-3 font-medium text-on-bright transition hover:bg-brand-300"
             >
               Register
             </button>
@@ -1250,7 +1250,7 @@ const HeaderBar = ({
             <div className="relative" ref={employerMenuRef}>
               <button
                 onClick={() => setEmployerMenuOpen((prev) => !prev)}
-                className="flex items-center gap-2 rounded-[18px] border border-white/10 bg-white/4 px-6 py-3 font-medium text-white transition hover:bg-white/8"
+                className="flex items-center gap-2 rounded-[18px] border border-fg/10 bg-fg/4 px-6 py-3 font-medium text-fg transition hover:bg-fg/8"
               >
                 For Employers
                 <ChevronDown
@@ -1266,14 +1266,14 @@ const HeaderBar = ({
                     initial={{ opacity: 0, y: 8, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                    className="absolute right-0 top-16 z-50 w-64 overflow-hidden rounded-3xl border border-white/10 bg-dark-2 shadow-2xl"
+                    className="absolute right-0 top-16 z-50 w-64 overflow-hidden rounded-3xl border border-fg/10 bg-panel shadow-2xl"
                   >
                     <button
                       onClick={() => {
                         setEmployerMenuOpen(false);
                         navigate("/employer/login");
                       }}
-                      className="flex w-full items-center gap-3 px-5 py-4 text-left text-sm text-slate-200 transition hover:bg-white/4"
+                      className="flex w-full items-center gap-3 px-5 py-4 text-left text-sm text-secondary transition hover:bg-fg/4"
                     >
                       <LogIn size={18} />
                       Employer Login
@@ -1284,7 +1284,7 @@ const HeaderBar = ({
                         setEmployerMenuOpen(false);
                         navigate("/employer/register");
                       }}
-                      className="flex w-full items-center gap-3 px-5 py-4 text-left text-sm text-slate-200 transition hover:bg-white/4"
+                      className="flex w-full items-center gap-3 px-5 py-4 text-left text-sm text-secondary transition hover:bg-fg/4"
                     >
                       <UserPlus size={18} />
                       Employer Register
@@ -1298,8 +1298,8 @@ const HeaderBar = ({
       </div>
 
       <div className="px-4 pb-4 lg:hidden md:px-6">
-        <div className="flex items-center gap-3 rounded-[20px] border border-white/10 bg-dark-2 px-4 py-3 text-slate-400">
-          <Search className="w-5 h-5 shrink-0 text-slate-400" />
+        <div className="flex items-center gap-3 rounded-[20px] border border-fg/10 bg-panel px-4 py-3 text-muted">
+          <Search className="w-5 h-5 shrink-0 text-muted" />
           <input
             type="text"
             value={topSearch}
@@ -1308,7 +1308,7 @@ const HeaderBar = ({
               if (e.key === "Enter") handleTopSearchSubmit();
             }}
             placeholder="Search jobs..."
-            className="w-full text-white bg-transparent outline-none placeholder:text-slate-500"
+            className="w-full text-fg bg-transparent outline-none placeholder:text-muted"
           />
         </div>
       </div>
@@ -1317,38 +1317,38 @@ const HeaderBar = ({
 };
 
 const SectionTitle = ({ title }) => {
-  return <h2 className="mb-5 text-2xl font-bold text-white">{title}</h2>;
+  return <h2 className="mb-5 text-2xl font-bold text-fg">{title}</h2>;
 };
 
 const HeroStatCard = ({ icon, title, value }) => {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/4 p-4 backdrop-blur-sm">
-      <div className="flex items-center gap-2 text-coral-300">
+    <div className="rounded-2xl border border-fg/10 bg-fg/4 p-4 backdrop-blur-sm">
+      <div className="flex items-center gap-2 text-accent">
         {icon}
         <span className="text-sm font-medium">{title}</span>
       </div>
-      <p className="mt-2 text-sm font-semibold text-white">{value}</p>
+      <p className="mt-2 text-sm font-semibold text-fg">{value}</p>
     </div>
   );
 };
 
 const DetailCard = ({ icon, label, value }) => {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/3 p-4">
-      <div className="flex items-center gap-2 text-coral-300">
+    <div className="rounded-2xl border border-fg/10 bg-fg/3 p-4">
+      <div className="flex items-center gap-2 text-accent">
         {icon}
         <span className="text-sm font-medium">{label}</span>
       </div>
-      <p className="mt-2 text-sm text-slate-300">{value || "N/A"}</p>
+      <p className="mt-2 text-sm text-secondary">{value || "N/A"}</p>
     </div>
   );
 };
 
 const QuickStat = ({ label, value }) => {
   return (
-    <div className="p-4 rounded-2xl bg-white/5">
-      <p className="text-xs text-slate-400">{label}</p>
-      <p className="mt-1 font-medium text-white">{value}</p>
+    <div className="p-4 rounded-2xl bg-fg/5">
+      <p className="text-xs text-muted">{label}</p>
+      <p className="mt-1 font-medium text-fg">{value}</p>
     </div>
   );
 };

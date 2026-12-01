@@ -298,8 +298,8 @@ const ScheduleInterview = () => {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-dark-2 text-white">
-        <div className="rounded-3xl border border-white/10 bg-white/5 px-8 py-6">
+      <div className="flex min-h-screen items-center justify-center bg-panel text-fg">
+        <div className="rounded-3xl border border-fg/10 bg-fg/5 px-8 py-6">
           Loading interview form...
         </div>
       </div>
@@ -307,30 +307,30 @@ const ScheduleInterview = () => {
   }
 
   return (
-    <div className="min-h-screen bg-dark-2 text-white">
+    <div className="min-h-screen bg-panel text-fg">
       <RecruiterHeader active="interviews" subtitle="Schedule Interview" />
 
       <div className="mx-auto max-w-5xl px-4 py-8 md:px-8">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-8 rounded-3xl border border-white/10 bg-linear-to-r from-dark-3 via-dark-3 to-dark-3 p-6 shadow-2xl"
+          className="mb-8 rounded-3xl border border-fg/10 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-2xl"
         >
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-positive">
                 <CalendarDays size={13} />
                 Interview Scheduling
               </div>
               <h1 className="mt-3 text-3xl font-bold">Schedule Interview</h1>
-              <p className="mt-2 text-slate-300">
+              <p className="mt-2 text-secondary">
                 Create a new interview for a shortlisted candidate.
               </p>
             </div>
 
             <button
               onClick={() => navigate(-1)}
-              className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-5 py-3 font-medium transition hover:bg-white/10"
+              className="inline-flex items-center gap-2 rounded-2xl border border-fg/10 bg-fg/5 px-5 py-3 font-medium transition hover:bg-fg/10"
             >
               <ArrowLeft size={18} />
               Back
@@ -342,7 +342,7 @@ const ScheduleInterview = () => {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           onSubmit={handleSubmit}
-          className="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur-xl"
+          className="rounded-3xl border border-fg/10 bg-fg/5 p-6 shadow-2xl backdrop-blur-xl"
         >
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <Field
@@ -354,7 +354,7 @@ const ScheduleInterview = () => {
                 name="jobId"
                 value={formData.jobId}
                 onChange={(e) => handleJobChange(e.target.value)}
-                className="w-full rounded-2xl border border-white/10 bg-dark-3 px-4 py-3 text-white outline-none focus:border-coral-400"
+                className="w-full rounded-2xl border border-fg/10 bg-raised px-4 py-3 text-fg outline-none focus:border-brand-400"
               >
                 <option value="">Select Job</option>
                 {jobs.map((job) => (
@@ -373,7 +373,7 @@ const ScheduleInterview = () => {
                 name="applicationId"
                 value={formData.applicationId}
                 onChange={(e) => handleApplicationChange(e.target.value)}
-                className="w-full rounded-2xl border border-white/10 bg-dark-3 px-4 py-3 text-white outline-none focus:border-coral-400"
+                className="w-full rounded-2xl border border-fg/10 bg-raised px-4 py-3 text-fg outline-none focus:border-brand-400"
               >
                 <option value="">Select Applicant</option>
                 {filteredApplications.map((application) => {
@@ -450,7 +450,7 @@ const ScheduleInterview = () => {
                 name="mode"
                 value={formData.mode}
                 onChange={handleChange}
-                className="w-full rounded-2xl border border-white/10 bg-dark-3 px-4 py-3 text-white outline-none focus:border-coral-400"
+                className="w-full rounded-2xl border border-fg/10 bg-raised px-4 py-3 text-fg outline-none focus:border-brand-400"
               >
                 <option value="Online">Online</option>
                 <option value="Offline">Offline</option>
@@ -467,7 +467,7 @@ const ScheduleInterview = () => {
                 name="round"
                 value={formData.round}
                 onChange={handleChange}
-                className="w-full rounded-2xl border border-white/10 bg-dark-3 px-4 py-3 text-white outline-none focus:border-coral-400"
+                className="w-full rounded-2xl border border-fg/10 bg-raised px-4 py-3 text-fg outline-none focus:border-brand-400"
               >
                 <option value="HR Round">HR Round</option>
                 <option value="Technical Round">Technical Round</option>
@@ -505,7 +505,7 @@ const ScheduleInterview = () => {
                 name="status"
                 value={formData.status}
                 onChange={handleChange}
-                className="w-full rounded-2xl border border-white/10 bg-dark-3 px-4 py-3 text-white outline-none focus:border-coral-400"
+                className="w-full rounded-2xl border border-fg/10 bg-raised px-4 py-3 text-fg outline-none focus:border-brand-400"
               >
                 <option value="Scheduled">Scheduled</option>
                 <option value="Upcoming">Upcoming</option>
@@ -515,7 +515,7 @@ const ScheduleInterview = () => {
           </div>
 
           <div className="mt-6">
-            <label className="mb-2 block text-sm font-medium text-coral-300">
+            <label className="mb-2 block text-sm font-medium text-accent">
               Notes
             </label>
             <textarea
@@ -524,7 +524,7 @@ const ScheduleInterview = () => {
               onChange={handleChange}
               rows={5}
               placeholder="Add interview notes"
-              className="w-full rounded-2xl border border-white/10 bg-dark-3 px-4 py-3 text-white outline-none focus:border-coral-400"
+              className="w-full rounded-2xl border border-fg/10 bg-raised px-4 py-3 text-fg outline-none focus:border-brand-400"
             />
           </div>
 
@@ -532,7 +532,7 @@ const ScheduleInterview = () => {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-2xl bg-emerald-500 px-6 py-3 font-semibold text-black transition hover:bg-emerald-400 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-2xl bg-emerald-500 px-6 py-3 font-semibold text-on-bright transition hover:bg-emerald-400 disabled:opacity-60"
             >
               <Save size={18} />
               {saving ? "Saving..." : "Schedule Interview"}
@@ -541,7 +541,7 @@ const ScheduleInterview = () => {
             <button
               type="button"
               onClick={() => navigate("/recruiter/interviews")}
-              className="rounded-2xl border border-white/10 bg-white/5 px-6 py-3 font-medium transition hover:bg-white/10"
+              className="rounded-2xl border border-fg/10 bg-fg/5 px-6 py-3 font-medium transition hover:bg-fg/10"
             >
               Cancel
             </button>
@@ -555,7 +555,7 @@ const ScheduleInterview = () => {
 const Field = ({ icon, label, required = false, children }) => {
   return (
     <div>
-      <label className="mb-2 flex items-center gap-2 text-sm font-medium text-coral-300">
+      <label className="mb-2 flex items-center gap-2 text-sm font-medium text-accent">
         {icon}
         <span>
           {label} {required ? "*" : ""}
@@ -578,7 +578,7 @@ const InputField = ({
 }) => {
   return (
     <div>
-      <label className="mb-2 flex items-center gap-2 text-sm font-medium text-coral-300">
+      <label className="mb-2 flex items-center gap-2 text-sm font-medium text-accent">
         {icon}
         <span>
           {label} {required ? "*" : ""}
@@ -591,7 +591,7 @@ const InputField = ({
         onChange={onChange}
         required={required}
         placeholder={placeholder}
-        className="w-full rounded-2xl border border-white/10 bg-dark-3 px-4 py-3 text-white outline-none focus:border-coral-400"
+        className="w-full rounded-2xl border border-fg/10 bg-raised px-4 py-3 text-fg outline-none focus:border-brand-400"
       />
     </div>
   );

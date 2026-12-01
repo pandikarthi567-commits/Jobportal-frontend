@@ -158,10 +158,10 @@ const RecruiterDashboard = () => {
   const companyName = recruiter?.companyName || "Company Name";
 
   return (
-    <div className="min-h-screen overflow-hidden bg-dark-2 text-white">
+    <div className="min-h-screen overflow-hidden bg-panel text-fg">
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-25 -top-25 h-80 w-80 rounded-full bg-coral-500/15 blur-3xl" />
-        <div className="absolute -right-30 top-30 h-96 w-96 rounded-full bg-coral-500/10 blur-3xl" />
+        <div className="absolute -left-25 -top-25 h-80 w-80 rounded-full bg-brand-500/15 blur-3xl" />
+        <div className="absolute -right-30 top-30 h-96 w-96 rounded-full bg-brand-500/10 blur-3xl" />
         <div className="absolute -bottom-35 left-[18%] h-96 w-96 rounded-full bg-fuchsia-500/10 blur-3xl" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.05),transparent_32%)]" />
       </div>
@@ -176,11 +176,11 @@ const RecruiterDashboard = () => {
           initial={{ opacity: 0, y: -18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35 }}
-          className="mb-8 rounded-4xl border border-white/10 bg-linear-to-r from-dark-3 via-dark-3 to-dark-3 p-6 shadow-2xl"
+          className="mb-8 rounded-4xl border border-fg/10 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-2xl"
         >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-coral-500/20 bg-coral-500/10 px-3 py-1 text-xs font-medium text-coral-300">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-brand-500/20 bg-brand-500/10 px-3 py-1 text-xs font-medium text-accent">
                 <LayoutDashboard size={13} />
                 Hiring Control Panel
               </div>
@@ -188,7 +188,7 @@ const RecruiterDashboard = () => {
               <h2 className="text-2xl font-bold md:text-4xl">
                 Welcome back, {recruiterName}
               </h2>
-              <p className="mt-2 max-w-2xl text-slate-300">
+              <p className="mt-2 max-w-2xl text-secondary">
                 Manage your company hiring, track job performance, monitor
                 applicants, and grow recruitment activity from one professional
                 workspace.
@@ -198,21 +198,21 @@ const RecruiterDashboard = () => {
             <div className="flex flex-wrap gap-3">
               <button
                 onClick={() => navigate("/post-job")}
-                className="rounded-2xl bg-coral-400 px-5 py-3 font-semibold text-black transition hover:bg-coral-300"
+                className="rounded-2xl bg-brand-400 px-5 py-3 font-semibold text-on-bright transition hover:bg-brand-300"
               >
                 Post New Job
               </button>
 
               <button
                 onClick={() => navigate("/recruiter/subscriptions")}
-                className="rounded-2xl border border-yellow-400/20 bg-yellow-400/10 px-5 py-3 font-medium text-yellow-300 transition hover:bg-yellow-400/15"
+                className="rounded-2xl border border-yellow-400/20 bg-yellow-400/10 px-5 py-3 font-medium text-caution transition hover:bg-yellow-400/15"
               >
                 View Plans
               </button>
 
               <button
                 onClick={() => navigate("/recruiter/billing")}
-                className="rounded-2xl border border-white/10 bg-white/5 px-5 py-3 font-medium transition hover:bg-white/10"
+                className="rounded-2xl border border-fg/10 bg-fg/5 px-5 py-3 font-medium transition hover:bg-fg/10"
               >
                 Billing
               </button>
@@ -227,14 +227,14 @@ const RecruiterDashboard = () => {
             transition={{ duration: 0.35 }}
             className="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-[1.2fr_0.8fr]"
           >
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl">
+            <div className="rounded-3xl border border-fg/10 bg-fg/5 p-6 shadow-2xl">
               <div className="mb-5 flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-coral-500/15 text-coral-300">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500/15 text-accent">
                   <UserCircle2 size={24} />
                 </div>
                 <div>
                   <h3 className="text-xl font-bold">Recruiter Details</h3>
-                  <p className="text-sm text-slate-400">
+                  <p className="text-sm text-muted">
                     Basic recruiter information
                   </p>
                 </div>
@@ -278,14 +278,14 @@ const RecruiterDashboard = () => {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl">
+            <div className="rounded-3xl border border-fg/10 bg-fg/5 p-6 shadow-2xl">
               <div className="mb-5 flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-300">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15 text-positive">
                   <Building2 size={24} />
                 </div>
                 <div>
                   <h3 className="text-xl font-bold">Company Overview</h3>
-                  <p className="text-sm text-slate-400">
+                  <p className="text-sm text-muted">
                     Basic company information
                   </p>
                 </div>
@@ -422,7 +422,7 @@ const RecruiterDashboard = () => {
 
         {loading ? (
           <div className="flex items-center justify-center py-24">
-            <div className="rounded-3xl border border-white/10 bg-white/5 px-8 py-6 text-lg shadow-2xl backdrop-blur-xl">
+            <div className="rounded-3xl border border-fg/10 bg-fg/5 px-8 py-6 text-lg shadow-2xl backdrop-blur-xl">
               Loading dashboard...
             </div>
           </div>
@@ -431,19 +431,19 @@ const RecruiterDashboard = () => {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.15 }}
-            className="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur-2xl md:p-8"
+            className="rounded-3xl border border-fg/10 bg-fg/5 p-6 shadow-2xl backdrop-blur-2xl md:p-8"
           >
             <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
               <div>
                 <h2 className="text-2xl font-bold">Recent Posted Jobs</h2>
-                <p className="mt-1 text-slate-300">
+                <p className="mt-1 text-secondary">
                   A quick overview of your currently posted job openings.
                 </p>
               </div>
 
               <button
                 onClick={() => navigate("/manage-jobs")}
-                className="rounded-2xl border border-white/10 bg-white/5 px-5 py-3 font-medium transition hover:bg-white/10"
+                className="rounded-2xl border border-fg/10 bg-fg/5 px-5 py-3 font-medium transition hover:bg-fg/10"
               >
                 View All Jobs
               </button>
@@ -451,26 +451,26 @@ const RecruiterDashboard = () => {
 
             {jobs.length === 0 ? (
               <div className="py-16 text-center">
-                <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-coral-500/15">
-                  <Briefcase className="text-coral-300" size={34} />
+                <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-brand-500/15">
+                  <Briefcase className="text-accent" size={34} />
                 </div>
 
                 <h3 className="text-2xl font-bold">No Jobs Posted Yet</h3>
-                <p className="mt-3 text-slate-400">
+                <p className="mt-3 text-muted">
                   Start hiring by posting your first job opening.
                 </p>
 
                 <div className="mt-6 flex flex-wrap justify-center gap-3">
                   <button
                     onClick={() => navigate("/post-job")}
-                    className="rounded-2xl bg-coral-400 px-6 py-3 font-semibold text-black transition hover:bg-coral-300"
+                    className="rounded-2xl bg-brand-400 px-6 py-3 font-semibold text-on-bright transition hover:bg-brand-300"
                   >
                     Post Your First Job
                   </button>
 
                   <button
                     onClick={() => navigate("/recruiter/subscriptions")}
-                    className="rounded-2xl border border-yellow-400/20 bg-yellow-400/10 px-6 py-3 font-semibold text-yellow-300 transition hover:bg-yellow-400/15"
+                    className="rounded-2xl border border-yellow-400/20 bg-yellow-400/10 px-6 py-3 font-semibold text-caution transition hover:bg-yellow-400/15"
                   >
                     View Plans
                   </button>
@@ -485,15 +485,15 @@ const RecruiterDashboard = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.35, delay: index * 0.05 }}
                     whileHover={{ y: -4 }}
-                    className="overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-dark-3 to-dark-3 shadow-xl transition hover:border-coral-400/30"
+                    className="overflow-hidden rounded-3xl border border-fg/10 bg-linear-to-br from-raised to-raised shadow-xl transition hover:border-brand-400/30"
                   >
                     <div className="p-6">
                       <div className="flex items-start justify-between gap-4">
                         <div>
-                          <h3 className="text-xl font-bold text-white">
+                          <h3 className="text-xl font-bold text-fg">
                             {job.title || "Untitled Job"}
                           </h3>
-                          <p className="mt-1 text-slate-400">
+                          <p className="mt-1 text-muted">
                             {job.companyName ||
                               job.consultancyName ||
                               recruiter?.companyName ||
@@ -503,7 +503,7 @@ const RecruiterDashboard = () => {
 
                         <button
                           onClick={() => navigate(`/applicants/${job._id}`)}
-                          className="inline-flex items-center gap-2 rounded-xl bg-coral-500/15 px-4 py-2 text-sm font-medium text-coral-300 transition hover:bg-coral-500/25"
+                          className="inline-flex items-center gap-2 rounded-xl bg-brand-500/15 px-4 py-2 text-sm font-medium text-accent transition hover:bg-brand-500/25"
                         >
                           <Eye size={16} />
                           Applicants
@@ -514,15 +514,15 @@ const RecruiterDashboard = () => {
                         <span
                           className={`rounded-full px-3 py-1 text-xs font-semibold ${
                             String(job.status || "").toLowerCase() === "active"
-                              ? "bg-emerald-500/15 text-emerald-300"
-                              : "bg-slate-500/15 text-slate-300"
+                              ? "bg-emerald-500/15 text-positive"
+                              : "bg-slate-500/15 text-secondary"
                           }`}
                         >
                           {job.status || "active"}
                         </span>
 
                         {job.isBoosted ? (
-                          <span className="rounded-full bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-300">
+                          <span className="rounded-full bg-amber-500/15 px-3 py-1 text-xs font-semibold text-caution">
                             {job.featuredTag || "Boosted"}
                           </span>
                         ) : null}
@@ -589,7 +589,7 @@ const RecruiterDashboard = () => {
                       </div>
 
                       <div className="mt-5">
-                        <p className="mb-2 text-sm font-semibold text-coral-300">
+                        <p className="mb-2 text-sm font-semibold text-accent">
                           Skills
                         </p>
                         <div className="flex flex-wrap gap-2">
@@ -597,13 +597,13 @@ const RecruiterDashboard = () => {
                             job.skills.slice(0, 6).map((skill, idx) => (
                               <span
                                 key={idx}
-                                className="rounded-full bg-coral-400 px-3 py-1 text-sm font-medium text-black"
+                                className="rounded-full bg-brand-400 px-3 py-1 text-sm font-medium text-on-bright"
                               >
                                 {skill}
                               </span>
                             ))
                           ) : (
-                            <span className="text-sm text-slate-400">
+                            <span className="text-sm text-muted">
                               No skills added
                             </span>
                           )}
@@ -611,7 +611,7 @@ const RecruiterDashboard = () => {
                       </div>
 
                       <div className="mt-4">
-                        <p className="mb-2 text-sm font-semibold text-emerald-300">
+                        <p className="mb-2 text-sm font-semibold text-positive">
                           Perks & Benefits
                         </p>
                         <div className="flex flex-wrap gap-2">
@@ -619,31 +619,31 @@ const RecruiterDashboard = () => {
                             job.perks.slice(0, 5).map((perk, idx) => (
                               <span
                                 key={idx}
-                                className="rounded-full bg-emerald-400 px-3 py-1 text-sm font-medium text-black"
+                                className="rounded-full bg-emerald-400 px-3 py-1 text-sm font-medium text-on-bright"
                               >
                                 {perk}
                               </span>
                             ))
                           ) : (
-                            <span className="text-sm text-slate-400">
+                            <span className="text-sm text-muted">
                               No perks added
                             </span>
                           )}
                         </div>
                       </div>
 
-                      <div className="mt-5 border-t border-white/10 pt-4">
+                      <div className="mt-5 border-t border-fg/10 pt-4">
                         <div className="flex flex-wrap gap-3">
                           <button
                             onClick={() => navigate(`/applicants/${job._id}`)}
-                            className="rounded-xl border border-coral-400/20 bg-coral-500/10 px-4 py-2 text-sm font-medium text-coral-300 transition hover:bg-coral-500/20"
+                            className="rounded-xl border border-brand-400/20 bg-brand-500/10 px-4 py-2 text-sm font-medium text-accent transition hover:bg-brand-500/20"
                           >
                             View Applicants
                           </button>
 
                           <button
                             onClick={() => navigate(`/manage-jobs`)}
-                            className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-200 transition hover:bg-white/10"
+                            className="rounded-xl border border-fg/10 bg-fg/5 px-4 py-2 text-sm font-medium text-secondary transition hover:bg-fg/10"
                           >
                             Manage Job
                           </button>
@@ -651,7 +651,7 @@ const RecruiterDashboard = () => {
                       </div>
                     </div>
 
-                    <div className="h-1 bg-linear-to-r from-coral-400 via-coral-400 to-teal-400" />
+                    <div className="h-1 bg-linear-to-r from-brand-400 via-brand-400 to-teal-400" />
                   </motion.div>
                 ))}
               </div>
@@ -668,23 +668,23 @@ const QuickActionCard = ({ title, subtitle, icon, onClick }) => {
     <motion.button
       whileHover={{ y: -4, scale: 1.01 }}
       onClick={onClick}
-      className="rounded-3xl border border-white/10 bg-white/5 p-6 text-left shadow-2xl backdrop-blur-2xl transition hover:border-coral-400/40"
+      className="rounded-3xl border border-fg/10 bg-fg/5 p-6 text-left shadow-2xl backdrop-blur-2xl transition hover:border-brand-400/40"
     >
-      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-coral-500/15 text-coral-300">
+      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500/15 text-accent">
         {icon}
       </div>
-      <h3 className="text-xl font-bold text-white">{title}</h3>
-      <p className="mt-2 text-sm text-slate-400">{subtitle}</p>
+      <h3 className="text-xl font-bold text-fg">{title}</h3>
+      <p className="mt-2 text-sm text-muted">{subtitle}</p>
     </motion.button>
   );
 };
 
 const StatCard = ({ title, value, icon, small = false }) => {
   return (
-    <div className="rounded-3xl border border-white/10 bg-white/5 p-5 shadow-2xl backdrop-blur-2xl">
+    <div className="rounded-3xl border border-fg/10 bg-fg/5 p-5 shadow-2xl backdrop-blur-2xl">
       <div className="flex items-center justify-between gap-4">
         <div className="min-w-0">
-          <p className="text-sm text-slate-400">{title}</p>
+          <p className="text-sm text-muted">{title}</p>
           <h3
             className={`${small ? "text-lg" : "text-3xl"} mt-2 truncate font-bold text-white`}
           >
@@ -692,7 +692,7 @@ const StatCard = ({ title, value, icon, small = false }) => {
           </h3>
         </div>
 
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-coral-500/15 text-coral-300">
+        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand-500/15 text-accent">
           {icon}
         </div>
       </div>
@@ -702,24 +702,24 @@ const StatCard = ({ title, value, icon, small = false }) => {
 
 const MiniInfo = ({ icon, label, value }) => {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/5 p-3">
-      <div className="mb-1 flex items-center gap-2 text-coral-300">
+    <div className="rounded-2xl border border-fg/10 bg-fg/5 p-3">
+      <div className="mb-1 flex items-center gap-2 text-accent">
         {icon}
         <span className="text-sm font-medium">{label}</span>
       </div>
-      <p className="text-sm text-slate-300">{value}</p>
+      <p className="text-sm text-secondary">{value}</p>
     </div>
   );
 };
 
 const DetailCard = ({ icon, label, value }) => {
   return (
-    <div className="rounded-2xl border border-white/10 bg-dark-3 p-4">
-      <div className="mb-2 flex items-center gap-2 text-coral-300">
+    <div className="rounded-2xl border border-fg/10 bg-raised p-4">
+      <div className="mb-2 flex items-center gap-2 text-accent">
         {icon}
         <span className="text-sm font-medium">{label}</span>
       </div>
-      <p className="wrap-break-word text-sm leading-6 text-slate-300">{value}</p>
+      <p className="wrap-break-word text-sm leading-6 text-secondary">{value}</p>
     </div>
   );
 };
@@ -727,23 +727,23 @@ const DetailCard = ({ icon, label, value }) => {
 const ActionBanner = ({ title, text, icon, buttonText, onClick, tone }) => {
   const toneClass =
     tone === "cyan"
-      ? "from-coral-500/12 to-coral-500/8 border-coral-400/20"
+      ? "from-brand-500/12 to-brand-500/8 border-brand-400/20"
       : tone === "emerald"
       ? "from-emerald-500/12 to-teal-500/8 border-emerald-400/20"
-      : "from-white/8 to-white/4 border-white/10";
+      : "from-fg/8 to-fg/4 border-fg/10";
 
   return (
     <div
       className={`rounded-3xl border bg-linear-to-br ${toneClass} p-6 shadow-xl`}
     >
-      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-coral-300">
+      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-fg/10 text-accent">
         {icon}
       </div>
-      <h3 className="text-lg font-bold text-white">{title}</h3>
-      <p className="mt-2 text-sm leading-6 text-slate-300">{text}</p>
+      <h3 className="text-lg font-bold text-fg">{title}</h3>
+      <p className="mt-2 text-sm leading-6 text-secondary">{text}</p>
       <button
         onClick={onClick}
-        className="mt-5 inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium transition hover:bg-white/10"
+        className="mt-5 inline-flex items-center gap-2 rounded-2xl border border-fg/10 bg-fg/5 px-4 py-2 text-sm font-medium transition hover:bg-fg/10"
       >
         {buttonText}
         <ArrowRight size={16} />

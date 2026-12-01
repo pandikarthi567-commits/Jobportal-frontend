@@ -68,27 +68,27 @@ const AdminSidebar = () => {
 
   return (
     <>
-      <aside className="fixed left-0 top-0 z-50 hidden h-screen w-64 overflow-hidden border-r border-white/10 bg-slate-950/95 text-white backdrop-blur-xl md:flex md:flex-col">
+      <aside className="fixed left-0 top-0 z-50 hidden h-screen w-64 overflow-hidden border-r border-fg/10 bg-canvas/95 text-fg backdrop-blur-xl md:flex md:flex-col">
         {/* Background glow */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,75,50,0.14),transparent_30%),radial-gradient(circle_at_bottom_right,rgba(168,85,247,0.12),transparent_28%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(18,103,95,0.14),transparent_30%),radial-gradient(circle_at_bottom_right,rgba(168,85,247,0.12),transparent_28%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-size-[32px_32px]" />
 
         <div className="relative z-10 flex h-full flex-col">
           {/* Top Branding */}
-          <div className="border-b border-white/10 p-6">
+          <div className="border-b border-fg/10 p-6">
             <motion.div
               initial={{ opacity: 0, y: -16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
               className="flex items-center gap-3"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-coral-500 to-coral-600 shadow-lg shadow-coral-900/30">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-brand-500 to-brand-600 shadow-lg shadow-brand-900/30">
                 <ShieldCheck size={24} />
               </div>
 
               <div>
                 <h2 className="text-lg font-bold tracking-wide">Admin Panel</h2>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-muted">
                   Recruitment Management
                 </p>
               </div>
@@ -97,7 +97,7 @@ const AdminSidebar = () => {
 
           {/* Navigation */}
           <div className="flex-1 overflow-y-auto px-4 py-6">
-            <p className="mb-4 px-3 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+            <p className="mb-4 px-3 text-xs font-semibold uppercase tracking-[0.2em] text-muted">
               Main Menu
             </p>
 
@@ -115,16 +115,16 @@ const AdminSidebar = () => {
                     onClick={() => navigate(item.path)}
                     className={`group relative flex w-full items-center justify-between rounded-2xl border px-4 py-3 text-left transition-all duration-300 ${
                       active
-                        ? "border-coral-400/20 bg-coral-500/20 text-white shadow-[0_8px_25px_rgba(255,75,50,0.12)]"
-                        : "border-transparent text-slate-300 hover:border-white/10 hover:bg-white/5 hover:text-white"
+                        ? "border-brand-400/20 bg-brand-500/20 text-fg shadow-[0_8px_25px_rgba(18,103,95,0.12)]"
+                        : "border-transparent text-secondary hover:border-fg/10 hover:bg-fg/5 hover:text-fg"
                     }`}
                   >
                     <div className="flex items-center gap-3">
                       <div
                         className={`flex h-10 w-10 items-center justify-center rounded-xl transition-all duration-300 ${
                           active
-                            ? "bg-linear-to-br from-coral-500 to-coral-600 text-white"
-                            : "bg-white/5 text-slate-400 group-hover:bg-white/10 group-hover:text-coral-300"
+                            ? "bg-linear-to-br from-brand-500 to-brand-600 text-white"
+                            : "bg-fg/5 text-muted group-hover:bg-fg/10 group-hover:text-accent"
                         }`}
                       >
                         <Icon size={20} />
@@ -132,7 +132,7 @@ const AdminSidebar = () => {
 
                       <div>
                         <p className="text-sm font-semibold">{item.title}</p>
-                        <p className="text-xs text-slate-500">
+                        <p className="text-xs text-muted">
                           {item.description}
                         </p>
                       </div>
@@ -142,8 +142,8 @@ const AdminSidebar = () => {
                       size={18}
                       className={`transition-transform duration-300 ${
                         active
-                          ? "text-coral-300"
-                          : "text-slate-500 group-hover:translate-x-1 group-hover:text-slate-300"
+                          ? "text-accent"
+                          : "text-muted group-hover:translate-x-1 group-hover:text-secondary"
                       }`}
                     />
                   </motion.button>
@@ -153,7 +153,7 @@ const AdminSidebar = () => {
           </div>
 
           {/* Bottom User / Logout */}
-          <div className="border-t border-white/10 p-4">
+          <div className="border-t border-fg/10 p-4">
             <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.97 }}
@@ -168,20 +168,20 @@ const AdminSidebar = () => {
       </aside>
 
       {/* Mobile top bar */}
-      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-white/10 bg-slate-950/95 px-4 py-4 text-white backdrop-blur-xl md:hidden">
+      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-fg/10 bg-canvas/95 px-4 py-4 text-fg backdrop-blur-xl md:hidden">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-coral-500 to-coral-600">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-brand-500 to-brand-600">
             <ShieldCheck size={20} />
           </div>
           <div>
             <h2 className="text-sm font-bold">Admin Panel</h2>
-            <p className="text-[11px] text-slate-400">Recruitment Portal</p>
+            <p className="text-[11px] text-muted">Recruitment Portal</p>
           </div>
         </div>
 
         <button
           onClick={handleLogout}
-          className="rounded-xl border border-red-500/20 bg-red-500/20 px-3 py-2 text-sm font-medium text-red-300"
+          className="rounded-xl border border-red-500/20 bg-red-500/20 px-3 py-2 text-sm font-medium text-danger"
         >
           Logout
         </button>

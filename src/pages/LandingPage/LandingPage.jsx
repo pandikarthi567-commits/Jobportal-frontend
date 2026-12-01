@@ -21,7 +21,7 @@ const LandingPage = () => {
   }, []);
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-clip bg-dark-2 text-white">
+    <div className="relative min-h-screen w-full overflow-x-clip bg-panel text-fg">
 
       <div className="relative z-10">
         <Header />

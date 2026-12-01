@@ -60,20 +60,20 @@ const IndustryFilterPopup = (props) => {
         exit={{ x: -320, opacity: 0 }}
         transition={{ duration: 0.3 }}
         onClick={(e) => e.stopPropagation()}
-        className="relative h-full w-90 max-w-[90vw] border-r border-slate-700 bg-dark-3 p-5 shadow-2xl"
+        className="relative h-full w-90 max-w-[90vw] border-r border-slate-700 bg-raised p-5 shadow-2xl"
       >
         <div className="mb-4 flex items-center justify-between">
           <div>
-            <h2 className="text-lg font-semibold text-white">
+            <h2 className="text-lg font-semibold text-fg">
               More Industries
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-muted">
               {safeIndustries.length} Industries
             </p>
           </div>
 
           <button onClick={closePopup}>
-            <X className="text-slate-400 hover:text-white" size={20} />
+            <X className="text-muted hover:text-fg" size={20} />
           </button>
         </div>
 
@@ -82,18 +82,18 @@ const IndustryFilterPopup = (props) => {
           placeholder="Search Industry"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="mb-4 w-full rounded-md border border-slate-600 bg-slate-800 px-3 py-2 text-sm text-white outline-none focus:border-coral-500"
+          className="mb-4 w-full rounded-md border border-slate-600 bg-raised px-3 py-2 text-sm text-fg outline-none focus:border-brand-500"
         />
 
         {safeSelected.length > 0 && (
-          <p className="mb-3 text-xs text-coral-400">
+          <p className="mb-3 text-xs text-accent">
             {safeSelected.length} Selected
           </p>
         )}
 
         <div className="max-h-[68vh] space-y-2 overflow-y-auto pr-2">
           {filteredIndustries.length === 0 ? (
-            <p className="text-sm text-slate-400">No more industries found</p>
+            <p className="text-sm text-muted">No more industries found</p>
           ) : (
             filteredIndustries.map((industry, index) => {
               const industryName = getIndustryName(industry);
@@ -101,19 +101,19 @@ const IndustryFilterPopup = (props) => {
               return (
                 <label
                   key={industry._id || industryName || index}
-                  className="flex cursor-pointer items-center justify-between rounded-md p-2 text-sm text-white hover:bg-slate-800"
+                  className="flex cursor-pointer items-center justify-between rounded-md p-2 text-sm text-fg hover:bg-raised"
                 >
                   <div className="flex items-center gap-2">
                     <input
                       type="checkbox"
                       checked={safeSelected.includes(industryName)}
                       onChange={() => toggleOption(industryName)}
-                      className="accent-coral-500"
+                      className="accent-brand-500"
                     />
                     <span>{industryName}</span>
                   </div>
 
-                  <span className="text-slate-400">
+                  <span className="text-muted">
                     ({industry.count || 0})
                   </span>
                 </label>
@@ -125,14 +125,14 @@ const IndustryFilterPopup = (props) => {
         <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between">
           <button
             onClick={clearPopupItems}
-            className="text-sm text-red-400 hover:text-red-300"
+            className="text-sm text-red-400 hover:text-danger"
           >
             Clear Popup Items
           </button>
 
           <button
             onClick={closePopup}
-            className="rounded-md bg-coral-600 px-4 py-1.5 text-sm text-white hover:bg-coral-700"
+            className="rounded-md bg-brand-600 px-4 py-1.5 text-sm text-white hover:bg-brand-700"
           >
             Apply
           </button>

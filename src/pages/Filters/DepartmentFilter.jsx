@@ -64,37 +64,37 @@ const DepartmentFilter = ({ filters, setFilters }) => {
 
   return (
     <div className="mb-6">
-      <h3 className="mb-2 text-sm font-semibold text-white">Department</h3>
+      <h3 className="mb-2 text-sm font-semibold text-fg">Department</h3>
 
       {loading ? (
-        <p className="text-sm text-slate-400">Loading...</p>
+        <p className="text-sm text-muted">Loading...</p>
       ) : topDepartments.length === 0 ? (
-        <p className="text-sm text-slate-500">No departments found</p>
+        <p className="text-sm text-muted">No departments found</p>
       ) : (
         <div className="space-y-2">
           {topDepartments.map((dept) => (
             <label
               key={dept.name}
-              className="flex cursor-pointer items-center justify-between text-sm text-slate-300"
+              className="flex cursor-pointer items-center justify-between text-sm text-secondary"
             >
               <div className="flex items-center">
                 <input
                   type="checkbox"
                   checked={selectedDepartments.includes(dept.name)}
                   onChange={() => toggleDepartment(dept.name)}
-                  className="mr-2 accent-coral-500"
+                  className="mr-2 accent-brand-500"
                 />
                 <span>{dept.name}</span>
               </div>
 
-              <span className="text-xs text-slate-400">({dept.count})</span>
+              <span className="text-xs text-muted">({dept.count})</span>
             </label>
           ))}
         </div>
       )}
 
       {selectedDepartments.length > 0 && (
-        <p className="mt-2 text-xs text-coral-400">
+        <p className="mt-2 text-xs text-accent">
           {selectedDepartments.length} selected
         </p>
       )}
@@ -103,7 +103,7 @@ const DepartmentFilter = ({ filters, setFilters }) => {
         <button
           type="button"
           onClick={() => setShowPopup(true)}
-          className="mt-3 text-sm font-medium text-coral-400 hover:text-coral-300"
+          className="mt-3 text-sm font-medium text-accent hover:text-accent"
         >
           View More
         </button>

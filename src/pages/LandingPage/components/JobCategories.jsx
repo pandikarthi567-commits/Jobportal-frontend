@@ -46,7 +46,7 @@ const JobCategories = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="relative overflow-hidden bg-dark-2 py-24">
+    <section className="relative overflow-hidden bg-panel py-24">
       <div className="container relative z-10 mx-auto px-4 md:px-8 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 22 }}
@@ -55,16 +55,16 @@ const JobCategories = () => {
           transition={{ duration: 0.7 }}
           className="mx-auto mb-14 max-w-3xl text-center"
         >
-          <div className="mb-4 inline-flex rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm font-medium text-coral-300">
+          <div className="mb-4 inline-flex rounded-full border border-fg/10 bg-fg/5 px-4 py-1.5 text-sm font-medium text-accent">
             Explore categories
           </div>
-          <h2 className="text-4xl font-bold text-white md:text-5xl">
+          <h2 className="text-4xl font-bold text-fg md:text-5xl">
             Discover jobs by
-            <span className="block bg-coral-400 bg-clip-text text-transparent">
+            <span className="block bg-brand-400 bg-clip-text text-transparent">
               industry and role
             </span>
           </h2>
-          <p className="mt-5 text-lg leading-8 text-slate-400">
+          <p className="mt-5 text-lg leading-8 text-muted">
             Browse the most in-demand categories and find opportunities that
             match your skills and career goals.
           </p>
@@ -87,16 +87,16 @@ const JobCategories = () => {
                 onClick={() =>
                   navigate(`/find-jobs?category=${encodeURIComponent(category.title)}`)
                 }
-                className="group cursor-pointer rounded-3xl border border-white/10 bg-white/4 p-6 backdrop-blur-xl transition-all duration-300 hover:border-coral-400/30 hover:shadow-[0_18px_50px_rgba(0,0,0,0.35)]"
+                className="group cursor-pointer rounded-3xl border border-fg/10 bg-fg/4 p-6 backdrop-blur-xl transition-all duration-300 hover:border-brand-400/30 hover:shadow-[0_18px_50px_rgba(0,0,0,0.35)]"
               >
-                <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-coral-500/10 text-coral-300 transition-all duration-300 group-hover:bg-coral-400 group-hover:text-black">
+                <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500/10 text-accent transition-all duration-300 group-hover:bg-brand-400 group-hover:text-fg">
                   <Icon className="h-6 w-6" />
                 </div>
 
-                <h3 className="text-lg font-semibold text-white">
+                <h3 className="text-lg font-semibold text-fg">
                   {category.title}
                 </h3>
-                <p className="mt-2 text-sm text-slate-400">{category.jobs}</p>
+                <p className="mt-2 text-sm text-muted">{category.jobs}</p>
               </motion.div>
             );
           })}

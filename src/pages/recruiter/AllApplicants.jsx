@@ -373,11 +373,11 @@ const AllApplicants = () => {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-dark-2 px-4">
+      <div className="flex min-h-screen items-center justify-center bg-panel px-4">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="rounded-3xl border border-white/10 bg-white/5 px-8 py-6 text-lg font-semibold text-coral-400 shadow-xl backdrop-blur-xl"
+          className="rounded-3xl border border-fg/10 bg-fg/5 px-8 py-6 text-lg font-semibold text-accent shadow-xl backdrop-blur-xl"
         >
           Loading All Applicants...
         </motion.div>
@@ -386,7 +386,7 @@ const AllApplicants = () => {
   }
 
   return (
-    <div className="min-h-screen bg-dark-2 text-white">
+    <div className="min-h-screen bg-panel text-fg">
       <RecruiterHeader
         active="manage-jobs"
         subtitle="All Applicants"
@@ -394,7 +394,7 @@ const AllApplicants = () => {
         rightAction={
           <button
             onClick={() => navigate("/recruiter/subscriptions")}
-            className="inline-flex items-center gap-2 rounded-2xl  px-5 py-3 font-semibold text-black transition hover:bg-coral-400"
+            className="inline-flex items-center gap-2 rounded-2xl  px-5 py-3 font-semibold text-fg transition hover:bg-brand-400"
           >
             <Crown size={18} />
             Upgrade Plan
@@ -403,23 +403,23 @@ const AllApplicants = () => {
       />
 
       <div className="mx-auto max-w-7xl px-4 py-8 md:px-8">
-        <div className="mb-8 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-xl backdrop-blur-xl">
+        <div className="mb-8 rounded-3xl border border-fg/10 bg-fg/5 p-6 shadow-xl backdrop-blur-xl">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-coral-500/20 bg-coral-500/10 px-3 py-1 text-xs font-medium text-coral-300">
+              <div className="inline-flex items-center gap-2 rounded-full border border-brand-500/20 bg-brand-500/10 px-3 py-1 text-xs font-medium text-accent">
                 <List size={13} />
                 Full Applicants List
               </div>
 
               <h1 className="mt-3 text-3xl font-bold">All Applicants</h1>
 
-              <p className="mt-2 text-slate-300">
+              <p className="mt-2 text-secondary">
                 {job?.title || "Job"} • {visibleApplicants.length} visible applicants
                 {canViewAiScore && (
                   <>
                     {" "}
                     • Average match{" "}
-                    <span className="font-semibold text-coral-300">
+                    <span className="font-semibold text-accent">
                       {averageScore}%
                     </span>
                   </>
@@ -427,12 +427,12 @@ const AllApplicants = () => {
               </p>
 
               <div className="mt-4 flex flex-wrap gap-3">
-                <div className="inline-flex items-center gap-2 rounded-full border border-yellow-500/20 bg-yellow-500/10 px-4 py-2 text-sm font-medium text-yellow-300">
+                <div className="inline-flex items-center gap-2 rounded-full border border-yellow-500/20 bg-yellow-500/10 px-4 py-2 text-sm font-medium text-caution">
                   <Crown size={15} />
                   Current Plan: {planDetails.name}
                 </div>
 
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-300">
+                <div className="inline-flex items-center gap-2 rounded-full border border-fg/10 bg-fg/5 px-4 py-2 text-sm font-medium text-secondary">
                   Applicant Access:{" "}
                   {planDetails.applicants === "Unlimited"
                     ? "Unlimited"
@@ -442,8 +442,8 @@ const AllApplicants = () => {
                 <div
                   className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium ${
                     canViewContacts
-                      ? "border border-emerald-500/20 bg-emerald-500/10 text-emerald-300"
-                      : "border border-red-500/20 bg-red-500/10 text-red-300"
+                      ? "border border-emerald-500/20 bg-emerald-500/10 text-positive"
+                      : "border border-red-500/20 bg-red-500/10 text-danger"
                   }`}
                 >
                   {canViewContacts ? <BadgeCheck size={15} /> : <Lock size={15} />}
@@ -453,8 +453,8 @@ const AllApplicants = () => {
                 <div
                   className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium ${
                     canViewAiScore
-                      ? "border border-emerald-500/20 bg-emerald-500/10 text-emerald-300"
-                      : "border border-red-500/20 bg-red-500/10 text-red-300"
+                      ? "border border-emerald-500/20 bg-emerald-500/10 text-positive"
+                      : "border border-red-500/20 bg-red-500/10 text-danger"
                   }`}
                 >
                   {canViewAiScore ? <BadgeCheck size={15} /> : <Lock size={15} />}
@@ -465,7 +465,7 @@ const AllApplicants = () => {
 
             <button
               onClick={() => navigate(`/applicants/${jobId}`)}
-              className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-5 py-3 font-medium transition hover:bg-white/10"
+              className="inline-flex items-center gap-2 rounded-2xl border border-fg/10 bg-fg/5 px-5 py-3 font-medium transition hover:bg-fg/10"
             >
               <ArrowLeft size={18} />
               Back to Shortlisted
@@ -477,10 +477,10 @@ const AllApplicants = () => {
           <div className="mb-8 rounded-3xl border border-yellow-500/20 bg-yellow-500/10 p-5 shadow-xl">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div>
-                <h3 className="text-lg font-bold text-yellow-300">
+                <h3 className="text-lg font-bold text-caution">
                   More applicants are available in higher plans
                 </h3>
-                <p className="mt-1 text-sm text-yellow-100/80">
+                <p className="mt-1 text-sm text-caution/80">
                   You can currently view{" "}
                   <span className="font-semibold">
                     {planDetails.applicants === "Unlimited"
@@ -494,7 +494,7 @@ const AllApplicants = () => {
 
               <button
                 onClick={() => navigate("/recruiter/subscriptions")}
-                className="inline-flex items-center gap-2 rounded-2xl bg-yellow-400 px-5 py-3 font-semibold text-black transition hover:bg-yellow-300"
+                className="inline-flex items-center gap-2 rounded-2xl bg-yellow-400 px-5 py-3 font-semibold text-on-bright transition hover:bg-yellow-300"
               >
                 <Crown size={18} />
                 Upgrade Now
@@ -504,13 +504,13 @@ const AllApplicants = () => {
         )}
 
         {(isFreePlan || !canViewContacts || !canViewAiScore) && (
-          <div className="mb-8 rounded-3xl border border-coral-500/20 bg-coral-500/10 p-5 shadow-xl">
+          <div className="mb-8 rounded-3xl border border-brand-500/20 bg-brand-500/10 p-5 shadow-xl">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div>
-                <h3 className="text-lg font-bold text-coral-300">
+                <h3 className="text-lg font-bold text-accent">
                   Free plan access
                 </h3>
-                <p className="mt-1 text-sm text-coral-100/80">
+                <p className="mt-1 text-sm text-accent/80">
                   Free plan shows applicant name and resume only. AI resume score
                   and contact details are hidden. After recruiter upgrades the plan,
                   this page will automatically refresh and unlock the available plan
@@ -520,7 +520,7 @@ const AllApplicants = () => {
 
               <button
                 onClick={() => navigate("/recruiter/subscriptions")}
-                className="inline-flex items-center gap-2 rounded-2xl border border-coral-400/30 bg-coral-500/20 px-5 py-3 font-semibold text-coral-100 transition hover:bg-coral-500/30"
+                className="inline-flex items-center gap-2 rounded-2xl border border-brand-400/30 bg-brand-500/20 px-5 py-3 font-semibold text-accent transition hover:bg-brand-500/30"
               >
                 <Crown size={18} />
                 View Plans
@@ -529,10 +529,10 @@ const AllApplicants = () => {
           </div>
         )}
 
-        <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/5 shadow-xl backdrop-blur-xl">
+        <div className="overflow-hidden rounded-3xl border border-fg/10 bg-fg/5 shadow-xl backdrop-blur-xl">
           <div className="overflow-x-auto">
-            <table className="min-w-full text-left text-sm text-slate-300">
-              <thead className="bg-white/5 text-slate-200">
+            <table className="min-w-full text-left text-sm text-secondary">
+              <thead className="bg-fg/5 text-secondary">
                 <tr>
                   <th className="px-4 py-4">Applicant</th>
                   {canViewContacts && <th className="px-4 py-4">Email</th>}
@@ -550,7 +550,7 @@ const AllApplicants = () => {
                   <tr>
                     <td
                       colSpan={totalColumns}
-                      className="px-4 py-10 text-center text-slate-400"
+                      className="px-4 py-10 text-center text-muted"
                     >
                       No applicants found.
                     </td>
@@ -563,7 +563,7 @@ const AllApplicants = () => {
                     return (
                       <tr
                         key={item?._id}
-                        className="border-t border-white/10 hover:bg-white/5"
+                        className="border-t border-fg/10 hover:bg-fg/5"
                       >
                         <td className="px-4 py-4">
                           <div className="flex items-center gap-3">
@@ -572,13 +572,13 @@ const AllApplicants = () => {
                                 getImageUrl(applicant?.profilePic) || DEFAULT_AVATAR
                               }
                               alt="Applicant"
-                              className="h-10 w-10 rounded-xl border border-white/10 object-cover"
+                              className="h-10 w-10 rounded-xl border border-fg/10 object-cover"
                               onError={(e) => {
                                 e.currentTarget.src = DEFAULT_AVATAR;
                               }}
                             />
                             <div>
-                              <p className="font-semibold text-white">
+                              <p className="font-semibold text-fg">
                                 {applicant?.fullName || applicant?.name || "No Name"}
                               </p>
                             </div>
@@ -611,21 +611,21 @@ const AllApplicants = () => {
                         </td>
 
                         {canViewAiScore && (
-                          <td className="px-4 py-4 font-bold text-coral-300">
+                          <td className="px-4 py-4 font-bold text-accent">
                             {Number(item?.screeningScore || 0)}%
                           </td>
                         )}
 
                         {canViewAiScore && (
                           <td className="px-4 py-4">
-                            <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs">
+                            <span className="rounded-full border border-fg/10 bg-fg/5 px-3 py-1 text-xs">
                               {item?.screeningResult || "Not Screened"}
                             </span>
                           </td>
                         )}
 
                         <td className="px-4 py-4">
-                          <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs">
+                          <span className="rounded-full border border-fg/10 bg-fg/5 px-3 py-1 text-xs">
                             {item?.status || "Applied"}
                           </span>
                         </td>
@@ -637,7 +637,7 @@ const AllApplicants = () => {
                                 href={resumeUrl}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-2 rounded-xl bg-coral-600 px-3 py-2 font-medium text-white transition hover:bg-coral-700"
+                                className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-3 py-2 font-medium text-white transition hover:bg-brand-700"
                               >
                                 <Eye size={14} />
                                 View
@@ -646,14 +646,14 @@ const AllApplicants = () => {
                               <a
                                 href={resumeUrl}
                                 download
-                                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 font-medium text-white transition hover:bg-white/10"
+                                className="inline-flex items-center gap-2 rounded-xl border border-fg/10 bg-fg/5 px-3 py-2 font-medium text-fg transition hover:bg-fg/10"
                               >
                                 <Download size={14} />
                                 Download
                               </a>
                             </div>
                           ) : (
-                            <span className="text-slate-400">No Resume</span>
+                            <span className="text-muted">No Resume</span>
                           )}
                         </td>
                       </tr>

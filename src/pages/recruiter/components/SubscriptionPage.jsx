@@ -174,14 +174,14 @@ export default function RecruiterSubscription() {
   };
 
   return (
-    <div className="min-h-screen overflow-hidden bg-dark-2 text-white">
+    <div className="min-h-screen overflow-hidden bg-panel text-fg">
       <RecruiterHeader
         active="subscriptions"
         subtitle="Recruiter Subscription Plans"
         rightAction={
           <button
             onClick={() => navigate("/recruiter/billing")}
-            className="inline-flex items-center gap-2 rounded-2xl  px-5 py-3 font-semibold text-black transition hover:bg-coral-400"
+            className="inline-flex items-center gap-2 rounded-2xl  px-5 py-3 font-semibold text-fg transition hover:bg-brand-400"
           >
             <Crown size={18} />
             Open Billing
@@ -190,8 +190,8 @@ export default function RecruiterSubscription() {
       />
 
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-coral-500/20 blur-3xl" />
-        <div className="absolute -right-24 top-20 h-80 w-80 rounded-full bg-coral-500/15 blur-3xl" />
+        <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-brand-500/20 blur-3xl" />
+        <div className="absolute -right-24 top-20 h-80 w-80 rounded-full bg-brand-500/15 blur-3xl" />
         <div className="absolute -bottom-36 left-[10%] h-96 w-96 rounded-full bg-fuchsia-500/10 blur-3xl" />
         <div className="absolute -bottom-36 right-[12%] h-96 w-96 rounded-full bg-emerald-500/10 blur-3xl" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.06),transparent_35%)]" />
@@ -204,20 +204,20 @@ export default function RecruiterSubscription() {
           animate="visible"
           className="mx-auto mb-12 max-w-4xl text-center"
         >
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-coral-400/20 bg-coral-400/10 px-4 py-2 text-sm font-medium text-coral-300">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-brand-400/20 bg-brand-400/10 px-4 py-2 text-sm font-medium text-accent">
             <BadgeCheck size={16} />
             Trusted recruiter billing with Cashfree
           </div>
 
           <h2 className="mb-5 text-4xl font-extrabold leading-tight md:text-5xl lg:text-6xl">
             Choose the right hiring plan for your
-            <span className="bg-linear-to-r from-coral-300 via-coral-400 to-coral-500 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-brand-300 via-brand-400 to-brand-500 bg-clip-text text-transparent">
               {" "}
               recruitment goals
             </span>
           </h2>
 
-          <p className="mx-auto max-w-2xl text-base leading-7 text-slate-300 md:text-lg">
+          <p className="mx-auto max-w-2xl text-base leading-7 text-secondary md:text-lg">
             Select a professional recruiter subscription to increase visibility,
             attract better candidates, and manage hiring with more confidence.
           </p>
@@ -227,7 +227,7 @@ export default function RecruiterSubscription() {
           <motion.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mx-auto mb-8 max-w-2xl rounded-2xl border border-red-500/20 bg-red-500/10 px-5 py-4 text-center text-sm text-red-300 shadow-lg shadow-red-500/10"
+            className="mx-auto mb-8 max-w-2xl rounded-2xl border border-red-500/20 bg-red-500/10 px-5 py-4 text-center text-sm text-danger shadow-lg shadow-red-500/10"
           >
             {error}
           </motion.div>
@@ -251,26 +251,26 @@ export default function RecruiterSubscription() {
                 whileHover={{ y: -8 }}
                 className={`group relative overflow-hidden rounded-[30px] border p-8 shadow-2xl transition-all duration-300 ${
                   isHighlighted
-                    ? "border-yellow-400/70 bg-linear-to-b from-yellow-400/10 to-white/5 shadow-yellow-500/10"
+                    ? "border-yellow-400/70 bg-linear-to-b from-yellow-400/10 to-fg/5 shadow-yellow-500/10"
                     : plan.popular
-                    ? "border-coral-400/50 bg-linear-to-b from-coral-500/12 to-white/5 shadow-coral-500/10"
-                    : "border-white/10 bg-white/5 hover:border-white/20"
+                    ? "border-brand-400/50 bg-linear-to-b from-brand-500/12 to-fg/5 shadow-brand-500/10"
+                    : "border-fg/10 bg-fg/5 hover:border-fg/20"
                 }`}
               >
                 <div className="absolute inset-0 opacity-0 transition duration-500 group-hover:opacity-100">
-                  <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-coral-400/10 blur-3xl" />
+                  <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-brand-400/10 blur-3xl" />
                 </div>
 
                 {isHighlighted ? (
-                  <div className="absolute right-5 top-5 rounded-full bg-yellow-400 px-3 py-1 text-xs font-bold text-black shadow-lg">
+                  <div className="absolute right-5 top-5 rounded-full bg-yellow-400 px-3 py-1 text-xs font-bold text-on-bright shadow-lg">
                     Selected
                   </div>
                 ) : (
                   <div
                     className={`absolute right-5 top-5 rounded-full px-3 py-1 text-xs font-bold shadow-lg ${
                       plan.popular
-                        ? "bg-coral-400 text-black"
-                        : "bg-white/10 text-slate-200"
+                        ? "bg-brand-400 text-on-bright"
+                        : "bg-fg/10 text-secondary"
                     }`}
                   >
                     {plan.badge}
@@ -282,10 +282,10 @@ export default function RecruiterSubscription() {
                     <div
                       className={`flex h-14 w-14 items-center justify-center rounded-2xl ${
                         isHighlighted
-                          ? "bg-yellow-400/15 text-yellow-300"
+                          ? "bg-yellow-400/15 text-caution"
                           : plan.popular
-                          ? "bg-coral-400/15 text-coral-300"
-                          : "bg-white/10 text-slate-200"
+                          ? "bg-brand-400/15 text-accent"
+                          : "bg-fg/10 text-secondary"
                       }`}
                     >
                       <Icon size={26} />
@@ -293,7 +293,7 @@ export default function RecruiterSubscription() {
 
                     <div>
                       <h3 className="text-2xl font-bold">{plan.name}</h3>
-                      <p className="mt-1 text-sm text-slate-400">
+                      <p className="mt-1 text-sm text-muted">
                         {plan.description}
                       </p>
                     </div>
@@ -303,20 +303,20 @@ export default function RecruiterSubscription() {
                     <span className="text-5xl font-extrabold tracking-tight">
                       ₹{plan.price}
                     </span>
-                    <span className="pb-1 text-sm text-slate-400">/ plan</span>
+                    <span className="pb-1 text-sm text-muted">/ plan</span>
                   </div>
 
                   <div className="mb-8 space-y-3">
                     {plan.features.map((feature) => (
                       <div
                         key={feature}
-                        className="flex items-start gap-3 rounded-xl bg-white/5 px-3 py-2"
+                        className="flex items-start gap-3 rounded-xl bg-fg/5 px-3 py-2"
                       >
                         <CheckCircle2
                           size={18}
-                          className="mt-0.5 shrink-0 text-coral-300"
+                          className="mt-0.5 shrink-0 text-accent"
                         />
-                        <span className="text-sm leading-6 text-slate-200">
+                        <span className="text-sm leading-6 text-secondary">
                           {feature}
                         </span>
                       </div>
@@ -330,17 +330,17 @@ export default function RecruiterSubscription() {
                     disabled={isLoading}
                     className={`flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 font-semibold transition ${
                       isHighlighted
-                        ? "bg-yellow-400 text-black hover:bg-yellow-300"
+                        ? "bg-yellow-400 text-on-bright hover:bg-yellow-300"
                         : plan.popular
-                        ? "bg-coral-400 text-black"
-                        : "bg-white text-slate-900 hover:bg-slate-100"
+                        ? "bg-brand-400 text-on-bright"
+                        : "bg-panel text-fg hover:bg-slate-100"
                     } ${isLoading ? "cursor-not-allowed opacity-70" : ""}`}
                   >
                     {isLoading ? "Processing..." : plan.buttonText}
                     {!isLoading && <ArrowRight size={16} />}
                   </motion.button>
 
-                  <div className="mt-5 flex items-center justify-center gap-2 text-xs text-slate-400">
+                  <div className="mt-5 flex items-center justify-center gap-2 text-xs text-muted">
                     <Star size={14} />
                     Secure payment via Cashfree
                   </div>
@@ -379,14 +379,14 @@ export default function RecruiterSubscription() {
               <motion.div
                 key={item.title}
                 variants={fadeUp}
-                className="rounded-[28px] border border-white/10 bg-white/5 p-6 shadow-xl backdrop-blur-sm"
+                className="rounded-[28px] border border-fg/10 bg-fg/5 p-6 shadow-xl backdrop-blur-sm"
               >
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-coral-400/10 text-coral-300">
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-400/10 text-accent">
                   <Icon size={22} />
                 </div>
 
                 <h4 className="mb-2 text-lg font-semibold">{item.title}</h4>
-                <p className="text-sm leading-6 text-slate-400">{item.text}</p>
+                <p className="text-sm leading-6 text-muted">{item.text}</p>
               </motion.div>
             );
           })}

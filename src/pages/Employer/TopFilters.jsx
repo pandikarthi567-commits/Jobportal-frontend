@@ -16,7 +16,7 @@ const TopFilters = ({ filters, setFilters }) => {
     "flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-full text-sm hover:bg-gray-100";
 
   return (
-    <div className="flex flex-wrap gap-3 p-4 bg-black border-b border-coral-900">
+    <div className="flex flex-wrap gap-3 p-4 bg-black border-b border-brand-900">
 
       {/* JOB TYPE */}
       <button className={buttonStyle}>
@@ -55,14 +55,14 @@ const TopFilters = ({ filters, setFilters }) => {
       </button>
 
       {/* ALL FILTERS */}
-      <button className="flex items-center gap-2 px-4 py-2 border border-coral-600 text-coral-600 rounded-full hover:bg-coral-50">
+      <button className="flex items-center gap-2 px-4 py-2 border border-brand-600 text-accent rounded-full hover:bg-brand-50">
         <SlidersHorizontal size={16} />
         All filters
       </button>
 
       {/* RESET */}
       <button
-        className="flex items-center gap-2 px-4 py-2 text-gray-600 hover:text-black"
+        className="flex items-center gap-2 px-4 py-2 text-secondary hover:text-fg"
         onClick={() =>
           setFilters({
             experience: 0,

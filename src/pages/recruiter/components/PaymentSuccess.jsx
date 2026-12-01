@@ -112,14 +112,14 @@ export default function PaymentSuccess() {
   const isVerifying = status === "verifying";
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-dark-2 text-white">
+    <div className="relative min-h-screen overflow-hidden bg-panel text-fg">
       <RecruiterHeader
         active="billing"
         subtitle="Payment Status"
         rightAction={
           <button
             onClick={() => navigate("/recruiter/billing")}
-            className="inline-flex items-center gap-2 rounded-2xl  px-5 py-3 font-semibold text-black transition hover:bg-coral-400"
+            className="inline-flex items-center gap-2 rounded-2xl  px-5 py-3 font-semibold text-fg transition hover:bg-brand-400"
           >
             <CreditCard size={18} />
             Open Billing
@@ -128,8 +128,8 @@ export default function PaymentSuccess() {
       />
 
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-[8%] top-[10%] h-72 w-72 rounded-full bg-coral-500/15 blur-3xl" />
-        <div className="absolute right-[8%] top-[20%] h-80 w-80 rounded-full bg-coral-500/10 blur-3xl" />
+        <div className="absolute left-[8%] top-[10%] h-72 w-72 rounded-full bg-brand-500/15 blur-3xl" />
+        <div className="absolute right-[8%] top-[20%] h-80 w-80 rounded-full bg-brand-500/10 blur-3xl" />
         <div className="absolute bottom-[5%] left-[20%] h-80 w-80 rounded-full bg-fuchsia-500/10 blur-3xl" />
       </div>
 
@@ -137,19 +137,19 @@ export default function PaymentSuccess() {
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
-          className="w-full rounded-4xl border border-white/10 bg-white/5 p-8 shadow-2xl backdrop-blur-xl"
+          className="w-full rounded-4xl border border-fg/10 bg-fg/5 p-8 shadow-2xl backdrop-blur-xl"
         >
           <div className="mb-6 flex justify-center">
             {isVerifying ? (
-              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-coral-500/15 text-coral-300">
+              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-brand-500/15 text-accent">
                 <Loader2 size={34} className="animate-spin" />
               </div>
             ) : isSuccess ? (
-              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-300">
+              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-emerald-500/15 text-positive">
                 <CheckCircle2 size={34} />
               </div>
             ) : (
-              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-red-500/15 text-red-300">
+              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-red-500/15 text-danger">
                 <XCircle size={34} />
               </div>
             )}
@@ -164,7 +164,7 @@ export default function PaymentSuccess() {
                 : "Payment Failed"}
             </h2>
 
-            <p className="mt-3 text-slate-300">{message}</p>
+            <p className="mt-3 text-secondary">{message}</p>
           </div>
 
           {subscription ? (
@@ -195,14 +195,14 @@ export default function PaymentSuccess() {
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <button
               onClick={() => navigate("/recruiter/dashboard")}
-              className="rounded-2xl border border-white/10 bg-white/5 px-5 py-3 font-medium transition hover:bg-white/10"
+              className="rounded-2xl border border-fg/10 bg-fg/5 px-5 py-3 font-medium transition hover:bg-fg/10"
             >
               Go to Dashboard
             </button>
 
             <button
               onClick={() => navigate("/recruiter/billing")}
-              className="rounded-2xl bg-coral-400 px-5 py-3 font-semibold text-black transition hover:bg-coral-300"
+              className="rounded-2xl bg-brand-400 px-5 py-3 font-semibold text-on-bright transition hover:bg-brand-300"
             >
               Open Billing
             </button>
@@ -215,12 +215,12 @@ export default function PaymentSuccess() {
 
 function InfoCard({ icon, label, value }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-dark-3 p-4">
-      <div className="mb-2 flex items-center gap-2 text-coral-300">
+    <div className="rounded-2xl border border-fg/10 bg-raised p-4">
+      <div className="mb-2 flex items-center gap-2 text-accent">
         {icon}
         <span className="text-sm font-medium">{label}</span>
       </div>
-      <p className="text-sm text-slate-300">{value}</p>
+      <p className="text-sm text-secondary">{value}</p>
     </div>
   );
 }

@@ -32,7 +32,7 @@ const ExamModal = ({ isOpen, onClose, onSave, initialData }) => {
   };
 
   const inputClass =
-    "w-full rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-slate-200 outline-none placeholder:text-slate-500 focus:border-coral-500";
+    "w-full rounded-2xl border border-fg/10 bg-fg/[0.03] p-3 text-secondary outline-none placeholder:text-muted focus:border-brand-500";
 
   return (
     <AnimatePresence>
@@ -44,26 +44,26 @@ const ExamModal = ({ isOpen, onClose, onSave, initialData }) => {
           exit={{ opacity: 0 }}
         >
           <motion.div
-            className="relative w-full max-w-xl rounded-3xl border border-white/10 bg-dark-3 p-8 shadow-2xl"
+            className="relative w-full max-w-xl rounded-3xl border border-fg/10 bg-raised p-8 shadow-2xl"
             initial={{ scale: 0.96, opacity: 0, y: 25 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.96, opacity: 0, y: 25 }}
           >
             <button
               onClick={onClose}
-              className="absolute right-5 top-5 rounded-xl p-2 text-slate-400 transition hover:bg-white/5 hover:text-white"
+              className="absolute right-5 top-5 rounded-xl p-2 text-muted transition hover:bg-fg/5 hover:text-fg"
             >
               <X size={22} />
             </button>
 
-            <h2 className="mb-5 text-2xl font-bold text-white">
+            <h2 className="mb-5 text-2xl font-bold text-fg">
               {initialData ? "Edit" : "Add"} Competitive Exam
             </h2>
 
             <div className="space-y-4">
               {["examName", "score", "year", "rank"].map((field) => (
                 <div key={field}>
-                  <label className="mb-1.5 block text-sm capitalize text-slate-400">
+                  <label className="mb-1.5 block text-sm capitalize text-muted">
                     {field}
                   </label>
                   <input
@@ -78,15 +78,15 @@ const ExamModal = ({ isOpen, onClose, onSave, initialData }) => {
               ))}
             </div>
 
-            <div className="mt-8 flex justify-end gap-4 border-t border-white/10 pt-6">
+            <div className="mt-8 flex justify-end gap-4 border-t border-fg/10 pt-6">
               <button
-                className="px-5 py-2.5 text-sm font-medium text-slate-400 transition hover:text-white"
+                className="px-5 py-2.5 text-sm font-medium text-muted transition hover:text-fg"
                 onClick={onClose}
               >
                 Cancel
               </button>
               <button
-                className="rounded-2xl bg-coral-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-coral-500"
+                className="rounded-2xl bg-brand-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-brand-500"
                 onClick={handleSave}
               >
                 Save

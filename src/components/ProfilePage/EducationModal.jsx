@@ -73,7 +73,7 @@ const EducationModal = ({
   if (!modals.education) return null;
 
   const inputClass =
-    "w-full rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-white outline-none placeholder:text-slate-500 focus:border-coral-500";
+    "w-full rounded-2xl border border-fg/10 bg-fg/[0.03] p-3 text-fg outline-none placeholder:text-muted focus:border-brand-500";
 
   const handleChange = (e) => {
     const { name, value, files } = e.target;
@@ -156,11 +156,11 @@ const EducationModal = ({
 
     return (
       <div className="space-y-3">
-        <label className="block text-sm font-medium text-slate-300">
+        <label className="block text-sm font-medium text-secondary">
           {label}
         </label>
 
-        <label className="flex cursor-pointer items-center justify-center gap-3 rounded-2xl border border-dashed border-white/10 bg-white/5 p-4 text-slate-300 transition hover:bg-white/10">
+        <label className="flex cursor-pointer items-center justify-center gap-3 rounded-2xl border border-dashed border-fg/10 bg-fg/5 p-4 text-secondary transition hover:bg-fg/10">
           <UploadCloud size={18} />
           <span className="text-sm">Upload file</span>
           <input
@@ -173,8 +173,8 @@ const EducationModal = ({
         </label>
 
         {file && (
-          <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 p-4">
-            <p className="truncate pr-4 text-sm text-slate-300">
+          <div className="flex items-center justify-between rounded-2xl border border-fg/10 bg-fg/5 p-4">
+            <p className="truncate pr-4 text-sm text-secondary">
               {file.name || "Uploaded File"}
             </p>
 
@@ -184,7 +184,7 @@ const EducationModal = ({
                   <button
                     type="button"
                     onClick={() => window.open(URL.createObjectURL(file))}
-                    className="text-coral-400 hover:text-coral-300"
+                    className="text-accent hover:text-accent"
                   >
                     <Eye size={18} />
                   </button>
@@ -197,7 +197,7 @@ const EducationModal = ({
                       link.download = file.name;
                       link.click();
                     }}
-                    className="text-emerald-400 hover:text-emerald-300"
+                    className="text-emerald-400 hover:text-positive"
                   >
                     <Download size={18} />
                   </button>
@@ -207,7 +207,7 @@ const EducationModal = ({
               <button
                 type="button"
                 onClick={() => handleDeleteFile(fieldName)}
-                className="text-red-400 hover:text-red-300"
+                className="text-red-400 hover:text-danger"
               >
                 <Trash2 size={18} />
               </button>
@@ -219,7 +219,7 @@ const EducationModal = ({
   };
 
   const sectionCard =
-    "rounded-3xl border border-white/10 bg-white/[0.02] p-6 space-y-4";
+    "rounded-3xl border border-fg/10 bg-fg/[0.02] p-6 space-y-4";
 
   return ReactDOM.createPortal(
     <motion.div className="fixed inset-0 z-200 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md">
@@ -228,17 +228,17 @@ const EducationModal = ({
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-white/10 bg-dark-3 p-8 shadow-2xl"
+        className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-fg/10 bg-raised p-8 shadow-2xl"
       >
         <button
           type="button"
           onClick={handleClose}
-          className="absolute right-5 top-5 rounded-xl p-2 text-slate-400 transition hover:bg-white/5 hover:text-white"
+          className="absolute right-5 top-5 rounded-xl p-2 text-muted transition hover:bg-fg/5 hover:text-fg"
         >
           <X size={24} />
         </button>
 
-        <h2 className="mb-6 text-2xl font-bold text-white">
+        <h2 className="mb-6 text-2xl font-bold text-fg">
           {editingEducationIndex !== null
             ? "Edit Education"
             : "Education Details"}
@@ -246,7 +246,7 @@ const EducationModal = ({
 
         <div className="space-y-8">
           <div className={sectionCard}>
-            <h3 className="text-lg font-semibold text-coral-400">
+            <h3 className="text-lg font-semibold text-accent">
               College Details
             </h3>
 
@@ -316,7 +316,7 @@ const EducationModal = ({
           </div>
 
           <div className={sectionCard}>
-            <h3 className="text-lg font-semibold text-coral-400">
+            <h3 className="text-lg font-semibold text-accent">
               12th Details
             </h3>
 
@@ -364,7 +364,7 @@ const EducationModal = ({
           </div>
 
           <div className={sectionCard}>
-            <h3 className="text-lg font-semibold text-coral-400">
+            <h3 className="text-lg font-semibold text-accent">
               10th Details
             </h3>
 
@@ -412,7 +412,7 @@ const EducationModal = ({
           </div>
         </div>
 
-        <div className="mt-8 flex items-center justify-end gap-4 border-t border-white/10 pt-6">
+        <div className="mt-8 flex items-center justify-end gap-4 border-t border-fg/10 pt-6">
           {editingEducationIndex !== null && (
             <button
               type="button"
@@ -426,7 +426,7 @@ const EducationModal = ({
           <button
             type="button"
             onClick={handleClose}
-            className="px-5 py-2.5 text-sm font-medium text-slate-400 transition hover:text-white"
+            className="px-5 py-2.5 text-sm font-medium text-muted transition hover:text-fg"
           >
             Cancel
           </button>
@@ -434,7 +434,7 @@ const EducationModal = ({
           <button
             type="button"
             onClick={handleSave}
-            className="rounded-2xl bg-coral-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-coral-500"
+            className="rounded-2xl bg-brand-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-brand-500"
           >
             {editingEducationIndex !== null ? "Update" : "Save"}
           </button>

@@ -73,10 +73,10 @@ const detailContent = {
     content: (
       <div className="space-y-4">
         <div className="flex items-start gap-3">
-          <MapPin className="w-5 h-5 mt-0.5 text-coral-300 shrink-0" />
+          <MapPin className="w-5 h-5 mt-0.5 text-accent shrink-0" />
           <div>
-            <p className="font-medium text-white">Office Address</p>
-            <p className="text-sm leading-6 text-slate-400">
+            <p className="font-medium text-fg">Office Address</p>
+            <p className="text-sm leading-6 text-muted">
               JobPortal, Virudhunagar,
               Tamil Nadu, India.
             </p>
@@ -84,30 +84,30 @@ const detailContent = {
         </div>
 
         <div className="flex items-start gap-3">
-          <Mail className="w-5 h-5 mt-0.5 text-coral-300 shrink-0" />
+          <Mail className="w-5 h-5 mt-0.5 text-accent shrink-0" />
           <div>
-            <p className="font-medium text-white">Email</p>
-            <p className="text-sm leading-6 text-slate-400">
+            <p className="font-medium text-fg">Email</p>
+            <p className="text-sm leading-6 text-muted">
               karthikp152005@gmail.com
             </p>
           </div>
         </div>
 
         <div className="flex items-start gap-3">
-          <Phone className="w-5 h-5 mt-0.5 text-coral-300 shrink-0" />
+          <Phone className="w-5 h-5 mt-0.5 text-accent shrink-0" />
           <div>
-            <p className="font-medium text-white">Phone</p>
-            <p className="text-sm leading-6 text-slate-400">
+            <p className="font-medium text-fg">Phone</p>
+            <p className="text-sm leading-6 text-muted">
               +91 98765 43210
             </p>
           </div>
         </div>
 
         <div className="flex items-start gap-3">
-          <Clock3 className="w-5 h-5 mt-0.5 text-coral-300 shrink-0" />
+          <Clock3 className="w-5 h-5 mt-0.5 text-accent shrink-0" />
           <div>
-            <p className="font-medium text-white">Working Hours</p>
-            <p className="text-sm leading-6 text-slate-400">
+            <p className="font-medium text-fg">Working Hours</p>
+            <p className="text-sm leading-6 text-muted">
               Monday - Sunday
               <br />
               9:00 AM - 10:00 PM
@@ -121,7 +121,7 @@ const detailContent = {
   about: {
     title: "About Us",
     content: (
-      <div className="space-y-3 text-sm leading-7 text-slate-400">
+      <div className="space-y-3 text-sm leading-7 text-muted">
         <p>
           JobPortal is a modern hiring platform designed to connect talented job
           seekers with trusted companies in a fast, simple, and professional
@@ -138,7 +138,7 @@ const detailContent = {
   careers: {
     title: "Careers",
     content: (
-      <div className="space-y-3 text-sm leading-7 text-slate-400">
+      <div className="space-y-3 text-sm leading-7 text-muted">
         <p>
           We are always looking for passionate people to join our growing team.
         </p>
@@ -147,7 +147,7 @@ const detailContent = {
           Designer, HR Specialist, and Marketing Executive.
         </p>
         <p>
-          Send your resume to <span className="text-coral-300">careers@jobportal.com</span>
+          Send your resume to <span className="text-accent">careers@jobportal.com</span>
         </p>
       </div>
     ),
@@ -156,7 +156,7 @@ const detailContent = {
   terms: {
     title: "Terms & Conditions",
     content: (
-      <div className="space-y-3 text-sm leading-7 text-slate-400">
+      <div className="space-y-3 text-sm leading-7 text-muted">
         <p>
           By using JobPortal, users agree to provide accurate information while
           creating accounts, applying for jobs, or posting jobs.
@@ -181,8 +181,8 @@ const Footer = () => {
   const menuButtonClass = (key) =>
     `group flex w-full items-center justify-between rounded-xl px-3 py-3 text-left text-sm transition ${
       activeSection === key
-        ? "bg-coral-500/10 text-coral-300 border border-coral-400/20"
-        : "border border-transparent text-slate-400 hover:bg-white/5 hover:text-white"
+        ? "bg-brand-500/10 text-accent border border-brand-400/20"
+        : "border border-transparent text-muted hover:bg-fg/5 hover:text-fg"
     }`;
 
   return (
@@ -191,7 +191,7 @@ const Footer = () => {
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.12 }}
-      className="relative overflow-x-hidden overflow-y-hidden border-t border-white/10 bg-dark-2 text-gray-300"
+      className="relative overflow-x-hidden overflow-y-hidden border-t border-fg/10 bg-panel text-secondary"
     >
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
@@ -199,7 +199,7 @@ const Footer = () => {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 1, ease: "easeOut" }}
-          className="absolute top-0 left-0 w-40 h-40 rounded-full bg-coral-500/10 blur-3xl"
+          className="absolute top-0 left-0 w-40 h-40 rounded-full bg-brand-500/10 blur-3xl"
         />
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
@@ -215,7 +215,7 @@ const Footer = () => {
         whileInView={{ width: "100%" }}
         viewport={{ once: true }}
         transition={{ duration: 1.2, ease: "easeOut" }}
-        className="h-0.5 bg-linear-to-r from-coral-400 to-teal-400"
+        className="h-0.5 bg-linear-to-r from-brand-400 to-teal-400"
       />
 
       <div className="relative z-10 w-full px-5 mx-auto max-w-7xl py-14">
@@ -225,33 +225,33 @@ const Footer = () => {
               onClick={() => navigate("/")}
               className="flex items-center min-w-0 gap-3 mb-5 cursor-pointer"
             >
-              <div className="flex items-center justify-center w-12 h-12 shadow-lg shrink-0 rounded-2xl bg-linear-to-r from-coral-400 to-teal-400">
-                <Briefcase className="w-6 h-6 text-black" />
+              <div className="flex items-center justify-center w-12 h-12 shadow-lg shrink-0 rounded-2xl bg-linear-to-r from-brand-400 to-teal-400">
+                <Briefcase className="w-6 h-6 text-fg" />
               </div>
               <div className="min-w-0">
-                <h3 className="text-2xl font-bold text-white truncate">
+                <h3 className="text-2xl font-bold text-fg truncate">
                   JobPortal
                 </h3>
-                <p className="text-sm truncate text-slate-400">
+                <p className="text-sm truncate text-muted">
                   Professional Hiring Platform
                 </p>
               </div>
             </div>
 
-            <p className="max-w-sm text-sm leading-7 wrap-break-word text-slate-400">
+            <p className="max-w-sm text-sm leading-7 wrap-break-word text-muted">
               Connecting talented professionals with innovative companies through
               a fast, reliable, and beautifully crafted hiring experience.
             </p>
 
             <div className="mt-6">
-              <p className="mb-3 text-sm font-medium text-white">Connect with us</p>
+              <p className="mb-3 text-sm font-medium text-fg">Connect with us</p>
               <div className="flex items-center gap-3">
                 {[Facebook, Instagram, Twitter, Linkedin].map((Icon, index) => (
                   <motion.button
                     key={index}
                     whileHover={{ scale: 1.06, y: -2 }}
                     whileTap={{ scale: 0.95 }}
-                    className="flex items-center justify-center w-10 h-10 transition border shrink-0 rounded-xl border-white/10 bg-white/5 text-slate-300 hover:border-coral-400/30 hover:text-coral-300"
+                    className="flex items-center justify-center w-10 h-10 transition border shrink-0 rounded-xl border-fg/10 bg-fg/5 text-secondary hover:border-brand-400/30 hover:text-accent"
                   >
                     <Icon className="w-4 h-4" />
                   </motion.button>
@@ -261,7 +261,7 @@ const Footer = () => {
           </motion.div>
 
           <motion.div variants={fadeUp} className="min-w-0">
-            <h4 className="mb-4 text-lg font-semibold text-white">Company</h4>
+            <h4 className="mb-4 text-lg font-semibold text-fg">Company</h4>
 
             <div className="space-y-2">
               <button
@@ -299,7 +299,7 @@ const Footer = () => {
           </motion.div>
 
           <motion.div variants={slideRight} className="min-w-0">
-            <div className="h-full rounded-3xl border border-white/10 bg-white/4 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)]">
+            <div className="h-full rounded-3xl border border-fg/10 bg-fg/4 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeSection}
@@ -308,7 +308,7 @@ const Footer = () => {
                   exit={{ opacity: 0, y: -18 }}
                   transition={{ duration: 0.35, ease: "easeOut" }}
                 >
-                  <h4 className="mb-4 text-xl font-semibold text-white">
+                  <h4 className="mb-4 text-xl font-semibold text-fg">
                     {detailContent[activeSection].title}
                   </h4>
 
@@ -321,7 +321,7 @@ const Footer = () => {
 
         <motion.div
           variants={fadeUp}
-          className="pt-6 mt-12 border-t border-white/10">
+          className="pt-6 mt-12 border-t border-fg/10">
           <div className="flex items-center justify-center text-center">
           <motion.p
             initial={{ opacity: 0.6 }}
@@ -331,7 +331,7 @@ const Footer = () => {
             repeatType: "reverse",
             duration: 2,
           }}
-          className="text-sm font-medium bg-linear-to-r from-coral-400 via-teal-300 to-coral-400 bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(255,75,50,0.5)]">
+          className="text-sm font-medium bg-linear-to-r from-brand-400 via-teal-300 to-brand-400 bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(18,103,95,0.5)]">
               © {new Date().getFullYear()} Time To Program. All rights reserved.
           </motion.p>
           </div>

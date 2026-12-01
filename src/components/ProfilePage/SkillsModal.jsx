@@ -62,18 +62,18 @@ const SkillsModal = ({
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="relative w-full max-w-xl rounded-3xl border border-white/10 bg-dark-3 p-8 shadow-2xl"
+        className="relative w-full max-w-xl rounded-3xl border border-fg/10 bg-raised p-8 shadow-2xl"
       >
         <button
           type="button"
           onClick={() => closeModal("skills")}
-          className="absolute right-5 top-5 rounded-xl p-2 text-slate-400 transition hover:bg-white/5 hover:text-white"
+          className="absolute right-5 top-5 rounded-xl p-2 text-muted transition hover:bg-fg/5 hover:text-fg"
         >
           <X size={22} />
         </button>
 
-        <h2 className="mb-2 text-2xl font-bold text-white">Key Skills</h2>
-        <p className="mb-6 text-sm text-slate-400">
+        <h2 className="mb-2 text-2xl font-bold text-fg">Key Skills</h2>
+        <p className="mb-6 text-sm text-muted">
           Add skills that recruiters search for to improve your profile
           visibility.
         </p>
@@ -84,7 +84,7 @@ const SkillsModal = ({
             value={inputSkill}
             onChange={(e) => setInputSkill(e.target.value)}
             placeholder="e.g. React.js, Python, Communication..."
-            className="flex-1 rounded-2xl border border-white/10 bg-white/5 p-3 text-slate-200 outline-none placeholder:text-slate-500 focus:border-coral-500"
+            className="flex-1 rounded-2xl border border-fg/10 bg-fg/5 p-3 text-secondary outline-none placeholder:text-muted focus:border-brand-500"
             onKeyDown={(e) => {
               if (e.key === "Enter") {
                 handleAddSkill();
@@ -95,7 +95,7 @@ const SkillsModal = ({
           <button
             type="button"
             onClick={handleAddSkill}
-            className="inline-flex items-center gap-2 rounded-2xl bg-coral-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-coral-500"
+            className="inline-flex items-center gap-2 rounded-2xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-500"
           >
             <Plus size={16} />
             Add
@@ -103,14 +103,14 @@ const SkillsModal = ({
         </div>
 
         <div>
-          <p className="mb-3 text-sm text-slate-400">Added skills</p>
+          <p className="mb-3 text-sm text-muted">Added skills</p>
 
-          <div className="flex min-h-[70px] flex-wrap gap-3 rounded-2xl border border-white/10 bg-white/5 p-4">
+          <div className="flex min-h-[70px] flex-wrap gap-3 rounded-2xl border border-fg/10 bg-fg/5 p-4">
             {skills.length > 0 ? (
               skills.map((skill) => (
                 <span
                   key={skill}
-                  className="inline-flex items-center gap-2 rounded-full border border-coral-500/20 bg-coral-500/10 px-4 py-2 text-sm text-coral-300"
+                  className="inline-flex items-center gap-2 rounded-full border border-brand-500/20 bg-brand-500/10 px-4 py-2 text-sm text-accent"
                 >
                   {skill}
                   <button
@@ -123,15 +123,15 @@ const SkillsModal = ({
                 </span>
               ))
             ) : (
-              <p className="text-sm text-slate-500">No skills added yet</p>
+              <p className="text-sm text-muted">No skills added yet</p>
             )}
           </div>
         </div>
 
-        <div className="mt-10 flex items-center justify-end gap-4 border-t border-white/10 pt-6">
+        <div className="mt-10 flex items-center justify-end gap-4 border-t border-fg/10 pt-6">
           <button
             type="button"
-            className="px-5 py-2.5 text-sm font-medium text-slate-400 transition hover:text-white"
+            className="px-5 py-2.5 text-sm font-medium text-muted transition hover:text-fg"
             onClick={() => closeModal("skills")}
           >
             Cancel
@@ -139,7 +139,7 @@ const SkillsModal = ({
 
           <button
             type="button"
-            className="rounded-2xl bg-coral-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-coral-500"
+            className="rounded-2xl bg-brand-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-brand-500"
             onClick={handleSave}
           >
             Save

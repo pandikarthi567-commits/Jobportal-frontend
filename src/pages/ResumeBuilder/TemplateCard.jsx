@@ -32,31 +32,31 @@ const TemplateCard = ({ template, onChoose }) => {
       initial="initial"
       animate="animate"
       whileHover="hover"
-      className="group relative overflow-hidden rounded-[30px] border border-white/10 bg-white/5 shadow-[0_18px_60px_rgba(0,0,0,0.28)] backdrop-blur-xl transition hover:border-coral-400/20"
+      className="group relative overflow-hidden rounded-[30px] border border-fg/10 bg-fg/5 shadow-[0_18px_60px_rgba(0,0,0,0.28)] backdrop-blur-xl transition hover:border-brand-400/20"
     >
-      <div className="absolute inset-0 bg-linear-to-br from-white/3 via-transparent to-coral-500/3" />
+      <div className="absolute inset-0 bg-linear-to-br from-fg/3 via-transparent to-brand-500/3" />
 
-      <div className="relative h-97.5 overflow-hidden bg-slate-950">
+      <div className="relative h-97.5 overflow-hidden bg-canvas">
         {template.isBlank ? (
-          <div className="flex h-full items-center justify-center bg-linear-to-br from-slate-950 via-slate-900 to-slate-800 p-8">
+          <div className="flex h-full items-center justify-center bg-linear-to-br from-canvas via-panel to-raised p-8">
             <motion.div
               whileHover={{ scale: 1.02 }}
-              className="flex h-full w-full flex-col items-center justify-center rounded-3xl border-2 border-dashed border-white/15 bg-white/5 text-center"
+              className="flex h-full w-full flex-col items-center justify-center rounded-3xl border-2 border-dashed border-fg/15 bg-fg/5 text-center"
             >
-              <div className="mb-5 rounded-full bg-white/10 p-5 text-slate-200 shadow-lg">
+              <div className="mb-5 rounded-full bg-fg/10 p-5 text-secondary shadow-lg">
                 <FilePlus2 size={34} />
               </div>
 
-              <h3 className="text-2xl font-bold text-white">
+              <h3 className="text-2xl font-bold text-fg">
                 Create Blank Resume
               </h3>
 
-              <p className="mt-3 max-w-xs text-sm leading-6 text-slate-300">
+              <p className="mt-3 max-w-xs text-sm leading-6 text-secondary">
                 Start with a clean empty page and add every section exactly the
                 way you want.
               </p>
 
-              <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-slate-200">
+              <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-fg/10 bg-fg/5 px-4 py-2 text-xs font-medium text-secondary">
                 <LayoutTemplate size={14} />
                 Full manual editing
               </div>
@@ -74,15 +74,15 @@ const TemplateCard = ({ template, onChoose }) => {
 
             <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5">
               <div className="translate-y-4 opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                <div className="rounded-2xl border border-white/10 bg-black/45 p-4 backdrop-blur-md">
-                  <div className="mb-2 flex items-center gap-2 text-coral-300">
+                <div className="rounded-2xl border border-fg/10 bg-black/45 p-4 backdrop-blur-md">
+                  <div className="mb-2 flex items-center gap-2 text-accent">
                     <Eye size={14} />
                     <span className="text-xs font-semibold uppercase tracking-[0.2em]">
                       Preview
                     </span>
                   </div>
 
-                  <p className="text-sm leading-6 text-slate-200">
+                  <p className="text-sm leading-6 text-secondary">
                     {template.description}
                   </p>
                 </div>
@@ -91,7 +91,7 @@ const TemplateCard = ({ template, onChoose }) => {
           </>
         )}
 
-        <div className="absolute left-4 top-4 rounded-full border border-white/10 bg-black/65 px-3 py-1 text-xs font-semibold text-white shadow-sm backdrop-blur">
+        <div className="absolute left-4 top-4 rounded-full border border-fg/10 bg-black/65 px-3 py-1 text-xs font-semibold text-fg shadow-sm backdrop-blur">
           {template.isBlank ? "Blank" : "Template"}
         </div>
 
@@ -105,7 +105,7 @@ const TemplateCard = ({ template, onChoose }) => {
               repeat: Infinity,
               ease: "easeInOut",
             }}
-            className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full bg-coral-500/90 px-3 py-1 text-[11px] font-semibold text-white shadow-lg"
+            className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full bg-brand-500/90 px-3 py-1 text-[11px] font-semibold text-fg shadow-lg"
           >
             <Star size={12} className="fill-white" />
             {template.recommendedFor}
@@ -115,7 +115,7 @@ const TemplateCard = ({ template, onChoose }) => {
 
       <div className="relative p-6">
         <div className="mb-3 flex items-start gap-3">
-          <div className="rounded-full bg-coral-500/10 p-2.5 text-coral-300 shadow-inner">
+          <div className="rounded-full bg-brand-500/10 p-2.5 text-accent shadow-inner">
             {template.isBlank ? (
               <LayoutTemplate size={16} />
             ) : (
@@ -124,17 +124,17 @@ const TemplateCard = ({ template, onChoose }) => {
           </div>
 
           <div className="min-w-0 flex-1">
-            <h3 className="text-xl font-bold leading-tight text-white">
+            <h3 className="text-xl font-bold leading-tight text-fg">
               {template.name}
             </h3>
 
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-1 text-sm text-muted">
               {template.category || "Professional"}
             </p>
           </div>
         </div>
 
-        <p className="min-h-18 text-sm leading-6 text-slate-300">
+        <p className="min-h-18 text-sm leading-6 text-secondary">
           {template.description}
         </p>
 
@@ -142,9 +142,9 @@ const TemplateCard = ({ template, onChoose }) => {
           {template.features.map((feature) => (
             <span
               key={feature}
-              className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200"
+              className="inline-flex items-center gap-1 rounded-full border border-fg/10 bg-fg/5 px-3 py-1.5 text-xs font-medium text-secondary"
             >
-              <Check size={12} className="text-coral-300" />
+              <Check size={12} className="text-accent" />
               {feature}
             </span>
           ))}
@@ -153,7 +153,7 @@ const TemplateCard = ({ template, onChoose }) => {
         <motion.button
           whileTap={{ scale: 0.98 }}
           onClick={onChoose}
-          className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-coral-600 to-coral-500 px-4 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:from-coral-500 hover:to-coral-400"
+          className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-brand-600 to-brand-500 px-4 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:from-brand-500 hover:to-brand-400"
         >
           {template.isBlank ? "Start Blank Resume" : "Use This Template"}
           <ArrowRight size={16} />

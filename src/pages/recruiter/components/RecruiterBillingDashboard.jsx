@@ -115,7 +115,7 @@ export default function RecruiterBillingDashboard() {
   };
 
   return (
-    <div className="min-h-screen overflow-hidden bg-dark-2 text-white">
+    <div className="min-h-screen overflow-hidden bg-panel text-fg">
       <RecruiterHeader
         active="billing"
         subtitle="Billing & Subscription Dashboard"
@@ -125,7 +125,7 @@ export default function RecruiterBillingDashboard() {
         rightAction={
           <button
             onClick={() => navigate("/recruiter/subscriptions")}
-            className="inline-flex items-center gap-2 rounded-2xl bg-linear-to-r from-coral-400  px-5 py-3 font-semibold text-black shadow-lg shadow-coral-500/20 transition hover:scale-[1.02]"
+            className="inline-flex items-center gap-2 rounded-2xl bg-linear-to-r from-brand-400  px-5 py-3 font-semibold text-on-bright shadow-lg shadow-brand-500/20 transition hover:scale-[1.02]"
           >
             Upgrade Plan
             <ArrowUpRight size={18} />
@@ -134,8 +134,8 @@ export default function RecruiterBillingDashboard() {
       />
 
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-30 -top-25 h-80 w-80 rounded-full bg-coral-500/15 blur-3xl" />
-        <div className="absolute -right-30 top-35 h-96 w-96 rounded-full bg-coral-500/10 blur-3xl" />
+        <div className="absolute -left-30 -top-25 h-80 w-80 rounded-full bg-brand-500/15 blur-3xl" />
+        <div className="absolute -right-30 top-35 h-96 w-96 rounded-full bg-brand-500/10 blur-3xl" />
         <div className="absolute -bottom-40 left-[18%] h-96 w-96 rounded-full bg-fuchsia-500/10 blur-3xl" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.05),transparent_30%)]" />
       </div>
@@ -145,15 +145,15 @@ export default function RecruiterBillingDashboard() {
           variants={fadeUp}
           initial="hidden"
           animate="visible"
-          className="mb-10 flex flex-col gap-5 rounded-[30px] border border-white/10 bg-white/5 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl md:flex-row md:items-center md:justify-between"
+          className="mb-10 flex flex-col gap-5 rounded-[30px] border border-fg/10 bg-fg/5 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl md:flex-row md:items-center md:justify-between"
         >
           <div className="flex items-start gap-4">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-linear-to-br from-coral-400  text-black shadow-lg shadow-coral-500/20">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-linear-to-br from-brand-400  text-on-bright shadow-lg shadow-brand-500/20">
               <Receipt size={24} />
             </div>
 
             <div>
-              <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-coral-400/20 bg-coral-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-coral-300">
+              <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-brand-400/20 bg-brand-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent">
                 <Sparkles size={14} />
                 Recruiter Billing Center
               </div>
@@ -161,7 +161,7 @@ export default function RecruiterBillingDashboard() {
               <h1 className="text-3xl font-extrabold tracking-tight md:text-4xl">
                 Billing & Subscription
               </h1>
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400 md:text-base">
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-muted md:text-base">
                 View your active recruiter subscription, check plan benefits,
                 and review your complete payment records.
               </p>
@@ -170,7 +170,7 @@ export default function RecruiterBillingDashboard() {
 
           <button
             onClick={() => navigate("/recruiter/subscriptions")}
-            className="flex items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-coral-400  px-5 py-3 font-semibold text-black shadow-lg shadow-coral-500/20 transition hover:scale-[1.02]"
+            className="flex items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-brand-400  px-5 py-3 font-semibold text-on-bright shadow-lg shadow-brand-500/20 transition hover:scale-[1.02]"
           >
             Upgrade Plan
             <ArrowUpRight size={18} />
@@ -181,17 +181,17 @@ export default function RecruiterBillingDashboard() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="mb-8 rounded-[30px] border border-white/10 bg-white/5 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl"
+          className="mb-8 rounded-[30px] border border-fg/10 bg-fg/5 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl"
         >
           <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="flex items-center gap-4">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-yellow-400/15 text-yellow-300">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-yellow-400/15 text-caution">
                 <Crown size={26} />
               </div>
 
               <div>
                 <h2 className="text-2xl font-bold">Active Subscription</h2>
-                <p className="text-sm text-slate-400">
+                <p className="text-sm text-muted">
                   Your current recruiter plan and included premium features
                 </p>
               </div>
@@ -201,10 +201,10 @@ export default function RecruiterBillingDashboard() {
               <div
                 className={`inline-flex w-fit items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold ${
                   subscription.status === "active"
-                    ? "bg-emerald-500/15 text-emerald-300"
+                    ? "bg-emerald-500/15 text-positive"
                     : subscription.status === "pending"
-                    ? "bg-yellow-500/15 text-yellow-300"
-                    : "bg-slate-500/15 text-slate-300"
+                    ? "bg-yellow-500/15 text-caution"
+                    : "bg-slate-500/15 text-secondary"
                 }`}
               >
                 <BadgeCheck size={16} />
@@ -219,18 +219,18 @@ export default function RecruiterBillingDashboard() {
               {[...Array(4)].map((_, index) => (
                 <div
                   key={index}
-                  className="h-28 animate-pulse rounded-2xl border border-white/10 bg-white/5"
+                  className="h-28 animate-pulse rounded-2xl border border-fg/10 bg-fg/5"
                 />
               ))}
             </div>
           ) : !subscription ? (
-            <div className="rounded-3xl border border-dashed border-white/10 bg-dark-2 px-6 py-12 text-center">
-              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-coral-400/10 text-coral-300">
+            <div className="rounded-3xl border border-dashed border-fg/10 bg-panel px-6 py-12 text-center">
+              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-400/10 text-accent">
                 <Briefcase size={28} />
               </div>
 
               <h3 className="text-xl font-semibold">No Active Subscription</h3>
-              <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-slate-400">
+              <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-muted">
                 You do not have an active recruiter plan right now. Choose a
                 subscription to unlock premium hiring features and better job
                 visibility.
@@ -238,7 +238,7 @@ export default function RecruiterBillingDashboard() {
 
               <button
                 onClick={() => navigate("/recruiter/subscriptions")}
-                className="mt-5 inline-flex items-center gap-2 rounded-2xl bg-linear-to-r from-coral-400  px-6 py-3 font-semibold text-black shadow-lg"
+                className="mt-5 inline-flex items-center gap-2 rounded-2xl bg-linear-to-r from-brand-400  px-6 py-3 font-semibold text-on-bright shadow-lg"
               >
                 Buy Subscription
                 <ChevronRight size={18} />
@@ -278,14 +278,14 @@ export default function RecruiterBillingDashboard() {
               </div>
 
               {subscription?.planDetails && (
-                <div className="mt-8 rounded-[28px] border border-white/10 bg-dark-2/90 p-6">
+                <div className="mt-8 rounded-[28px] border border-fg/10 bg-panel/90 p-6">
                   <div className="mb-5 flex items-center gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-coral-400/10 text-coral-300">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-400/10 text-accent">
                       <FileText size={20} />
                     </div>
                     <div>
                       <h3 className="text-xl font-bold">Plan Features</h3>
-                      <p className="text-sm text-slate-400">
+                      <p className="text-sm text-muted">
                         Detailed limits and benefits included in your recruiter
                         package
                       </p>
@@ -355,16 +355,16 @@ export default function RecruiterBillingDashboard() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="rounded-[30px] border border-white/10 bg-white/5 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl"
+          className="rounded-[30px] border border-fg/10 bg-fg/5 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl"
         >
           <div className="mb-6 flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-coral-500/15 text-coral-300">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/15 text-accent">
               <FileText size={20} />
             </div>
 
             <div>
               <h2 className="text-2xl font-bold">Billing History</h2>
-              <p className="text-sm text-slate-400">
+              <p className="text-sm text-muted">
                 Review all recruiter subscription payment records
               </p>
             </div>
@@ -375,19 +375,19 @@ export default function RecruiterBillingDashboard() {
               {[...Array(4)].map((_, index) => (
                 <div
                   key={index}
-                  className="h-14 animate-pulse rounded-2xl border border-white/10 bg-white/5"
+                  className="h-14 animate-pulse rounded-2xl border border-fg/10 bg-fg/5"
                 />
               ))}
             </div>
           ) : history.length === 0 ? (
-            <div className="rounded-3xl border border-dashed border-white/10 bg-dark-2 px-6 py-10 text-center">
-              <p className="text-slate-400">No billing history available</p>
+            <div className="rounded-3xl border border-dashed border-fg/10 bg-panel px-6 py-10 text-center">
+              <p className="text-muted">No billing history available</p>
             </div>
           ) : (
-            <div className="overflow-hidden rounded-2xl border border-white/10">
+            <div className="overflow-hidden rounded-2xl border border-fg/10">
               <div className="overflow-x-auto">
                 <table className="min-w-175 w-full text-left">
-                  <thead className="bg-white/5 text-sm text-slate-400">
+                  <thead className="bg-fg/5 text-sm text-muted">
                     <tr>
                       <th className="px-5 py-4 font-medium">Plan</th>
                       <th className="px-5 py-4 font-medium">Amount</th>
@@ -400,15 +400,15 @@ export default function RecruiterBillingDashboard() {
                     {history.map((item) => (
                       <tr
                         key={item._id}
-                        className="border-t border-white/10 bg-transparent transition hover:bg-white/5"
+                        className="border-t border-fg/10 bg-transparent transition hover:bg-fg/5"
                       >
-                        <td className="px-5 py-4 font-medium text-white">
+                        <td className="px-5 py-4 font-medium text-fg">
                           {item.planName || "N/A"}
                         </td>
-                        <td className="px-5 py-4 text-slate-200">
+                        <td className="px-5 py-4 text-secondary">
                           ₹{item.amount || 0}
                         </td>
-                        <td className="px-5 py-4 text-slate-300">
+                        <td className="px-5 py-4 text-secondary">
                           {item.createdAt
                             ? new Date(item.createdAt).toLocaleDateString()
                             : "N/A"}
@@ -417,12 +417,12 @@ export default function RecruiterBillingDashboard() {
                           <span
                             className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold capitalize ${
                               item.status === "active"
-                                ? "bg-green-500/20 text-green-300"
+                                ? "bg-green-500/20 text-positive"
                                 : item.status === "pending"
-                                ? "bg-yellow-500/20 text-yellow-300"
+                                ? "bg-yellow-500/20 text-caution"
                                 : item.status === "failed"
-                                ? "bg-red-500/20 text-red-300"
-                                : "bg-slate-500/20 text-slate-300"
+                                ? "bg-red-500/20 text-danger"
+                                : "bg-slate-500/20 text-secondary"
                             }`}
                           >
                             {item.status || "unknown"}
@@ -443,14 +443,14 @@ export default function RecruiterBillingDashboard() {
 
 function StatCard({ title, value, icon }) {
   return (
-    <div className="rounded-3xl border border-white/10 bg-dark-2/90 p-5 shadow-inner">
+    <div className="rounded-3xl border border-fg/10 bg-panel/90 p-5 shadow-inner">
       <div className="mb-4 flex items-center justify-between">
-        <p className="text-sm font-medium text-slate-400">{title}</p>
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-coral-400/10 text-coral-300">
+        <p className="text-sm font-medium text-muted">{title}</p>
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-400/10 text-accent">
           {icon}
         </div>
       </div>
-      <h3 className="wrap-break-word text-lg font-bold tracking-tight text-white">
+      <h3 className="wrap-break-word text-lg font-bold tracking-tight text-fg">
         {value}
       </h3>
     </div>
@@ -459,9 +459,9 @@ function StatCard({ title, value, icon }) {
 
 function FeatureRow({ label, value }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-dark-3 p-4">
-      <div className="text-sm font-medium text-slate-400">{label}</div>
-      <div className="mt-1 text-base font-semibold text-white">{value}</div>
+    <div className="rounded-2xl border border-fg/10 bg-raised p-4">
+      <div className="text-sm font-medium text-muted">{label}</div>
+      <div className="mt-1 text-base font-semibold text-fg">{value}</div>
     </div>
   );
 }

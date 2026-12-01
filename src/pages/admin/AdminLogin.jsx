@@ -81,11 +81,11 @@ const AdminLogin = () => {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-slate-950 text-white">
+    <div className="relative min-h-screen overflow-hidden bg-canvas text-fg">
       {/* Animated background blobs */}
       <div className="absolute inset-0">
         <motion.div
-          className="absolute -top-24 -left-20 h-72 w-72 rounded-full bg-coral-500/20 blur-3xl"
+          className="absolute -top-24 -left-20 h-72 w-72 rounded-full bg-brand-500/20 blur-3xl"
           animate={{
             x: [0, 40, 0],
             y: [0, 30, 0],
@@ -98,7 +98,7 @@ const AdminLogin = () => {
           }}
         />
         <motion.div
-          className="absolute top-1/3 -right-20 h-80 w-80 rounded-full bg-coral-600/20 blur-3xl"
+          className="absolute top-1/3 -right-20 h-80 w-80 rounded-full bg-brand-600/20 blur-3xl"
           animate={{
             x: [0, -35, 0],
             y: [0, 25, 0],
@@ -134,28 +134,28 @@ const AdminLogin = () => {
           variants={formVariants}
           initial="hidden"
           animate="visible"
-          className="grid w-full max-w-6xl overflow-hidden rounded-4xl border border-white/10 bg-white/5 shadow-[0_20px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl lg:grid-cols-2"
+          className="grid w-full max-w-6xl overflow-hidden rounded-4xl border border-fg/10 bg-fg/5 shadow-[0_20px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl lg:grid-cols-2"
         >
           {/* Left Side */}
-          <div className="hidden lg:flex flex-col justify-between bg-linear-to-br from-coral-500/10 via-coral-500/10 to-indigo-500/10 p-10 border-r border-white/10">
+          <div className="hidden lg:flex flex-col justify-between bg-linear-to-br from-brand-500/10 via-brand-500/10 to-indigo-500/10 p-10 border-r border-fg/10">
             <div>
               <motion.div
                 initial={{ opacity: 0, scale: 0.8, rotate: -10 }}
                 animate={{ opacity: 1, scale: 1, rotate: 0 }}
                 transition={{ duration: 0.6 }}
-                className="mb-8 flex h-16 w-16 items-center justify-center rounded-2xl bg-coral-500/20 border border-coral-400/20"
+                className="mb-8 flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-500/20 border border-brand-400/20"
               >
-                <ShieldCheck className="h-8 w-8 text-coral-300" />
+                <ShieldCheck className="h-8 w-8 text-accent" />
               </motion.div>
 
               <h1 className="text-4xl font-bold leading-tight">
                 Admin Control
-                <span className="block bg-linear-to-r from-coral-300 via-coral-300 to-indigo-300 bg-clip-text text-transparent">
+                <span className="block bg-linear-to-r from-brand-300 via-brand-300 to-indigo-300 bg-clip-text text-transparent">
                   Secure Login Portal
                 </span>
               </h1>
 
-              <p className="mt-5 max-w-md text-sm leading-7 text-slate-300">
+              <p className="mt-5 max-w-md text-sm leading-7 text-secondary">
                 Access the administrator dashboard securely to manage users,
                 jobs, recruiters, analytics, and platform operations with a
                 modern professional experience.
@@ -173,10 +173,10 @@ const AdminLogin = () => {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.4 + index * 0.12 }}
-                  className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3"
+                  className="flex items-center gap-3 rounded-2xl border border-fg/10 bg-fg/5 px-4 py-3"
                 >
-                  <Sparkles className="h-4 w-4 text-coral-300" />
-                  <span className="text-sm text-slate-200">{item}</span>
+                  <Sparkles className="h-4 w-4 text-accent" />
+                  <span className="text-sm text-secondary">{item}</span>
                 </motion.div>
               ))}
             </div>
@@ -196,13 +196,13 @@ const AdminLogin = () => {
                 animate="visible"
                 className="text-center lg:text-left"
               >
-                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-coral-500/15 border border-coral-400/20 lg:mx-0">
-                  <ShieldCheck className="h-8 w-8 text-coral-300" />
+                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-500/15 border border-brand-400/20 lg:mx-0">
+                  <ShieldCheck className="h-8 w-8 text-accent" />
                 </div>
                 <h2 className="text-3xl font-bold tracking-tight">
                   Admin Login
                 </h2>
-                <p className="mt-2 text-sm text-slate-300">
+                <p className="mt-2 text-sm text-secondary">
                   Enter your credentials to continue to the dashboard
                 </p>
               </motion.div>
@@ -211,7 +211,7 @@ const AdminLogin = () => {
                 <motion.div
                   initial={{ opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300"
+                  className="rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-danger"
                 >
                   {error}
                 </motion.div>
@@ -223,17 +223,17 @@ const AdminLogin = () => {
                 initial="hidden"
                 animate="visible"
               >
-                <label className="mb-2 block text-sm font-medium text-slate-200">
+                <label className="mb-2 block text-sm font-medium text-secondary">
                   Email Address
                 </label>
-                <div className="group flex items-center rounded-2xl border border-white/10 bg-white/5 px-4 transition-all duration-300 focus-within:border-coral-400/50 focus-within:bg-white/10 focus-within:shadow-[0_0_0_4px_rgba(255,75,50,0.08)]">
-                  <Mail className="mr-3 h-5 w-5 text-slate-400 group-focus-within:text-coral-300" />
+                <div className="group flex items-center rounded-2xl border border-fg/10 bg-fg/5 px-4 transition-all duration-300 focus-within:border-brand-400/50 focus-within:bg-fg/10 focus-within:shadow-[0_0_0_4px_rgba(18,103,95,0.08)]">
+                  <Mail className="mr-3 h-5 w-5 text-muted group-focus-within:text-accent" />
                   <input
                     type="email"
                     placeholder="admin@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full bg-transparent py-4 text-white placeholder:text-slate-400 outline-none"
+                    className="w-full bg-transparent py-4 text-fg placeholder:text-muted outline-none"
                     required
                   />
                 </div>
@@ -245,23 +245,23 @@ const AdminLogin = () => {
                 initial="hidden"
                 animate="visible"
               >
-                <label className="mb-2 block text-sm font-medium text-slate-200">
+                <label className="mb-2 block text-sm font-medium text-secondary">
                   Password
                 </label>
-                <div className="group flex items-center rounded-2xl border border-white/10 bg-white/5 px-4 transition-all duration-300 focus-within:border-coral-400/50 focus-within:bg-white/10 focus-within:shadow-[0_0_0_4px_rgba(255,75,50,0.08)]">
-                  <LockKeyhole className="mr-3 h-5 w-5 text-slate-400 group-focus-within:text-coral-300" />
+                <div className="group flex items-center rounded-2xl border border-fg/10 bg-fg/5 px-4 transition-all duration-300 focus-within:border-brand-400/50 focus-within:bg-fg/10 focus-within:shadow-[0_0_0_4px_rgba(18,103,95,0.08)]">
+                  <LockKeyhole className="mr-3 h-5 w-5 text-muted group-focus-within:text-accent" />
                   <input
                     type={showPassword ? "text" : "password"}
                     placeholder="Enter your password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full bg-transparent py-4 text-white placeholder:text-slate-400 outline-none"
+                    className="w-full bg-transparent py-4 text-fg placeholder:text-muted outline-none"
                     required
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
-                    className="ml-2 text-slate-400 transition hover:text-coral-300"
+                    className="ml-2 text-muted transition hover:text-accent"
                   >
                     {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                   </button>
@@ -279,12 +279,12 @@ const AdminLogin = () => {
                   disabled={loading}
                   whileHover={{ scale: loading ? 1 : 1.02 }}
                   whileTap={{ scale: loading ? 1 : 0.98 }}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-coral-500 to-coral-600 px-5 py-4 font-semibold text-white shadow-lg shadow-coral-900/30 transition-all duration-300 hover:shadow-coral-500/20 disabled:cursor-not-allowed disabled:opacity-70"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-brand-500 to-brand-600 px-5 py-4 font-semibold text-white shadow-lg shadow-brand-900/30 transition-all duration-300 hover:shadow-brand-500/20 disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {loading ? (
                     <>
                       <motion.span
-                        className="h-5 w-5 rounded-full border-2 border-white/30 border-t-white"
+                        className="h-5 w-5 rounded-full border-2 border-fg/30 border-t-white"
                         animate={{ rotate: 360 }}
                         transition={{
                           repeat: Infinity,
@@ -308,7 +308,7 @@ const AdminLogin = () => {
                 variants={itemVariants}
                 initial="hidden"
                 animate="visible"
-                className="text-center text-xs text-slate-400"
+                className="text-center text-xs text-muted"
               >
                 Protected administrator access • Secure authentication enabled
               </motion.div>

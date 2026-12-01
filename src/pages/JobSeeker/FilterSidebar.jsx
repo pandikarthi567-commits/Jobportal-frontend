@@ -44,7 +44,7 @@ const FilterSidebar = () => {
     <motion.aside
       initial={{ x: -80, opacity: 0 }}
       animate={{ x: 0, opacity: 1 }}
-      className="w-80 bg-white p-6 rounded-xl shadow h-fit overflow-y-auto"
+      className="w-80 bg-panel p-6 rounded-xl shadow h-fit overflow-y-auto"
     >
       <h2 className="text-lg font-bold mb-4">All Filters</h2>
 

@@ -261,7 +261,7 @@ const TemplateSelection = () => {
   }, [searchTerm, headerSearch, category]);
 
   return (
-    <div className="min-h-screen bg-dark-2 text-white">
+    <div className="min-h-screen bg-panel text-fg">
       <JobPortalHeader
         searchTerm={headerSearch}
         setSearchTerm={setHeaderSearch}
@@ -278,15 +278,15 @@ const TemplateSelection = () => {
 
       <div className="min-h-[calc(100vh-88px)] px-4 py-8 sm:px-6 lg:px-10">
         <div className="pointer-events-none fixed inset-0 overflow-hidden">
-          <div className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-coral-500/10 blur-3xl" />
+          <div className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-brand-500/10 blur-3xl" />
           <div className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-indigo-500/10 blur-3xl" />
-          <div className="absolute left-1/2 top-1/3 h-72 w-72 -translate-x-1/2 rounded-full bg-coral-400/5 blur-3xl" />
+          <div className="absolute left-1/2 top-1/3 h-72 w-72 -translate-x-1/2 rounded-full bg-brand-400/5 blur-3xl" />
         </div>
 
         <div className="relative mx-auto max-w-7xl">
           <button
             onClick={() => navigate("/resume-builder")}
-            className="mb-6 inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-200 shadow-sm transition hover:bg-white/10"
+            className="mb-6 inline-flex items-center gap-2 rounded-2xl border border-fg/10 bg-fg/5 px-4 py-2.5 text-sm font-medium text-secondary shadow-sm transition hover:bg-fg/10"
           >
             <ArrowLeft size={16} />
             Back to My Resumes
@@ -295,67 +295,67 @@ const TemplateSelection = () => {
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-4xl border border-white/10 bg-white/5 p-8 shadow-2xl backdrop-blur-xl"
+            className="rounded-4xl border border-fg/10 bg-fg/5 p-8 shadow-2xl backdrop-blur-xl"
           >
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div>
-                <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-coral-400/20 bg-coral-500/10 px-4 py-2 text-sm font-semibold text-coral-300">
+                <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand-400/20 bg-brand-500/10 px-4 py-2 text-sm font-semibold text-accent">
                   <LayoutTemplate size={16} />
                   Resume Templates
                 </div>
 
-                <h1 className="text-4xl font-bold tracking-tight text-white">
+                <h1 className="text-4xl font-bold tracking-tight text-fg">
                   Choose a professional resume design
                 </h1>
 
-                <p className="mt-3 max-w-2xl text-base leading-7 text-slate-300">
+                <p className="mt-3 max-w-2xl text-base leading-7 text-secondary">
                   Select one template, open it in the editor, and edit only the
                   resume details. The selected layout remains fixed until you
                   change the template.
                 </p>
 
                 <div className="mt-5 flex flex-wrap gap-3">
-                  <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-300">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-4 py-2 text-sm font-medium text-positive">
                     <CheckCircle2 size={16} />
                     12 template options
                   </div>
-                  <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/10 px-4 py-2 text-sm font-medium text-amber-300">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/10 px-4 py-2 text-sm font-medium text-caution">
                     <FilePlus2 size={16} />
                     Blank resume option
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-3xl border border-white/10 bg-linear-to-br from-slate-950 via-slate-900 to-coral-950 p-6 text-white shadow-lg">
-                <div className="flex items-center gap-2 text-sm font-semibold text-coral-300">
+              <div className="rounded-3xl border border-fg/10 bg-linear-to-br from-canvas via-panel to-brand-500/12 p-6 text-fg shadow-lg">
+                <div className="flex items-center gap-2 text-sm font-semibold text-accent">
                   <Sparkles size={16} />
                   Best Practice
                 </div>
-                <p className="mt-3 max-w-xs text-sm leading-6 text-slate-300">
-                  Choose <span className="font-semibold text-white">Modern Professional</span>{" "}
-                  for tech roles, <span className="font-semibold text-white">Student</span>{" "}
-                  for fresher roles, and <span className="font-semibold text-white">Blank</span>{" "}
+                <p className="mt-3 max-w-xs text-sm leading-6 text-secondary">
+                  Choose <span className="font-semibold text-fg">Modern Professional</span>{" "}
+                  for tech roles, <span className="font-semibold text-fg">Student</span>{" "}
+                  for fresher roles, and <span className="font-semibold text-fg">Blank</span>{" "}
                   for full manual customization.
                 </p>
               </div>
             </div>
           </motion.div>
 
-          <div className="mt-8 grid gap-4 rounded-[28px] border border-white/10 bg-white/5 p-4 backdrop-blur md:grid-cols-[1fr_auto]">
+          <div className="mt-8 grid gap-4 rounded-[28px] border border-fg/10 bg-fg/5 p-4 backdrop-blur md:grid-cols-[1fr_auto]">
             <div className="relative">
               <Search
                 size={18}
-                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted"
               />
               <input
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search template by name, feature or role"
-                className="w-full rounded-2xl border border-white/10 bg-white/5 py-3 pl-11 pr-4 text-sm text-white outline-none placeholder:text-slate-500 focus:border-coral-400"
+                className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3 pl-11 pr-4 text-sm text-fg outline-none placeholder:text-muted focus:border-brand-400"
               />
             </div>
 
-            <div className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-slate-300">
+            <div className="inline-flex items-center gap-2 rounded-2xl border border-fg/10 bg-fg/5 px-4 py-3 text-secondary">
               <Filter size={16} />
               <select
                 value={category}
@@ -363,7 +363,7 @@ const TemplateSelection = () => {
                 className="bg-transparent text-sm outline-none"
               >
                 {categories.map((item) => (
-                  <option key={item} value={item} className="bg-slate-900">
+                  <option key={item} value={item} className="bg-panel">
                     {item}
                   </option>
                 ))}
@@ -378,8 +378,8 @@ const TemplateSelection = () => {
                 onClick={() => setCategory(item)}
                 className={`rounded-full px-4 py-2 text-sm font-medium transition ${
                   category === item
-                    ? "bg-coral-600 text-white"
-                    : "border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10"
+                    ? "bg-brand-600 text-white"
+                    : "border border-fg/10 bg-fg/5 text-secondary hover:bg-fg/10"
                 }`}
               >
                 {item}
@@ -388,16 +388,16 @@ const TemplateSelection = () => {
           </div>
 
           {filteredTemplates.length === 0 ? (
-            <div className="mt-10 rounded-[30px] border border-dashed border-white/15 bg-white/5 p-14 text-center shadow-xl backdrop-blur">
-              <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-coral-500/10 text-coral-300">
+            <div className="mt-10 rounded-[30px] border border-dashed border-fg/15 bg-fg/5 p-14 text-center shadow-xl backdrop-blur">
+              <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-brand-500/10 text-accent">
                 <LayoutTemplate size={34} />
               </div>
 
-              <h2 className="mt-5 text-2xl font-bold text-white">
+              <h2 className="mt-5 text-2xl font-bold text-fg">
                 No matching templates found
               </h2>
 
-              <p className="mt-3 text-slate-400">
+              <p className="mt-3 text-muted">
                 Try a different keyword or select another category.
               </p>
             </div>
@@ -412,7 +412,7 @@ const TemplateSelection = () => {
                   className="relative"
                 >
                   {!template.isBlank && (
-                    <div className="absolute left-4 top-4 z-30 inline-flex items-center gap-1 rounded-full bg-black/70 px-3 py-1 text-[11px] font-medium text-amber-300 backdrop-blur">
+                    <div className="absolute left-4 top-4 z-30 inline-flex items-center gap-1 rounded-full bg-black/70 px-3 py-1 text-[11px] font-medium text-caution backdrop-blur">
                       <Star size={12} />
                       Popular
                     </div>
@@ -425,7 +425,7 @@ const TemplateSelection = () => {
 
                   {creating === template.id && (
                     <div className="absolute inset-0 z-20 flex items-center justify-center rounded-[28px] bg-black/50 backdrop-blur-sm">
-                      <div className="rounded-2xl bg-slate-950 px-5 py-3 text-sm font-semibold text-white shadow-lg">
+                      <div className="rounded-2xl bg-canvas px-5 py-3 text-sm font-semibold text-fg shadow-lg">
                         Creating resume...
                       </div>
                     </div>

@@ -52,19 +52,19 @@ const DepartmentFilterPopup = ({
         exit={{ x: -300, opacity: 0 }}
         transition={{ duration: 0.3 }}
         onClick={(e) => e.stopPropagation()}
-        className="absolute left-6 top-20 w-105 max-w-[92vw] rounded-2xl border border-slate-700 bg-dark-2 p-4 text-white shadow-2xl"
+        className="absolute left-6 top-20 w-105 max-w-[92vw] rounded-2xl border border-slate-700 bg-panel p-4 text-fg shadow-2xl"
       >
         <div className="mb-3 flex items-center justify-between">
           <div>
             <h2 className="text-lg font-semibold">More Departments</h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-muted">
               {safeDepartments.length} Departments
             </p>
           </div>
 
           <button
             onClick={closePopup}
-            className="text-slate-400 transition hover:text-white"
+            className="text-muted transition hover:text-fg"
           >
             <X size={20} />
           </button>
@@ -73,37 +73,37 @@ const DepartmentFilterPopup = ({
         <input
           type="text"
           placeholder="Search Department"
-          className="mb-3 w-full rounded-lg border border-slate-600 bg-slate-900 p-2 text-sm text-white outline-none focus:border-coral-500"
+          className="mb-3 w-full rounded-lg border border-slate-600 bg-panel p-2 text-sm text-fg outline-none focus:border-brand-500"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
 
         {safeSelected.length > 0 && (
-          <p className="mb-2 text-xs text-coral-400">
+          <p className="mb-2 text-xs text-accent">
             {safeSelected.length} Selected
           </p>
         )}
 
         <div className="grid max-h-80 grid-cols-2 gap-2 overflow-y-auto text-sm">
           {filteredDepartments.length === 0 ? (
-            <p className="text-slate-400">No more departments found</p>
+            <p className="text-muted">No more departments found</p>
           ) : (
             filteredDepartments.map((dep) => (
               <label
                 key={dep.name}
-                className="flex cursor-pointer items-center justify-between rounded p-2 hover:bg-slate-800"
+                className="flex cursor-pointer items-center justify-between rounded p-2 hover:bg-raised"
               >
                 <div className="flex items-center gap-2">
                   <input
                     type="checkbox"
                     checked={safeSelected.includes(dep.name)}
                     onChange={() => toggleDepartment(dep.name)}
-                    className="accent-coral-500"
+                    className="accent-brand-500"
                   />
                   <span>{dep.name}</span>
                 </div>
 
-                <span className="text-xs text-slate-400">({dep.count || 0})</span>
+                <span className="text-xs text-muted">({dep.count || 0})</span>
               </label>
             ))
           )}
@@ -112,14 +112,14 @@ const DepartmentFilterPopup = ({
         <div className="mt-4 flex items-center justify-between">
           <button
             onClick={handleClearAll}
-            className="text-xs text-red-400 hover:text-red-300"
+            className="text-xs text-red-400 hover:text-danger"
           >
             Clear Popup Items
           </button>
 
           <button
             onClick={closePopup}
-            className="rounded bg-coral-600 px-6 py-1.5 text-sm text-white hover:bg-coral-700"
+            className="rounded bg-brand-600 px-6 py-1.5 text-sm text-white hover:bg-brand-700"
           >
             Apply
           </button>

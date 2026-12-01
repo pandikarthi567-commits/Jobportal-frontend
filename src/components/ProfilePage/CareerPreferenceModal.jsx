@@ -65,27 +65,27 @@ const CareerPreferenceModal = ({
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="relative w-full max-w-2xl rounded-3xl border border-white/10 bg-dark-3 p-8 shadow-2xl"
+        className="relative w-full max-w-2xl rounded-3xl border border-fg/10 bg-raised p-8 shadow-2xl"
       >
         <button
           type="button"
           onClick={() => closeModal("preference")}
-          className="absolute right-5 top-5 rounded-xl p-2 text-slate-400 transition hover:bg-white/5 hover:text-white"
+          className="absolute right-5 top-5 rounded-xl p-2 text-muted transition hover:bg-fg/5 hover:text-fg"
         >
           <X size={22} />
         </button>
 
-        <h2 className="mb-2 text-2xl font-bold text-white">
+        <h2 className="mb-2 text-2xl font-bold text-fg">
           Career Preferences
         </h2>
-        <p className="mb-8 text-sm leading-relaxed text-slate-400">
+        <p className="mb-8 text-sm leading-relaxed text-muted">
           Tell us what kind of roles you are looking for so we can recommend
           opportunities that suit you best.
         </p>
 
-        <div className="space-y-8 text-slate-300">
+        <div className="space-y-8 text-secondary">
           <div>
-            <p className="mb-3 font-medium text-white">Looking for</p>
+            <p className="mb-3 font-medium text-fg">Looking for</p>
             <div className="flex flex-wrap gap-3">
               {["Internships", "Jobs"].map((type) => {
                 const active = preferenceForm.types.includes(type);
@@ -97,8 +97,8 @@ const CareerPreferenceModal = ({
                     onClick={() => toggleType(type)}
                     className={`inline-flex items-center gap-2 rounded-full border px-5 py-2 text-sm font-medium transition ${
                       active
-                        ? "border-coral-500 bg-coral-600 text-white"
-                        : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10"
+                        ? "border-brand-500 bg-brand-600 text-white"
+                        : "border-fg/10 bg-fg/5 text-secondary hover:bg-fg/10"
                     }`}
                   >
                     {type}
@@ -110,7 +110,7 @@ const CareerPreferenceModal = ({
           </div>
 
           <div>
-            <p className="mb-3 font-medium text-white">Availability to work</p>
+            <p className="mb-3 font-medium text-fg">Availability to work</p>
             <div className="flex flex-wrap gap-3">
               {[
                 "15 Days or less",
@@ -133,8 +133,8 @@ const CareerPreferenceModal = ({
                     }
                     className={`rounded-full border px-4 py-2 text-sm transition ${
                       active
-                        ? "border-coral-500 bg-coral-600 text-white"
-                        : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10"
+                        ? "border-brand-500 bg-brand-600 text-white"
+                        : "border-fg/10 bg-fg/5 text-secondary hover:bg-fg/10"
                     }`}
                   >
                     {opt}
@@ -145,16 +145,16 @@ const CareerPreferenceModal = ({
           </div>
 
           <div>
-            <p className="mb-3 font-medium text-white">
+            <p className="mb-3 font-medium text-fg">
               Preferred work location(s)
             </p>
 
-            <div className="mb-4 flex min-h-14 flex-wrap gap-3 rounded-2xl border border-white/10 bg-white/5 p-4">
+            <div className="mb-4 flex min-h-14 flex-wrap gap-3 rounded-2xl border border-fg/10 bg-fg/5 p-4">
               {preferenceForm.locations.length > 0 ? (
                 preferenceForm.locations.map((loc) => (
                   <span
                     key={loc}
-                    className="inline-flex items-center gap-2 rounded-full border border-coral-500/20 bg-coral-500/10 px-4 py-2 text-sm text-coral-300"
+                    className="inline-flex items-center gap-2 rounded-full border border-brand-500/20 bg-brand-500/10 px-4 py-2 text-sm text-accent"
                   >
                     {loc}
                     <button type="button" onClick={() => removeLocation(loc)}>
@@ -163,7 +163,7 @@ const CareerPreferenceModal = ({
                   </span>
                 ))
               ) : (
-                <span className="text-sm text-slate-500">
+                <span className="text-sm text-muted">
                   No preferred locations selected
                 </span>
               )}
@@ -171,7 +171,7 @@ const CareerPreferenceModal = ({
 
             <div className="relative">
               <select
-                className="w-full rounded-2xl border border-white/10 bg-white/5 p-3 text-slate-200 outline-none focus:border-coral-500"
+                className="w-full rounded-2xl border border-fg/10 bg-fg/5 p-3 text-secondary outline-none focus:border-brand-500"
                 defaultValue=""
                 onChange={(e) => {
                   addLocation(e.target.value);
@@ -193,10 +193,10 @@ const CareerPreferenceModal = ({
           </div>
         </div>
 
-        <div className="mt-10 flex items-center justify-end gap-4 border-t border-white/10 pt-6">
+        <div className="mt-10 flex items-center justify-end gap-4 border-t border-fg/10 pt-6">
           <button
             type="button"
-            className="px-5 py-2.5 text-sm font-medium text-slate-400 transition hover:text-white"
+            className="px-5 py-2.5 text-sm font-medium text-muted transition hover:text-fg"
             onClick={() => closeModal("preference")}
           >
             Cancel
@@ -204,7 +204,7 @@ const CareerPreferenceModal = ({
 
           <button
             type="button"
-            className="rounded-2xl bg-coral-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-coral-500"
+            className="rounded-2xl bg-brand-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-brand-500"
             onClick={handlePreferenceSave}
           >
             Save

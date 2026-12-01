@@ -306,42 +306,42 @@ const AuthPage = () => {
   /* ---------------- SUCCESS ---------------- */
   if (ui.success) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-dark-2 px-4">
+      <div className="flex min-h-screen items-center justify-center bg-panel px-4">
         <motion.div
           initial={{ opacity: 0, scale: 0.86 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5 }}
-          className="w-full max-w-md rounded-[28px] border border-primary/40 bg-dark-3 p-8 text-center shadow-[0_0_45px_rgba(255,75,50,0.18)]"
+          className="w-full max-w-md rounded-[28px] border border-primary/40 bg-raised p-8 text-center shadow-[0_0_45px_rgba(18,103,95,0.18)]"
         >
           <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 ring-1 ring-primary/40">
-            <CheckCircle2 className="h-10 w-10 text-coral-300" />
+            <CheckCircle2 className="h-10 w-10 text-accent" />
           </div>
 
-          <h2 className="text-3xl font-bold text-white">
+          <h2 className="text-3xl font-bold text-fg">
             {ui.success === "login" ? "Login Successful" : "Account Created"}
           </h2>
-          <p className="mt-3 text-sm text-white/65">
+          <p className="mt-3 text-sm text-fg/65">
             Redirecting to your dashboard...
           </p>
 
-          <Loader2 className="mx-auto mt-6 h-6 w-6 animate-spin text-coral-300" />
+          <Loader2 className="mx-auto mt-6 h-6 w-6 animate-spin text-accent" />
         </motion.div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-dark-2 px-4 py-8">
+    <div className="min-h-screen bg-panel px-4 py-8">
       <div className="mx-auto max-w-6xl">
-        <h1 className="mb-8 text-center text-3xl font-semibold italic tracking-wide text-white md:text-5xl">
+        <h1 className="mb-8 text-center text-3xl font-semibold italic tracking-wide text-fg md:text-5xl">
           Login<span className="mx-2 text-primary">|</span>Signup Animation
         </h1>
 
         <motion.div
           layout
-          className="relative mx-auto min-h-180 w-full overflow-hidden border border-primary bg-dark-2 shadow-[0_0_30px_rgba(255,75,50,0.35)] md:min-h-162.5"
+          className="relative mx-auto min-h-180 w-full overflow-hidden border border-primary bg-panel shadow-[0_0_30px_rgba(18,103,95,0.35)] md:min-h-162.5"
         >
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,75,50,0.12),transparent_30%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(18,103,95,0.12),transparent_30%)]" />
 
           {/* Animated orange diagonal panel */}
           <motion.div
@@ -365,10 +365,10 @@ const AuthPage = () => {
                   initial={{ opacity: 0, x: -40 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -40 }}
-                  className="max-w-sm text-white"
+                  className="max-w-sm text-fg"
                 >
                   <h2 className="text-4xl font-bold md:text-5xl">WELCOME!</h2>
-                  <p className="mt-5 text-lg leading-8 text-white/85">
+                  <p className="mt-5 text-lg leading-8 text-fg/85">
                     We&apos;re delighted to have you here. If you need any
                     assistance, feel free to reach out.
                   </p>
@@ -386,10 +386,10 @@ const AuthPage = () => {
                   initial={{ opacity: 0, x: 40 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: 40 }}
-                  className="max-w-sm text-right text-white"
+                  className="max-w-sm text-right text-fg"
                 >
                   <h2 className="text-4xl font-bold md:text-5xl">WELCOME!</h2>
-                  <p className="mt-5 text-lg leading-8 text-white/85">
+                  <p className="mt-5 text-lg leading-8 text-fg/85">
                     Enter your personal details and start your journey with us.
                   </p>
                 </motion.div>
@@ -410,21 +410,21 @@ const AuthPage = () => {
                 transition={{ duration: 0.55 }}
                 className="w-full max-w-sm"
               >
-                <h2 className="mb-8 text-center text-4xl font-bold text-white">
+                <h2 className="mb-8 text-center text-4xl font-bold text-fg">
                   Login
                 </h2>
 
                 <form onSubmit={handleLoginSubmit} className="space-y-5">
                   <div>
                     <div className="relative">
-                      <Mail className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-white/55" />
+                      <Mail className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-fg/55" />
                       <input
                         type="email"
                         name="email"
                         value={loginData.email}
                         onChange={handleLoginChange}
                         placeholder="Email"
-                        className="w-full border-b border-white/40 bg-transparent py-3 pl-10 pr-10 text-white outline-none placeholder:text-white/40 focus:border-primary"
+                        className="w-full border-b border-fg/40 bg-transparent py-3 pl-10 pr-10 text-fg outline-none placeholder:text-fg/40 focus:border-primary"
                       />
                     </div>
                     {ui.loginErrors.email && (
@@ -437,14 +437,14 @@ const AuthPage = () => {
 
                   <div>
                     <div className="relative">
-                      <Lock className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-white/55" />
+                      <Lock className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-fg/55" />
                       <input
                         type={ui.loginShowPassword ? "text" : "password"}
                         name="password"
                         value={loginData.password}
                         onChange={handleLoginChange}
                         placeholder="Password"
-                        className="w-full border-b border-white/40 bg-transparent py-3 pl-10 pr-10 text-white outline-none placeholder:text-white/40 focus:border-primary"
+                        className="w-full border-b border-fg/40 bg-transparent py-3 pl-10 pr-10 text-fg outline-none placeholder:text-fg/40 focus:border-primary"
                       />
                       <button
                         type="button"
@@ -454,7 +454,7 @@ const AuthPage = () => {
                             loginShowPassword: !prev.loginShowPassword,
                           }))
                         }
-                        className="absolute right-2 top-1/2 -translate-y-1/2 text-white/60"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 text-fg/60"
                       >
                         {ui.loginShowPassword ? (
                           <EyeOff className="h-4 w-4" />
@@ -472,7 +472,7 @@ const AuthPage = () => {
                   </div>
 
                   {ui.loginErrors.submit && (
-                    <div className="rounded-md border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">
+                    <div className="rounded-md border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-danger">
                       {ui.loginErrors.submit}
                     </div>
                   )}
@@ -482,7 +482,7 @@ const AuthPage = () => {
                     whileHover={{ scale: 1.02 }}
                     type="submit"
                     disabled={ui.loginLoading}
-                    className="w-full rounded-full border border-coral-400/60 bg-linear-to-b from-coral-500 to-coral-600 py-3 font-semibold text-white shadow-[0_0_20px_rgba(255,75,50,0.35)] disabled:opacity-70"
+                    className="w-full rounded-full border border-brand-400/60 bg-linear-to-b from-brand-500 to-brand-600 py-3 font-semibold text-white shadow-[0_0_20px_rgba(18,103,95,0.35)] disabled:opacity-70"
                   >
                     {ui.loginLoading ? (
                       <span className="flex items-center justify-center gap-2">
@@ -494,7 +494,7 @@ const AuthPage = () => {
                     )}
                   </motion.button>
 
-                  <p className="pt-4 text-center text-sm text-white/75">
+                  <p className="pt-4 text-center text-sm text-fg/75">
                     Don&apos;t have an account?{" "}
                     <button
                       type="button"
@@ -519,21 +519,21 @@ const AuthPage = () => {
                 transition={{ duration: 0.55 }}
                 className="w-full max-w-sm"
               >
-                <h2 className="mb-8 text-center text-4xl font-bold text-white">
+                <h2 className="mb-8 text-center text-4xl font-bold text-fg">
                   Register
                 </h2>
 
                 <form onSubmit={handleSignupSubmit} className="space-y-4">
                   <div>
                     <div className="relative">
-                      <User className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-white/55" />
+                      <User className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-fg/55" />
                       <input
                         type="text"
                         name="fullName"
                         value={signupData.fullName}
                         onChange={handleSignupChange}
                         placeholder="Username"
-                        className="w-full border-b border-white/40 bg-transparent py-3 pl-10 pr-10 text-white outline-none placeholder:text-white/40 focus:border-primary"
+                        className="w-full border-b border-fg/40 bg-transparent py-3 pl-10 pr-10 text-fg outline-none placeholder:text-fg/40 focus:border-primary"
                       />
                     </div>
                     {ui.signupErrors.fullName && (
@@ -546,14 +546,14 @@ const AuthPage = () => {
 
                   <div>
                     <div className="relative">
-                      <Mail className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-white/55" />
+                      <Mail className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-fg/55" />
                       <input
                         type="email"
                         name="email"
                         value={signupData.email}
                         onChange={handleSignupChange}
                         placeholder="Email"
-                        className="w-full border-b border-white/40 bg-transparent py-3 pl-10 pr-10 text-white outline-none placeholder:text-white/40 focus:border-primary"
+                        className="w-full border-b border-fg/40 bg-transparent py-3 pl-10 pr-10 text-fg outline-none placeholder:text-fg/40 focus:border-primary"
                       />
                     </div>
                     {ui.signupErrors.email && (
@@ -566,14 +566,14 @@ const AuthPage = () => {
 
                   <div>
                     <div className="relative">
-                      <Phone className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-white/55" />
+                      <Phone className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-fg/55" />
                       <input
                         type="tel"
                         name="mobile"
                         value={signupData.mobile}
                         onChange={handleSignupChange}
                         placeholder="Mobile"
-                        className="w-full border-b border-white/40 bg-transparent py-3 pl-10 pr-10 text-white outline-none placeholder:text-white/40 focus:border-primary"
+                        className="w-full border-b border-fg/40 bg-transparent py-3 pl-10 pr-10 text-fg outline-none placeholder:text-fg/40 focus:border-primary"
                       />
                     </div>
                     {ui.signupErrors.mobile && (
@@ -586,14 +586,14 @@ const AuthPage = () => {
 
                   <div>
                     <div className="relative">
-                      <MapPin className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-white/55" />
+                      <MapPin className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-fg/55" />
                       <input
                         type="text"
                         name="city"
                         value={signupData.city}
                         onChange={handleSignupChange}
                         placeholder="City"
-                        className="w-full border-b border-white/40 bg-transparent py-3 pl-10 pr-10 text-white outline-none placeholder:text-white/40 focus:border-primary"
+                        className="w-full border-b border-fg/40 bg-transparent py-3 pl-10 pr-10 text-fg outline-none placeholder:text-fg/40 focus:border-primary"
                       />
                     </div>
                     {ui.signupErrors.city && (
@@ -606,14 +606,14 @@ const AuthPage = () => {
 
                   <div>
                     <div className="relative">
-                      <Lock className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-white/55" />
+                      <Lock className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-fg/55" />
                       <input
                         type={ui.signupShowPassword ? "text" : "password"}
                         name="password"
                         value={signupData.password}
                         onChange={handleSignupChange}
                         placeholder="Password"
-                        className="w-full border-b border-white/40 bg-transparent py-3 pl-10 pr-10 text-white outline-none placeholder:text-white/40 focus:border-primary"
+                        className="w-full border-b border-fg/40 bg-transparent py-3 pl-10 pr-10 text-fg outline-none placeholder:text-fg/40 focus:border-primary"
                       />
                       <button
                         type="button"
@@ -623,7 +623,7 @@ const AuthPage = () => {
                             signupShowPassword: !prev.signupShowPassword,
                           }))
                         }
-                        className="absolute right-2 top-1/2 -translate-y-1/2 text-white/60"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 text-fg/60"
                       >
                         {ui.signupShowPassword ? (
                           <EyeOff className="h-4 w-4" />
@@ -644,8 +644,8 @@ const AuthPage = () => {
                     <div
                       className={`rounded border px-2 py-1 ${
                         passwordChecks.length
-                          ? "border-green-400/40 bg-green-400/10 text-green-300"
-                          : "border-white/10 text-white/45"
+                          ? "border-green-400/40 bg-green-400/10 text-positive"
+                          : "border-fg/10 text-fg/45"
                       }`}
                     >
                       8+ chars
@@ -653,8 +653,8 @@ const AuthPage = () => {
                     <div
                       className={`rounded border px-2 py-1 ${
                         passwordChecks.uppercase
-                          ? "border-green-400/40 bg-green-400/10 text-green-300"
-                          : "border-white/10 text-white/45"
+                          ? "border-green-400/40 bg-green-400/10 text-positive"
+                          : "border-fg/10 text-fg/45"
                       }`}
                     >
                       Uppercase
@@ -662,8 +662,8 @@ const AuthPage = () => {
                     <div
                       className={`rounded border px-2 py-1 ${
                         passwordChecks.lowercase
-                          ? "border-green-400/40 bg-green-400/10 text-green-300"
-                          : "border-white/10 text-white/45"
+                          ? "border-green-400/40 bg-green-400/10 text-positive"
+                          : "border-fg/10 text-fg/45"
                       }`}
                     >
                       Lowercase
@@ -671,8 +671,8 @@ const AuthPage = () => {
                     <div
                       className={`rounded border px-2 py-1 ${
                         passwordChecks.number
-                          ? "border-green-400/40 bg-green-400/10 text-green-300"
-                          : "border-white/10 text-white/45"
+                          ? "border-green-400/40 bg-green-400/10 text-positive"
+                          : "border-fg/10 text-fg/45"
                       }`}
                     >
                       Number
@@ -691,8 +691,8 @@ const AuthPage = () => {
                       }
                       className={`rounded-lg border px-3 py-2 text-sm font-medium transition ${
                         signupData.role === "JobSeeker"
-                          ? "border-primary bg-primary/10 text-white"
-                          : "border-white/15 text-white/65"
+                          ? "border-primary bg-primary/10 text-fg"
+                          : "border-fg/15 text-fg/65"
                       }`}
                     >
                       Job Seeker
@@ -708,8 +708,8 @@ const AuthPage = () => {
                       }
                       className={`rounded-lg border px-3 py-2 text-sm font-medium transition ${
                         signupData.role === "Employer"
-                          ? "border-primary bg-primary/10 text-white"
-                          : "border-white/15 text-white/65"
+                          ? "border-primary bg-primary/10 text-fg"
+                          : "border-fg/15 text-fg/65"
                       }`}
                     >
                       Employer
@@ -719,14 +719,14 @@ const AuthPage = () => {
                   {signupData.role === "Employer" && (
                     <div>
                       <div className="relative">
-                        <Briefcase className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-white/55" />
+                        <Briefcase className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-fg/55" />
                         <input
                           type="text"
                           name="experience"
                           value={signupData.experience}
                           onChange={handleSignupChange}
                           placeholder="Experience"
-                          className="w-full border-b border-white/40 bg-transparent py-3 pl-10 pr-10 text-white outline-none placeholder:text-white/40 focus:border-primary"
+                          className="w-full border-b border-fg/40 bg-transparent py-3 pl-10 pr-10 text-fg outline-none placeholder:text-fg/40 focus:border-primary"
                         />
                       </div>
                       {ui.signupErrors.experience && (
@@ -739,7 +739,7 @@ const AuthPage = () => {
                   )}
 
                   {ui.signupErrors.submit && (
-                    <div className="rounded-md border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">
+                    <div className="rounded-md border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-danger">
                       {ui.signupErrors.submit}
                     </div>
                   )}
@@ -749,7 +749,7 @@ const AuthPage = () => {
                     whileHover={{ scale: 1.02 }}
                     type="submit"
                     disabled={ui.signupLoading}
-                    className="w-full rounded-full border border-coral-400/60 bg-linear-to-b from-coral-500 to-coral-600 py-3 font-semibold text-white shadow-[0_0_20px_rgba(255,75,50,0.35)] disabled:opacity-70"
+                    className="w-full rounded-full border border-brand-400/60 bg-linear-to-b from-brand-500 to-brand-600 py-3 font-semibold text-white shadow-[0_0_20px_rgba(18,103,95,0.35)] disabled:opacity-70"
                   >
                     {ui.signupLoading ? (
                       <span className="flex items-center justify-center gap-2">
@@ -761,7 +761,7 @@ const AuthPage = () => {
                     )}
                   </motion.button>
 
-                  <p className="pt-4 text-center text-sm text-white/75">
+                  <p className="pt-4 text-center text-sm text-fg/75">
                     Already have an account?{" "}
                     <button
                       type="button"
@@ -783,8 +783,8 @@ const AuthPage = () => {
               onClick={() => setMode("login")}
               className={`rounded-full px-5 py-2 text-sm font-semibold transition ${
                 mode === "login"
-                  ? "bg-coral-500 text-white"
-                  : "border border-white/20 text-white/70"
+                  ? "bg-brand-500 text-white"
+                  : "border border-fg/20 text-fg/70"
               }`}
             >
               Login
@@ -795,8 +795,8 @@ const AuthPage = () => {
               onClick={() => setMode("signup")}
               className={`rounded-full px-5 py-2 text-sm font-semibold transition ${
                 mode === "signup"
-                  ? "bg-coral-500 text-white"
-                  : "border border-white/20 text-white/70"
+                  ? "bg-brand-500 text-white"
+                  : "border border-fg/20 text-fg/70"
               }`}
             >
               Signup

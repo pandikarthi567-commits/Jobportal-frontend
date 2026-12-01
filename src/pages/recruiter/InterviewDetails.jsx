@@ -104,8 +104,8 @@ const InterviewDetails = () => {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-dark-2 text-white">
-        <div className="rounded-3xl border border-white/10 bg-white/5 px-8 py-6">
+      <div className="flex min-h-screen items-center justify-center bg-panel text-fg">
+        <div className="rounded-3xl border border-fg/10 bg-fg/5 px-8 py-6">
           Loading interview details...
         </div>
       </div>
@@ -114,8 +114,8 @@ const InterviewDetails = () => {
 
   if (!interview) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-dark-2 text-white">
-        <div className="rounded-3xl border border-white/10 bg-white/5 px-8 py-6">
+      <div className="flex min-h-screen items-center justify-center bg-panel text-fg">
+        <div className="rounded-3xl border border-fg/10 bg-fg/5 px-8 py-6">
           Interview not found
         </div>
       </div>
@@ -123,18 +123,18 @@ const InterviewDetails = () => {
   }
 
   return (
-    <div className="min-h-screen bg-dark-2 text-white">
+    <div className="min-h-screen bg-panel text-fg">
       <RecruiterHeader active="interviews" subtitle="Interview Details" />
 
       <div className="mx-auto max-w-5xl px-4 py-8 md:px-8">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-8 rounded-3xl border border-white/10 bg-linear-to-r from-dark-3 via-dark-3 to-dark-3 p-6 shadow-2xl"
+          className="mb-8 rounded-3xl border border-fg/10 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-2xl"
         >
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-coral-500/20 bg-coral-500/10 px-3 py-1 text-xs font-medium text-coral-300">
+              <div className="inline-flex items-center gap-2 rounded-full border border-brand-500/20 bg-brand-500/10 px-3 py-1 text-xs font-medium text-accent">
                 <CalendarDays size={13} />
                 Interview Details
               </div>
@@ -144,7 +144,7 @@ const InterviewDetails = () => {
                   interview?.userName ||
                   "Candidate Interview"}
               </h1>
-              <p className="mt-2 text-slate-300">
+              <p className="mt-2 text-secondary">
                 {interview?.jobTitle || interview?.job?.title || "Job Role"}
               </p>
             </div>
@@ -152,7 +152,7 @@ const InterviewDetails = () => {
             <div className="flex flex-wrap gap-3">
               <button
                 onClick={() => navigate(`/recruiter/interviews/edit/${interview?._id}`)}
-                className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-5 py-3 font-medium transition hover:bg-white/10"
+                className="inline-flex items-center gap-2 rounded-2xl border border-fg/10 bg-fg/5 px-5 py-3 font-medium transition hover:bg-fg/10"
               >
                 <Settings size={18} />
                 Edit
@@ -160,7 +160,7 @@ const InterviewDetails = () => {
 
               <button
                 onClick={() => navigate(-1)}
-                className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-5 py-3 font-medium transition hover:bg-white/10"
+                className="inline-flex items-center gap-2 rounded-2xl border border-fg/10 bg-fg/5 px-5 py-3 font-medium transition hover:bg-fg/10"
               >
                 <ArrowLeft size={18} />
                 Back
@@ -202,7 +202,7 @@ const InterviewDetails = () => {
 
         <div className="mt-6">
           <SectionCard title="Notes" icon={<FileText size={18} />}>
-            <p className="text-sm leading-7 text-slate-300">
+            <p className="text-sm leading-7 text-secondary">
               {interview?.notes || "No notes added."}
             </p>
           </SectionCard>
@@ -217,11 +217,11 @@ const SectionCard = ({ title, icon, children }) => {
     <motion.div
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      className="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl"
+      className="rounded-3xl border border-fg/10 bg-fg/5 p-6 shadow-2xl"
     >
-      <div className="mb-4 flex items-center gap-2 text-coral-300">
+      <div className="mb-4 flex items-center gap-2 text-accent">
         {icon}
-        <h2 className="text-lg font-bold text-white">{title}</h2>
+        <h2 className="text-lg font-bold text-fg">{title}</h2>
       </div>
       <div className="space-y-3">{children}</div>
     </motion.div>
@@ -230,9 +230,9 @@ const SectionCard = ({ title, icon, children }) => {
 
 const InfoRow = ({ label, value }) => {
   return (
-    <div className="rounded-2xl border border-white/10 bg-dark-3 p-4">
-      <p className="text-sm text-slate-400">{label}</p>
-      <p className="mt-1 wrap-break-word text-sm font-medium text-white">{value}</p>
+    <div className="rounded-2xl border border-fg/10 bg-raised p-4">
+      <p className="text-sm text-muted">{label}</p>
+      <p className="mt-1 wrap-break-word text-sm font-medium text-fg">{value}</p>
     </div>
   );
 };

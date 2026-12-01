@@ -59,19 +59,19 @@ const getInterviewStatusClass = (status) => {
   const value = safeLower(status);
 
   if (["scheduled", "upcoming"].includes(value)) {
-    return "bg-coral-500/15 text-coral-300 border border-coral-500/20";
+    return "bg-brand-500/15 text-accent border border-brand-500/20";
   }
   if (["completed", "selected", "done"].includes(value)) {
-    return "bg-emerald-500/15 text-emerald-300 border border-emerald-500/20";
+    return "bg-emerald-500/15 text-positive border border-emerald-500/20";
   }
   if (["cancelled", "rejected"].includes(value)) {
-    return "bg-red-500/15 text-red-300 border border-red-500/20";
+    return "bg-red-500/15 text-danger border border-red-500/20";
   }
   if (["rescheduled"].includes(value)) {
-    return "bg-amber-500/15 text-amber-300 border border-amber-500/20";
+    return "bg-amber-500/15 text-caution border border-amber-500/20";
   }
 
-  return "bg-slate-500/15 text-slate-300 border border-slate-500/20";
+  return "bg-slate-500/15 text-secondary border border-slate-500/20";
 };
 
 const InterviewList = () => {
@@ -168,8 +168,8 @@ const InterviewList = () => {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-dark-2 text-white">
-        <div className="rounded-3xl border border-white/10 bg-white/5 px-8 py-6">
+      <div className="flex min-h-screen items-center justify-center bg-panel text-fg">
+        <div className="rounded-3xl border border-fg/10 bg-fg/5 px-8 py-6">
           Loading interviews...
         </div>
       </div>
@@ -177,30 +177,30 @@ const InterviewList = () => {
   }
 
   return (
-    <div className="min-h-screen bg-dark-2 text-white">
+    <div className="min-h-screen bg-panel text-fg">
       <RecruiterHeader active="interviews" subtitle="Interview List" />
 
       <div className="mx-auto max-w-7xl px-4 py-8 md:px-8">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-8 rounded-3xl border border-white/10 bg-linear-to-r from-dark-3 via-dark-3 to-dark-3 p-6 shadow-2xl"
+          className="mb-8 rounded-3xl border border-fg/10 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-2xl"
         >
           <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-coral-500/20 bg-coral-500/10 px-3 py-1 text-xs font-medium text-coral-300">
+              <div className="inline-flex items-center gap-2 rounded-full border border-brand-500/20 bg-brand-500/10 px-3 py-1 text-xs font-medium text-accent">
                 <CalendarDays size={13} />
                 Interview Management
               </div>
               <h1 className="mt-3 text-3xl font-bold">All Interviews</h1>
-              <p className="mt-2 text-slate-300">
+              <p className="mt-2 text-secondary">
                 View, search, and manage all candidate interviews.
               </p>
             </div>
 
             <button
               onClick={() => navigate("/recruiter/schedule-interview")}
-              className="inline-flex items-center gap-2 rounded-2xl bg-emerald-500 px-5 py-3 font-semibold text-black transition hover:bg-emerald-400"
+              className="inline-flex items-center gap-2 rounded-2xl bg-emerald-500 px-5 py-3 font-semibold text-on-bright transition hover:bg-emerald-400"
             >
               <PlusCircle size={18} />
               Schedule Interview
@@ -226,25 +226,25 @@ const InterviewList = () => {
           />
         </div>
 
-        <div className="mb-6 rounded-3xl border border-white/10 bg-white/5 p-5 shadow-xl">
-          <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-dark-3 px-4 py-3">
-            <Search size={18} className="text-coral-300" />
+        <div className="mb-6 rounded-3xl border border-fg/10 bg-fg/5 p-5 shadow-xl">
+          <div className="flex items-center gap-3 rounded-2xl border border-fg/10 bg-raised px-4 py-3">
+            <Search size={18} className="text-accent" />
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by candidate, job title, round, mode, or status"
-              className="w-full bg-transparent text-white outline-none placeholder:text-slate-500"
+              className="w-full bg-transparent text-fg outline-none placeholder:text-muted"
             />
           </div>
         </div>
 
         {filteredInterviews.length === 0 ? (
-          <div className="rounded-3xl border border-white/10 bg-white/5 p-10 text-center shadow-xl">
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-coral-500/10">
-              <CalendarDays className="text-coral-300" size={30} />
+          <div className="rounded-3xl border border-fg/10 bg-fg/5 p-10 text-center shadow-xl">
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-brand-500/10">
+              <CalendarDays className="text-accent" size={30} />
             </div>
             <h2 className="text-2xl font-bold">No Interviews Found</h2>
-            <p className="mt-2 text-slate-400">
+            <p className="mt-2 text-muted">
               Schedule interviews to see them here.
             </p>
           </div>
@@ -256,11 +256,11 @@ const InterviewList = () => {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: index * 0.04 }}
-                className="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl"
+                className="rounded-3xl border border-fg/10 bg-fg/5 p-6 shadow-2xl"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h2 className="text-xl font-bold text-white">
+                    <h2 className="text-xl font-bold text-fg">
                       {interview?.candidateName ||
                         interview?.applicantName ||
                         interview?.userName ||
@@ -268,7 +268,7 @@ const InterviewList = () => {
                         interview?.candidate?.name ||
                         "Candidate"}
                     </h2>
-                    <p className="mt-1 text-sm text-slate-400">
+                    <p className="mt-1 text-sm text-muted">
                       {interview?.jobTitle || interview?.job?.title || "Job Role"}
                     </p>
                   </div>
@@ -311,7 +311,7 @@ const InterviewList = () => {
                 <div className="mt-5 flex flex-wrap gap-3">
                   <button
                     onClick={() => navigate(`/recruiter/interviews/${interview?._id}`)}
-                    className="inline-flex items-center gap-2 rounded-xl border border-coral-500/20 bg-coral-500/10 px-4 py-2 text-sm font-medium text-coral-300 transition hover:bg-coral-500/20"
+                    className="inline-flex items-center gap-2 rounded-xl border border-brand-500/20 bg-brand-500/10 px-4 py-2 text-sm font-medium text-accent transition hover:bg-brand-500/20"
                   >
                     <Eye size={16} />
                     View
@@ -321,7 +321,7 @@ const InterviewList = () => {
                     onClick={() =>
                       navigate(`/recruiter/interviews/edit/${interview?._id}`)
                     }
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium transition hover:bg-white/10"
+                    className="inline-flex items-center gap-2 rounded-xl border border-fg/10 bg-fg/5 px-4 py-2 text-sm font-medium transition hover:bg-fg/10"
                   >
                     <Settings size={16} />
                     Edit
@@ -338,13 +338,13 @@ const InterviewList = () => {
 
 const StatCard = ({ title, value, icon }) => {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/5 p-6 shadow-xl">
+    <div className="rounded-2xl border border-fg/10 bg-fg/5 p-6 shadow-xl">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <p className="text-sm text-slate-400">{title}</p>
-          <h3 className="mt-2 text-2xl font-bold text-white">{value}</h3>
+          <p className="text-sm text-muted">{title}</p>
+          <h3 className="mt-2 text-2xl font-bold text-fg">{value}</h3>
         </div>
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-coral-500/15 text-coral-300">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500/15 text-accent">
           {icon}
         </div>
       </div>
@@ -354,12 +354,12 @@ const StatCard = ({ title, value, icon }) => {
 
 const MiniInfo = ({ icon, label, value }) => {
   return (
-    <div className="rounded-2xl border border-white/10 bg-dark-3 p-3">
-      <div className="mb-1 flex items-center gap-2 text-coral-300">
+    <div className="rounded-2xl border border-fg/10 bg-raised p-3">
+      <div className="mb-1 flex items-center gap-2 text-accent">
         {icon}
         <span className="text-sm font-medium">{label}</span>
       </div>
-      <p className="text-sm text-slate-300 wrap-break-word">{value}</p>
+      <p className="text-sm text-secondary wrap-break-word">{value}</p>
     </div>
   );
 };

@@ -21,9 +21,9 @@ const LoadingScreen = ({ onFinish }) => {
   }, [onFinish]);
 
   return (
-    <div className="fixed inset-0 z-999 flex items-center justify-center overflow-hidden bg-dark-2">
+    <div className="fixed inset-0 z-999 flex items-center justify-center overflow-hidden bg-panel">
       <div className="absolute inset-0">
-        <div className="absolute left-10 top-20 h-40 w-40 rounded-full bg-coral-500/15 blur-3xl" />
+        <div className="absolute left-10 top-20 h-40 w-40 rounded-full bg-brand-500/15 blur-3xl" />
         <div className="absolute bottom-10 right-10 h-52 w-52 rounded-full bg-teal-500/15 blur-3xl" />
       </div>
 
@@ -32,7 +32,7 @@ const LoadingScreen = ({ onFinish }) => {
           initial={{ opacity: 0, scale: 0.82 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.1, ease: "easeOut" }}
-          className="rounded-4xl border border-white/10 bg-white/4 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl"
+          className="rounded-4xl border border-fg/10 bg-fg/4 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl"
         >
           <motion.img
             src={Logo}
@@ -53,10 +53,10 @@ const LoadingScreen = ({ onFinish }) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
-          className="mt-6 h-1.5 w-40 overflow-hidden rounded-full bg-white/10"
+          className="mt-6 h-1.5 w-40 overflow-hidden rounded-full bg-fg/10"
         >
           <motion.div
-            className="h-full rounded-full bg-linear-to-r from-coral-400 to-teal-400"
+            className="h-full rounded-full bg-linear-to-r from-brand-400 to-teal-400"
             initial={{ x: "-100%" }}
             animate={{ x: "100%" }}
             transition={{

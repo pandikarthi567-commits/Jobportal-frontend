@@ -233,93 +233,93 @@ const RegisterStep2 = () => {
 
   if (state.success) {
     return (
-      <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-950 px-4">
+      <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-canvas px-4">
         <motion.div
           initial={{ opacity: 0, scale: 0.88, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.55 }}
-          className="relative z-10 w-full max-w-md rounded-3xl border border-coral-500/20 bg-slate-900/75 p-8 text-center shadow-[0_25px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
+          className="relative z-10 w-full max-w-md rounded-3xl border border-brand-500/20 bg-panel/75 p-8 text-center shadow-[0_25px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
         >
           <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-emerald-500/15 ring-1 ring-emerald-400/30">
             <CheckCircle2 className="h-10 w-10 text-emerald-400" />
           </div>
 
-          <h2 className="text-3xl font-bold text-white">
+          <h2 className="text-3xl font-bold text-fg">
             Recruiter Registered
           </h2>
-          <p className="mt-3 text-sm leading-6 text-slate-300">
+          <p className="mt-3 text-sm leading-6 text-secondary">
             Your recruiter account has been created successfully.
           </p>
 
-          <Loader2 className="mx-auto mt-6 h-6 w-6 animate-spin text-coral-400" />
+          <Loader2 className="mx-auto mt-6 h-6 w-6 animate-spin text-accent" />
         </motion.div>
       </div>
     );
   }
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-slate-950">
+    <div className="relative min-h-screen overflow-hidden bg-canvas">
       <div className="relative z-10 flex min-h-screen items-center justify-center px-4 py-10">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55 }}
-          className="grid w-full max-w-6xl overflow-hidden rounded-4xl border border-coral-500/15 bg-white/5 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid-cols-2"
+          className="grid w-full max-w-6xl overflow-hidden rounded-4xl border border-brand-500/15 bg-fg/5 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid-cols-2"
         >
           <div className="relative hidden overflow-hidden lg:flex">
-            <div className="absolute inset-0 bg-linear-to-br from-coral-500/20 via-coral-500/10 to-teal-500/10" />
-            <div className="absolute -left-10 top-10 h-72 w-72 rounded-full bg-coral-500/20 blur-3xl" />
-            <div className="absolute bottom-8 right-8 h-72 w-72 rounded-full bg-coral-500/20 blur-3xl" />
+            <div className="absolute inset-0 bg-linear-to-br from-brand-500/20 via-brand-500/10 to-teal-500/10" />
+            <div className="absolute -left-10 top-10 h-72 w-72 rounded-full bg-brand-500/20 blur-3xl" />
+            <div className="absolute bottom-8 right-8 h-72 w-72 rounded-full bg-brand-500/20 blur-3xl" />
 
             <div className="relative z-10 flex w-full flex-col justify-between p-10">
               <div>
                 <div className="mb-8 flex items-center gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/15">
-                    <BriefcaseBusiness className="h-6 w-6 text-coral-300" />
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-fg/10 ring-1 ring-fg/15">
+                    <BriefcaseBusiness className="h-6 w-6 text-accent" />
                   </div>
                   <div>
-                    <h1 className="text-xl font-bold tracking-wide text-white">
+                    <h1 className="text-xl font-bold tracking-wide text-fg">
                       Recruiter Registration
                     </h1>
-                    <p className="text-sm text-slate-300">
+                    <p className="text-sm text-secondary">
                       Step 2 of 2 · Company details
                     </p>
                   </div>
                 </div>
 
-                <h2 className="max-w-md text-4xl font-bold leading-tight text-white">
+                <h2 className="max-w-md text-4xl font-bold leading-tight text-fg">
                   Complete your company profile to start hiring professionally.
                 </h2>
 
-                <p className="mt-5 max-w-lg text-base leading-7 text-slate-300">
+                <p className="mt-5 max-w-lg text-base leading-7 text-secondary">
                   Add your organization details, company size, industry, and
                   business address to finish setting up your recruiter account.
                 </p>
               </div>
 
               <div className="grid gap-4">
-                <div className="rounded-2xl border border-white/10 bg-white/10 p-4">
+                <div className="rounded-2xl border border-fg/10 bg-fg/10 p-4">
                   <div className="flex items-start gap-3">
                     <BadgeCheck className="mt-0.5 h-5 w-5 text-emerald-400" />
                     <div>
-                      <h3 className="font-semibold text-white">
+                      <h3 className="font-semibold text-fg">
                         Trusted company identity
                       </h3>
-                      <p className="mt-1 text-sm text-slate-300">
+                      <p className="mt-1 text-sm text-secondary">
                         Complete your profile for a stronger employer presence.
                       </p>
                     </div>
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-white/10 p-4">
+                <div className="rounded-2xl border border-fg/10 bg-fg/10 p-4">
                   <div className="flex items-start gap-3">
-                    <Users className="mt-0.5 h-5 w-5 text-coral-400" />
+                    <Users className="mt-0.5 h-5 w-5 text-accent" />
                     <div>
-                      <h3 className="font-semibold text-white">
+                      <h3 className="font-semibold text-fg">
                         Ready for candidate outreach
                       </h3>
-                      <p className="mt-1 text-sm text-slate-300">
+                      <p className="mt-1 text-sm text-secondary">
                         Publish jobs and attract the right applicants faster.
                       </p>
                     </div>
@@ -332,17 +332,17 @@ const RegisterStep2 = () => {
           <div className="flex items-center justify-center px-5 py-8 sm:px-8 md:px-10">
             <div className="w-full max-w-xl">
               <div className="mb-8">
-                <h2 className="text-3xl font-bold text-white">
+                <h2 className="text-3xl font-bold text-fg">
                   Company Details
                 </h2>
-                <p className="mt-2 text-sm text-slate-400">
+                <p className="mt-2 text-sm text-muted">
                   Add your company information to complete registration
                 </p>
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div>
-                  <label className="mb-3 block text-sm font-medium text-slate-200">
+                  <label className="mb-3 block text-sm font-medium text-secondary">
                     Hiring for
                   </label>
 
@@ -357,19 +357,19 @@ const RegisterStep2 = () => {
                       }
                       className={`rounded-2xl border p-4 text-left transition ${
                         form.hiringFor === "your company"
-                          ? "border-coral-400/50 bg-coral-500/10 shadow-lg shadow-coral-500/10"
-                          : "border-white/10 bg-white/5 hover:border-coral-400/20"
+                          ? "border-brand-400/50 bg-brand-500/10 shadow-lg shadow-brand-500/10"
+                          : "border-fg/10 bg-fg/5 hover:border-brand-400/20"
                       }`}
                     >
                       <Building2
                         className={`mb-3 h-6 w-6 ${
                           form.hiringFor === "your company"
-                            ? "text-coral-400"
-                            : "text-slate-400"
+                            ? "text-accent"
+                            : "text-muted"
                         }`}
                       />
-                      <h3 className="font-semibold text-white">Your company</h3>
-                      <p className="mt-1 text-sm text-slate-400">
+                      <h3 className="font-semibold text-fg">Your company</h3>
+                      <p className="mt-1 text-sm text-muted">
                         Hiring directly for your organization
                       </p>
                     </button>
@@ -384,21 +384,21 @@ const RegisterStep2 = () => {
                       }
                       className={`rounded-2xl border p-4 text-left transition ${
                         form.hiringFor === "a consultancy"
-                          ? "border-coral-400/50 bg-coral-500/10 shadow-lg shadow-coral-500/10"
-                          : "border-white/10 bg-white/5 hover:border-coral-400/20"
+                          ? "border-brand-400/50 bg-brand-500/10 shadow-lg shadow-brand-500/10"
+                          : "border-fg/10 bg-fg/5 hover:border-brand-400/20"
                       }`}
                     >
                       <BriefcaseBusiness
                         className={`mb-3 h-6 w-6 ${
                           form.hiringFor === "a consultancy"
-                            ? "text-coral-400"
-                            : "text-slate-400"
+                            ? "text-accent"
+                            : "text-muted"
                         }`}
                       />
-                      <h3 className="font-semibold text-white">
+                      <h3 className="font-semibold text-fg">
                         A consultancy
                       </h3>
-                      <p className="mt-1 text-sm text-slate-400">
+                      <p className="mt-1 text-sm text-muted">
                         Hiring on behalf of client organizations
                       </p>
                     </button>
@@ -406,18 +406,18 @@ const RegisterStep2 = () => {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-slate-200">
+                  <label className="mb-2 block text-sm font-medium text-secondary">
                     Company Name
                   </label>
                   <div className="group relative">
-                    <Building2 className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition group-focus-within:text-coral-400" />
+                    <Building2 className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted transition group-focus-within:text-accent" />
                     <input
                       type="text"
                       name="companyName"
                       placeholder="Enter company name"
                       value={form.companyName}
                       onChange={handleChange}
-                      className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-4 text-white outline-none transition placeholder:text-slate-500 focus:border-coral-400/60 focus:bg-white/10 focus:ring-4 focus:ring-coral-500/10"
+                      className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3.5 pl-12 pr-4 text-fg outline-none transition placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/10 focus:ring-4 focus:ring-brand-500/10"
                     />
                   </div>
                   {state.errors.companyName && (
@@ -430,14 +430,14 @@ const RegisterStep2 = () => {
 
                 <div className="grid gap-5 md:grid-cols-2">
                   <div>
-                    <label className="mb-2 block text-sm font-medium text-slate-200">
+                    <label className="mb-2 block text-sm font-medium text-secondary">
                       Industry
                     </label>
                     <select
                       name="industry"
                       value={form.industry}
                       onChange={handleChange}
-                      className="w-full rounded-2xl border border-white/10 bg-slate-900 px-4 py-3.5 text-white outline-none transition focus:border-coral-400/60 focus:ring-4 focus:ring-coral-500/10"
+                      className="w-full rounded-2xl border border-fg/10 bg-panel px-4 py-3.5 text-fg outline-none transition focus:border-brand-400/60 focus:ring-4 focus:ring-brand-500/10"
                     >
                       <option value="">Select industry</option>
                       {industryOptions.map((industry) => (
@@ -458,14 +458,14 @@ const RegisterStep2 = () => {
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-sm font-medium text-slate-200">
+                    <label className="mb-2 block text-sm font-medium text-secondary">
                       Number of Employees
                     </label>
                     <select
                       name="employeesRange"
                       value={form.employeesRange}
                       onChange={handleChange}
-                      className="w-full rounded-2xl border border-white/10 bg-slate-900 px-4 py-3.5 text-white outline-none transition focus:border-coral-400/60 focus:ring-4 focus:ring-coral-500/10"
+                      className="w-full rounded-2xl border border-fg/10 bg-panel px-4 py-3.5 text-fg outline-none transition focus:border-brand-400/60 focus:ring-4 focus:ring-brand-500/10"
                     >
                       <option value="">Select range</option>
                       <option value="1-10">1-10</option>
@@ -491,18 +491,18 @@ const RegisterStep2 = () => {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -8 }}
                     >
-                      <label className="mb-2 block text-sm font-medium text-slate-200">
+                      <label className="mb-2 block text-sm font-medium text-secondary">
                         Enter Industry
                       </label>
                       <div className="group relative">
-                        <Building2 className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition group-focus-within:text-coral-400" />
+                        <Building2 className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted transition group-focus-within:text-accent" />
                         <input
                           type="text"
                           name="customIndustry"
                           placeholder="Enter recruiter industry"
                           value={form.customIndustry}
                           onChange={handleChange}
-                          className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-4 text-white outline-none transition placeholder:text-slate-500 focus:border-coral-400/60 focus:bg-white/10 focus:ring-4 focus:ring-coral-500/10"
+                          className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3.5 pl-12 pr-4 text-fg outline-none transition placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/10 focus:ring-4 focus:ring-brand-500/10"
                         />
                       </div>
                       {state.errors.customIndustry && (
@@ -517,18 +517,18 @@ const RegisterStep2 = () => {
 
                 <div className="grid gap-5 md:grid-cols-2">
                   <div>
-                    <label className="mb-2 block text-sm font-medium text-slate-200">
+                    <label className="mb-2 block text-sm font-medium text-secondary">
                       Your Designation
                     </label>
                     <div className="group relative">
-                      <BadgeCheck className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition group-focus-within:text-coral-400" />
+                      <BadgeCheck className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted transition group-focus-within:text-accent" />
                       <input
                         type="text"
                         name="designation"
                         placeholder="Enter designation"
                         value={form.designation}
                         onChange={handleChange}
-                        className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-4 text-white outline-none transition placeholder:text-slate-500 focus:border-coral-400/60 focus:bg-white/10 focus:ring-4 focus:ring-coral-500/10"
+                        className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3.5 pl-12 pr-4 text-fg outline-none transition placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/10 focus:ring-4 focus:ring-brand-500/10"
                       />
                     </div>
                     {state.errors.designation && (
@@ -540,11 +540,11 @@ const RegisterStep2 = () => {
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-sm font-medium text-slate-200">
+                    <label className="mb-2 block text-sm font-medium text-secondary">
                       Pin Code
                     </label>
                     <div className="group relative">
-                      <MapPin className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition group-focus-within:text-coral-400" />
+                      <MapPin className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted transition group-focus-within:text-accent" />
                       <input
                         type="text"
                         name="pincode"
@@ -552,7 +552,7 @@ const RegisterStep2 = () => {
                         value={form.pincode}
                         onChange={handleChange}
                         maxLength={6}
-                        className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-4 text-white outline-none transition placeholder:text-slate-500 focus:border-coral-400/60 focus:bg-white/10 focus:ring-4 focus:ring-coral-500/10"
+                        className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3.5 pl-12 pr-4 text-fg outline-none transition placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/10 focus:ring-4 focus:ring-brand-500/10"
                       />
                     </div>
                     {state.errors.pincode && (
@@ -565,18 +565,18 @@ const RegisterStep2 = () => {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-slate-200">
+                  <label className="mb-2 block text-sm font-medium text-secondary">
                     Company Address
                   </label>
                   <div className="group relative">
-                    <FileText className="absolute left-4 top-4 h-5 w-5 text-slate-400 transition group-focus-within:text-coral-400" />
+                    <FileText className="absolute left-4 top-4 h-5 w-5 text-muted transition group-focus-within:text-accent" />
                     <textarea
                       name="companyAddress"
                       rows="4"
                       placeholder="Enter company address"
                       value={form.companyAddress}
                       onChange={handleChange}
-                      className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-4 text-white outline-none transition placeholder:text-slate-500 focus:border-coral-400/60 focus:bg-white/10 focus:ring-4 focus:ring-coral-500/10"
+                      className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3.5 pl-12 pr-4 text-fg outline-none transition placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/10 focus:ring-4 focus:ring-brand-500/10"
                     />
                   </div>
                   {state.errors.companyAddress && (
@@ -593,7 +593,7 @@ const RegisterStep2 = () => {
                       initial={{ opacity: 0, y: -6 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
-                      className="rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-300"
+                      className="rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-danger"
                     >
                       <div className="flex items-start gap-2">
                         <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -608,7 +608,7 @@ const RegisterStep2 = () => {
                   whileTap={{ scale: 0.985 }}
                   type="submit"
                   disabled={state.loading}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-coral-500 to-teal-500 px-4 py-3.5 font-semibold text-white shadow-lg shadow-coral-500/20 transition disabled:cursor-not-allowed disabled:opacity-70"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-brand-500 to-teal-500 px-4 py-3.5 font-semibold text-white shadow-lg shadow-brand-500/20 transition disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {state.loading ? (
                     <>

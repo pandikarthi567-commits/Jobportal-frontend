@@ -342,24 +342,24 @@ const SignUp = () => {
 
   if (formState.success) {
     return (
-      <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-950 px-4">
+      <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-canvas px-4">
         <motion.div
           initial={{ opacity: 0, scale: 0.88, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="relative z-10 w-full max-w-md rounded-3xl border border-white/10 bg-white/10 p-8 text-center shadow-[0_25px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
+          className="relative z-10 w-full max-w-md rounded-3xl border border-fg/10 bg-fg/10 p-8 text-center shadow-[0_25px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
         >
           <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-emerald-500/15 ring-1 ring-emerald-400/30">
             <CheckCircle2 className="h-10 w-10 text-emerald-400" />
           </div>
 
-          <h2 className="text-3xl font-bold text-white">Account Created</h2>
-          <p className="mt-3 text-sm leading-6 text-slate-300">
+          <h2 className="text-3xl font-bold text-fg">Account Created</h2>
+          <p className="mt-3 text-sm leading-6 text-secondary">
             Welcome to JobPortal. Your profile has been created successfully.
           </p>
 
           <div className="mt-6 flex justify-center">
-            <Loader2 className="h-6 w-6 animate-spin text-coral-400" />
+            <Loader2 className="h-6 w-6 animate-spin text-accent" />
           </div>
         </motion.div>
       </div>
@@ -370,57 +370,57 @@ const SignUp = () => {
     "group flex w-full items-center justify-center gap-3 rounded-2xl border px-4 py-3.5 text-sm font-medium transition-all duration-300";
 
   const inputClass =
-    "w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-4 text-white outline-none transition-all duration-300 placeholder:text-slate-500 focus:border-coral-400/60 focus:bg-white/8 focus:ring-4 focus:ring-coral-500/10";
+    "w-full rounded-2xl border border-fg/10 bg-fg/5 py-3.5 pl-12 pr-4 text-fg outline-none transition-all duration-300 placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/8 focus:ring-4 focus:ring-brand-500/10";
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-slate-950">
+    <div className="relative min-h-screen overflow-hidden bg-canvas">
       <div className="relative z-10 flex min-h-screen items-center justify-center px-4 py-10">
         <motion.div
           initial={{ opacity: 0, y: 35 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="grid w-full max-w-7xl overflow-hidden rounded-4xl border border-white/10 bg-white/5 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid-cols-2"
+          className="grid w-full max-w-7xl overflow-hidden rounded-4xl border border-fg/10 bg-fg/5 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid-cols-2"
         >
           <div className="relative hidden overflow-hidden lg:flex">
-            <div className="absolute inset-0 bg-linear-to-br from-coral-500/20 via-coral-500/10 to-emerald-500/10" />
-            <div className="absolute -left-16 top-16 h-72 w-72 rounded-full bg-coral-500/20 blur-3xl" />
+            <div className="absolute inset-0 bg-linear-to-br from-brand-500/20 via-brand-500/10 to-emerald-500/10" />
+            <div className="absolute -left-16 top-16 h-72 w-72 rounded-full bg-brand-500/20 blur-3xl" />
             <div className="absolute bottom-10 right-10 h-72 w-72 rounded-full bg-emerald-500/20 blur-3xl" />
 
             <div className="relative z-10 flex w-full flex-col justify-between p-10">
               <div>
                 <div className="mb-8 flex items-center gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/15">
-                    <Briefcase className="h-6 w-6 text-coral-300" />
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-fg/10 ring-1 ring-fg/15">
+                    <Briefcase className="h-6 w-6 text-accent" />
                   </div>
                   <div>
-                    <h1 className="text-xl font-bold tracking-wide text-white">
+                    <h1 className="text-xl font-bold tracking-wide text-fg">
                       JobPortal
                     </h1>
-                    <p className="text-sm text-slate-300">
+                    <p className="text-sm text-secondary">
                       Grow careers. Hire smarter.
                     </p>
                   </div>
                 </div>
 
-                <h2 className="max-w-md text-4xl font-bold leading-tight text-white">
+                <h2 className="max-w-md text-4xl font-bold leading-tight text-fg">
                   Create your account and unlock better career opportunities.
                 </h2>
 
-                <p className="mt-5 max-w-lg text-base leading-7 text-slate-300">
+                <p className="mt-5 max-w-lg text-base leading-7 text-secondary">
                   Join as a job seeker or employer and experience a faster,
                   smarter, and more professional hiring platform.
                 </p>
               </div>
 
               <div className="grid gap-4">
-                <div className="rounded-2xl border border-white/10 bg-white/10 p-4">
+                <div className="rounded-2xl border border-fg/10 bg-fg/10 p-4">
                   <div className="flex items-start gap-3">
                     <ShieldCheck className="mt-0.5 h-5 w-5 text-emerald-400" />
                     <div>
-                      <h3 className="font-semibold text-white">
+                      <h3 className="font-semibold text-fg">
                         Secure onboarding
                       </h3>
-                      <p className="mt-1 text-sm text-slate-300">
+                      <p className="mt-1 text-sm text-secondary">
                         Your signup flow is protected and designed for safe
                         access.
                       </p>
@@ -428,14 +428,14 @@ const SignUp = () => {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-white/10 p-4">
+                <div className="rounded-2xl border border-fg/10 bg-fg/10 p-4">
                   <div className="flex items-start gap-3">
-                    <Sparkles className="mt-0.5 h-5 w-5 text-coral-400" />
+                    <Sparkles className="mt-0.5 h-5 w-5 text-accent" />
                     <div>
-                      <h3 className="font-semibold text-white">
+                      <h3 className="font-semibold text-fg">
                         Modern signup experience
                       </h3>
-                      <p className="mt-1 text-sm text-slate-300">
+                      <p className="mt-1 text-sm text-secondary">
                         Fill the form first, or choose Google, LinkedIn, or
                         Email from the options below.
                       </p>
@@ -449,10 +449,10 @@ const SignUp = () => {
           <div className="flex items-center justify-center px-5 py-8 sm:px-8 md:px-10">
             <div className="w-full max-w-xl">
               <div className="mb-8" ref={formTopRef}>
-                <h2 className="text-3xl font-bold text-white">
+                <h2 className="text-3xl font-bold text-fg">
                   Create your account
                 </h2>
-                <p className="mt-2 text-sm text-slate-400">
+                <p className="mt-2 text-sm text-muted">
                   Fill all details below to create your JobPortal account
                 </p>
               </div>
@@ -465,11 +465,11 @@ const SignUp = () => {
                 className="space-y-5"
               >
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-slate-200">
+                  <label className="mb-2 block text-sm font-medium text-secondary">
                     Full Name
                   </label>
                   <div className="group relative">
-                    <User className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-coral-400" />
+                    <User className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted transition-colors group-focus-within:text-accent" />
                     <input
                       type="text"
                       name="fullName"
@@ -496,11 +496,11 @@ const SignUp = () => {
 
                 <div className="grid gap-5 md:grid-cols-2">
                   <div>
-                    <label className="mb-2 block text-sm font-medium text-slate-200">
+                    <label className="mb-2 block text-sm font-medium text-secondary">
                       Email Address
                     </label>
                     <div className="group relative">
-                      <Mail className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-coral-400" />
+                      <Mail className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted transition-colors group-focus-within:text-accent" />
                       <input
                         type="email"
                         name="email"
@@ -527,11 +527,11 @@ const SignUp = () => {
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-sm font-medium text-slate-200">
+                    <label className="mb-2 block text-sm font-medium text-secondary">
                       Mobile Number
                     </label>
                     <div className="group relative">
-                      <Phone className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-coral-400" />
+                      <Phone className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted transition-colors group-focus-within:text-accent" />
                       <input
                         type="tel"
                         name="mobile"
@@ -560,18 +560,18 @@ const SignUp = () => {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-slate-200">
+                  <label className="mb-2 block text-sm font-medium text-secondary">
                     Password
                   </label>
                   <div className="group relative">
-                    <Lock className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-coral-400" />
+                    <Lock className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted transition-colors group-focus-within:text-accent" />
                     <input
                       type={formState.showPassword ? "text" : "password"}
                       name="password"
                       value={formData.password}
                       onChange={handleInputChange}
                       placeholder="Create a strong password"
-                      className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-12 text-white outline-none transition-all duration-300 placeholder:text-slate-500 focus:border-coral-400/60 focus:bg-white/8 focus:ring-4 focus:ring-coral-500/10"
+                      className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3.5 pl-12 pr-12 text-fg outline-none transition-all duration-300 placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/8 focus:ring-4 focus:ring-brand-500/10"
                       autoComplete="new-password"
                     />
                     <button
@@ -582,7 +582,7 @@ const SignUp = () => {
                           showPassword: !prev.showPassword,
                         }))
                       }
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-coral-400"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-muted transition hover:text-accent"
                     >
                       {formState.showPassword ? (
                         <EyeOff className="h-5 w-5" />
@@ -610,8 +610,8 @@ const SignUp = () => {
                     <div
                       className={`rounded-lg border px-3 py-2 ${
                         passwordChecks.length
-                          ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-                          : "border-white/10 bg-white/5 text-slate-400"
+                          ? "border-emerald-500/30 bg-emerald-500/10 text-positive"
+                          : "border-fg/10 bg-fg/5 text-muted"
                       }`}
                     >
                       8+ characters
@@ -619,8 +619,8 @@ const SignUp = () => {
                     <div
                       className={`rounded-lg border px-3 py-2 ${
                         passwordChecks.uppercase
-                          ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-                          : "border-white/10 bg-white/5 text-slate-400"
+                          ? "border-emerald-500/30 bg-emerald-500/10 text-positive"
+                          : "border-fg/10 bg-fg/5 text-muted"
                       }`}
                     >
                       One uppercase
@@ -628,8 +628,8 @@ const SignUp = () => {
                     <div
                       className={`rounded-lg border px-3 py-2 ${
                         passwordChecks.lowercase
-                          ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-                          : "border-white/10 bg-white/5 text-slate-400"
+                          ? "border-emerald-500/30 bg-emerald-500/10 text-positive"
+                          : "border-fg/10 bg-fg/5 text-muted"
                       }`}
                     >
                       One lowercase
@@ -637,8 +637,8 @@ const SignUp = () => {
                     <div
                       className={`rounded-lg border px-3 py-2 ${
                         passwordChecks.number
-                          ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-                          : "border-white/10 bg-white/5 text-slate-400"
+                          ? "border-emerald-500/30 bg-emerald-500/10 text-positive"
+                          : "border-fg/10 bg-fg/5 text-muted"
                       }`}
                     >
                       One number
@@ -647,7 +647,7 @@ const SignUp = () => {
                 </div>
 
                 <div>
-                  <label className="mb-3 block text-sm font-medium text-slate-200">
+                  <label className="mb-3 block text-sm font-medium text-secondary">
                     Select Work Status
                   </label>
 
@@ -659,19 +659,19 @@ const SignUp = () => {
                       onClick={() => handleRoleSelect("JobSeeker")}
                       className={`rounded-2xl border p-5 text-left transition ${
                         formData.role === "JobSeeker"
-                          ? "border-coral-400/50 bg-coral-500/10 shadow-lg shadow-coral-500/10"
-                          : "border-white/10 bg-white/5 hover:border-coral-400/20"
+                          ? "border-brand-400/50 bg-brand-500/10 shadow-lg shadow-brand-500/10"
+                          : "border-fg/10 bg-fg/5 hover:border-brand-400/20"
                       }`}
                     >
                       <UserCheck
                         className={`mb-3 h-7 w-7 ${
                           formData.role === "JobSeeker"
-                            ? "text-coral-400"
-                            : "text-slate-400"
+                            ? "text-accent"
+                            : "text-muted"
                         }`}
                       />
-                      <h3 className="font-semibold text-white">Job Seeker</h3>
-                      <p className="mt-1 text-sm text-slate-400">
+                      <h3 className="font-semibold text-fg">Job Seeker</h3>
+                      <p className="mt-1 text-sm text-muted">
                         For freshers and candidates looking for jobs.
                       </p>
                     </motion.button>
@@ -684,18 +684,18 @@ const SignUp = () => {
                       className={`rounded-2xl border p-5 text-left transition ${
                         formData.role === "Employer"
                           ? "border-emerald-400/50 bg-emerald-500/10 shadow-lg shadow-emerald-500/10"
-                          : "border-white/10 bg-white/5 hover:border-emerald-400/20"
+                          : "border-fg/10 bg-fg/5 hover:border-emerald-400/20"
                       }`}
                     >
                       <Building2
                         className={`mb-3 h-7 w-7 ${
                           formData.role === "Employer"
                             ? "text-emerald-400"
-                            : "text-slate-400"
+                            : "text-muted"
                         }`}
                       />
-                      <h3 className="font-semibold text-white">Employer</h3>
-                      <p className="mt-1 text-sm text-slate-400">
+                      <h3 className="font-semibold text-fg">Employer</h3>
+                      <p className="mt-1 text-sm text-muted">
                         For recruiters and companies hiring candidates.
                       </p>
                     </motion.button>
@@ -718,11 +718,11 @@ const SignUp = () => {
 
                 <div className="grid gap-5 md:grid-cols-2">
                   <div>
-                    <label className="mb-2 block text-sm font-medium text-slate-200">
+                    <label className="mb-2 block text-sm font-medium text-secondary">
                       City
                     </label>
                     <div className="group relative">
-                      <MapPin className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-coral-400" />
+                      <MapPin className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted transition-colors group-focus-within:text-accent" />
                       <input
                         type="text"
                         name="city"
@@ -750,11 +750,11 @@ const SignUp = () => {
 
                   {formData.role === "Employer" ? (
                     <div>
-                      <label className="mb-2 block text-sm font-medium text-slate-200">
+                      <label className="mb-2 block text-sm font-medium text-secondary">
                         Work Experience
                       </label>
                       <div className="group relative">
-                        <Briefcase className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-coral-400" />
+                        <Briefcase className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted transition-colors group-focus-within:text-accent" />
                         <input
                           type="text"
                           name="experience"
@@ -789,7 +789,7 @@ const SignUp = () => {
                       initial={{ opacity: 0, y: -6 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
-                      className="rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-300"
+                      className="rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-danger"
                     >
                       <div className="flex items-start gap-2">
                         <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -804,7 +804,7 @@ const SignUp = () => {
                   disabled={formState.loading}
                   whileHover={{ scale: 1.015 }}
                   whileTap={{ scale: 0.985 }}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-3.5 font-semibold text-slate-950 shadow-lg shadow-coral-500/20 transition disabled:cursor-not-allowed disabled:opacity-70"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-3.5 font-semibold text-on-bright shadow-lg shadow-brand-500/20 transition disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {formState.loading ? (
                     <>
@@ -816,22 +816,22 @@ const SignUp = () => {
                   )}
                 </motion.button>
 
-                <p className="pt-1 text-center text-sm text-slate-400">
+                <p className="pt-1 text-center text-sm text-muted">
                   Already have an account?{" "}
                   <Link
                     to="/login"
-                    className="font-semibold text-coral-400 transition hover:text-coral-300"
+                    className="font-semibold text-accent transition hover:text-accent"
                   >
                     Log in
                   </Link>
                 </p>
 
                 <div className="flex items-center gap-4 pt-2">
-                  <div className="h-px flex-1 bg-white/10" />
-                  <span className="text-xs font-medium uppercase tracking-[0.2em] text-slate-500">
+                  <div className="h-px flex-1 bg-fg/10" />
+                  <span className="text-xs font-medium uppercase tracking-[0.2em] text-muted">
                     Or
                   </span>
-                  <div className="h-px flex-1 bg-white/10" />
+                  <div className="h-px flex-1 bg-fg/10" />
                 </div>
 
                 <motion.button
@@ -839,13 +839,13 @@ const SignUp = () => {
                   whileHover={{ scale: 1.01 }}
                   whileTap={{ scale: 0.985 }}
                   onClick={() => setShowMoreOptions((prev) => !prev)}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3.5 font-medium text-white transition hover:border-coral-400/30 hover:bg-white/10"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl border border-fg/10 bg-fg/5 px-4 py-3.5 font-medium text-fg transition hover:border-brand-400/30 hover:bg-fg/10"
                 >
                   Other signup options
                   {showMoreOptions ? (
-                    <ChevronUp className="h-4 w-4 text-coral-400" />
+                    <ChevronUp className="h-4 w-4 text-accent" />
                   ) : (
-                    <ChevronDown className="h-4 w-4 text-coral-400" />
+                    <ChevronDown className="h-4 w-4 text-accent" />
                   )}
                 </motion.button>
 
@@ -865,7 +865,7 @@ const SignUp = () => {
                           whileTap={{ scale: 0.99 }}
                           onClick={() => handleSocialSignup("google")}
                           disabled={formState.socialLoading === "google"}
-                          className={`${socialBtnBase} border-white/10 bg-white text-slate-900 hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-70`}
+                          className={`${socialBtnBase} border-fg/10 bg-panel text-fg hover:bg-raised disabled:cursor-not-allowed disabled:opacity-70`}
                         >
                           {formState.socialLoading === "google" ? (
                             <Loader2 className="h-5 w-5 animate-spin" />
@@ -881,7 +881,7 @@ const SignUp = () => {
                           whileTap={{ scale: 0.99 }}
                           onClick={() => handleSocialSignup("linkedin")}
                           disabled={formState.socialLoading === "linkedin"}
-                          className={`${socialBtnBase} border-[#0A66C2]/30 bg-[#0A66C2]/15 text-white hover:bg-[#0A66C2]/20 disabled:cursor-not-allowed disabled:opacity-70`}
+                          className={`${socialBtnBase} border-[#0A66C2]/30 bg-[#0A66C2]/15 text-fg hover:bg-[#0A66C2]/20 disabled:cursor-not-allowed disabled:opacity-70`}
                         >
                           {formState.socialLoading === "linkedin" ? (
                             <Loader2 className="h-5 w-5 animate-spin" />
@@ -896,11 +896,11 @@ const SignUp = () => {
                           whileHover={{ y: -2, scale: 1.01 }}
                           whileTap={{ scale: 0.99 }}
                           onClick={() => handleSocialSignup("email")}
-                          className={`${socialBtnBase} border-white/10 bg-white/5 text-white hover:border-coral-400/30 hover:bg-white/10`}
+                          className={`${socialBtnBase} border-fg/10 bg-fg/5 text-fg hover:border-brand-400/30 hover:bg-fg/10`}
                         >
-                          <EmailIcon className="text-coral-400" />
+                          <EmailIcon className="text-accent" />
                           Continue with Email
-                          <ArrowRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-coral-400" />
+                          <ArrowRight className="h-4 w-4 text-muted transition group-hover:translate-x-0.5 group-hover:text-accent" />
                         </motion.button>
                       </div>
                     </motion.div>

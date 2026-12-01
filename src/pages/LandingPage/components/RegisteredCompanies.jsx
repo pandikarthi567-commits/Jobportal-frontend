@@ -187,14 +187,14 @@ const RegisteredCompanies = () => {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 1, ease: "easeOut" }}
-          className="absolute left-16 top-10 h-72 w-72 rounded-full bg-coral-500/10 blur-3xl"
+          className="absolute left-16 top-10 h-72 w-72 rounded-full bg-brand-500/10 blur-3xl"
         />
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 1, delay: 0.15, ease: "easeOut" }}
-          className="absolute bottom-0 right-10 h-80 w-80 rounded-full bg-coral-500/10 blur-3xl"
+          className="absolute bottom-0 right-10 h-80 w-80 rounded-full bg-brand-500/10 blur-3xl"
         />
       </div>
 
@@ -202,13 +202,13 @@ const RegisteredCompanies = () => {
         {showIndustriesSection && (
           <>
             <motion.div variants={fadeUp} className="mb-10 text-center">
-              <div className="mb-3 inline-flex rounded-full border border-violet-400/20 bg-violet-500/10 px-4 py-1.5 text-sm font-medium text-violet-300">
+              <div className="mb-3 inline-flex rounded-full border border-violet-400/20 bg-violet-500/10 px-4 py-1.5 text-sm font-medium text-info">
                 Registered industries
               </div>
-              <h2 className="text-3xl font-bold text-white md:text-4xl">
+              <h2 className="text-3xl font-bold text-fg md:text-4xl">
                 Explore companies by industry
               </h2>
-              <p className="mx-auto mt-4 max-w-2xl text-slate-400">
+              <p className="mx-auto mt-4 max-w-2xl text-muted">
                 Click any industry card to view all registered companies in that
                 industry.
               </p>
@@ -219,7 +219,7 @@ const RegisteredCompanies = () => {
                 <motion.button
                   variants={slideLeft}
                   onClick={() => scrollRow(industryScrollRef, "left", 300)}
-                  className="absolute left-0 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-dark-2/90 text-white shadow-xl transition hover:border-violet-400/40 hover:text-violet-300 md:flex"
+                  className="absolute left-0 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-fg/10 bg-panel/90 text-fg shadow-xl transition hover:border-violet-400/40 hover:text-info md:flex"
                 >
                   <ChevronLeft size={20} />
                 </motion.button>
@@ -235,10 +235,10 @@ const RegisteredCompanies = () => {
                       key={index}
                       variants={fadeUp}
                       custom={index}
-                      className="min-w-62.5 animate-pulse rounded-3xl border border-white/10 bg-white/4 p-5"
+                      className="min-w-62.5 animate-pulse rounded-3xl border border-fg/10 bg-fg/4 p-5"
                     >
-                      <div className="h-16 rounded-2xl bg-white/10" />
-                      <div className="mt-4 h-12 rounded-xl bg-white/10" />
+                      <div className="h-16 rounded-2xl bg-fg/10" />
+                      <div className="mt-4 h-12 rounded-xl bg-fg/10" />
                     </motion.div>
                   ))}
 
@@ -257,27 +257,27 @@ const RegisteredCompanies = () => {
                           `/industries/${encodeURIComponent(item.industry)}`
                         )
                       }
-                      className="min-w-62.5 cursor-pointer rounded-3xl border border-white/10 bg-white/4 p-5 backdrop-blur-xl transition-all duration-300 hover:border-violet-400/30 hover:shadow-[0_18px_40px_rgba(0,0,0,0.28)]"
+                      className="min-w-62.5 cursor-pointer rounded-3xl border border-fg/10 bg-fg/4 p-5 backdrop-blur-xl transition-all duration-300 hover:border-violet-400/30 hover:shadow-[0_18px_40px_rgba(0,0,0,0.28)]"
                     >
                       <div className="flex items-start justify-between gap-3">
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-violet-500/10 text-violet-300">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-violet-500/10 text-info">
                           <Layers3 className="h-5 w-5" />
                         </div>
 
-                        <span className="rounded-full border border-emerald-400/20 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+                        <span className="rounded-full border border-emerald-400/20 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-positive">
                           {item.count} companies
                         </span>
                       </div>
 
-                      <h3 className="mt-4 wrap-break-word text-xl font-semibold text-white">
+                      <h3 className="mt-4 wrap-break-word text-xl font-semibold text-fg">
                         {item.industry}
                       </h3>
 
-                      <p className="mt-2 wrap-break-word text-sm text-slate-400">
+                      <p className="mt-2 wrap-break-word text-sm text-muted">
                         View all registered companies in {item.industry}.
                       </p>
 
-                      <div className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-violet-300">
+                      <div className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-info">
                         Explore industry
                         <ArrowRight className="h-4 w-4" />
                       </div>
@@ -289,7 +289,7 @@ const RegisteredCompanies = () => {
                 <motion.button
                   variants={slideRight}
                   onClick={() => scrollRow(industryScrollRef, "right", 300)}
-                  className="absolute right-0 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-dark-2/90 text-white shadow-xl transition hover:border-violet-400/40 hover:text-violet-300 md:flex"
+                  className="absolute right-0 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-fg/10 bg-panel/90 text-fg shadow-xl transition hover:border-violet-400/40 hover:text-info md:flex"
                 >
                   <ChevronRight size={20} />
                 </motion.button>
@@ -303,7 +303,7 @@ const RegisteredCompanies = () => {
               >
                 <button
                   onClick={() => navigate("/industries")}
-                  className="rounded-full border border-violet-400/30 bg-violet-500/10 px-8 py-3 font-medium text-violet-300 transition hover:bg-violet-500/20"
+                  className="rounded-full border border-violet-400/30 bg-violet-500/10 px-8 py-3 font-medium text-info transition hover:bg-violet-500/20"
                 >
                   View all industries
                 </button>
@@ -315,13 +315,13 @@ const RegisteredCompanies = () => {
         {showCompaniesSection && (
           <>
             <motion.div variants={fadeUp} className="mb-10 text-center">
-              <div className="mb-3 inline-flex rounded-full border border-coral-400/20 bg-coral-500/10 px-4 py-1.5 text-sm font-medium text-coral-300">
+              <div className="mb-3 inline-flex rounded-full border border-brand-400/20 bg-brand-500/10 px-4 py-1.5 text-sm font-medium text-accent">
                 Verified employers
               </div>
-              <h2 className="text-3xl font-bold text-white md:text-4xl">
+              <h2 className="text-3xl font-bold text-fg md:text-4xl">
                 Registered companies actively hiring
               </h2>
-              <p className="mx-auto mt-4 max-w-2xl text-slate-400">
+              <p className="mx-auto mt-4 max-w-2xl text-muted">
                 These companies are coming directly from your recruiter
                 database.
               </p>
@@ -332,7 +332,7 @@ const RegisteredCompanies = () => {
                 <motion.button
                   variants={slideLeft}
                   onClick={() => scrollRow(companyScrollRef, "left", 320)}
-                  className="absolute left-0 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-dark-2/90 text-white shadow-xl transition hover:border-coral-400/40 hover:text-coral-300 md:flex"
+                  className="absolute left-0 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-fg/10 bg-panel/90 text-fg shadow-xl transition hover:border-brand-400/40 hover:text-accent md:flex"
                 >
                   <ChevronLeft size={20} />
                 </motion.button>
@@ -348,12 +348,12 @@ const RegisteredCompanies = () => {
                       key={index}
                       variants={fadeUp}
                       custom={index}
-                      className="min-w-70 animate-pulse rounded-3xl border border-white/10 bg-white/4 p-5 backdrop-blur-xl"
+                      className="min-w-70 animate-pulse rounded-3xl border border-fg/10 bg-fg/4 p-5 backdrop-blur-xl"
                     >
-                      <div className="mb-5 h-28 rounded-3xl bg-white/10" />
-                      <div className="h-20 rounded-2xl bg-white/10" />
-                      <div className="mt-5 h-12 rounded-xl bg-white/10" />
-                      <div className="mt-6 h-10 rounded-xl bg-white/10" />
+                      <div className="mb-5 h-28 rounded-3xl bg-fg/10" />
+                      <div className="h-20 rounded-2xl bg-fg/10" />
+                      <div className="mt-5 h-12 rounded-xl bg-fg/10" />
+                      <div className="mt-6 h-10 rounded-xl bg-fg/10" />
                     </motion.div>
                   ))}
 
@@ -367,9 +367,9 @@ const RegisteredCompanies = () => {
                       whileInView="visible"
                       viewport={{ once: true }}
                       whileHover={{ y: -8, scale: 1.01 }}
-                      className="min-w-70 rounded-3xl border border-white/10 bg-white/4 p-5 backdrop-blur-xl transition-all duration-300 hover:border-coral-400/30 hover:shadow-[0_18px_45px_rgba(0,0,0,0.35)]"
+                      className="min-w-70 rounded-3xl border border-fg/10 bg-fg/4 p-5 backdrop-blur-xl transition-all duration-300 hover:border-brand-400/30 hover:shadow-[0_18px_45px_rgba(0,0,0,0.35)]"
                     >
-                      <div className="mb-5 flex h-28 items-center justify-center rounded-3xl bg-white p-4 text-slate-900">
+                      <div className="mb-5 flex h-28 items-center justify-center rounded-3xl bg-panel p-4 text-fg">
                         <div className="text-center">
                           <img
                             src={company.logo}
@@ -385,44 +385,44 @@ const RegisteredCompanies = () => {
                         </div>
                       </div>
 
-                      <div className="rounded-2xl bg-white/5 p-4 text-center">
-                        <h3 className="line-clamp-1 text-xl font-semibold text-white">
+                      <div className="rounded-2xl bg-fg/5 p-4 text-center">
+                        <h3 className="line-clamp-1 text-xl font-semibold text-fg">
                           {company.companyName}
                         </h3>
 
-                        <div className="mt-2 flex items-center justify-center gap-2 text-sm text-slate-300">
+                        <div className="mt-2 flex items-center justify-center gap-2 text-sm text-secondary">
                           <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
                           <span>{company.rating}</span>
-                          <span className="text-slate-500">
+                          <span className="text-muted">
                             {company.reviews} reviews
                           </span>
                         </div>
                       </div>
 
                       <div className="mt-5 space-y-3">
-                        <div className="flex items-center gap-2 text-sm text-slate-400">
+                        <div className="flex items-center gap-2 text-sm text-muted">
                           <BriefcaseBusiness
                             size={16}
-                            className="shrink-0 text-coral-300"
+                            className="shrink-0 text-accent"
                           />
                           <span className="wrap-break-word">{company.industry}</span>
                         </div>
 
-                        <div className="flex items-center gap-2 text-sm text-slate-400">
-                          <Users size={16} className="shrink-0 text-teal-300" />
+                        <div className="flex items-center gap-2 text-sm text-muted">
+                          <Users size={16} className="shrink-0 text-positive" />
                           <span className="wrap-break-word">
                             {company.employeesRange} employees
                           </span>
                         </div>
                       </div>
 
-                      <p className="mt-4 min-h-12 wrap-break-word text-sm leading-6 text-slate-400">
+                      <p className="mt-4 min-h-12 wrap-break-word text-sm leading-6 text-muted">
                         Explore opportunities from {company.companyName} in{" "}
                         {company.industry}.
                       </p>
 
                       <div className="mt-6 flex items-center justify-between gap-3">
-                        <span className="rounded-full border border-coral-400/20 bg-coral-500/10 px-3 py-2 text-xs font-medium text-coral-300">
+                        <span className="rounded-full border border-brand-400/20 bg-brand-500/10 px-3 py-2 text-xs font-medium text-accent">
                           Hiring Now
                         </span>
 
@@ -434,7 +434,7 @@ const RegisteredCompanies = () => {
                               )}`
                             )
                           }
-                          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-coral-600 px-5 py-3 text-sm font-medium text-white transition hover:bg-coral-700"
+                          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-brand-600 px-5 py-3 text-sm font-medium text-white transition hover:bg-brand-700"
                         >
                           View jobs
                           <ArrowRight className="h-4 w-4" />
@@ -448,7 +448,7 @@ const RegisteredCompanies = () => {
                 <motion.button
                   variants={slideRight}
                   onClick={() => scrollRow(companyScrollRef, "right", 320)}
-                  className="absolute right-0 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-dark-2/90 text-white shadow-xl transition hover:border-coral-400/40 hover:text-coral-300 md:flex"
+                  className="absolute right-0 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-fg/10 bg-panel/90 text-fg shadow-xl transition hover:border-brand-400/40 hover:text-accent md:flex"
                 >
                   <ChevronRight size={20} />
                 </motion.button>
@@ -462,7 +462,7 @@ const RegisteredCompanies = () => {
               >
                 <button
                   onClick={() => navigate("/companies")}
-                  className="rounded-full border border-coral-400/30 bg-coral-500/10 px-8 py-3 font-medium text-coral-300 transition hover:bg-coral-500/20"
+                  className="rounded-full border border-brand-400/30 bg-brand-500/10 px-8 py-3 font-medium text-accent transition hover:bg-brand-500/20"
                 >
                   View all companies
                 </button>

@@ -202,24 +202,24 @@ const AdminSubscriptions = () => {
       value: summary.expiredSubscriptions,
       icon: Clock3,
       subtitle: "Need renewal or upgrade",
-      gradient: "from-amber-500 to-coral-500",
+      gradient: "from-amber-500 to-brand-500",
     },
     {
       title: "Revenue",
       value: currencyFormat(summary.totalRevenue),
       icon: CreditCard,
       subtitle: "Total subscription earnings",
-      gradient: "from-coral-500 to-coral-500",
+      gradient: "from-brand-500 to-brand-500",
     },
   ];
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen bg-canvas text-fg">
       <AdminSidebar />
 
       <div className="ml-0 min-h-screen md:ml-64">
         <div className="relative overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,75,50,0.18),transparent_28%),radial-gradient(circle_at_left,rgba(168,85,247,0.14),transparent_24%),radial-gradient(circle_at_bottom,rgba(16,185,129,0.12),transparent_20%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(18,103,95,0.18),transparent_28%),radial-gradient(circle_at_left,rgba(168,85,247,0.14),transparent_24%),radial-gradient(circle_at_bottom,rgba(16,185,129,0.12),transparent_20%)]" />
           <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-size-[38px_38px]" />
 
           <div className="relative z-10 p-5 sm:p-6 md:p-8 lg:p-10">
@@ -227,10 +227,10 @@ const AdminSubscriptions = () => {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="mb-8 flex flex-col gap-5 rounded-[28px] border border-white/10 bg-white/5 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)] backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between"
+              className="mb-8 flex flex-col gap-5 rounded-[28px] border border-fg/10 bg-fg/5 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)] backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between"
             >
               <div>
-                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-violet-400/20 bg-violet-500/10 px-4 py-1.5 text-sm text-violet-300">
+                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-violet-400/20 bg-violet-500/10 px-4 py-1.5 text-sm text-info">
                   <ShieldCheck size={16} />
                   Recruiter Subscription Management
                 </div>
@@ -238,7 +238,7 @@ const AdminSubscriptions = () => {
                 <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
                   Subscription Details
                 </h1>
-                <p className="mt-2 max-w-2xl text-sm text-slate-300 sm:text-base">
+                <p className="mt-2 max-w-2xl text-sm text-secondary sm:text-base">
                   View recruiter plans, active subscriptions, expiry dates, and
                   subscription revenue.
                 </p>
@@ -247,7 +247,7 @@ const AdminSubscriptions = () => {
               <button
                 type="button"
                 onClick={() => fetchSubscriptions(true)}
-                className="group flex h-14 w-14 items-center justify-center self-start rounded-2xl border border-white/10 bg-white/10 text-violet-300 transition hover:bg-white/15 lg:self-auto"
+                className="group flex h-14 w-14 items-center justify-center self-start rounded-2xl border border-fg/10 bg-fg/10 text-info transition hover:bg-fg/15 lg:self-auto"
               >
                 <motion.div
                   animate={refreshing ? { rotate: 360 } : { rotate: 0 }}
@@ -266,7 +266,7 @@ const AdminSubscriptions = () => {
               <motion.div
                 initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mb-6 flex items-center gap-3 rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300"
+                className="mb-6 flex items-center gap-3 rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-danger"
               >
                 <AlertCircle size={18} />
                 <span>{error}</span>
@@ -284,20 +284,20 @@ const AdminSubscriptions = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.08, duration: 0.5 }}
                     whileHover={{ y: -6, scale: 1.01 }}
-                    className="group relative overflow-hidden rounded-[28px] border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur-xl"
+                    className="group relative overflow-hidden rounded-[28px] border border-fg/10 bg-fg/5 p-6 shadow-2xl backdrop-blur-xl"
                   >
                     <div
                       className={`absolute inset-0 bg-linear-to-br ${card.gradient} opacity-[0.08] transition duration-500 group-hover:opacity-[0.14]`}
                     />
                     <div className="relative z-10 flex items-start justify-between gap-4">
                       <div>
-                        <p className="text-sm font-medium text-slate-300">
+                        <p className="text-sm font-medium text-secondary">
                           {card.title}
                         </p>
                         <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
                           {loading ? "..." : card.value}
                         </h2>
-                        <p className="mt-2 text-sm text-slate-400">
+                        <p className="mt-2 text-sm text-muted">
                           {card.subtitle}
                         </p>
                       </div>
@@ -309,7 +309,7 @@ const AdminSubscriptions = () => {
                       </div>
                     </div>
 
-                    <div className="relative z-10 mt-6 flex items-center gap-2 text-sm text-violet-300">
+                    <div className="relative z-10 mt-6 flex items-center gap-2 text-sm text-info">
                       <ArrowUpRight size={16} />
                       Subscription insight
                     </div>
@@ -322,11 +322,11 @@ const AdminSubscriptions = () => {
               <motion.div
                 initial={{ opacity: 0, y: 22 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="xl:col-span-1 rounded-[28px] border border-white/10 bg-white/5 p-6 shadow-[0_10px_45px_rgba(0,0,0,0.24)] backdrop-blur-xl"
+                className="xl:col-span-1 rounded-[28px] border border-fg/10 bg-fg/5 p-6 shadow-[0_10px_45px_rgba(0,0,0,0.24)] backdrop-blur-xl"
               >
                 <div className="mb-6">
                   <h3 className="text-xl font-semibold">Plan Summary</h3>
-                  <p className="mt-1 text-sm text-slate-400">
+                  <p className="mt-1 text-sm text-muted">
                     Recruiter count and revenue by plan
                   </p>
                 </div>
@@ -336,20 +336,20 @@ const AdminSubscriptions = () => {
                     planStats.map((plan) => (
                       <div
                         key={plan.planName}
-                        className="rounded-2xl border border-white/10 bg-slate-900/40 p-4"
+                        className="rounded-2xl border border-fg/10 bg-panel/40 p-4"
                       >
                         <div className="flex items-center justify-between">
                           <div>
-                            <p className="text-base font-semibold text-white">
+                            <p className="text-base font-semibold text-fg">
                               {plan.planName}
                             </p>
-                            <p className="mt-1 text-sm text-slate-400">
+                            <p className="mt-1 text-sm text-muted">
                               {plan.count} recruiter{plan.count !== 1 ? "s" : ""}
                             </p>
                           </div>
                           <div className="text-right">
-                            <p className="text-sm text-slate-400">Revenue</p>
-                            <p className="text-lg font-bold text-coral-300">
+                            <p className="text-sm text-muted">Revenue</p>
+                            <p className="text-lg font-bold text-accent">
                               {currencyFormat(plan.revenue)}
                             </p>
                           </div>
@@ -357,7 +357,7 @@ const AdminSubscriptions = () => {
                       </div>
                     ))
                   ) : (
-                    <div className="rounded-2xl border border-dashed border-white/10 bg-slate-900/30 p-8 text-center text-slate-400">
+                    <div className="rounded-2xl border border-dashed border-fg/10 bg-panel/30 p-8 text-center text-muted">
                       No plan data found.
                     </div>
                   )}
@@ -367,27 +367,27 @@ const AdminSubscriptions = () => {
               <motion.div
                 initial={{ opacity: 0, y: 22 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="xl:col-span-2 rounded-[28px] border border-white/10 bg-white/5 p-6 shadow-[0_10px_45px_rgba(0,0,0,0.24)] backdrop-blur-xl"
+                className="xl:col-span-2 rounded-[28px] border border-fg/10 bg-fg/5 p-6 shadow-[0_10px_45px_rgba(0,0,0,0.24)] backdrop-blur-xl"
               >
                 <div className="mb-6 flex items-center justify-between">
                   <div>
                     <h3 className="text-xl font-semibold">
                       Recruiter Subscription List
                     </h3>
-                    <p className="mt-1 text-sm text-slate-400">
+                    <p className="mt-1 text-sm text-muted">
                       Complete recruiter plan details
                     </p>
                   </div>
-                  <div className="rounded-xl border border-coral-400/20 bg-coral-500/10 px-3 py-1 text-xs text-coral-300">
+                  <div className="rounded-xl border border-brand-400/20 bg-brand-500/10 px-3 py-1 text-xs text-accent">
                     Total: {subscriptions.length}
                   </div>
                 </div>
 
-                <div className="overflow-hidden rounded-2xl border border-white/10">
+                <div className="overflow-hidden rounded-2xl border border-fg/10">
                   <div className="overflow-x-auto">
                     <table className="min-w-full text-left">
-                      <thead className="bg-slate-900/70">
-                        <tr className="text-sm text-slate-300">
+                      <thead className="bg-panel/70">
+                        <tr className="text-sm text-secondary">
                           <th className="px-4 py-4 font-medium">Recruiter</th>
                           <th className="px-4 py-4 font-medium">Plan</th>
                           <th className="px-4 py-4 font-medium">Amount</th>
@@ -402,32 +402,32 @@ const AdminSubscriptions = () => {
                           subscriptions.map((item) => (
                             <tr
                               key={item.id}
-                              className="border-t border-white/10 bg-white/2 text-sm text-slate-200 transition hover:bg-white/5"
+                              className="border-t border-fg/10 bg-fg/2 text-sm text-secondary transition hover:bg-fg/5"
                             >
                               <td className="px-4 py-4">
                                 <div>
-                                  <p className="font-medium text-white">
+                                  <p className="font-medium text-fg">
                                     {item.recruiterName}
                                   </p>
-                                  <p className="text-xs text-slate-400">
+                                  <p className="text-xs text-muted">
                                     {item.email}
                                   </p>
                                 </div>
                               </td>
                               <td className="px-4 py-4">
-                                <span className="rounded-full border border-violet-500/20 bg-violet-500/10 px-3 py-1 text-xs text-violet-300">
+                                <span className="rounded-full border border-violet-500/20 bg-violet-500/10 px-3 py-1 text-xs text-info">
                                   {item.planName}
                                 </span>
                               </td>
-                              <td className="px-4 py-4 font-semibold text-emerald-300">
+                              <td className="px-4 py-4 font-semibold text-positive">
                                 {currencyFormat(item.amount)}
                               </td>
                               <td className="px-4 py-4">
                                 <span
                                   className={`rounded-full px-3 py-1 text-xs font-medium ${
                                     String(item.status).toLowerCase() === "active"
-                                      ? "border border-emerald-500/20 bg-emerald-500/10 text-emerald-300"
-                                      : "border border-amber-500/20 bg-amber-500/10 text-amber-300"
+                                      ? "border border-emerald-500/20 bg-emerald-500/10 text-positive"
+                                      : "border border-amber-500/20 bg-amber-500/10 text-caution"
                                   }`}
                                 >
                                   {item.status}
@@ -437,7 +437,7 @@ const AdminSubscriptions = () => {
                                 <div className="flex items-center gap-2">
                                   <CalendarDays
                                     size={14}
-                                    className="text-slate-400"
+                                    className="text-muted"
                                   />
                                   {formatDate(item.startDate)}
                                 </div>
@@ -446,17 +446,17 @@ const AdminSubscriptions = () => {
                                 <div className="flex items-center gap-2">
                                   <CalendarDays
                                     size={14}
-                                    className="text-slate-400"
+                                    className="text-muted"
                                   />
                                   {formatDate(item.expiryDate)}
                                 </div>
                               </td>
                               <td className="px-4 py-4">
                                 <div>
-                                  <p className="text-slate-200">
+                                  <p className="text-secondary">
                                     {item.paymentStatus}
                                   </p>
-                                  <p className="text-xs text-slate-400">
+                                  <p className="text-xs text-muted">
                                     {item.paymentMethod}
                                   </p>
                                 </div>
@@ -467,7 +467,7 @@ const AdminSubscriptions = () => {
                           <tr>
                             <td
                               colSpan="7"
-                              className="px-4 py-10 text-center text-slate-400"
+                              className="px-4 py-10 text-center text-muted"
                             >
                               {loading
                                 ? "Loading subscription records..."

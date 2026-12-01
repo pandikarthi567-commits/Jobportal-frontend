@@ -58,12 +58,12 @@ const RoleCategoryFilter = ({ selected = [], setSelected }) => {
   return (
     <>
       <div className="mt-6">
-        <h3 className="mb-3 text-sm font-semibold text-white">Role Category</h3>
+        <h3 className="mb-3 text-sm font-semibold text-fg">Role Category</h3>
 
         {loading ? (
-          <p className="text-sm text-slate-400">Loading...</p>
+          <p className="text-sm text-muted">Loading...</p>
         ) : firstFour.length === 0 ? (
-          <p className="text-sm text-slate-500">No role categories found</p>
+          <p className="text-sm text-muted">No role categories found</p>
         ) : (
           <div className="space-y-2">
             {firstFour.map((role, index) => {
@@ -72,19 +72,19 @@ const RoleCategoryFilter = ({ selected = [], setSelected }) => {
               return (
                 <label
                   key={role._id || roleName || index}
-                  className="flex cursor-pointer items-center justify-between text-sm text-slate-300"
+                  className="flex cursor-pointer items-center justify-between text-sm text-secondary"
                 >
                   <div className="flex items-center gap-2">
                     <input
                       type="checkbox"
                       checked={safeSelected.includes(roleName)}
                       onChange={() => toggleOption(roleName)}
-                      className="accent-coral-500"
+                      className="accent-brand-500"
                     />
                     <span>{roleName}</span>
                   </div>
 
-                  <span className="text-slate-400">({role.count || 0})</span>
+                  <span className="text-muted">({role.count || 0})</span>
                 </label>
               );
             })}
@@ -92,7 +92,7 @@ const RoleCategoryFilter = ({ selected = [], setSelected }) => {
         )}
 
         {safeSelected.length > 0 && (
-          <p className="mt-2 text-xs text-coral-400">
+          <p className="mt-2 text-xs text-accent">
             {safeSelected.length} selected
           </p>
         )}
@@ -101,7 +101,7 @@ const RoleCategoryFilter = ({ selected = [], setSelected }) => {
           <button
             type="button"
             onClick={() => setShowPopup(true)}
-            className="mt-3 text-sm font-medium text-coral-400 hover:text-coral-300"
+            className="mt-3 text-sm font-medium text-accent hover:text-accent"
           >
             View More
           </button>

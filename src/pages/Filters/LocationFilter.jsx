@@ -85,26 +85,26 @@ const LocationFilter = ({ filters, setFilters, userLocation }) => {
   return (
     <div className="mb-6">
       <div className="mb-3 flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-white">Location</h3>
+        <h3 className="text-sm font-semibold text-fg">Location</h3>
 
         {activeCount > 0 && (
-          <span className="rounded-full bg-coral-600 px-2 py-1 text-xs text-white">
+          <span className="rounded-full bg-brand-600 px-2 py-1 text-xs text-white">
             {activeCount}
           </span>
         )}
       </div>
 
       {userLocation?.label && (
-        <div className="mb-4 rounded-xl border border-coral-500/20 bg-coral-500/10 p-3">
-          <p className="text-xs text-coral-300">Profile Location</p>
-          <p className="mt-1 text-sm font-medium text-white">
+        <div className="mb-4 rounded-xl border border-brand-500/20 bg-brand-500/10 p-3">
+          <p className="text-xs text-accent">Profile Location</p>
+          <p className="mt-1 text-sm font-medium text-fg">
             {userLocation.label}
           </p>
         </div>
       )}
 
       <div className="mb-5">
-        <h4 className="mb-3 text-sm font-medium text-slate-300">
+        <h4 className="mb-3 text-sm font-medium text-secondary">
           Distance Range
         </h4>
 
@@ -112,14 +112,14 @@ const LocationFilter = ({ filters, setFilters, userLocation }) => {
           {DISTANCE_OPTIONS.map((item) => (
             <label
               key={item.value}
-              className="flex cursor-pointer items-center justify-between text-sm text-slate-300"
+              className="flex cursor-pointer items-center justify-between text-sm text-secondary"
             >
               <div className="flex items-center gap-2">
                 <input
                   type="checkbox"
                   checked={selectedDistance === item.value}
                   onChange={() => handleDistanceChange(item.value)}
-                  className="accent-coral-500"
+                  className="accent-brand-500"
                 />
                 <span>{item.label}</span>
               </div>
@@ -129,27 +129,27 @@ const LocationFilter = ({ filters, setFilters, userLocation }) => {
       </div>
 
       {loading ? (
-        <p className="text-sm text-slate-400">Loading...</p>
+        <p className="text-sm text-muted">Loading...</p>
       ) : topLocations.length === 0 ? (
-        <p className="text-sm text-slate-500">No locations found</p>
+        <p className="text-sm text-muted">No locations found</p>
       ) : (
         <div className="space-y-2">
           {topLocations.map((loc) => (
             <label
               key={loc.name}
-              className="flex cursor-pointer items-center justify-between text-sm text-slate-300"
+              className="flex cursor-pointer items-center justify-between text-sm text-secondary"
             >
               <div className="flex items-center gap-2">
                 <input
                   type="checkbox"
                   checked={selectedLocations.includes(loc.name)}
                   onChange={() => toggleLocation(loc.name)}
-                  className="accent-coral-500"
+                  className="accent-brand-500"
                 />
                 <span>{loc.name}</span>
               </div>
 
-              <span className="text-xs text-slate-400">({loc.count || 0})</span>
+              <span className="text-xs text-muted">({loc.count || 0})</span>
             </label>
           ))}
         </div>
@@ -159,7 +159,7 @@ const LocationFilter = ({ filters, setFilters, userLocation }) => {
         <button
           type="button"
           onClick={() => setShowPopup(true)}
-          className="mt-3 text-sm font-medium text-coral-400 hover:text-coral-300"
+          className="mt-3 text-sm font-medium text-accent hover:text-accent"
         >
           View More
         </button>

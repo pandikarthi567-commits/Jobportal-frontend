@@ -67,7 +67,7 @@ const InternshipsModal = ({ isOpen, onClose, onSave, initialData }) => {
   };
 
   const inputClass =
-    "w-full rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-white outline-none placeholder:text-slate-500 focus:border-coral-500";
+    "w-full rounded-2xl border border-fg/10 bg-fg/[0.03] p-3 text-fg outline-none placeholder:text-muted focus:border-brand-500";
 
   return ReactDOM.createPortal(
     <AnimatePresence>
@@ -83,21 +83,21 @@ const InternshipsModal = ({ isOpen, onClose, onSave, initialData }) => {
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="relative flex max-h-[90vh] w-full max-w-3xl flex-col rounded-3xl border border-white/10 bg-dark-3 shadow-2xl"
+            className="relative flex max-h-[90vh] w-full max-w-3xl flex-col rounded-3xl border border-fg/10 bg-raised shadow-2xl"
           >
             <button
               type="button"
               onClick={onClose}
-              className="absolute right-5 top-5 rounded-xl p-2 text-slate-400 transition hover:bg-white/5 hover:text-white"
+              className="absolute right-5 top-5 rounded-xl p-2 text-muted transition hover:bg-fg/5 hover:text-fg"
             >
               <X size={22} />
             </button>
 
             <div className="px-8 pb-2 pt-8">
-              <h2 className="mb-2 text-2xl font-bold text-white">
+              <h2 className="mb-2 text-2xl font-bold text-fg">
                 Project Details
               </h2>
-              <p className="text-sm text-slate-400">
+              <p className="text-sm text-muted">
                 Showcase your professional exposure and key contributions.
               </p>
             </div>
@@ -105,7 +105,7 @@ const InternshipsModal = ({ isOpen, onClose, onSave, initialData }) => {
             <div className="flex-1 overflow-y-auto px-8 pb-8 pt-6">
               <div className="space-y-6">
                 <div>
-                  <label className="mb-2 block text-sm text-slate-300">
+                  <label className="mb-2 block text-sm text-secondary">
                     Company name
                   </label>
                   <input
@@ -118,7 +118,7 @@ const InternshipsModal = ({ isOpen, onClose, onSave, initialData }) => {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm text-slate-300">
+                  <label className="mb-2 block text-sm text-secondary">
                     Project name
                   </label>
                   <input
@@ -131,7 +131,7 @@ const InternshipsModal = ({ isOpen, onClose, onSave, initialData }) => {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm text-slate-300">
+                  <label className="mb-2 block text-sm text-secondary">
                     Describe your work
                   </label>
                   <textarea
@@ -144,7 +144,7 @@ const InternshipsModal = ({ isOpen, onClose, onSave, initialData }) => {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm text-slate-300">
+                  <label className="mb-2 block text-sm text-secondary">
                     Key skills (optional)
                   </label>
                   <input
@@ -157,7 +157,7 @@ const InternshipsModal = ({ isOpen, onClose, onSave, initialData }) => {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm text-slate-300">
+                  <label className="mb-2 block text-sm text-secondary">
                     Project URL (optional)
                   </label>
                   <input
@@ -171,18 +171,18 @@ const InternshipsModal = ({ isOpen, onClose, onSave, initialData }) => {
               </div>
             </div>
 
-            <div className="flex justify-end gap-4 border-t border-white/10 px-8 py-6">
+            <div className="flex justify-end gap-4 border-t border-fg/10 px-8 py-6">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-5 py-2.5 text-sm font-medium text-slate-400 transition hover:text-white"
+                className="px-5 py-2.5 text-sm font-medium text-muted transition hover:text-fg"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleSave}
-                className="rounded-2xl bg-coral-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-coral-500"
+                className="rounded-2xl bg-brand-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-brand-500"
               >
                 Save
               </button>

@@ -20,18 +20,18 @@ import { BASE_URL } from "../utils/apiPaths";
 const AnimatedBackground = () => {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,75,50,0.12),transparent_28%),radial-gradient(circle_at_bottom_right,rgba(16,185,129,0.12),transparent_28%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(18,103,95,0.12),transparent_28%),radial-gradient(circle_at_bottom_right,rgba(16,185,129,0.12),transparent_28%)]" />
 
       <motion.div
         animate={{ x: [0, 40, -20, 0], y: [0, -30, 20, 0] }}
         transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute rounded-full -top-20 -left-16 h-72 w-72 bg-coral-500/20 blur-3xl"
+        className="absolute rounded-full -top-20 -left-16 h-72 w-72 bg-brand-500/20 blur-3xl"
       />
 
       <motion.div
         animate={{ x: [0, -30, 20, 0], y: [0, 25, -20, 0] }}
         transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute rounded-full top-1/3 -right-16 h-80 w-80 bg-coral-500/15 blur-3xl"
+        className="absolute rounded-full top-1/3 -right-16 h-80 w-80 bg-brand-500/15 blur-3xl"
       />
 
       <motion.div
@@ -184,14 +184,14 @@ const Login = () => {
 
   if (formState.success) {
     return (
-      <div className="relative flex items-center justify-center min-h-screen px-4 overflow-hidden bg-slate-950">
+      <div className="relative flex items-center justify-center min-h-screen px-4 overflow-hidden bg-canvas">
         <AnimatedBackground />
 
         <motion.div
           initial={{ opacity: 0, scale: 0.88, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="relative z-10 w-full max-w-md overflow-hidden rounded-3xl border border-white/10 bg-white/10 p-8 text-center shadow-[0_25px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
+          className="relative z-10 w-full max-w-md overflow-hidden rounded-3xl border border-fg/10 bg-fg/10 p-8 text-center shadow-[0_25px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
         >
           <motion.div
             initial={{ scale: 0.7, opacity: 0 }}
@@ -202,13 +202,13 @@ const Login = () => {
             <CheckCircle2 className="w-10 h-10 text-emerald-400" />
           </motion.div>
 
-          <h2 className="text-3xl font-bold text-white">Login Successful</h2>
-          <p className="mt-3 text-sm leading-6 text-slate-300">
+          <h2 className="text-3xl font-bold text-fg">Login Successful</h2>
+          <p className="mt-3 text-sm leading-6 text-secondary">
             Welcome back to your account. Redirecting to your dashboard...
           </p>
 
           <div className="flex justify-center mt-6">
-            <Loader2 className="w-6 h-6 animate-spin text-coral-400" />
+            <Loader2 className="w-6 h-6 animate-spin text-accent" />
           </div>
         </motion.div>
       </div>
@@ -216,7 +216,7 @@ const Login = () => {
   }
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-slate-950">
+    <div className="relative min-h-screen overflow-hidden bg-canvas">
       <AnimatedBackground />
 
       <div className="relative z-10 flex items-center justify-center min-h-screen px-4 py-10">
@@ -224,11 +224,11 @@ const Login = () => {
           initial={{ opacity: 0, y: 35 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="grid w-full max-w-6xl overflow-hidden rounded-4xl border border-white/10 bg-white/5 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid-cols-2"
+          className="grid w-full max-w-6xl overflow-hidden rounded-4xl border border-fg/10 bg-fg/5 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid-cols-2"
         >
           <div className="relative hidden overflow-hidden lg:flex">
-            <div className="absolute inset-0 bg-linear-to-br from-coral-500/20 via-coral-500/10 to-emerald-500/10" />
-            <div className="absolute rounded-full -left-16 top-16 h-72 w-72 bg-coral-500/20 blur-3xl" />
+            <div className="absolute inset-0 bg-linear-to-br from-brand-500/20 via-brand-500/10 to-emerald-500/10" />
+            <div className="absolute rounded-full -left-16 top-16 h-72 w-72 bg-brand-500/20 blur-3xl" />
             <div className="absolute rounded-full bottom-10 right-10 h-72 w-72 bg-emerald-500/20 blur-3xl" />
 
             <div className="relative z-10 flex flex-col justify-between w-full p-10">
@@ -239,14 +239,14 @@ const Login = () => {
                   transition={{ delay: 0.15, duration: 0.6 }}
                   className="flex items-center gap-3 mb-8"
                 >
-                  <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-white/10 ring-1 ring-white/15">
-                    <Briefcase className="w-6 h-6 text-coral-300" />
+                  <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-fg/10 ring-1 ring-fg/15">
+                    <Briefcase className="w-6 h-6 text-accent" />
                   </div>
                   <div>
-                    <h1 className="text-xl font-bold tracking-wide text-white">
+                    <h1 className="text-xl font-bold tracking-wide text-fg">
                       JobPortal
                     </h1>
-                    <p className="text-sm text-slate-300">
+                    <p className="text-sm text-secondary">
                       Smart careers start here
                     </p>
                   </div>
@@ -256,7 +256,7 @@ const Login = () => {
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2, duration: 0.7 }}
-                  className="max-w-md text-4xl font-bold leading-tight text-white"
+                  className="max-w-md text-4xl font-bold leading-tight text-fg"
                 >
                   Build your future with a modern hiring platform.
                 </motion.h2>
@@ -265,7 +265,7 @@ const Login = () => {
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3, duration: 0.7 }}
-                  className="max-w-lg mt-5 text-base leading-7 text-slate-300"
+                  className="max-w-lg mt-5 text-base leading-7 text-secondary"
                 >
                   Access jobs, track applications, manage hiring workflows,
                   and connect talent with opportunity through a clean and
@@ -279,14 +279,14 @@ const Login = () => {
                 transition={{ delay: 0.45, duration: 0.7 }}
                 className="grid gap-4"
               >
-                <div className="p-4 border rounded-2xl border-white/10 bg-white/10">
+                <div className="p-4 border rounded-2xl border-fg/10 bg-fg/10">
                   <div className="flex items-start gap-3">
                     <BadgeCheck className="mt-0.5 h-5 w-5 text-emerald-400" />
                     <div>
-                      <h3 className="font-semibold text-white">
+                      <h3 className="font-semibold text-fg">
                         Secure Login Access
                       </h3>
-                      <p className="mt-1 text-sm text-slate-300">
+                      <p className="mt-1 text-sm text-secondary">
                         Your credentials are safely handled for protected access
                         to your dashboard.
                       </p>
@@ -294,14 +294,14 @@ const Login = () => {
                   </div>
                 </div>
 
-                <div className="p-4 border rounded-2xl border-white/10 bg-white/10">
+                <div className="p-4 border rounded-2xl border-fg/10 bg-fg/10">
                   <div className="flex items-start gap-3">
-                    <Briefcase className="mt-0.5 h-5 w-5 text-coral-400" />
+                    <Briefcase className="mt-0.5 h-5 w-5 text-accent" />
                     <div>
-                      <h3 className="font-semibold text-white">
+                      <h3 className="font-semibold text-fg">
                         For Recruiters & Job Seekers
                       </h3>
-                      <p className="mt-1 text-sm text-slate-300">
+                      <p className="mt-1 text-sm text-secondary">
                         One platform for posting jobs, applying faster, and
                         managing career growth professionally.
                       </p>
@@ -324,7 +324,7 @@ const Login = () => {
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2, duration: 0.55 }}
-                  className="text-3xl font-bold text-white"
+                  className="text-3xl font-bold text-fg"
                 >
                   Welcome back
                 </motion.h2>
@@ -333,7 +333,7 @@ const Login = () => {
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.28, duration: 0.55 }}
-                  className="mt-2 text-sm text-slate-400"
+                  className="mt-2 text-sm text-muted"
                 >
                   Please sign in to continue to your account
                 </motion.p>
@@ -345,12 +345,12 @@ const Login = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3, duration: 0.5 }}
                 >
-                  <label className="block mb-2 text-sm font-medium text-slate-200">
+                  <label className="block mb-2 text-sm font-medium text-secondary">
                     Email Address
                   </label>
 
                   <div className="relative group">
-                    <Mail className="absolute w-5 h-5 transition-colors -translate-y-1/2 left-4 top-1/2 text-slate-400 group-focus-within:text-coral-400" />
+                    <Mail className="absolute w-5 h-5 transition-colors -translate-y-1/2 left-4 top-1/2 text-muted group-focus-within:text-accent" />
                     <input
                       type="email"
                       name="email"
@@ -358,7 +358,7 @@ const Login = () => {
                       onChange={handleInputChange}
                       placeholder="Enter your email"
                       autoComplete="email"
-                      className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-4 text-white outline-none transition-all duration-300 placeholder:text-slate-500 focus:border-coral-400/60 focus:bg-white/8 focus:ring-4 focus:ring-coral-500/10"
+                      className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3.5 pl-12 pr-4 text-fg outline-none transition-all duration-300 placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/8 focus:ring-4 focus:ring-brand-500/10"
                     />
                   </div>
 
@@ -383,20 +383,20 @@ const Login = () => {
                   transition={{ delay: 0.38, duration: 0.5 }}
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <label className="block text-sm font-medium text-slate-200">
+                    <label className="block text-sm font-medium text-secondary">
                       Password
                     </label>
 
                     <Link
                       to="/forgot-password"
-                      className="text-xs font-medium transition text-coral-400 hover:text-coral-300"
+                      className="text-xs font-medium transition text-accent hover:text-accent"
                     >
                       Forgot password?
                     </Link>
                   </div>
 
                   <div className="relative group">
-                    <Lock className="absolute w-5 h-5 transition-colors -translate-y-1/2 left-4 top-1/2 text-slate-400 group-focus-within:text-coral-400" />
+                    <Lock className="absolute w-5 h-5 transition-colors -translate-y-1/2 left-4 top-1/2 text-muted group-focus-within:text-accent" />
 
                     <input
                       type={formState.showPassword ? "text" : "password"}
@@ -405,7 +405,7 @@ const Login = () => {
                       onChange={handleInputChange}
                       placeholder="Enter your password"
                       autoComplete="current-password"
-                      className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-12 text-white outline-none transition-all duration-300 placeholder:text-slate-500 focus:border-coral-400/60 focus:bg-white/8 focus:ring-4 focus:ring-coral-500/10"
+                      className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3.5 pl-12 pr-12 text-fg outline-none transition-all duration-300 placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/8 focus:ring-4 focus:ring-brand-500/10"
                     />
 
                     <button
@@ -416,7 +416,7 @@ const Login = () => {
                           showPassword: !prev.showPassword,
                         }))
                       }
-                      className="absolute transition -translate-y-1/2 right-4 top-1/2 text-slate-400 hover:text-coral-400"
+                      className="absolute transition -translate-y-1/2 right-4 top-1/2 text-muted hover:text-accent"
                     >
                       {formState.showPassword ? (
                         <EyeOff className="w-5 h-5" />
@@ -447,7 +447,7 @@ const Login = () => {
                       initial={{ opacity: 0, y: -6 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
-                      className="px-4 py-3 text-sm border rounded-2xl border-rose-500/20 bg-rose-500/10 text-rose-300"
+                      className="px-4 py-3 text-sm border rounded-2xl border-rose-500/20 bg-rose-500/10 text-danger"
                     >
                       <div className="flex items-start gap-2">
                         <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -465,7 +465,7 @@ const Login = () => {
                   whileTap={{ scale: 0.985 }}
                   type="submit"
                   disabled={formState.loading}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-3.5 font-semibold text-slate-950 shadow-lg shadow-coral-500/20 transition disabled:cursor-not-allowed disabled:opacity-70"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-3.5 font-semibold text-on-bright shadow-lg shadow-brand-500/20 transition disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {formState.loading ? (
                     <>
@@ -481,12 +481,12 @@ const Login = () => {
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.58, duration: 0.5 }}
-                  className="pt-2 text-sm text-center text-slate-400"
+                  className="pt-2 text-sm text-center text-muted"
                 >
                   Don&apos;t have an account?{" "}
                   <Link
                     to="/signup"
-                    className="font-semibold transition text-coral-400 hover:text-coral-300"
+                    className="font-semibold transition text-accent hover:text-accent"
                   >
                     Create account
                   </Link>

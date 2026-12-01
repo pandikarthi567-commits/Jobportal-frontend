@@ -33,7 +33,7 @@ const OAuthSuccess = () => {
   }, [location.search, navigate]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-950 text-white">
+    <div className="flex min-h-screen items-center justify-center bg-canvas text-fg">
       Redirecting...
     </div>
   );

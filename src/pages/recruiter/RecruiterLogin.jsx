@@ -137,41 +137,41 @@ const RecruiterLogin = () => {
 
   if (formState.success) {
     return (
-      <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-950 px-4">
+      <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-canvas px-4">
         <motion.div
           initial={{ opacity: 0, scale: 0.88, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.55, ease: "easeOut" }}
-          className="relative z-10 w-full max-w-md rounded-3xl border border-coral-500/20 bg-slate-900/75 p-8 text-center shadow-[0_25px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
+          className="relative z-10 w-full max-w-md rounded-3xl border border-brand-500/20 bg-panel/75 p-8 text-center shadow-[0_25px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
         >
           <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-emerald-500/15 ring-1 ring-emerald-400/30">
             <CheckCircle2 className="h-10 w-10 text-emerald-400" />
           </div>
 
-          <h2 className="text-3xl font-bold text-white">Welcome Recruiter</h2>
-          <p className="mt-3 text-sm leading-6 text-slate-300">
+          <h2 className="text-3xl font-bold text-fg">Welcome Recruiter</h2>
+          <p className="mt-3 text-sm leading-6 text-secondary">
             Login successful. Redirecting to your dashboard...
           </p>
 
-          <Loader2 className="mx-auto mt-6 h-6 w-6 animate-spin text-coral-400" />
+          <Loader2 className="mx-auto mt-6 h-6 w-6 animate-spin text-accent" />
         </motion.div>
       </div>
     );
   }
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-slate-950">
+    <div className="relative min-h-screen overflow-hidden bg-canvas">
       <div className="relative z-10 flex min-h-screen items-center justify-center px-4 py-10">
         <motion.div
           initial={{ opacity: 0, y: 35 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="grid w-full max-w-6xl overflow-hidden rounded-4xl border border-coral-500/15 bg-white/5 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid-cols-2"
+          className="grid w-full max-w-6xl overflow-hidden rounded-4xl border border-brand-500/15 bg-fg/5 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid-cols-2"
         >
           {/* Left Panel */}
           <div className="relative hidden overflow-hidden lg:flex">
-            <div className="absolute inset-0 bg-linear-to-br from-coral-500/20 via-coral-500/10 to-indigo-500/10" />
-            <div className="absolute -left-16 top-16 h-72 w-72 rounded-full bg-coral-500/20 blur-3xl" />
+            <div className="absolute inset-0 bg-linear-to-br from-brand-500/20 via-brand-500/10 to-indigo-500/10" />
+            <div className="absolute -left-16 top-16 h-72 w-72 rounded-full bg-brand-500/20 blur-3xl" />
             <div className="absolute bottom-10 right-10 h-72 w-72 rounded-full bg-indigo-500/20 blur-3xl" />
 
             <div className="relative z-10 flex w-full flex-col justify-between p-10">
@@ -182,14 +182,14 @@ const RecruiterLogin = () => {
                   transition={{ delay: 0.15, duration: 0.6 }}
                   className="mb-8 flex items-center gap-3"
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/15">
-                    <Building2 className="h-6 w-6 text-coral-300" />
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-fg/10 ring-1 ring-fg/15">
+                    <Building2 className="h-6 w-6 text-accent" />
                   </div>
                   <div>
-                    <h1 className="text-xl font-bold tracking-wide text-white">
+                    <h1 className="text-xl font-bold tracking-wide text-fg">
                       Recruiter Portal
                     </h1>
-                    <p className="text-sm text-slate-300">
+                    <p className="text-sm text-secondary">
                       Hire faster with confidence
                     </p>
                   </div>
@@ -199,7 +199,7 @@ const RecruiterLogin = () => {
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2, duration: 0.7 }}
-                  className="max-w-md text-4xl font-bold leading-tight text-white"
+                  className="max-w-md text-4xl font-bold leading-tight text-fg"
                 >
                   Access your hiring workspace with a secure recruiter login.
                 </motion.h2>
@@ -208,7 +208,7 @@ const RecruiterLogin = () => {
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3, duration: 0.7 }}
-                  className="mt-5 max-w-lg text-base leading-7 text-slate-300"
+                  className="mt-5 max-w-lg text-base leading-7 text-secondary"
                 >
                   Manage job postings, shortlist applicants, track hiring
                   progress, and build your talent pipeline from one place.
@@ -221,14 +221,14 @@ const RecruiterLogin = () => {
                 transition={{ delay: 0.42, duration: 0.7 }}
                 className="grid gap-4"
               >
-                <div className="rounded-2xl border border-white/10 bg-white/10 p-4">
+                <div className="rounded-2xl border border-fg/10 bg-fg/10 p-4">
                   <div className="flex items-start gap-3">
                     <ShieldCheck className="mt-0.5 h-5 w-5 text-emerald-400" />
                     <div>
-                      <h3 className="font-semibold text-white">
+                      <h3 className="font-semibold text-fg">
                         Protected access
                       </h3>
-                      <p className="mt-1 text-sm text-slate-300">
+                      <p className="mt-1 text-sm text-secondary">
                         Your recruiter account is secured for professional
                         hiring operations.
                       </p>
@@ -236,14 +236,14 @@ const RecruiterLogin = () => {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-white/10 p-4">
+                <div className="rounded-2xl border border-fg/10 bg-fg/10 p-4">
                   <div className="flex items-start gap-3">
-                    <BriefcaseBusiness className="mt-0.5 h-5 w-5 text-coral-400" />
+                    <BriefcaseBusiness className="mt-0.5 h-5 w-5 text-accent" />
                     <div>
-                      <h3 className="font-semibold text-white">
+                      <h3 className="font-semibold text-fg">
                         Company hiring tools
                       </h3>
-                      <p className="mt-1 text-sm text-slate-300">
+                      <p className="mt-1 text-sm text-secondary">
                         Publish jobs, review applicants, and coordinate your
                         hiring team efficiently.
                       </p>
@@ -267,7 +267,7 @@ const RecruiterLogin = () => {
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2, duration: 0.55 }}
-                  className="text-3xl font-bold text-white"
+                  className="text-3xl font-bold text-fg"
                 >
                   Recruiter Login
                 </motion.h2>
@@ -276,7 +276,7 @@ const RecruiterLogin = () => {
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.28, duration: 0.55 }}
-                  className="mt-2 text-sm text-slate-400"
+                  className="mt-2 text-sm text-muted"
                 >
                   Sign in using your registered email
                 </motion.p>
@@ -288,11 +288,11 @@ const RecruiterLogin = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.32, duration: 0.5 }}
                 >
-                  <label className="mb-2 block text-sm font-medium text-slate-200">
+                  <label className="mb-2 block text-sm font-medium text-secondary">
                     Email
                   </label>
                   <div className="group relative">
-                    <Mail className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition group-focus-within:text-coral-400" />
+                    <Mail className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted transition group-focus-within:text-accent" />
                     <input
                       type="email"
                       name="email"
@@ -300,7 +300,7 @@ const RecruiterLogin = () => {
                       onChange={handleInputChange}
                       placeholder="Enter your email"
                       autoComplete="email"
-                      className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-4 text-white outline-none transition-all duration-300 placeholder:text-slate-500 focus:border-coral-400/60 focus:bg-white/10 focus:ring-4 focus:ring-coral-500/10"
+                      className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3.5 pl-12 pr-4 text-fg outline-none transition-all duration-300 placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/10 focus:ring-4 focus:ring-brand-500/10"
                     />
                   </div>
 
@@ -324,12 +324,12 @@ const RecruiterLogin = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.38, duration: 0.5 }}
                 >
-                  <label className="mb-2 block text-sm font-medium text-slate-200">
+                  <label className="mb-2 block text-sm font-medium text-secondary">
                     Password
                   </label>
 
                   <div className="group relative">
-                    <Lock className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition group-focus-within:text-coral-400" />
+                    <Lock className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted transition group-focus-within:text-accent" />
                     <input
                       type={formState.showPassword ? "text" : "password"}
                       name="password"
@@ -337,7 +337,7 @@ const RecruiterLogin = () => {
                       onChange={handleInputChange}
                       placeholder="Enter your password"
                       autoComplete="current-password"
-                      className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-12 text-white outline-none transition-all duration-300 placeholder:text-slate-500 focus:border-coral-400/60 focus:bg-white/10 focus:ring-4 focus:ring-coral-500/10"
+                      className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3.5 pl-12 pr-12 text-fg outline-none transition-all duration-300 placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/10 focus:ring-4 focus:ring-brand-500/10"
                     />
 
                     <button
@@ -348,7 +348,7 @@ const RecruiterLogin = () => {
                           showPassword: !prev.showPassword,
                         }))
                       }
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-coral-400"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-muted transition hover:text-accent"
                     >
                       {formState.showPassword ? (
                         <EyeOff className="h-5 w-5" />
@@ -379,7 +379,7 @@ const RecruiterLogin = () => {
                       initial={{ opacity: 0, y: -6 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
-                      className="rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-300"
+                      className="rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-danger"
                     >
                       <div className="flex items-start gap-2">
                         <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -397,7 +397,7 @@ const RecruiterLogin = () => {
                   whileTap={{ scale: 0.985 }}
                   type="submit"
                   disabled={formState.loading}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-indigo-500 via-coral-500 to-coral-500 px-4 py-3.5 font-semibold text-white shadow-lg shadow-coral-500/20 transition disabled:cursor-not-allowed disabled:opacity-70"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-indigo-500 via-brand-500 to-brand-500 px-4 py-3.5 font-semibold text-white shadow-lg shadow-brand-500/20 transition disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {formState.loading ? (
                     <>
@@ -413,12 +413,12 @@ const RecruiterLogin = () => {
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.55, duration: 0.5 }}
-                  className="pt-2 text-center text-sm text-slate-400"
+                  className="pt-2 text-center text-sm text-muted"
                 >
                   New recruiter account?{" "}
                   <Link
                     to="/recruiter/register"
-                    className="font-semibold text-coral-400 transition hover:text-coral-300"
+                    className="font-semibold text-accent transition hover:text-accent"
                   >
                     Register now
                   </Link>

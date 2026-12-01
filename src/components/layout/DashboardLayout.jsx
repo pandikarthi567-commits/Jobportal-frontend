@@ -57,7 +57,7 @@ const DashboardLayout = ({ activeMenu = "dashboard", children }) => {
   };
 
   return (
-    <div className="flex h-screen bg-gray-50">
+    <div className="flex h-screen bg-panel">
       {/* Sidebar */}
       <div
         className={`fixed inset-y-0 left-0 z-50 transform transition-transform duration-300
@@ -69,20 +69,20 @@ const DashboardLayout = ({ activeMenu = "dashboard", children }) => {
             : "translate-x-0"
         }
         ${sidebarCollapsed ? "w-16" : "w-64"}
-        bg-white border-r border-gray-200`}
+        bg-panel border-r border-gray-200`}
       >
         {/* Logo */}
         <div className="flex items-center h-16 border-b border-gray-200 pl-6">
           {!sidebarCollapsed ? (
             <Link to="/" className="flex items-center space-x-3">
-              <div className="h-8 w-8 bg-coral-600 rounded-lg flex items-center justify-center">
-                <Briefcase className="h-5 w-5 text-white" />
+              <div className="h-8 w-8 bg-brand-600 rounded-lg flex items-center justify-center">
+                <Briefcase className="h-5 w-5 text-fg" />
               </div>
               <span className="text-xl font-bold">JobPortal</span>
             </Link>
           ) : (
-            <div className="h-8 w-8 bg-coral-600 rounded-lg flex items-center justify-center">
-              <Building2 className="h-5 w-5 text-white" />
+            <div className="h-8 w-8 bg-brand-600 rounded-lg flex items-center justify-center">
+              <Building2 className="h-5 w-5 text-fg" />
             </div>
           )}
         </div>
@@ -96,8 +96,8 @@ const DashboardLayout = ({ activeMenu = "dashboard", children }) => {
               className={`w-full flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition
                 ${
                   activeNavItem === item.id
-                    ? "bg-coral-50 text-coral-600"
-                    : "text-gray-600 hover:bg-gray-100"
+                    ? "bg-brand-50 text-accent"
+                    : "text-secondary hover:bg-gray-100"
                 }`}
             >
               <item.icon className="h-5 w-5" />
@@ -112,7 +112,7 @@ const DashboardLayout = ({ activeMenu = "dashboard", children }) => {
         <div className="absolute bottom-4 left-4 right-4">
           <button
             onClick={logout}
-            className="w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-lg text-gray-600 hover:bg-gray-100"
+            className="w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-lg text-secondary hover:bg-gray-100"
           >
             <LogOut className="h-5 w-5" />
             {!sidebarCollapsed && <span className="ml-3">Logout</span>}
@@ -135,7 +135,7 @@ const DashboardLayout = ({ activeMenu = "dashboard", children }) => {
         }`}
       >
         {/* Top Navbar */}
-        <header className="bg-white border-b p-4 flex items-center gap-4">
+        <header className="bg-panel border-b p-4 flex items-center gap-4">
           {isMobile && (
             <button onClick={toggleSidebar}>
               {sidebarOpen ? <X /> : <Menu />}
@@ -143,7 +143,7 @@ const DashboardLayout = ({ activeMenu = "dashboard", children }) => {
           )}
           <div>
             <h1 className="font-semibold">Welcome back!</h1>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-muted">
               Here's what's happening with you today.
             </p>
           </div>

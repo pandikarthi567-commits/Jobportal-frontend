@@ -165,11 +165,11 @@ export default function RecruiterHeader({
         className={
           isActive
             ? mobile
-              ? "flex items-center gap-3 rounded-xl border border-coral-500/20 bg-coral-500/15 px-4 py-3 text-left text-sm font-medium text-coral-300"
-              : "inline-flex items-center gap-2 rounded-xl border border-coral-500/20 bg-coral-500/15 px-4 py-2 text-sm font-medium text-coral-300"
+              ? "flex items-center gap-3 rounded-xl border border-brand-500/20 bg-brand-500/15 px-4 py-3 text-left text-sm font-medium text-accent"
+              : "inline-flex items-center gap-2 rounded-xl border border-brand-500/20 bg-brand-500/15 px-4 py-2 text-sm font-medium text-accent"
             : mobile
-            ? "flex items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium text-slate-300 transition hover:bg-white/10"
-            : "inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5"
+            ? "flex items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium text-secondary transition hover:bg-fg/10"
+            : "inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-secondary transition hover:bg-fg/5"
         }
       >
         <Icon size={16} />
@@ -179,7 +179,7 @@ export default function RecruiterHeader({
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-dark-2/90 backdrop-blur-2xl">
+    <header className="sticky top-0 z-50 border-b border-fg/10 bg-panel/90 backdrop-blur-2xl">
       <div className="mx-auto max-w-7xl px-4 py-4 md:px-8">
         <div className="flex items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-4 lg:gap-8">
@@ -187,15 +187,15 @@ export default function RecruiterHeader({
               onClick={() => navigate("/")}
               className="flex cursor-pointer items-center gap-3"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-coral-400  text-black shadow-lg shadow-coral-500/20">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-brand-400  text-on-bright shadow-lg shadow-brand-500/20">
                 <Briefcase size={22} />
               </div>
 
               <div className="min-w-0">
-                <h1 className="truncate text-2xl font-bold tracking-tight text-white">
+                <h1 className="truncate text-2xl font-bold tracking-tight text-fg">
                   Job Portal
                 </h1>
-                <p className="truncate text-xs text-slate-400">{subtitle}</p>
+                <p className="truncate text-xs text-muted">{subtitle}</p>
               </div>
             </div>
 
@@ -206,7 +206,7 @@ export default function RecruiterHeader({
 
           <div className="flex items-center gap-3">
             {planBadge ? (
-              <div className="hidden rounded-full border border-coral-500/20 bg-coral-500/10 px-4 py-2 text-xs font-semibold text-coral-300 md:inline-flex">
+              <div className="hidden rounded-full border border-brand-500/20 bg-brand-500/10 px-4 py-2 text-xs font-semibold text-accent md:inline-flex">
                 {planBadge}
               </div>
             ) : null}
@@ -215,7 +215,7 @@ export default function RecruiterHeader({
 
             <button
               onClick={() => setMobileMenu((prev) => !prev)}
-              className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-slate-200 xl:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-2xl border border-fg/10 bg-fg/5 text-secondary xl:hidden"
             >
               {mobileMenu ? <X size={20} /> : <Menu size={20} />}
             </button>
@@ -224,30 +224,30 @@ export default function RecruiterHeader({
               <motion.button
                 whileHover={{ scale: 1.02 }}
                 onClick={() => setDropdownOpen((prev) => !prev)}
-                className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 shadow-xl backdrop-blur-xl transition hover:border-coral-400/30"
+                className="flex items-center gap-3 rounded-2xl border border-fg/10 bg-fg/5 px-4 py-3 shadow-xl backdrop-blur-xl transition hover:border-brand-400/30"
               >
                 {logoUrl ? (
                   <img
                     src={logoUrl}
                     alt="Company Logo"
-                    className="h-11 w-11 rounded-full border border-white/20 object-cover"
+                    className="h-11 w-11 rounded-full border border-fg/20 object-cover"
                   />
                 ) : (
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-coral-500/15">
-                    <UserCircle2 className="text-coral-300" size={22} />
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-500/15">
+                    <UserCircle2 className="text-accent" size={22} />
                   </div>
                 )}
 
                 <div className="hidden text-left sm:block">
-                  <p className="max-w-40 truncate text-sm font-semibold text-white">
+                  <p className="max-w-40 truncate text-sm font-semibold text-fg">
                     {recruiterName}
                   </p>
-                  <p className="max-w-40 truncate text-xs text-slate-400">
+                  <p className="max-w-40 truncate text-xs text-muted">
                     {companyName}
                   </p>
                 </div>
 
-                <ChevronDown size={18} className="text-slate-300" />
+                <ChevronDown size={18} className="text-secondary" />
               </motion.button>
 
               <AnimatePresence>
@@ -257,14 +257,14 @@ export default function RecruiterHeader({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.2 }}
-                    className="absolute right-0 z-30 mt-3 w-64 overflow-hidden rounded-2xl border border-white/10 bg-dark-2/95 shadow-2xl backdrop-blur-xl"
+                    className="absolute right-0 z-30 mt-3 w-64 overflow-hidden rounded-2xl border border-fg/10 bg-panel/95 shadow-2xl backdrop-blur-xl"
                   >
                     <button
                       onClick={() => {
                         navigate("/recruiter/profile");
                         setDropdownOpen(false);
                       }}
-                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-white transition hover:bg-white/10"
+                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-fg transition hover:bg-fg/10"
                     >
                       <UserCircle2 size={18} />
                       Profile
@@ -275,7 +275,7 @@ export default function RecruiterHeader({
                         navigate("/recruiter/dashboard");
                         setDropdownOpen(false);
                       }}
-                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-white transition hover:bg-white/10"
+                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-fg transition hover:bg-fg/10"
                     >
                       <LayoutDashboard size={18} />
                       Dashboard
@@ -286,7 +286,7 @@ export default function RecruiterHeader({
                         navigate("/post-job");
                         setDropdownOpen(false);
                       }}
-                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-white transition hover:bg-white/10"
+                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-fg transition hover:bg-fg/10"
                     >
                       <PlusCircle size={18} />
                       Post Job
@@ -297,7 +297,7 @@ export default function RecruiterHeader({
                         navigate("/manage-jobs");
                         setDropdownOpen(false);
                       }}
-                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-white transition hover:bg-white/10"
+                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-fg transition hover:bg-fg/10"
                     >
                       <Settings size={18} />
                       Manage Jobs
@@ -308,7 +308,7 @@ export default function RecruiterHeader({
                         navigate("/recruiter/subscriptions");
                         setDropdownOpen(false);
                       }}
-                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-white transition hover:bg-white/10"
+                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-fg transition hover:bg-fg/10"
                     >
                       <Crown size={18} />
                       Subscriptions
@@ -319,7 +319,7 @@ export default function RecruiterHeader({
                         navigate("/recruiter/billing");
                         setDropdownOpen(false);
                       }}
-                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-white transition hover:bg-white/10"
+                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-fg transition hover:bg-fg/10"
                     >
                       <CreditCard size={18} />
                       Billing
@@ -327,7 +327,7 @@ export default function RecruiterHeader({
 
                     <button
                       onClick={handleLogout}
-                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-white transition hover:bg-red-500/20"
+                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-fg transition hover:bg-red-500/20"
                     >
                       <LogOut size={18} />
                       Logout
@@ -348,13 +348,13 @@ export default function RecruiterHeader({
               transition={{ duration: 0.22 }}
               className="overflow-hidden xl:hidden"
             >
-              <div className="mt-4 grid grid-cols-1 gap-2 rounded-2xl border border-white/10 bg-white/5 p-3">
+              <div className="mt-4 grid grid-cols-1 gap-2 rounded-2xl border border-fg/10 bg-fg/5 p-3">
                 {navItems.map((item) => renderNavButton(item, true))}
 
                 {rightAction ? <div className="pt-2">{rightAction}</div> : null}
 
                 {planBadge ? (
-                  <div className="rounded-xl border border-coral-500/20 bg-coral-500/10 px-4 py-3 text-center text-sm font-semibold text-coral-300">
+                  <div className="rounded-xl border border-brand-500/20 bg-brand-500/10 px-4 py-3 text-center text-sm font-semibold text-accent">
                     {planBadge}
                   </div>
                 ) : null}

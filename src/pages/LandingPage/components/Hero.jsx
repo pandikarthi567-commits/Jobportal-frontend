@@ -19,6 +19,7 @@ import { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
 import axios from "axios";
 
+import careerPhoto from "../../images/career-conversation.jpg";
 import { BASE_URL } from "../../utils/apiPaths";
 
 const quickFilters = [
@@ -59,24 +60,24 @@ const dailySearchPool = [
 ];
 
 const containerVariants = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 12 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.8,
+      duration: 0.45,
       ease: "easeOut",
-      staggerChildren: 0.12,
+      staggerChildren: 0.07,
     },
   },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 22 },
+  hidden: { opacity: 0, y: 8 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.65, ease: "easeOut" },
+    transition: { duration: 0.32, ease: "easeOut" },
   },
 };
 
@@ -283,7 +284,7 @@ const Hero = () => {
 
   return (
     <motion.section
-      className="landing-hero relative isolate overflow-x-clip overflow-y-visible pb-16 pt-28 sm:pt-36"
+      className="landing-hero relative isolate overflow-x-clip overflow-y-visible border-b border-steel/25 pb-16 pt-28 sm:pt-32"
       variants={containerVariants}
       initial="hidden"
       animate="visible"
@@ -293,45 +294,32 @@ const Hero = () => {
           className="mx-auto w-full max-w-6xl"
           variants={containerVariants}
         >
-          <motion.div
-            variants={itemVariants}
-            className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-dark/15 bg-white/35 px-4 py-1.5 text-sm font-semibold text-dark backdrop-blur-md"
-            whileHover={{ scale: 1.04, y: -2 }}
-            transition={{ duration: 0.25 }}
-          >
-            <BriefcaseBusiness size={16} />
-            <span className="truncate">Smart hiring starts here</span>
-          </motion.div>
+          <div className="mb-8 grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+            <motion.div variants={itemVariants} className="py-2 lg:py-8">
+              <h1 className="mb-5 max-w-2xl text-4xl font-bold leading-[1.04] tracking-[-0.055em] text-fg sm:text-6xl xl:text-7xl">
+                Find your next role.
+                <span className="mt-2 block text-accent">Build your next team.</span>
+              </h1>
+              <p className="max-w-lg text-base leading-relaxed text-secondary sm:text-lg">
+                Explore jobs by skill, experience, and location, or find the people you need for your next hire.
+              </p>
+            </motion.div>
 
-          <motion.h1
-            variants={itemVariants}
-            className="mb-6 max-w-4xl text-5xl leading-[0.98] font-black tracking-tight text-dark wrap-break-word sm:text-7xl lg:text-8xl"
-          >
-            Find Your Dream Job or
-            <motion.span
-              className="mt-2 block text-coral-600"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.45, duration: 0.7 }}
-            >
-              Perfect Hire
-            </motion.span>
-          </motion.h1>
-
-          <motion.p
-            variants={itemVariants}
-            className="mb-10 max-w-xl text-lg leading-relaxed wrap-break-word text-slate-800 md:text-xl"
-          >
-            Discover meaningful opportunities, connect with top companies, and
-            build your next career move with a fast, elegant, and modern job
-            platform.
-          </motion.p>
+            <figure className="hero-photo overflow-hidden rounded-[2rem] border border-line bg-raised p-1.5">
+              <img
+                src={careerPhoto}
+                alt="Two professionals meeting in a daylight-filled office"
+                width={1448}
+                height={1086}
+                fetchPriority="high"
+                className="aspect-[16/10] w-full rounded-[1.65rem] object-cover sm:max-h-80"
+              />
+            </figure>
+          </div>
 
           <motion.div
             variants={itemVariants}
-            whileHover={{ y: -4 }}
-            transition={{ duration: 0.3 }}
-            className="relative mx-auto mb-6 w-full max-w-6xl overflow-visible rounded-3xl border border-white/65 bg-white/55 p-3 shadow-xl shadow-dark/10 backdrop-blur-2xl"
+            className="relative mx-auto mb-6 w-full max-w-6xl overflow-visible rounded-2xl border border-line bg-panel p-2.5 shadow-lg shadow-black/5"
           >
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1.2fr_0.8fr_0.8fr_auto]">
               <motion.div
@@ -340,15 +328,16 @@ const Hero = () => {
                   borderColor: "rgba(23,25,28,0.32)",
                 }}
                 transition={{ duration: 0.25 }}
-                className="relative flex items-center min-w-0 gap-3 px-4 py-4 border rounded-2xl border-dark/15 bg-white/75"
+                className="relative flex items-center min-w-0 gap-3 px-4 py-4 border rounded-2xl border-line bg-panel"
               >
-                <Search className="w-5 h-5 shrink-0 text-slate-700" />
+                <Search className="w-5 h-5 shrink-0 text-fg" />
                 <input
                   type="text"
-                  placeholder="Enter skills / designations / companies"
+                  aria-label="Skills, job titles, or companies"
+                  placeholder="Skills, job titles, or companies"
                   value={skillQuery}
                   onChange={(e) => setSkillQuery(e.target.value)}
-                  className="w-full min-w-0 text-dark bg-transparent outline-none placeholder:text-slate-700"
+                  className="w-full min-w-0 text-fg bg-transparent outline-none placeholder:text-fg"
                 />
 
                 {skillSuggestions.length > 0 && (
@@ -356,7 +345,7 @@ const Hero = () => {
                     initial={{ opacity: 0, y: 10, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ duration: 0.2 }}
-                    className="absolute left-0 right-0 z-50 mt-2 overflow-y-auto text-left border shadow-2xl top-full max-h-60 rounded-2xl border-dark/15 bg-slate-50"
+                    className="absolute left-0 right-0 z-50 mt-2 overflow-y-auto text-left border shadow-2xl top-full max-h-60 rounded-2xl border-dark/15 bg-panel"
                   >
                     {skillSuggestions.map((item, index) => (
                       <motion.div
@@ -369,7 +358,7 @@ const Hero = () => {
                           x: 6,
                           backgroundColor: "rgba(23,25,28,0.06)",
                         }}
-                        className="px-4 py-3 wrap-break-word transition cursor-pointer text-dark"
+                        className="px-4 py-3 wrap-break-word transition cursor-pointer text-fg"
                       >
                         {item}
                       </motion.div>
@@ -384,21 +373,22 @@ const Hero = () => {
                   borderColor: "rgba(23,25,28,0.32)",
                 }}
                 transition={{ duration: 0.25 }}
-                className="min-w-0 px-4 py-4 border rounded-2xl border-dark/15 bg-white/75"
+                className="min-w-0 px-4 py-4 border rounded-2xl border-line bg-panel"
               >
                 <select
+                  aria-label="Experience"
                   value={experience}
                   onChange={(e) => setExperience(e.target.value)}
-                  className="w-full min-w-0 text-dark bg-transparent outline-none"
+                  className="w-full min-w-0 text-fg bg-transparent outline-none"
                 >
-                  <option value="" className="text-black">
+                  <option value="" className="text-fg">
                     Select experience
                   </option>
-                  <option value="0" className="text-black">
+                  <option value="0" className="text-fg">
                     Fresher
                   </option>
                   {Array.from({ length: 30 }, (_, i) => i + 1).map((year) => (
-                    <option key={year} value={year} className="text-black">
+                    <option key={year} value={year} className="text-fg">
                       {year} year{year > 1 ? "s" : ""}
                     </option>
                   ))}
@@ -411,15 +401,16 @@ const Hero = () => {
                   borderColor: "rgba(23,25,28,0.32)",
                 }}
                 transition={{ duration: 0.25 }}
-                className="relative flex items-center min-w-0 gap-3 px-4 py-4 border rounded-2xl border-dark/15 bg-white/75"
+                className="relative flex items-center min-w-0 gap-3 px-4 py-4 border rounded-2xl border-line bg-panel"
               >
-                <MapPin className="w-5 h-5 shrink-0 text-slate-700" />
+                <MapPin className="w-5 h-5 shrink-0 text-fg" />
                 <input
                   type="text"
-                  placeholder="Enter location"
+                  aria-label="Location"
+                  placeholder="Location"
                   value={locationQuery}
                   onChange={(e) => setLocationQuery(e.target.value)}
-                  className="w-full min-w-0 text-dark bg-transparent outline-none placeholder:text-slate-700"
+                  className="w-full min-w-0 text-fg bg-transparent outline-none placeholder:text-fg"
                 />
 
                 {locationSuggestions.length > 0 && (
@@ -427,7 +418,7 @@ const Hero = () => {
                     initial={{ opacity: 0, y: 10, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ duration: 0.2 }}
-                    className="absolute left-0 right-0 z-50 mt-2 overflow-y-auto text-left border shadow-2xl top-full max-h-60 rounded-2xl border-dark/15 bg-slate-50"
+                    className="absolute left-0 right-0 z-50 mt-2 overflow-y-auto text-left border shadow-2xl top-full max-h-60 rounded-2xl border-dark/15 bg-panel"
                   >
                     {locationSuggestions.map((item, index) => (
                       <motion.div
@@ -440,7 +431,7 @@ const Hero = () => {
                           x: 6,
                           backgroundColor: "rgba(23,25,28,0.06)",
                         }}
-                        className="px-4 py-3 wrap-break-word transition cursor-pointer text-dark"
+                        className="px-4 py-3 wrap-break-word transition cursor-pointer text-fg"
                       >
                         {item}
                       </motion.div>
@@ -450,27 +441,16 @@ const Hero = () => {
               </motion.div>
 
               <motion.button
-                className="inline-flex min-w-0 items-center justify-center gap-2 rounded-full bg-dark px-8 py-4 font-semibold text-white shadow-md shadow-dark/20 transition hover:opacity-95"
+                className="inline-flex min-w-0 items-center justify-center gap-2 group rounded-xl bg-action px-8 py-4 font-semibold text-white transition-colors hover:bg-action-hover"
                 onClick={() => handleSearch()}
                 whileHover={{
-                  scale: 1.05,
-                  y: -2,
-                  boxShadow: "0 12px 25px rgba(23,25,28,0.24)",
+                  y: -1,
                 }}
                 whileTap={{ scale: 0.97 }}
                 transition={{ type: "spring", stiffness: 260, damping: 18 }}
               >
                 Search
-                <motion.span
-                  animate={{ x: [0, 4, 0] }}
-                  transition={{
-                    duration: 1.4,
-                    repeat: Infinity,
-                    repeatDelay: 1.2,
-                  }}
-                >
-                  <ArrowRight size={18} />
-                </motion.span>
+                <ArrowRight size={18} className="transition-transform group-hover:translate-x-0.5 motion-reduce:transform-none" />
               </motion.button>
             </div>
           </motion.div>
@@ -484,7 +464,7 @@ const Hero = () => {
             >
               <motion.div
                 variants={itemVariants}
-                className="mb-3 text-sm font-semibold text-dark"
+                className="mb-3 text-sm font-semibold text-fg"
               >
                 Today&apos;s search details • {todayLabel}
               </motion.div>
@@ -497,7 +477,7 @@ const Hero = () => {
                     whileHover={{ scale: 1.05, y: -2 }}
                     whileTap={{ scale: 0.96 }}
                     onClick={() => applyDailySearch(item)}
-                    className="max-w-full px-4 py-2 text-sm transition border rounded-full border-dark/15 bg-white/65 text-dark backdrop-blur-md hover:bg-white"
+                    className="max-w-full px-4 py-2 text-sm transition border rounded-full border-line bg-panel text-fg hover:border-brand-500/60"
                   >
                     <span className="block max-w-full truncate">
                       {formatSearchChip(item)}
@@ -523,20 +503,20 @@ const Hero = () => {
                   whileHover={{
                     scale: 1.04,
                     y: -4,
-                    backgroundColor: "rgba(255,255,255,0.92)",
+                    backgroundColor: "light-dark(#eeefea, #203031)",
                   }}
                   whileTap={{ scale: 0.96 }}
                   onClick={() => navigate(`/find-jobs?${item.query}`)}
-                  className="flex items-center min-w-0 gap-3 px-4 py-4 text-left transition border shadow-sm group rounded-2xl border-dark/15 bg-white/75 backdrop-blur-md hover:bg-white"
+                  className="flex items-center min-w-0 gap-3 px-4 py-4 text-left transition border shadow-sm group rounded-2xl border-line bg-panel hover:border-brand-500/60"
                 >
                   <motion.div
-                    className="flex items-center justify-center h-11 w-11 shrink-0 rounded-2xl bg-coral-100 text-coral-700"
+                    className="flex items-center justify-center h-11 w-11 shrink-0 rounded-2xl bg-brand-50 text-accent"
                     whileHover={{ rotate: 4, scale: 1.08 }}
                     transition={{ duration: 0.2 }}
                   >
                     <Icon className="w-5 h-5" />
                   </motion.div>
-                  <span className="min-w-0 text-sm font-semibold text-dark wrap-break-word">
+                  <span className="min-w-0 text-sm font-semibold text-fg wrap-break-word">
                     {item.label}
                   </span>
                 </motion.button>

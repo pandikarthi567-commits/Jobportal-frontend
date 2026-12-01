@@ -136,14 +136,14 @@ const ResetPassword = () => {
 
   if (formState.success) {
     return (
-      <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-950 px-4">
+      <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-canvas px-4">
         <AnimatedBackground />
 
         <motion.div
           initial={{ opacity: 0, scale: 0.88, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="relative z-10 w-full max-w-md overflow-hidden rounded-3xl border border-white/10 bg-white/10 p-8 text-center shadow-[0_25px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
+          className="relative z-10 w-full max-w-md overflow-hidden rounded-3xl border border-fg/10 bg-fg/10 p-8 text-center shadow-[0_25px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
         >
           <motion.div
             initial={{ scale: 0.7, opacity: 0 }}
@@ -154,15 +154,15 @@ const ResetPassword = () => {
             <CheckCircle2 className="h-10 w-10 text-emerald-400" />
           </motion.div>
 
-          <h2 className="text-3xl font-bold text-white">Password Updated</h2>
-          <p className="mt-3 text-sm leading-6 text-slate-300">
+          <h2 className="text-3xl font-bold text-fg">Password Updated</h2>
+          <p className="mt-3 text-sm leading-6 text-secondary">
             Your password has been reset successfully. You can now log in with
             your new password.
           </p>
 
           <button
             onClick={() => navigate("/login")}
-            className="mt-6 inline-flex items-center justify-center rounded-2xl bg-primary px-5 py-3 font-semibold text-slate-950 transition hover:scale-[1.02]"
+            className="mt-6 inline-flex items-center justify-center rounded-2xl bg-primary px-5 py-3 font-semibold text-on-bright transition hover:scale-[1.02]"
           >
             Go to Login
           </button>
@@ -172,7 +172,7 @@ const ResetPassword = () => {
   }
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-slate-950">
+    <div className="relative min-h-screen overflow-hidden bg-canvas">
       <AnimatedBackground />
 
       <div className="relative z-10 flex min-h-screen items-center justify-center px-4 py-10">
@@ -180,11 +180,11 @@ const ResetPassword = () => {
           initial={{ opacity: 0, y: 35 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="grid w-full max-w-6xl overflow-hidden rounded-4xl border border-white/10 bg-white/5 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid-cols-2"
+          className="grid w-full max-w-6xl overflow-hidden rounded-4xl border border-fg/10 bg-fg/5 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl lg:grid-cols-2"
         >
           <div className="relative hidden overflow-hidden lg:flex">
-            <div className="absolute inset-0 bg-linear-to-br from-coral-500/20 via-coral-500/10 to-emerald-500/10" />
-            <div className="absolute -left-16 top-16 h-72 w-72 rounded-full bg-coral-500/20 blur-3xl" />
+            <div className="absolute inset-0 bg-linear-to-br from-brand-500/20 via-brand-500/10 to-emerald-500/10" />
+            <div className="absolute -left-16 top-16 h-72 w-72 rounded-full bg-brand-500/20 blur-3xl" />
             <div className="absolute bottom-10 right-10 h-72 w-72 rounded-full bg-emerald-500/20 blur-3xl" />
 
             <div className="relative z-10 flex w-full flex-col justify-between p-10">
@@ -195,14 +195,14 @@ const ResetPassword = () => {
                   transition={{ delay: 0.15, duration: 0.6 }}
                   className="mb-8 flex items-center gap-3"
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/15">
-                    <ShieldCheck className="h-6 w-6 text-coral-300" />
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-fg/10 ring-1 ring-fg/15">
+                    <ShieldCheck className="h-6 w-6 text-accent" />
                   </div>
                   <div>
-                    <h1 className="text-xl font-bold tracking-wide text-white">
+                    <h1 className="text-xl font-bold tracking-wide text-fg">
                       JobPortal
                     </h1>
-                    <p className="text-sm text-slate-300">
+                    <p className="text-sm text-secondary">
                       Secure account recovery
                     </p>
                   </div>
@@ -212,7 +212,7 @@ const ResetPassword = () => {
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2, duration: 0.7 }}
-                  className="max-w-md text-4xl font-bold leading-tight text-white"
+                  className="max-w-md text-4xl font-bold leading-tight text-fg"
                 >
                   Create a new password for your account.
                 </motion.h2>
@@ -221,7 +221,7 @@ const ResetPassword = () => {
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3, duration: 0.7 }}
-                  className="mt-5 max-w-lg text-base leading-7 text-slate-300"
+                  className="mt-5 max-w-lg text-base leading-7 text-secondary"
                 >
                   Choose a strong password to keep your account protected and
                   continue securely with your job search or hiring workflow.
@@ -232,15 +232,15 @@ const ResetPassword = () => {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.45, duration: 0.7 }}
-                className="rounded-2xl border border-white/10 bg-white/10 p-4"
+                className="rounded-2xl border border-fg/10 bg-fg/10 p-4"
               >
                 <div className="flex items-start gap-3">
                   <ShieldCheck className="mt-0.5 h-5 w-5 text-emerald-400" />
                   <div>
-                    <h3 className="font-semibold text-white">
+                    <h3 className="font-semibold text-fg">
                       Safe Password Reset
                     </h3>
-                    <p className="mt-1 text-sm text-slate-300">
+                    <p className="mt-1 text-sm text-secondary">
                       Your reset link is protected and valid only for a limited
                       time to keep your account secure.
                     </p>
@@ -259,7 +259,7 @@ const ResetPassword = () => {
             >
               <Link
                 to="/login"
-                className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-coral-400 transition hover:text-coral-300"
+                className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-accent transition hover:text-accent"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Back to Login
@@ -270,7 +270,7 @@ const ResetPassword = () => {
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2, duration: 0.55 }}
-                  className="text-3xl font-bold text-white"
+                  className="text-3xl font-bold text-fg"
                 >
                   Reset Password
                 </motion.h2>
@@ -279,7 +279,7 @@ const ResetPassword = () => {
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.28, duration: 0.55 }}
-                  className="mt-2 text-sm text-slate-400"
+                  className="mt-2 text-sm text-muted"
                 >
                   Enter your new password below to update your account.
                 </motion.p>
@@ -291,12 +291,12 @@ const ResetPassword = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3, duration: 0.5 }}
                 >
-                  <label className="mb-2 block text-sm font-medium text-slate-200">
+                  <label className="mb-2 block text-sm font-medium text-secondary">
                     New Password
                   </label>
 
                   <div className="group relative">
-                    <Lock className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-coral-400" />
+                    <Lock className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted transition-colors group-focus-within:text-accent" />
                     <input
                       type={formState.showPassword ? "text" : "password"}
                       name="password"
@@ -304,7 +304,7 @@ const ResetPassword = () => {
                       onChange={handleInputChange}
                       placeholder="Enter new password"
                       autoComplete="new-password"
-                      className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-12 text-white outline-none transition-all duration-300 placeholder:text-slate-500 focus:border-coral-400/60 focus:bg-white/8 focus:ring-4 focus:ring-coral-500/10"
+                      className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3.5 pl-12 pr-12 text-fg outline-none transition-all duration-300 placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/8 focus:ring-4 focus:ring-brand-500/10"
                     />
 
                     <button
@@ -315,7 +315,7 @@ const ResetPassword = () => {
                           showPassword: !prev.showPassword,
                         }))
                       }
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-coral-400"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-muted transition hover:text-accent"
                     >
                       {formState.showPassword ? (
                         <EyeOff className="h-5 w-5" />
@@ -345,12 +345,12 @@ const ResetPassword = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.38, duration: 0.5 }}
                 >
-                  <label className="mb-2 block text-sm font-medium text-slate-200">
+                  <label className="mb-2 block text-sm font-medium text-secondary">
                     Confirm Password
                   </label>
 
                   <div className="group relative">
-                    <Lock className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-coral-400" />
+                    <Lock className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted transition-colors group-focus-within:text-accent" />
                     <input
                       type={formState.showConfirmPassword ? "text" : "password"}
                       name="confirmPassword"
@@ -358,7 +358,7 @@ const ResetPassword = () => {
                       onChange={handleInputChange}
                       placeholder="Confirm new password"
                       autoComplete="new-password"
-                      className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-12 text-white outline-none transition-all duration-300 placeholder:text-slate-500 focus:border-coral-400/60 focus:bg-white/8 focus:ring-4 focus:ring-coral-500/10"
+                      className="w-full rounded-2xl border border-fg/10 bg-fg/5 py-3.5 pl-12 pr-12 text-fg outline-none transition-all duration-300 placeholder:text-muted focus:border-brand-400/60 focus:bg-fg/8 focus:ring-4 focus:ring-brand-500/10"
                     />
 
                     <button
@@ -369,7 +369,7 @@ const ResetPassword = () => {
                           showConfirmPassword: !prev.showConfirmPassword,
                         }))
                       }
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-coral-400"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-muted transition hover:text-accent"
                     >
                       {formState.showConfirmPassword ? (
                         <EyeOff className="h-5 w-5" />
@@ -400,7 +400,7 @@ const ResetPassword = () => {
                       initial={{ opacity: 0, y: -6 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
-                      className="rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-300"
+                      className="rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-danger"
                     >
                       <div className="flex items-start gap-2">
                         <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -418,7 +418,7 @@ const ResetPassword = () => {
                   whileTap={{ scale: 0.985 }}
                   type="submit"
                   disabled={formState.loading}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-3.5 font-semibold text-slate-950 shadow-lg shadow-coral-500/20 transition disabled:cursor-not-allowed disabled:opacity-70"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-3.5 font-semibold text-on-bright shadow-lg shadow-brand-500/20 transition disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {formState.loading ? (
                     <>

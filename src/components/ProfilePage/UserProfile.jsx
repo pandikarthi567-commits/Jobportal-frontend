@@ -40,16 +40,16 @@ import JobPortalHeader from "../../pages/JobSeeker/JobPortalHeader";
 import { BASE_URL } from "../../pages/utils/apiPaths";
 
 const pageCardClass =
-  "rounded-[28px] border border-white/10 bg-white/[0.06] shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl";
+  "rounded-[28px] border border-fg/10 bg-fg/[0.06] shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl";
 const sectionCardClass =
-  "rounded-[28px] border border-white/10 bg-white/[0.05] p-6 shadow-[0_10px_30px_rgba(0,0,0,0.22)] backdrop-blur-sm";
-const sectionTitleClass = "text-xl font-semibold text-white";
+  "rounded-[28px] border border-fg/10 bg-fg/[0.05] p-6 shadow-[0_10px_30px_rgba(0,0,0,0.22)] backdrop-blur-sm";
+const sectionTitleClass = "text-xl font-semibold text-fg";
 const actionBtnClass =
-  "inline-flex items-center gap-2 rounded-2xl border border-coral-400/20 bg-coral-400/10 px-4 py-2 text-sm font-medium text-coral-300 transition hover:bg-coral-400/20";
+  "inline-flex items-center gap-2 rounded-2xl border border-brand-400/20 bg-brand-400/10 px-4 py-2 text-sm font-medium text-accent transition hover:bg-brand-400/20";
 const tagClass =
-  "rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-slate-200";
+  "rounded-full border border-fg/10 bg-fg/5 px-3 py-1.5 text-sm text-secondary";
 const subtleCardClass =
-  "rounded-2xl border border-white/10 bg-dark-3/80 p-4";
+  "rounded-2xl border border-fg/10 bg-raised/80 p-4";
 
 const defaultProfile = {
   name: "",
@@ -892,7 +892,7 @@ const ProfilePageDark = () => {
       : "Complete more sections to attract recruiters";
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(circle_at_top,#142546_0%,#0c1324_34%,#050914_100%)] text-slate-300">
+    <div className="min-h-screen bg-[radial-gradient(circle_at_top,#142546_0%,#0c1324_34%,#050914_100%)] text-secondary">
       <JobPortalHeader
         searchTerm={searchTerm}
         setSearchTerm={setSearchTerm}
@@ -910,12 +910,12 @@ const ProfilePageDark = () => {
             className={`${pageCardClass} mb-8 overflow-hidden`}
           >
             <div className="relative">
-              <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,75,50,0.12),rgba(255,75,50,0.08),rgba(168,85,247,0.08))]" />
+              <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(18,103,95,0.12),rgba(18,103,95,0.08),rgba(168,85,247,0.08))]" />
               <div className="relative grid gap-8 p-6 md:p-8 xl:grid-cols-[320px_1fr]">
                 <div className="space-y-6">
                   <div className="mx-auto w-fit xl:mx-0">
                     <div className="relative">
-                      <div className="h-40 w-40 overflow-hidden rounded-4xl border border-white/10 bg-slate-900 shadow-2xl">
+                      <div className="h-40 w-40 overflow-hidden rounded-4xl border border-fg/10 bg-panel shadow-2xl">
                         <img
                           src={
                             profileImage ||
@@ -940,31 +940,31 @@ const ProfilePageDark = () => {
 
                       <label
                         htmlFor="profile-upload"
-                        className="absolute -bottom-2 -right-2 flex h-12 w-12 cursor-pointer items-center justify-center rounded-2xl border border-white/10 bg-coral-600 text-white shadow-lg transition hover:bg-coral-500"
+                        className="absolute -bottom-2 -right-2 flex h-12 w-12 cursor-pointer items-center justify-center rounded-2xl border border-fg/10 bg-brand-600 text-white shadow-lg transition hover:bg-brand-500"
                       >
                         <Camera size={16} />
                       </label>
                     </div>
                   </div>
 
-                  <div className="rounded-3xl border border-white/10 bg-dark-3/80 p-5">
+                  <div className="rounded-3xl border border-fg/10 bg-raised/80 p-5">
                     <div className="mb-3 flex items-center justify-between">
-                      <h2 className="text-base font-semibold text-white">
+                      <h2 className="text-base font-semibold text-fg">
                         Profile Completion
                       </h2>
-                      <span className="font-bold text-coral-400">
+                      <span className="font-bold text-accent">
                         {profileCompletion}%
                       </span>
                     </div>
 
-                    <div className="h-3 w-full overflow-hidden rounded-full bg-slate-800">
+                    <div className="h-3 w-full overflow-hidden rounded-full bg-raised">
                       <div
-                        className="h-full rounded-full bg-coral-500 transition-all duration-500"
+                        className="h-full rounded-full bg-brand-500 transition-all duration-500"
                         style={{ width: `${profileCompletion}%` }}
                       />
                     </div>
 
-                    <p className="mt-3 text-sm text-slate-400">
+                    <p className="mt-3 text-sm text-muted">
                       {profileStrengthText}
                     </p>
                   </div>
@@ -973,13 +973,13 @@ const ProfilePageDark = () => {
                     {stats.map((item) => (
                       <div
                         key={item.label}
-                        className="rounded-2xl border border-white/10 bg-dark-3/80 p-4"
+                        className="rounded-2xl border border-fg/10 bg-raised/80 p-4"
                       >
-                        <div className="mb-2 text-coral-300">{item.icon}</div>
-                        <p className="text-2xl font-bold text-white">
+                        <div className="mb-2 text-accent">{item.icon}</div>
+                        <p className="text-2xl font-bold text-fg">
                           {item.value}
                         </p>
-                        <p className="text-xs uppercase tracking-wide text-slate-500">
+                        <p className="text-xs uppercase tracking-wide text-muted">
                           {item.label}
                         </p>
                       </div>
@@ -991,13 +991,13 @@ const ProfilePageDark = () => {
                   <div>
                     <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
                       <div>
-                        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-300">
+                        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-4 py-2 text-sm font-medium text-positive">
                           <CheckCircle2 size={16} />
                           Open to opportunities
                         </div>
 
                         <div className="flex flex-wrap items-center gap-3">
-                          <h1 className="text-3xl font-bold text-white md:text-5xl">
+                          <h1 className="text-3xl font-bold text-fg md:text-5xl">
                             {profile.name || "Your Name"}
                           </h1>
 
@@ -1007,17 +1007,17 @@ const ProfilePageDark = () => {
                               setFormData(normalizePersonalForm(profile));
                               openModal("personalDetails");
                             }}
-                            className="rounded-2xl border border-white/10 bg-white/5 p-2.5 text-slate-300 transition hover:bg-white/10 hover:text-coral-300"
+                            className="rounded-2xl border border-fg/10 bg-fg/5 p-2.5 text-secondary transition hover:bg-fg/10 hover:text-accent"
                           >
                             <Edit2 size={17} />
                           </button>
                         </div>
 
-                        <p className="mt-3 text-base font-medium text-slate-200">
+                        <p className="mt-3 text-base font-medium text-secondary">
                           {profile.degree || "Add your degree"}
                         </p>
 
-                        <p className="mt-1 text-sm text-slate-400">
+                        <p className="mt-1 text-sm text-muted">
                           {profile.college || "Add your college details"}
                         </p>
                       </div>
@@ -1026,7 +1026,7 @@ const ProfilePageDark = () => {
                         type="button"
                         onClick={handleSave}
                         disabled={loading}
-                        className="inline-flex items-center gap-2 rounded-2xl bg-coral-500 px-5 py-3 font-semibold text-white shadow-xl transition hover:scale-[1.02] disabled:opacity-70"
+                        className="inline-flex items-center gap-2 rounded-2xl bg-brand-500 px-5 py-3 font-semibold text-white shadow-xl transition hover:scale-[1.02] disabled:opacity-70"
                       >
                         <Save size={18} />
                         {loading ? "Saving..." : "Save Profile"}
@@ -1063,49 +1063,49 @@ const ProfilePageDark = () => {
                     </div>
 
                     <div className="mt-6 grid gap-4 xl:grid-cols-[1.4fr_1fr]">
-                      <div className="rounded-3xl border border-white/10 bg-dark-3/75 p-5">
+                      <div className="rounded-3xl border border-fg/10 bg-raised/75 p-5">
                         <div className="mb-3 flex items-center gap-2">
-                          <UserCircle2 size={18} className="text-coral-300" />
-                          <h3 className="text-base font-semibold text-white">
+                          <UserCircle2 size={18} className="text-accent" />
+                          <h3 className="text-base font-semibold text-fg">
                             Professional Summary
                           </h3>
                         </div>
-                        <p className="text-sm leading-7 text-slate-300">
+                        <p className="text-sm leading-7 text-secondary">
                           {profileSummary ||
                             "Add a profile summary to introduce yourself to recruiters and improve your chances of getting shortlisted."}
                         </p>
                       </div>
 
-                      <div className="rounded-3xl border border-white/10 bg-dark-3/75 p-5">
+                      <div className="rounded-3xl border border-fg/10 bg-raised/75 p-5">
                         <div className="mb-3 flex items-center gap-2">
-                          <Sparkles size={18} className="text-coral-300" />
-                          <h3 className="text-base font-semibold text-white">
+                          <Sparkles size={18} className="text-accent" />
+                          <h3 className="text-base font-semibold text-fg">
                             Top Highlights
                           </h3>
                         </div>
 
-                        <div className="space-y-3 text-sm text-slate-300">
+                        <div className="space-y-3 text-sm text-secondary">
                           <div className="flex items-start justify-between gap-3">
-                            <span className="text-slate-400">
+                            <span className="text-muted">
                               Career preference
                             </span>
-                            <span className="text-right text-white">
+                            <span className="text-right text-fg">
                               {preferences.types?.length
                                 ? preferences.types.join(", ")
                                 : "Not added"}
                             </span>
                           </div>
                           <div className="flex items-start justify-between gap-3">
-                            <span className="text-slate-400">Availability</span>
-                            <span className="text-right text-emerald-300">
+                            <span className="text-muted">Availability</span>
+                            <span className="text-right text-positive">
                               {preferences.availability || "Not added"}
                             </span>
                           </div>
                           <div className="flex items-start justify-between gap-3">
-                            <span className="text-slate-400">
+                            <span className="text-muted">
                               Preferred cities
                             </span>
-                            <span className="text-right text-white">
+                            <span className="text-right text-fg">
                               {preferences.locations?.length
                                 ? preferences.locations.join(", ")
                                 : "Not added"}
@@ -1124,8 +1124,8 @@ const ProfilePageDark = () => {
             <aside className="xl:sticky xl:top-28 xl:h-fit">
               <div className={sectionCardClass}>
                 <div className="mb-5 flex items-center gap-2">
-                  <ChevronRight size={18} className="text-coral-300" />
-                  <h3 className="text-lg font-semibold text-white">Navigation</h3>
+                  <ChevronRight size={18} className="text-accent" />
+                  <h3 className="text-lg font-semibold text-fg">Navigation</h3>
                 </div>
 
                 <ul className="space-y-2">
@@ -1134,7 +1134,7 @@ const ProfilePageDark = () => {
                       <button
                         type="button"
                         onClick={() => scrollToSection(item)}
-                        className="flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left text-sm text-slate-300 transition hover:bg-white/5 hover:text-white"
+                        className="flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left text-sm text-secondary transition hover:bg-fg/5 hover:text-fg"
                       >
                         <span>{item}</span>
                         <ChevronRight size={15} className="opacity-60" />
@@ -1172,7 +1172,7 @@ const ProfilePageDark = () => {
                     <InfoPanel
                       label="Availability"
                       value={preferences.availability}
-                      accent="text-emerald-300"
+                      accent="text-positive"
                     />
                     <InfoPanel
                       label="Preferred Locations"
@@ -1202,18 +1202,18 @@ const ProfilePageDark = () => {
                       {educationList.map((edu, index) => (
                         <div
                           key={edu._id || index}
-                          className="rounded-2xl border border-white/10 bg-dark-3/80 p-5"
+                          className="rounded-2xl border border-fg/10 bg-raised/80 p-5"
                         >
                           <div className="mb-5 flex items-start justify-between gap-4">
                             <div className="flex items-center gap-3">
-                              <div className="rounded-2xl bg-coral-500/10 p-3 text-coral-300">
+                              <div className="rounded-2xl bg-brand-500/10 p-3 text-accent">
                                 <GraduationCap size={20} />
                               </div>
                               <div>
-                                <h3 className="text-lg font-semibold text-white">
+                                <h3 className="text-lg font-semibold text-fg">
                                   Education Details
                                 </h3>
-                                <p className="text-sm text-slate-400">
+                                <p className="text-sm text-muted">
                                   College / 12th / 10th
                                 </p>
                               </div>
@@ -1226,7 +1226,7 @@ const ProfilePageDark = () => {
                                   setEditingEducationIndex(index);
                                   openModal("education");
                                 }}
-                                className="text-sm text-coral-400 hover:underline"
+                                className="text-sm text-accent hover:underline"
                               >
                                 Edit
                               </button>
@@ -1252,23 +1252,23 @@ const ProfilePageDark = () => {
                               edu.startYear ||
                               edu.endYear ||
                               edu.percentage) && (
-                              <div className="rounded-2xl border border-white/10 bg-white/3 p-4">
-                                <p className="mb-2 text-sm font-semibold text-coral-300">
+                              <div className="rounded-2xl border border-fg/10 bg-fg/3 p-4">
+                                <p className="mb-2 text-sm font-semibold text-accent">
                                   College / UG / PG
                                 </p>
-                                <p className="text-base font-semibold text-white">
+                                <p className="text-base font-semibold text-fg">
                                   {edu.degree || "Course not specified"}
                                   {edu.specialization
                                     ? ` - ${edu.specialization}`
                                     : ""}
                                 </p>
-                                <p className="mt-1 text-sm text-slate-300">
+                                <p className="mt-1 text-sm text-secondary">
                                   {edu.institute || "Institute not added"}
                                   {edu.instituteLocation
                                     ? ` • ${edu.instituteLocation}`
                                     : ""}
                                 </p>
-                                <p className="mt-1 text-xs text-slate-500">
+                                <p className="mt-1 text-xs text-muted">
                                   {edu.startYear || "-"} - {edu.endYear || "-"}
                                   {edu.courseType ? ` • ${edu.courseType}` : ""}
                                   {edu.percentage
@@ -1295,17 +1295,17 @@ const ProfilePageDark = () => {
                               edu.school12StartYear ||
                               edu.school12EndYear ||
                               edu.school12Percentage) && (
-                              <div className="rounded-2xl border border-white/10 bg-white/3 p-4">
-                                <p className="mb-2 text-sm font-semibold text-coral-300">
+                              <div className="rounded-2xl border border-fg/10 bg-fg/3 p-4">
+                                <p className="mb-2 text-sm font-semibold text-accent">
                                   12th Standard
                                 </p>
-                                <p className="text-base font-semibold text-white">
+                                <p className="text-base font-semibold text-fg">
                                   {edu.school12Name || "School name not added"}
                                 </p>
-                                <p className="mt-1 text-sm text-slate-300">
+                                <p className="mt-1 text-sm text-secondary">
                                   {edu.school12Location || "Location not added"}
                                 </p>
-                                <p className="mt-1 text-xs text-slate-500">
+                                <p className="mt-1 text-xs text-muted">
                                   {edu.school12StartYear || "-"} -{" "}
                                   {edu.school12EndYear || "-"}
                                   {edu.school12Percentage
@@ -1332,17 +1332,17 @@ const ProfilePageDark = () => {
                               edu.school10StartYear ||
                               edu.school10EndYear ||
                               edu.school10Percentage) && (
-                              <div className="rounded-2xl border border-white/10 bg-white/3 p-4">
-                                <p className="mb-2 text-sm font-semibold text-coral-300">
+                              <div className="rounded-2xl border border-fg/10 bg-fg/3 p-4">
+                                <p className="mb-2 text-sm font-semibold text-accent">
                                   10th Standard
                                 </p>
-                                <p className="text-base font-semibold text-white">
+                                <p className="text-base font-semibold text-fg">
                                   {edu.school10Name || "School name not added"}
                                 </p>
-                                <p className="mt-1 text-sm text-slate-300">
+                                <p className="mt-1 text-sm text-secondary">
                                   {edu.school10Location || "Location not added"}
                                 </p>
-                                <p className="mt-1 text-xs text-slate-500">
+                                <p className="mt-1 text-xs text-muted">
                                   {edu.school10StartYear || "-"} -{" "}
                                   {edu.school10EndYear || "-"}
                                   {edu.school10Percentage
@@ -1467,13 +1467,13 @@ const ProfilePageDark = () => {
                       {internships.map((item, index) => (
                         <div
                           key={index}
-                          className="relative rounded-2xl border border-white/10 bg-dark-3/80 p-5"
+                          className="relative rounded-2xl border border-fg/10 bg-raised/80 p-5"
                         >
                           <div className="absolute right-4 top-4 flex gap-4">
                             <button
                               type="button"
                               onClick={() => handleEditInternship(index)}
-                              className="text-sm text-coral-400 hover:underline"
+                              className="text-sm text-accent hover:underline"
                             >
                               Edit
                             </button>
@@ -1486,26 +1486,26 @@ const ProfilePageDark = () => {
                             </button>
                           </div>
 
-                          <h3 className="text-lg font-semibold text-white">
+                          <h3 className="text-lg font-semibold text-fg">
                             {item.project || "Internship Project"}
                           </h3>
-                          <p className="text-sm text-slate-400">
+                          <p className="text-sm text-muted">
                             {item.company || "Company not added"}
                           </p>
-                          <p className="mt-1 text-xs text-slate-500">
+                          <p className="mt-1 text-xs text-muted">
                             {item.fromMonth || "-"} {item.fromYear || "-"} -{" "}
                             {item.toMonth || "-"} {item.toYear || "-"}
                           </p>
 
                           {item.description ? (
-                            <p className="mt-3 text-sm text-slate-300">
+                            <p className="mt-3 text-sm text-secondary">
                               {item.description}
                             </p>
                           ) : null}
 
                           {item.skills ? (
-                            <p className="mt-2 text-sm text-slate-400">
-                              Skills: <span className="text-slate-200">{item.skills}</span>
+                            <p className="mt-2 text-sm text-muted">
+                              Skills: <span className="text-secondary">{item.skills}</span>
                             </p>
                           ) : null}
 
@@ -1514,7 +1514,7 @@ const ProfilePageDark = () => {
                               href={getSafeExternalUrl(item.url)}
                               target="_blank"
                               rel="noreferrer"
-                              className="mt-3 inline-flex items-center gap-2 text-sm text-coral-400 hover:underline"
+                              className="mt-3 inline-flex items-center gap-2 text-sm text-accent hover:underline"
                             >
                               <ExternalLink size={16} />
                               Visit Internship URL
@@ -1547,14 +1547,14 @@ const ProfilePageDark = () => {
                       {projects.map((project, index) => (
                         <div
                           key={index}
-                          className="rounded-2xl border border-white/10 bg-dark-3/80 p-5"
+                          className="rounded-2xl border border-fg/10 bg-raised/80 p-5"
                         >
                           <div className="flex items-start justify-between gap-4">
                             <div>
-                              <h3 className="text-lg font-semibold text-white">
+                              <h3 className="text-lg font-semibold text-fg">
                                 {project.name || "Project Name"}
                               </h3>
-                              <p className="mt-1 text-sm text-slate-500">
+                              <p className="mt-1 text-sm text-muted">
                                 {project.startMonth || "-"} {project.startYear || "-"} -{" "}
                                 {project.endMonth || project.toMonth || "-"}{" "}
                                 {project.endYear || project.toYear || "-"}
@@ -1564,7 +1564,7 @@ const ProfilePageDark = () => {
                             <div className="flex gap-3">
                               <button
                                 type="button"
-                                className="text-sm text-coral-400 hover:underline"
+                                className="text-sm text-accent hover:underline"
                                 onClick={() => {
                                   setEditingProjectIndex(index);
                                   setShowProjectModal(true);
@@ -1587,15 +1587,15 @@ const ProfilePageDark = () => {
                           </div>
 
                           {project.description ? (
-                            <p className="mt-3 text-sm text-slate-300">
+                            <p className="mt-3 text-sm text-secondary">
                               {project.description}
                             </p>
                           ) : null}
 
                           {project.learnings ? (
-                            <p className="mt-2 text-sm text-slate-400">
+                            <p className="mt-2 text-sm text-muted">
                               Learnings:{" "}
-                              <span className="text-slate-200">
+                              <span className="text-secondary">
                                 {project.learnings}
                               </span>
                             </p>
@@ -1610,8 +1610,8 @@ const ProfilePageDark = () => {
                               ))}
                             </div>
                           ) : typeof project.skills === "string" && project.skills ? (
-                            <p className="mt-2 text-sm text-slate-400">
-                              Skills: <span className="text-slate-200">{project.skills}</span>
+                            <p className="mt-2 text-sm text-muted">
+                              Skills: <span className="text-secondary">{project.skills}</span>
                             </p>
                           ) : null}
 
@@ -1620,7 +1620,7 @@ const ProfilePageDark = () => {
                               href={getSafeExternalUrl(project.url)}
                               target="_blank"
                               rel="noreferrer"
-                              className="mt-3 inline-flex items-center gap-2 text-sm text-coral-400 hover:underline"
+                              className="mt-3 inline-flex items-center gap-2 text-sm text-accent hover:underline"
                             >
                               <ExternalLink size={16} />
                               Visit Project URL
@@ -1658,7 +1658,7 @@ const ProfilePageDark = () => {
                     onAction={() => openModal("summary")}
                   />
 
-                  <p className="text-sm leading-relaxed text-slate-300">
+                  <p className="text-sm leading-relaxed text-secondary">
                     {profileSummary || "No profile summary added yet."}
                   </p>
                 </motion.section>
@@ -1679,18 +1679,18 @@ const ProfilePageDark = () => {
                       achievements.map((item, index) => (
                         <div
                           key={index}
-                          className="border-b border-white/10 pb-3 last:border-none"
+                          className="border-b border-fg/10 pb-3 last:border-none"
                         >
-                          <p className="font-medium text-white">{item?.title}</p>
+                          <p className="font-medium text-fg">{item?.title}</p>
 
                           {item?.description && (
-                            <p className="mt-1 text-sm text-slate-400">
+                            <p className="mt-1 text-sm text-muted">
                               {item.description}
                             </p>
                           )}
 
                           {item?.year && (
-                            <p className="mt-1 text-xs text-coral-400">
+                            <p className="mt-1 text-xs text-accent">
                               {item.year}
                             </p>
                           )}
@@ -1736,13 +1736,13 @@ const ProfilePageDark = () => {
                       {competitiveExams.map((exam, index) => (
                         <div
                           key={index}
-                          className="relative rounded-2xl border border-white/10 bg-dark-3/80 p-5"
+                          className="relative rounded-2xl border border-fg/10 bg-raised/80 p-5"
                         >
                           <div className="absolute right-4 top-4 flex gap-3">
                             <button
                               type="button"
                               onClick={() => handleEditExam(index)}
-                              className="text-sm text-coral-400 hover:underline"
+                              className="text-sm text-accent hover:underline"
                             >
                               Edit
                             </button>
@@ -1755,16 +1755,16 @@ const ProfilePageDark = () => {
                             </button>
                           </div>
 
-                          <p className="text-lg font-semibold text-white">
+                          <p className="text-lg font-semibold text-fg">
                             {exam.examName}
                           </p>
-                          <p className="mt-2 text-sm text-slate-400">
+                          <p className="mt-2 text-sm text-muted">
                             Score: {exam.score}
                           </p>
-                          <p className="text-sm text-slate-400">
+                          <p className="text-sm text-muted">
                             Year: {exam.year}
                           </p>
-                          <p className="text-sm text-slate-400">
+                          <p className="text-sm text-muted">
                             Rank: {exam.rank}
                           </p>
                         </div>
@@ -1792,15 +1792,15 @@ const ProfilePageDark = () => {
                       {employments.map((job, index) => (
                         <div
                           key={index}
-                          className="rounded-2xl border border-white/10 bg-dark-3/80 p-5"
+                          className="rounded-2xl border border-fg/10 bg-raised/80 p-5"
                         >
                           <div className="flex justify-between gap-4">
                             <div>
-                              <p className="font-semibold text-white">{job.role}</p>
-                              <p className="text-sm text-slate-400">
+                              <p className="font-semibold text-fg">{job.role}</p>
+                              <p className="text-sm text-muted">
                                 {job.company}
                               </p>
-                              <p className="mt-1 text-xs text-slate-500">
+                              <p className="mt-1 text-xs text-muted">
                                 {job.fromMonth} {job.fromYear} -{" "}
                                 {job.currentlyWorking
                                   ? "Present"
@@ -1812,7 +1812,7 @@ const ProfilePageDark = () => {
                               <button
                                 type="button"
                                 onClick={() => handleEditEmployment(index)}
-                                className="text-coral-400"
+                                className="text-accent"
                               >
                                 <Edit2 size={16} />
                               </button>
@@ -1827,7 +1827,7 @@ const ProfilePageDark = () => {
                           </div>
 
                           {job.description && (
-                            <p className="mt-3 text-sm text-slate-400">
+                            <p className="mt-3 text-sm text-muted">
                               {job.description}
                             </p>
                           )}
@@ -1845,7 +1845,7 @@ const ProfilePageDark = () => {
                   <div className="mb-4 flex items-center justify-between gap-4">
                     <div>
                       <h2 className={sectionTitleClass}>Resume</h2>
-                      <p className="mt-2 text-sm text-slate-400">
+                      <p className="mt-2 text-sm text-muted">
                         Your resume is the first impression you make on potential employers.
                         Upload your resume or create one using the resume builder.
                       </p>
@@ -1865,21 +1865,21 @@ const ProfilePageDark = () => {
 
                   {resume?.url ? (
                     <>
-                      <div className="rounded-2xl border border-white/10 bg-dark-3/80 p-5">
+                      <div className="rounded-2xl border border-fg/10 bg-raised/80 p-5">
                         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
                           <div
                             onClick={() => window.open(resumeUrl, "_blank")}
                             className="flex cursor-pointer items-center gap-4"
                           >
-                            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-coral-500/10 text-coral-400">
+                            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500/10 text-accent">
                               <FileText size={28} />
                             </div>
 
                             <div>
-                              <p className="font-medium text-white">
+                              <p className="font-medium text-fg">
                                 {resume?.name || "resume.pdf"}
                               </p>
-                              <p className="text-sm text-slate-500">
+                              <p className="text-sm text-muted">
                                 Uploaded on {resume?.uploaded || "Recently"}
                               </p>
                             </div>
@@ -1888,7 +1888,7 @@ const ProfilePageDark = () => {
                           <button
                             type="button"
                             onClick={handleDeleteResume}
-                            className="self-start text-red-400 hover:text-red-300 md:self-center"
+                            className="self-start text-red-400 hover:text-danger md:self-center"
                           >
                             <Trash2 size={20} />
                           </button>
@@ -1898,7 +1898,7 @@ const ProfilePageDark = () => {
                           <button
                             type="button"
                             onClick={() => window.open(resumeUrl, "_blank")}
-                            className="flex items-center gap-2 text-coral-400"
+                            className="flex items-center gap-2 text-accent"
                           >
                             <Download size={16} />
                             View Resume
@@ -1916,7 +1916,7 @@ const ProfilePageDark = () => {
                           <button
                             type="button"
                             onClick={() => fileInputRef.current?.click()}
-                            className="flex items-center gap-2 text-coral-400"
+                            className="flex items-center gap-2 text-accent"
                           >
                             <Upload size={16} />
                             Update Resume
@@ -1926,39 +1926,39 @@ const ProfilePageDark = () => {
                     </>
                   ) : (
                     <>
-                      <div className="rounded-2xl border-2 border-dashed border-coral-400/25 bg-dark-3/80 p-8 text-center">
-                        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-coral-500/10 text-coral-400">
+                      <div className="rounded-2xl border-2 border-dashed border-brand-400/25 bg-raised/80 p-8 text-center">
+                        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-500/10 text-accent">
                           <Upload size={30} />
                         </div>
 
-                        <h3 className="mt-4 text-xl font-semibold text-white">
+                        <h3 className="mt-4 text-xl font-semibold text-fg">
                           Upload resume
                         </h3>
 
-                        <p className="mt-2 text-sm text-slate-400">
+                        <p className="mt-2 text-sm text-muted">
                           Supported formats: doc, docx, rtf, pdf
                         </p>
 
                         <button
                           type="button"
                           onClick={() => fileInputRef.current?.click()}
-                          className="mt-5 rounded-2xl border border-coral-400/30 bg-coral-500/10 px-6 py-3 font-medium text-coral-300 transition hover:bg-coral-500/20"
+                          className="mt-5 rounded-2xl border border-brand-400/30 bg-brand-500/10 px-6 py-3 font-medium text-accent transition hover:bg-brand-500/20"
                         >
                           Upload Resume
                         </button>
                       </div>
 
-                      <div className="mt-4 flex flex-col items-center justify-between gap-4 rounded-2xl border border-white/10 bg-dark-3/80 p-5 md:flex-row">
+                      <div className="mt-4 flex flex-col items-center justify-between gap-4 rounded-2xl border border-fg/10 bg-raised/80 p-5 md:flex-row">
                         <div className="flex items-center gap-4">
-                          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-coral-500/10 text-coral-400">
+                          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500/10 text-accent">
                             <FolderOpen size={28} />
                           </div>
 
                           <div className="text-left">
-                            <p className="font-semibold text-white">
+                            <p className="font-semibold text-fg">
                               Don&apos;t have a resume yet?
                             </p>
-                            <p className="text-sm text-slate-400">
+                            <p className="text-sm text-muted">
                               Create a job-winning resume with our simple resume builder
                             </p>
                           </div>
@@ -1967,7 +1967,7 @@ const ProfilePageDark = () => {
                         <button
                           type="button"
                           onClick={handleGoToResumeBuilder}
-                          className="rounded-2xl bg-coral-500 px-6 py-3 font-semibold text-white shadow-lg transition hover:scale-[1.02]"
+                          className="rounded-2xl bg-brand-500 px-6 py-3 font-semibold text-white shadow-lg transition hover:scale-[1.02]"
                         >
                           Create Resume
                         </button>
@@ -2002,16 +2002,16 @@ const ProfilePageDark = () => {
               initial="hidden"
               animate="visible"
               exit="exit"
-              className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-white/10 bg-dark-3 p-8 shadow-2xl"
+              className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-fg/10 bg-raised p-8 shadow-2xl"
             >
-              <h2 className="mb-1 text-2xl font-bold text-white">
+              <h2 className="mb-1 text-2xl font-bold text-fg">
                 All about you
               </h2>
-              <p className="mb-8 text-sm text-slate-400">Basic information</p>
+              <p className="mb-8 text-sm text-muted">Basic information</p>
 
               <div className="grid gap-5 md:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-sm text-slate-400">
+                  <label className="mb-1.5 block text-sm text-muted">
                     Full name
                   </label>
                   <input
@@ -2020,12 +2020,12 @@ const ProfilePageDark = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, name: e.target.value })
                     }
-                    className="w-full rounded-2xl border border-white/10 bg-white/5 p-3 text-white outline-none focus:border-coral-500"
+                    className="w-full rounded-2xl border border-fg/10 bg-fg/5 p-3 text-fg outline-none focus:border-brand-500"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-sm text-slate-400">
+                  <label className="mb-1.5 block text-sm text-muted">
                     Degree
                   </label>
                   <input
@@ -2034,12 +2034,12 @@ const ProfilePageDark = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, degree: e.target.value })
                     }
-                    className="w-full rounded-2xl border border-white/10 bg-white/5 p-3 text-white outline-none focus:border-coral-500"
+                    className="w-full rounded-2xl border border-fg/10 bg-fg/5 p-3 text-fg outline-none focus:border-brand-500"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-sm text-slate-400">
+                  <label className="mb-1.5 block text-sm text-muted">
                     College Name
                   </label>
                   <input
@@ -2048,12 +2048,12 @@ const ProfilePageDark = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, college: e.target.value })
                     }
-                    className="w-full rounded-2xl border border-white/10 bg-white/5 p-3 text-white outline-none focus:border-coral-500"
+                    className="w-full rounded-2xl border border-fg/10 bg-fg/5 p-3 text-fg outline-none focus:border-brand-500"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-sm text-slate-400">
+                  <label className="mb-1.5 block text-sm text-muted">
                     Email
                   </label>
                   <div className="space-y-3">
@@ -2077,14 +2077,14 @@ const ProfilePageDark = () => {
                             setEmailVerified(false);
                           }
                         }}
-                        className="flex-1 rounded-2xl border border-white/10 bg-white/5 p-3 text-white outline-none focus:border-coral-500"
+                        className="flex-1 rounded-2xl border border-fg/10 bg-fg/5 p-3 text-fg outline-none focus:border-brand-500"
                       />
 
                       <button
                         type="button"
                         onClick={handleSendEmailOtp}
                         disabled={otpLoading || !formData.email}
-                        className="rounded-2xl bg-coral-600 px-4 py-3 text-sm text-white transition hover:bg-coral-500 disabled:opacity-60"
+                        className="rounded-2xl bg-brand-600 px-4 py-3 text-sm text-white transition hover:bg-brand-500 disabled:opacity-60"
                       >
                         {otpLoading ? "Sending..." : "Send OTP"}
                       </button>
@@ -2104,7 +2104,7 @@ const ProfilePageDark = () => {
                             value={emailOtp || ""}
                             onChange={(e) => setEmailOtp(e.target.value)}
                             placeholder="Enter OTP"
-                            className="flex-1 rounded-2xl border border-white/10 bg-white/5 p-3 text-white outline-none focus:border-coral-500"
+                            className="flex-1 rounded-2xl border border-fg/10 bg-fg/5 p-3 text-fg outline-none focus:border-brand-500"
                           />
 
                           <button
@@ -2117,7 +2117,7 @@ const ProfilePageDark = () => {
                           </button>
                         </div>
 
-                        <p className="text-xs text-slate-400">
+                        <p className="text-xs text-muted">
                           OTP sent to {formData.email}
                         </p>
                       </div>
@@ -2126,7 +2126,7 @@ const ProfilePageDark = () => {
                 </div>
 
                 <div className="md:col-span-2">
-                  <label className="mb-2 block text-sm text-slate-400">
+                  <label className="mb-2 block text-sm text-muted">
                     Gender
                   </label>
                   <div className="flex flex-wrap gap-3">
@@ -2137,8 +2137,8 @@ const ProfilePageDark = () => {
                         onClick={() => setFormData({ ...formData, gender: g })}
                         className={`rounded-full border px-5 py-2 text-sm ${
                           formData.gender === g
-                            ? "border-coral-500 bg-coral-600 text-white"
-                            : "border-white/10 bg-white/5 text-slate-300"
+                            ? "border-brand-500 bg-brand-600 text-white"
+                            : "border-fg/10 bg-fg/5 text-secondary"
                         }`}
                       >
                         {g}
@@ -2148,7 +2148,7 @@ const ProfilePageDark = () => {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-sm text-slate-400">
+                  <label className="mb-1.5 block text-sm text-muted">
                     Date of birth
                   </label>
                   <input
@@ -2157,12 +2157,12 @@ const ProfilePageDark = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, dob: e.target.value })
                     }
-                    className="w-full rounded-2xl border border-white/10 bg-white/5 p-3 text-white outline-none focus:border-coral-500"
+                    className="w-full rounded-2xl border border-fg/10 bg-fg/5 p-3 text-fg outline-none focus:border-brand-500"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-sm text-slate-400">
+                  <label className="mb-1.5 block text-sm text-muted">
                     Current location
                   </label>
                   <input
@@ -2171,12 +2171,12 @@ const ProfilePageDark = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, location: e.target.value })
                     }
-                    className="w-full rounded-2xl border border-white/10 bg-white/5 p-3 text-white outline-none focus:border-coral-500"
+                    className="w-full rounded-2xl border border-fg/10 bg-fg/5 p-3 text-fg outline-none focus:border-brand-500"
                   />
                 </div>
 
                 <div className="md:col-span-2">
-                  <label className="mb-1.5 block text-sm text-slate-400">
+                  <label className="mb-1.5 block text-sm text-muted">
                     Mobile number
                   </label>
                   <input
@@ -2185,15 +2185,15 @@ const ProfilePageDark = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, mobile: e.target.value })
                     }
-                    className="w-full rounded-2xl border border-white/10 bg-white/5 p-3 text-white outline-none focus:border-coral-500"
+                    className="w-full rounded-2xl border border-fg/10 bg-fg/5 p-3 text-fg outline-none focus:border-brand-500"
                   />
                 </div>
               </div>
 
-              <div className="mt-8 flex justify-end gap-4 border-t border-white/10 pt-6">
+              <div className="mt-8 flex justify-end gap-4 border-t border-fg/10 pt-6">
                 <button
                   type="button"
-                  className="px-6 py-2.5 text-slate-400"
+                  className="px-6 py-2.5 text-muted"
                   onClick={() => closeModal("personalDetails")}
                 >
                   Cancel
@@ -2201,7 +2201,7 @@ const ProfilePageDark = () => {
 
                 <button
                   type="button"
-                  className="rounded-2xl bg-coral-600 px-8 py-2.5 text-white transition hover:bg-coral-500"
+                  className="rounded-2xl bg-brand-600 px-8 py-2.5 text-white transition hover:bg-brand-500"
                   onClick={handlePersonalDetailsSave}
                 >
                   Save
@@ -2224,46 +2224,46 @@ const ProfilePageDark = () => {
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="relative w-full max-w-2xl rounded-3xl border border-white/10 bg-dark-3 p-8 shadow-2xl"
+            className="relative w-full max-w-2xl rounded-3xl border border-fg/10 bg-raised p-8 shadow-2xl"
           >
             <X
-              className="absolute right-5 top-5 cursor-pointer text-slate-400 hover:text-white"
+              className="absolute right-5 top-5 cursor-pointer text-muted hover:text-fg"
               size={24}
               onClick={() => closeModal("summary")}
             />
 
-            <h2 className="mb-2 text-2xl font-bold text-white">
+            <h2 className="mb-2 text-2xl font-bold text-fg">
               Profile summary
             </h2>
-            <p className="mb-6 text-sm leading-relaxed text-slate-400">
+            <p className="mb-6 text-sm leading-relaxed text-muted">
               Write a short and meaningful summary that highlights your career,
               education, interests, and the kind of role you are looking for.
             </p>
 
             <div className="relative">
               <textarea
-                className="min-h-48 w-full resize-y rounded-2xl border border-white/10 bg-white/5 p-4 text-slate-200 outline-none transition placeholder:text-slate-500 focus:border-coral-500"
+                className="min-h-48 w-full resize-y rounded-2xl border border-fg/10 bg-fg/5 p-4 text-secondary outline-none transition placeholder:text-muted focus:border-brand-500"
                 placeholder="Type here"
                 maxLength={1000}
                 value={profileSummary || ""}
                 onChange={(e) => setProfileSummary(e.target.value)}
               />
-              <div className="absolute bottom-3 right-4 text-xs text-slate-500">
+              <div className="absolute bottom-3 right-4 text-xs text-muted">
                 {(profileSummary || "").length}/1000
               </div>
             </div>
 
-            <div className="mt-8 flex justify-end gap-4 border-t border-white/10 pt-6">
+            <div className="mt-8 flex justify-end gap-4 border-t border-fg/10 pt-6">
               <button
                 type="button"
-                className="text-sm font-medium text-slate-400"
+                className="text-sm font-medium text-muted"
                 onClick={() => closeModal("summary")}
               >
                 Cancel
               </button>
               <button
                 type="button"
-                className="rounded-2xl bg-coral-600 px-10 py-3 font-medium text-white transition hover:bg-coral-500"
+                className="rounded-2xl bg-brand-600 px-10 py-3 font-medium text-white transition hover:bg-brand-500"
                 onClick={() => closeModal("summary")}
               >
                 Save
@@ -2292,20 +2292,20 @@ const ProfilePageDark = () => {
 
       {showExamModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="relative w-full max-w-lg rounded-3xl border border-white/10 bg-dark-3 p-6 shadow-2xl">
+          <div className="relative w-full max-w-lg rounded-3xl border border-fg/10 bg-raised p-6 shadow-2xl">
             <X
-              className="absolute right-5 top-5 cursor-pointer text-slate-400 hover:text-white"
+              className="absolute right-5 top-5 cursor-pointer text-muted hover:text-fg"
               size={24}
               onClick={() => setShowExamModal(false)}
             />
-            <h2 className="mb-5 text-2xl font-bold text-white">
+            <h2 className="mb-5 text-2xl font-bold text-fg">
               {editingExamIndex !== null ? "Edit" : "Add"} Competitive Exam
             </h2>
 
             <div className="space-y-4">
               {["examName", "score", "year", "rank"].map((field) => (
                 <div key={field}>
-                  <label className="mb-1.5 block text-sm capitalize text-slate-400">
+                  <label className="mb-1.5 block text-sm capitalize text-muted">
                     {field}
                   </label>
                   <input
@@ -2314,7 +2314,7 @@ const ProfilePageDark = () => {
                     onChange={(e) =>
                       setExamForm({ ...examForm, [field]: e.target.value })
                     }
-                    className="w-full rounded-2xl border border-white/10 bg-white/5 p-3 text-slate-200 outline-none focus:border-coral-500"
+                    className="w-full rounded-2xl border border-fg/10 bg-fg/5 p-3 text-secondary outline-none focus:border-brand-500"
                   />
                 </div>
               ))}
@@ -2323,14 +2323,14 @@ const ProfilePageDark = () => {
             <div className="mt-6 flex justify-end gap-4">
               <button
                 type="button"
-                className="px-6 py-2.5 text-slate-400"
+                className="px-6 py-2.5 text-muted"
                 onClick={() => setShowExamModal(false)}
               >
                 Cancel
               </button>
               <button
                 type="button"
-                className="rounded-2xl bg-coral-600 px-8 py-2.5 text-white"
+                className="rounded-2xl bg-brand-600 px-8 py-2.5 text-white"
                 onClick={() => handleSaveExam(examForm)}
               >
                 Save
@@ -2381,11 +2381,11 @@ const SectionHeader = ({
     <div className="mb-6 flex items-start justify-between gap-4">
       <div>
         <div className="flex items-center gap-2">
-          {titleIcon ? <span className="text-coral-300">{titleIcon}</span> : null}
+          {titleIcon ? <span className="text-accent">{titleIcon}</span> : null}
           <h2 className={sectionTitleClass}>{title}</h2>
         </div>
         {description ? (
-          <p className="mt-1 text-sm text-slate-400">{description}</p>
+          <p className="mt-1 text-sm text-muted">{description}</p>
         ) : null}
       </div>
 
@@ -2401,13 +2401,13 @@ const SectionHeader = ({
 
 const HeaderInfoCard = ({ icon, label, value, verified = false }) => {
   return (
-    <div className="rounded-2xl border border-white/10 bg-dark-3/80 p-4">
-      <div className="mb-2 flex items-center gap-2 text-slate-400">
+    <div className="rounded-2xl border border-fg/10 bg-raised/80 p-4">
+      <div className="mb-2 flex items-center gap-2 text-muted">
         {icon}
         <span className="text-xs uppercase tracking-wide">{label}</span>
       </div>
       <div className="flex items-center gap-2">
-        <p className="text-sm text-white">{value || "Not added"}</p>
+        <p className="text-sm text-fg">{value || "Not added"}</p>
         {verified ? (
           <CheckCircle2 size={14} className="text-emerald-400" />
         ) : null}
@@ -2416,10 +2416,10 @@ const HeaderInfoCard = ({ icon, label, value, verified = false }) => {
   );
 };
 
-const InfoPanel = ({ label, value, accent = "text-white" }) => {
+const InfoPanel = ({ label, value, accent = "text-fg" }) => {
   return (
     <div className={subtleCardClass}>
-      <p className="mb-1 text-xs uppercase tracking-wide text-slate-500">
+      <p className="mb-1 text-xs uppercase tracking-wide text-muted">
         {label}
       </p>
       <p className={`text-sm ${accent}`}>{value || "Not added"}</p>
@@ -2428,7 +2428,7 @@ const InfoPanel = ({ label, value, accent = "text-white" }) => {
 };
 
 const EmptyState = ({ text }) => (
-  <p className="text-sm text-slate-400">{text}</p>
+  <p className="text-sm text-muted">{text}</p>
 );
 
 export default ProfilePageDark;

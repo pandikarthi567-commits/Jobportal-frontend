@@ -2,7 +2,7 @@ export const PLAN_META = {
   free: {
     key: "free",
     label: "Free Plan",
-    badgeClass: "border border-slate-500/30 bg-slate-500/10 text-slate-200",
+    badgeClass: "border border-slate-500/30 bg-slate-500/10 text-secondary",
     aiEnabled: false,
     aiScoreEnabled: false,
     contactEnabled: false,
@@ -12,7 +12,7 @@ export const PLAN_META = {
   standard: {
     key: "standard",
     label: "Standard",
-    badgeClass: "border border-coral-500/30 bg-coral-500/10 text-coral-300",
+    badgeClass: "border border-brand-500/30 bg-brand-500/10 text-accent",
     aiEnabled: true,
     aiScoreEnabled: false,
     contactEnabled: false,
@@ -22,7 +22,7 @@ export const PLAN_META = {
   classified: {
     key: "classified",
     label: "Classified",
-    badgeClass: "border border-violet-500/30 bg-violet-500/10 text-violet-300",
+    badgeClass: "border border-violet-500/30 bg-violet-500/10 text-info",
     aiEnabled: true,
     aiScoreEnabled: true,
     contactEnabled: true,
@@ -32,7 +32,7 @@ export const PLAN_META = {
   "hot-vacancy": {
     key: "hot-vacancy",
     label: "Hot Vacancy",
-    badgeClass: "border border-amber-500/30 bg-amber-500/10 text-amber-300",
+    badgeClass: "border border-amber-500/30 bg-amber-500/10 text-caution",
     aiEnabled: true,
     aiScoreEnabled: true,
     contactEnabled: true,

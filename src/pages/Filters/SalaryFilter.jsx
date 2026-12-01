@@ -61,12 +61,12 @@ const SalaryFilter = ({ selected = [], setSelected }) => {
   return (
     <>
       <div className="mt-6">
-        <h3 className="mb-3 text-sm font-semibold text-white">Salary</h3>
+        <h3 className="mb-3 text-sm font-semibold text-fg">Salary</h3>
 
         {loading ? (
-          <p className="text-sm text-slate-400">Loading...</p>
+          <p className="text-sm text-muted">Loading...</p>
         ) : firstFour.length === 0 ? (
-          <p className="text-sm text-slate-500">No salary ranges found</p>
+          <p className="text-sm text-muted">No salary ranges found</p>
         ) : (
           <div className="space-y-2">
             {firstFour.map((range, index) => {
@@ -76,19 +76,19 @@ const SalaryFilter = ({ selected = [], setSelected }) => {
               return (
                 <label
                   key={value || index}
-                  className="flex cursor-pointer items-center justify-between text-sm text-slate-300"
+                  className="flex cursor-pointer items-center justify-between text-sm text-secondary"
                 >
                   <div className="flex items-center gap-2">
                     <input
                       type="checkbox"
                       checked={safeSelected.includes(value)}
                       onChange={() => toggleSalary(value)}
-                      className="accent-coral-500"
+                      className="accent-brand-500"
                     />
                     <span>{name}</span>
                   </div>
 
-                  <span className="text-slate-400">({range.count || 0})</span>
+                  <span className="text-muted">({range.count || 0})</span>
                 </label>
               );
             })}
@@ -96,7 +96,7 @@ const SalaryFilter = ({ selected = [], setSelected }) => {
         )}
 
         {safeSelected.length > 0 && (
-          <p className="mt-2 text-xs text-coral-400">
+          <p className="mt-2 text-xs text-accent">
             {safeSelected.length} selected
           </p>
         )}
@@ -105,7 +105,7 @@ const SalaryFilter = ({ selected = [], setSelected }) => {
           <button
             type="button"
             onClick={() => setShowPopup(true)}
-            className="mt-3 text-sm font-medium text-coral-400 hover:text-coral-300"
+            className="mt-3 text-sm font-medium text-accent hover:text-accent"
           >
             View More
           </button>
