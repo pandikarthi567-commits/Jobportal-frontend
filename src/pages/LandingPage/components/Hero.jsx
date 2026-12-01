@@ -295,7 +295,7 @@ const Hero = () => {
         >
           <motion.div
             variants={itemVariants}
-            className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-coral-300/25 bg-white/10 px-4 py-1.5 text-sm font-medium text-coral-100 backdrop-blur-md"
+            className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-dark/15 bg-white/35 px-4 py-1.5 text-sm font-semibold text-dark backdrop-blur-md"
             whileHover={{ scale: 1.04, y: -2 }}
             transition={{ duration: 0.25 }}
           >
@@ -305,11 +305,11 @@ const Hero = () => {
 
           <motion.h1
             variants={itemVariants}
-            className="mb-6 max-w-4xl text-5xl leading-[0.98] font-black tracking-tight text-white wrap-break-word sm:text-7xl lg:text-8xl"
+            className="mb-6 max-w-4xl text-5xl leading-[0.98] font-black tracking-tight text-dark wrap-break-word sm:text-7xl lg:text-8xl"
           >
             Find Your Dream Job or
             <motion.span
-              className="mt-2 block text-coral-300"
+              className="mt-2 block text-coral-600"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.45, duration: 0.7 }}
@@ -320,7 +320,7 @@ const Hero = () => {
 
           <motion.p
             variants={itemVariants}
-            className="mb-10 max-w-xl text-lg leading-relaxed wrap-break-word text-slate-200 md:text-xl"
+            className="mb-10 max-w-xl text-lg leading-relaxed wrap-break-word text-slate-800 md:text-xl"
           >
             Discover meaningful opportunities, connect with top companies, and
             build your next career move with a fast, elegant, and modern job
@@ -331,24 +331,24 @@ const Hero = () => {
             variants={itemVariants}
             whileHover={{ y: -4 }}
             transition={{ duration: 0.3 }}
-            className="relative mx-auto mb-6 w-full max-w-6xl overflow-visible rounded-3xl border border-steel/30 bg-dark-2/90 p-3 shadow-[0_20px_60px_rgba(0,0,0,0.25)] backdrop-blur-2xl"
+            className="relative mx-auto mb-6 w-full max-w-6xl overflow-visible rounded-3xl border border-white/65 bg-white/55 p-3 shadow-xl shadow-dark/10 backdrop-blur-2xl"
           >
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1.2fr_0.8fr_0.8fr_auto]">
               <motion.div
                 whileHover={{
                   scale: 1.01,
-                  borderColor: "rgba(255,255,255,0.22)",
+                  borderColor: "rgba(23,25,28,0.32)",
                 }}
                 transition={{ duration: 0.25 }}
-                className="relative flex items-center min-w-0 gap-3 px-4 py-4 border rounded-2xl border-white/10 bg-white/10"
+                className="relative flex items-center min-w-0 gap-3 px-4 py-4 border rounded-2xl border-dark/15 bg-white/75"
               >
-                <Search className="w-5 h-5 shrink-0 text-slate-300" />
+                <Search className="w-5 h-5 shrink-0 text-slate-700" />
                 <input
                   type="text"
                   placeholder="Enter skills / designations / companies"
                   value={skillQuery}
                   onChange={(e) => setSkillQuery(e.target.value)}
-                  className="w-full min-w-0 text-white bg-transparent outline-none placeholder:text-slate-300"
+                  className="w-full min-w-0 text-dark bg-transparent outline-none placeholder:text-slate-700"
                 />
 
                 {skillSuggestions.length > 0 && (
@@ -356,7 +356,7 @@ const Hero = () => {
                     initial={{ opacity: 0, y: 10, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ duration: 0.2 }}
-                    className="absolute left-0 right-0 z-50 mt-2 overflow-y-auto text-left border shadow-2xl top-full max-h-60 rounded-2xl border-white/10 bg-dark-3"
+                    className="absolute left-0 right-0 z-50 mt-2 overflow-y-auto text-left border shadow-2xl top-full max-h-60 rounded-2xl border-dark/15 bg-slate-50"
                   >
                     {skillSuggestions.map((item, index) => (
                       <motion.div
@@ -367,9 +367,9 @@ const Hero = () => {
                         }}
                         whileHover={{
                           x: 6,
-                          backgroundColor: "rgba(255,255,255,0.05)",
+                          backgroundColor: "rgba(23,25,28,0.06)",
                         }}
-                        className="px-4 py-3 wrap-break-word transition cursor-pointer text-slate-200"
+                        className="px-4 py-3 wrap-break-word transition cursor-pointer text-dark"
                       >
                         {item}
                       </motion.div>
@@ -381,15 +381,15 @@ const Hero = () => {
               <motion.div
                 whileHover={{
                   scale: 1.01,
-                  borderColor: "rgba(255,255,255,0.22)",
+                  borderColor: "rgba(23,25,28,0.32)",
                 }}
                 transition={{ duration: 0.25 }}
-                className="min-w-0 px-4 py-4 border rounded-2xl border-white/10 bg-white/10"
+                className="min-w-0 px-4 py-4 border rounded-2xl border-dark/15 bg-white/75"
               >
                 <select
                   value={experience}
                   onChange={(e) => setExperience(e.target.value)}
-                  className="w-full min-w-0 text-white bg-transparent outline-none"
+                  className="w-full min-w-0 text-dark bg-transparent outline-none"
                 >
                   <option value="" className="text-black">
                     Select experience
@@ -408,18 +408,18 @@ const Hero = () => {
               <motion.div
                 whileHover={{
                   scale: 1.01,
-                  borderColor: "rgba(255,255,255,0.22)",
+                  borderColor: "rgba(23,25,28,0.32)",
                 }}
                 transition={{ duration: 0.25 }}
-                className="relative flex items-center min-w-0 gap-3 px-4 py-4 border rounded-2xl border-white/10 bg-white/10"
+                className="relative flex items-center min-w-0 gap-3 px-4 py-4 border rounded-2xl border-dark/15 bg-white/75"
               >
-                <MapPin className="w-5 h-5 shrink-0 text-slate-300" />
+                <MapPin className="w-5 h-5 shrink-0 text-slate-700" />
                 <input
                   type="text"
                   placeholder="Enter location"
                   value={locationQuery}
                   onChange={(e) => setLocationQuery(e.target.value)}
-                  className="w-full min-w-0 text-white bg-transparent outline-none placeholder:text-slate-300"
+                  className="w-full min-w-0 text-dark bg-transparent outline-none placeholder:text-slate-700"
                 />
 
                 {locationSuggestions.length > 0 && (
@@ -427,7 +427,7 @@ const Hero = () => {
                     initial={{ opacity: 0, y: 10, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ duration: 0.2 }}
-                    className="absolute left-0 right-0 z-50 mt-2 overflow-y-auto text-left border shadow-2xl top-full max-h-60 rounded-2xl border-white/10 bg-dark-3"
+                    className="absolute left-0 right-0 z-50 mt-2 overflow-y-auto text-left border shadow-2xl top-full max-h-60 rounded-2xl border-dark/15 bg-slate-50"
                   >
                     {locationSuggestions.map((item, index) => (
                       <motion.div
@@ -438,9 +438,9 @@ const Hero = () => {
                         }}
                         whileHover={{
                           x: 6,
-                          backgroundColor: "rgba(255,255,255,0.05)",
+                          backgroundColor: "rgba(23,25,28,0.06)",
                         }}
-                        className="px-4 py-3 wrap-break-word transition cursor-pointer text-slate-200"
+                        className="px-4 py-3 wrap-break-word transition cursor-pointer text-dark"
                       >
                         {item}
                       </motion.div>
@@ -450,12 +450,12 @@ const Hero = () => {
               </motion.div>
 
               <motion.button
-                className="inline-flex min-w-0 items-center justify-center gap-2 rounded-2xl bg-primary px-8 py-4 font-semibold text-slate-950 shadow-[0_10px_25px_rgba(255,75,50,0.35)] transition hover:opacity-95"
+                className="inline-flex min-w-0 items-center justify-center gap-2 rounded-full bg-dark px-8 py-4 font-semibold text-white shadow-md shadow-dark/20 transition hover:opacity-95"
                 onClick={() => handleSearch()}
                 whileHover={{
                   scale: 1.05,
                   y: -2,
-                  boxShadow: "0 18px 35px rgba(255,75,50,0.35)",
+                  boxShadow: "0 12px 25px rgba(23,25,28,0.24)",
                 }}
                 whileTap={{ scale: 0.97 }}
                 transition={{ type: "spring", stiffness: 260, damping: 18 }}
@@ -484,7 +484,7 @@ const Hero = () => {
             >
               <motion.div
                 variants={itemVariants}
-                className="mb-3 text-sm font-medium text-coral-200"
+                className="mb-3 text-sm font-semibold text-dark"
               >
                 Today&apos;s search details • {todayLabel}
               </motion.div>
@@ -497,7 +497,7 @@ const Hero = () => {
                     whileHover={{ scale: 1.05, y: -2 }}
                     whileTap={{ scale: 0.96 }}
                     onClick={() => applyDailySearch(item)}
-                    className="max-w-full px-4 py-2 text-sm transition border rounded-full border-coral-400/20 bg-coral-400/10 text-slate-100 backdrop-blur-md hover:bg-coral-400/15"
+                    className="max-w-full px-4 py-2 text-sm transition border rounded-full border-dark/15 bg-white/65 text-dark backdrop-blur-md hover:bg-white"
                   >
                     <span className="block max-w-full truncate">
                       {formatSearchChip(item)}
@@ -523,20 +523,20 @@ const Hero = () => {
                   whileHover={{
                     scale: 1.04,
                     y: -4,
-                    backgroundColor: "rgba(255,255,255,0.14)",
+                    backgroundColor: "rgba(255,255,255,0.92)",
                   }}
                   whileTap={{ scale: 0.96 }}
                   onClick={() => navigate(`/find-jobs?${item.query}`)}
-                  className="flex items-center min-w-0 gap-3 px-4 py-4 text-left transition border shadow-sm group rounded-2xl border-white/10 bg-white/10 backdrop-blur-md hover:bg-white/15"
+                  className="flex items-center min-w-0 gap-3 px-4 py-4 text-left transition border shadow-sm group rounded-2xl border-dark/15 bg-white/75 backdrop-blur-md hover:bg-white"
                 >
                   <motion.div
-                    className="flex items-center justify-center h-11 w-11 shrink-0 rounded-2xl bg-coral-400/15 text-coral-200"
+                    className="flex items-center justify-center h-11 w-11 shrink-0 rounded-2xl bg-coral-100 text-coral-700"
                     whileHover={{ rotate: 4, scale: 1.08 }}
                     transition={{ duration: 0.2 }}
                   >
                     <Icon className="w-5 h-5" />
                   </motion.div>
-                  <span className="min-w-0 text-sm font-medium text-white wrap-break-word">
+                  <span className="min-w-0 text-sm font-semibold text-dark wrap-break-word">
                     {item.label}
                   </span>
                 </motion.button>

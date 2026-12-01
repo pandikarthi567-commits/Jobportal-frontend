@@ -164,13 +164,12 @@
 @layer components {
   .landing-hero {
     background:
-      radial-gradient(ellipse at 90% 0%, rgb(146 157 167 / 30%), transparent 55%),
-      radial-gradient(ellipse at 95% 80%, rgb(255 75 50 / 24%), transparent 60%),
-      var(--color-dark);
+      radial-gradient(ellipse at 16% 24%, rgb(255 255 255 / 44%), transparent 60%),
+      linear-gradient(166deg, #b0b8c0 0%, #cdd1d5 34%, #ffb5a8 63%, var(--color-primary) 100%);
   }
 
   .landing-hero :is(input, select, button):focus-visible {
-    outline: 2px solid var(--color-coral-300);
+    outline: 2px solid var(--color-dark);
     outline-offset: 3px;
   }
 }

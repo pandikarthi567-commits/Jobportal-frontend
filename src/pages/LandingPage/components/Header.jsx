@@ -335,7 +335,7 @@ const Header = () => {
       variants={headerReveal}
       initial="hidden"
       animate="visible"
-      className="fixed left-0 right-0 top-0 z-50 w-full max-w-[100vw] border-b border-white/10 bg-dark-2/85 backdrop-blur-xl"
+      className="fixed left-0 right-0 top-0 z-50 w-full max-w-[100vw] border-b border-dark/10 bg-[#bfc6cd]/95 backdrop-blur-xl"
     >
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
@@ -363,16 +363,16 @@ const Header = () => {
             <motion.div
               whileHover={{ rotate: 6, scale: 1.06 }}
               transition={{ type: "spring", stiffness: 260, damping: 16 }}
-              className="flex items-center justify-center shadow-lg h-11 w-11 shrink-0 rounded-2xl bg-coral-400"
+              className="flex items-center justify-center h-11 w-11 shrink-0 rounded-full bg-dark"
             >
-              <Briefcase className="w-5 h-5 text-black" />
+              <Briefcase className="w-5 h-5 text-white" />
             </motion.div>
 
             <div className="min-w-0">
-              <span className="block text-xl font-bold text-white truncate">
+              <span className="block text-xl font-bold text-dark truncate">
                 Job Portal
               </span>
-              <span className="block text-xs truncate text-slate-400">
+              <span className="block text-xs truncate text-slate-700">
                 Professional Hiring Platform
               </span>
             </div>
@@ -384,7 +384,7 @@ const Header = () => {
             className="relative items-center hidden min-w-0 gap-8 lg:flex"
             onMouseLeave={closeMega}
           >
-            <nav className="flex items-center gap-8 text-[15px] text-slate-300">
+            <nav className="flex items-center gap-8 text-[15px] text-dark">
               {desktopNavItems.map((item) => (
                 <div
                   key={item.label}
@@ -400,8 +400,8 @@ const Header = () => {
                     }}
                     className={`relative pb-1 font-medium transition ${
                       activeMegaMenu === item.key
-                        ? "text-white"
-                        : "text-slate-300 hover:text-white"
+                        ? "text-coral-700"
+                        : "text-dark hover:text-coral-700"
                     }`}
                   >
                     <motion.span
@@ -436,7 +436,7 @@ const Header = () => {
                 <motion.button
                   {...buttonAnim}
                   onClick={() => navigate("/login")}
-                  className="rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm text-gray-200 transition hover:border-coral-400/40 hover:bg-coral-500/10"
+                  className="rounded-full px-5 py-2.5 text-sm font-semibold text-dark transition hover:bg-white/50"
                 >
                   Login
                 </motion.button>
@@ -451,7 +451,7 @@ const Header = () => {
                   whileTap={{ scale: 0.96 }}
                   transition={{ type: "spring", stiffness: 260, damping: 18 }}
                   onClick={() => navigate("/signup")}
-                  className="rounded-xl bg-coral-400 px-6 py-2.5 text-sm font-semibold text-black shadow-md"
+                  className="rounded-full bg-dark px-6 py-2.5 text-sm font-semibold text-white shadow-md"
                 >
                   Register
                 </motion.button>
@@ -460,7 +460,7 @@ const Header = () => {
                   <motion.button
                     {...buttonAnim}
                     onClick={() => setOpenEmployer(!openEmployer)}
-                    className="flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm text-gray-200 transition hover:border-coral-400/40 hover:bg-coral-500/10"
+                    className="flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-dark transition hover:bg-white/50"
                   >
                     <span>For Employers</span>
                     <motion.div
@@ -524,7 +524,7 @@ const Header = () => {
                   whileTap={{ scale: 0.96 }}
                   transition={{ type: "spring", stiffness: 260, damping: 18 }}
                   onClick={() => setOpenDropdown(!openDropdown)}
-                  className="flex max-w-70 cursor-pointer items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-3 py-2 transition-all"
+                  className="flex max-w-70 cursor-pointer items-center gap-3 rounded-full border border-dark/15 bg-white/45 px-3 py-2 transition-all"
                 >
                   <motion.img
                     whileHover={{ scale: 1.06 }}
@@ -536,7 +536,7 @@ const Header = () => {
                     alt="profile"
                     className="object-cover w-10 h-10 rounded-full shrink-0"
                   />
-                  <span className="hidden min-w-0 text-sm font-semibold text-white truncate sm:block">
+                  <span className="hidden min-w-0 text-sm font-semibold text-dark truncate sm:block">
                     {user?.fullName || user?.name || user?.companyName || "User"}
                   </span>
 
@@ -545,7 +545,7 @@ const Header = () => {
                     transition={{ duration: 0.25 }}
                     className="shrink-0"
                   >
-                    <ChevronDown size={16} className="text-slate-300" />
+                    <ChevronDown size={16} className="text-dark" />
                   </motion.div>
                 </motion.div>
 
@@ -594,7 +594,7 @@ const Header = () => {
             variants={slideRight}
             {...iconButtonAnim}
             onClick={() => setMobileMenu(!mobileMenu)}
-            className="p-2 text-white border shrink-0 rounded-xl border-white/10 bg-white/5 lg:hidden"
+            className="p-2 text-dark border shrink-0 rounded-full border-dark/15 bg-white/45 lg:hidden"
           >
             <motion.div
               animate={{ rotate: mobileMenu ? 90 : 0 }}
@@ -612,7 +612,7 @@ const Header = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -14 }}
               transition={{ duration: 0.22 }}
-              className="py-4 space-y-3 border-t border-white/10 lg:hidden"
+              className="mb-3 space-y-3 rounded-2xl bg-dark p-4 lg:hidden"
             >
               {mobileMainLinks.map((item, index) => (
                 <motion.button
