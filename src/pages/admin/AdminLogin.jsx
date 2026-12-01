@@ -226,7 +226,7 @@ const AdminLogin = () => {
                 <label className="mb-2 block text-sm font-medium text-secondary">
                   Email Address
                 </label>
-                <div className="group flex items-center rounded-2xl border border-line/65 bg-raised/65 px-4 transition-all duration-300 focus-within:border-brand-400/50 focus-within:bg-fg/10 focus-within:shadow-[0_0_0_4px_rgba(181,31,36,0.08)]">
+                <div className="group flex items-center rounded-2xl border border-line/65 bg-raised/65 px-4 transition-all duration-300 focus-within:border-brand-400/50 focus-within:bg-fg/10 focus-within:shadow-[0_0_0_4px_rgba(147,80,35,0.08)]">
                   <Mail className="mr-3 h-5 w-5 text-muted group-focus-within:text-accent" />
                   <input
                     type="email"
@@ -248,7 +248,7 @@ const AdminLogin = () => {
                 <label className="mb-2 block text-sm font-medium text-secondary">
                   Password
                 </label>
-                <div className="group flex items-center rounded-2xl border border-line/65 bg-raised/65 px-4 transition-all duration-300 focus-within:border-brand-400/50 focus-within:bg-fg/10 focus-within:shadow-[0_0_0_4px_rgba(181,31,36,0.08)]">
+                <div className="group flex items-center rounded-2xl border border-line/65 bg-raised/65 px-4 transition-all duration-300 focus-within:border-brand-400/50 focus-within:bg-fg/10 focus-within:shadow-[0_0_0_4px_rgba(147,80,35,0.08)]">
                   <LockKeyhole className="mr-3 h-5 w-5 text-muted group-focus-within:text-accent" />
                   <input
                     type={showPassword ? "text" : "password"}
