@@ -307,7 +307,7 @@ const AdminDashboard = () => {
 
       <div className="ml-0 min-h-screen md:ml-64">
         <div className="relative overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(147,80,35,0.18),transparent_28%),radial-gradient(circle_at_left,rgba(147,80,35,0.14),transparent_24%),radial-gradient(circle_at_bottom,rgba(147,80,35,0.12),transparent_20%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(53,82,255,0.18),transparent_28%),radial-gradient(circle_at_left,rgba(53,82,255,0.14),transparent_24%),radial-gradient(circle_at_bottom,rgba(53,82,255,0.12),transparent_20%)]" />
           <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-size-[38px_38px]" />
 
           <div className="relative z-10 p-5 sm:p-6 md:p-8 lg:p-10">

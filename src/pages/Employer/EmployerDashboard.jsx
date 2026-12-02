@@ -176,7 +176,7 @@ const DashboardHeader = ({
     <header className="portal-navigation sticky top-0 z-40 border-b border-line/65 bg-canvas/95 backdrop-blur-xl">
       <div className="mx-auto flex max-w-387.5 items-center justify-between gap-4 px-4 py-5 md:px-6 lg:px-10">
         <div className="flex items-center gap-3 min-w-fit">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-400/15 shadow-[0_0_25px_rgba(147,80,35,0.18)]">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-400/15 shadow-[0_0_25px_rgba(53,82,255,0.18)]">
             <BriefcaseBusiness className="w-6 h-6 text-accent" />
           </div>
 

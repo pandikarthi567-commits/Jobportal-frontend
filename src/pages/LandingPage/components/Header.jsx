@@ -2,7 +2,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Briefcase,
+  FileSearch,
   ChevronDown,
   LogOut,
   LayoutDashboard,
@@ -350,7 +350,7 @@ const Header = () => {
               transition={{ type: "spring", stiffness: 260, damping: 16 }}
               className="flex items-center justify-center h-11 w-11 shrink-0 rounded-xl bg-action"
             >
-              <Briefcase className="w-5 h-5 text-white" />
+              <FileSearch aria-hidden="true" className="h-6 w-6 text-white" />
             </motion.div>
 
             <div className="min-w-0">

@@ -300,19 +300,21 @@ const Hero = () => {
             </p>
             <a
               href="#job-search"
-              className="mt-6 inline-flex items-center gap-3 rounded-full bg-action px-6 py-3 font-semibold text-white transition-colors hover:bg-action-hover"
+              className="hero-primary group mt-6 inline-flex items-center gap-3 rounded-full px-6 py-3 font-semibold text-white"
             >
-              Explore jobs <ArrowRight size={17} />
+              Explore jobs <ArrowRight size={17} className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
             </a>
           </motion.div>
-          <img
-            src={careerPhoto}
-            alt="Two professionals discussing a job opportunity in an office"
-            width={1448}
-            height={1086}
-            fetchPriority="high"
-            className="hero-photo mx-auto mt-8 aspect-[4/3] w-full max-w-[39rem] rounded-2xl border border-line/65 object-cover shadow-lg shadow-black/10 lg:mt-0"
-          />
+          <figure className="hero-photo glasswork-photo mx-auto mt-8 w-full max-w-[39rem] rounded-[1.75rem] p-2.5 lg:mt-0">
+            <img
+              src={careerPhoto}
+              alt="Two professionals discussing a job opportunity in an office"
+              width={1448}
+              height={1086}
+              fetchPriority="high"
+              className="aspect-[4/3] w-full rounded-3xl object-cover"
+            />
+          </figure>
         </div>
       </div>
 
@@ -323,7 +325,7 @@ const Hero = () => {
         >
           <motion.div
             variants={itemVariants}
-            className="relative mx-auto mb-6 w-full max-w-6xl overflow-visible rounded-2xl border border-line bg-panel p-2.5 shadow-lg shadow-black/5"
+            className="glasswork-search relative mx-auto mb-6 w-full max-w-6xl overflow-visible rounded-3xl border border-line bg-panel p-2.5 shadow-lg shadow-black/5"
           >
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1.2fr_0.8fr_0.8fr_auto]">
               <motion.div
@@ -507,7 +509,7 @@ const Hero = () => {
                   whileHover={{
                     scale: 1.04,
                     y: -4,
-                    backgroundColor: "light-dark(#eee8dc, #243850)",
+                    backgroundColor: "#eee8dc",
                   }}
                   whileTap={{ scale: 0.96 }}
                   onClick={() => navigate(`/find-jobs?${item.query}`)}
