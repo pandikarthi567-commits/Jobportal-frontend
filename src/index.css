@@ -3,10 +3,10 @@
 
 @theme {
   --font-display: "DM Sans", sans-serif;
-  --color-primary: #59432f;
-  --color-dark: #59432f;
-  --color-dark-2: #59432f;
-  --color-dark-3: #59432f;
+  --color-primary: #c91132;
+  --color-dark: #c91132;
+  --color-dark-2: #c91132;
+  --color-dark-3: #c91132;
   --color-steel: #728399;
 
   --color-slate-50: #f8f9fa;
@@ -21,17 +21,17 @@
   --color-slate-900: #272b30;
   --color-slate-950: #17191c;
 
-  --color-brand-50: #d8bfa0;
-  --color-brand-100: #d8bfa0;
-  --color-brand-200: #d8bfa0;
-  --color-brand-300: #d8bfa0;
-  --color-brand-400: #98785a;
-  --color-brand-500: #59432f;
-  --color-brand-600: #59432f;
-  --color-brand-700: #59432f;
-  --color-brand-800: #59432f;
-  --color-brand-900: #59432f;
-  --color-brand-950: #59432f;
+  --color-brand-50: #b7b3bc;
+  --color-brand-100: #b7b3bc;
+  --color-brand-200: #b7b3bc;
+  --color-brand-300: #b7b3bc;
+  --color-brand-400: #ff617b;
+  --color-brand-500: #c91132;
+  --color-brand-600: #c91132;
+  --color-brand-700: #c91132;
+  --color-brand-800: #c91132;
+  --color-brand-900: #c91132;
+  --color-brand-950: #c91132;
 }
 
 @layer base {
@@ -89,7 +89,7 @@
   }
 
   ::selection {
-    background: rgba(89,67,47, 0.25);
+    background: rgba(201,17,50, 0.25);
     color: var(--portal-foreground);
   }
 }
@@ -113,17 +113,17 @@
     box-shadow:
       0 0 0 1px rgba(255, 255, 255, 0.04),
       0 20px 80px rgba(0, 0, 0, 0.45),
-      0 0 80px rgba(89,67,47, 0.08);
+      0 0 80px rgba(201,17,50, 0.08);
   }
 
   .section-glow {
     box-shadow:
       0 10px 40px rgba(0, 0, 0, 0.35),
-      0 0 40px rgba(89,67,47, 0.05);
+      0 0 40px rgba(201,17,50, 0.05);
   }
 
   .text-gradient {
-    background: linear-gradient(90deg, #fff1d7, #f2c985);
+    background: linear-gradient(90deg, #f5f3f5, #ff617b);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -143,7 +143,7 @@
     background: linear-gradient(
       135deg,
       rgba(255, 255, 255, 0.18),
-      rgba(89,67,47, 0.15),
+      rgba(201,17,50, 0.15),
       rgba(255, 255, 255, 0.08)
     );
     -webkit-mask:
@@ -165,15 +165,16 @@
 @theme inline {
   --color-canvas: var(--portal-canvas);
   --color-panel: var(--portal-panel);
-  --color-raised: #493321;
+  --color-raised: #252229;
   --color-fg: var(--portal-foreground);
-  --color-secondary: #ead3b4;
-  --color-muted: #d1b697;
-  --color-line: #9b7954;
-  --color-accent: #f2c985;
-  --color-action: #d8a763;
-  --color-action-hover: #ebc38c;
-  --color-on-bright: #241911;
+  --color-secondary: #d6d2d8;
+  --color-muted: #b7b3bc;
+  --color-line: #514a55;
+  --color-accent: #ff617b;
+  --color-action: #c91132;
+  --color-action-hover: #a50e2a;
+  --color-on-bright: #0a090b;
+  --color-action-foreground: #ffffff;
   --color-positive: #a9dfc2;
   --color-danger: #ffb5aa;
   --color-caution: #f2c985;
@@ -183,9 +184,9 @@
 @layer base {
   :root {
       color-scheme: dark;
-      --portal-canvas: #211912;
-      --portal-panel: #34261b;
-      --portal-foreground: #fff1d7;
+      --portal-canvas: #0a090b;
+      --portal-panel: #19171c;
+      --portal-foreground: #f5f3f5;
     }
 
   :focus-visible {
@@ -197,104 +198,114 @@
 @layer components {
   .landing-feature {
     isolation: isolate;
-    color: #fff1d7;
+    color: #f5f3f5;
     background:
-      radial-gradient(ellipse at 78% 30%, #98785a 0%, transparent 51%),
-      linear-gradient(118deg, #211912 12%, #59432f 75%, #33251a);
+      radial-gradient(ellipse at 80% 45%, rgb(201 17 50 / 26%) 0%, transparent 48%),
+      linear-gradient(118deg, #0a090b 18%, #19171c 100%);
   }
 
   .landing-masthead {
-    background: rgb(33 25 18 / 95%);
-    border-color: rgb(216 191 160 / 26%);
-    --color-fg: #fff1d7;
+    background: rgb(10 9 11 / 95%);
+    border-color: rgb(183 179 188 / 26%);
+    --color-fg: #f5f3f5;
   }
 
   .landing-feature .hero-primary {
-    background: #d8bfa0;
-    color: #33251a;
+    background: #c91132;
+    color: #ffffff;
     transition: background-color 180ms ease;
   }
 
-  .landing-feature .hero-primary:hover { background: #fff1d7; }
+  .landing-feature .hero-primary:hover { background: #a50e2a; }
 
-  .hero-ribbons {
-    position: absolute;
-    inset: 4% -12% -40% 41%;
-    pointer-events: none;
-    animation: hero-ribbon-reveal 2.1s ease-out both;
-  }
-
-  .hero-halo {
-    position: absolute;
-    top: 8%;
-    left: 14%;
-    width: 52%;
+  .hero-orbit {
+    position: relative;
+    display: grid;
+    width: min(100%, 31rem);
     aspect-ratio: 1;
-    border: 2px solid #fff1d7;
-    border-radius: 50%;
-    box-shadow: 0 -3px 28px #edb774, inset 0 5px 25px rgb(237 183 116 / 45%);
-    opacity: .82;
+    margin: 0 auto;
+    place-items: center;
+    pointer-events: none;
+    background: radial-gradient(ellipse, rgb(201 17 50 / 36%), transparent 68%);
+    animation: hero-orbit-in 900ms ease-out both;
   }
 
-  .hero-ribbon {
+  .hero-orbit-ring {
     position: absolute;
-    left: 2%;
-    top: 15%;
-    width: 119%;
-    height: 31%;
-    border-radius: 96% 0 90% 0 / 85% 0 86% 0;
-    transform: rotate(-29deg);
-    background: linear-gradient(167deg, #3b2415 8%, #a56836 28%, #f6cf94 45%, #fff1d7 49%, #b58453 56%, #59432f 73%);
-    box-shadow: 0 16px 45px rgb(21 13 7 / 35%);
+    inset: 10%;
+    border: 1px solid rgb(183 179 188 / 27%);
+    border-top-color: #c91132;
+    border-bottom-color: #b7b3bc;
+    border-radius: 50%;
+    transform: rotate(-25deg) scaleY(.62);
+    box-shadow: 0 0 30px rgb(201 17 50 / 22%);
   }
 
-  .hero-ribbon:nth-of-type(3) { top: 33%; left: 8%; transform: rotate(-19deg) scale(.98); }
-  .hero-ribbon:nth-of-type(4) { top: 52%; left: -3%; transform: rotate(-13deg) scale(1.08); }
+  .hero-orbit-ring:nth-child(2) { inset: 5%; transform: rotate(37deg) scaleY(.58); }
+  .hero-orbit-ring:nth-child(3) { inset: 19%; transform: rotate(79deg) scaleY(.74); }
+
+  .hero-orbit-emblem {
+    z-index: 1;
+    display: grid;
+    width: 27%;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid rgb(183 179 188 / 50%);
+    border-radius: 28%;
+    color: #f5f3f5;
+    background: linear-gradient(148deg, #302b34, #19171c 55%, #0a090b);
+    box-shadow: 0 14px 44px rgb(0 0 0 / 72%), inset 0 -4px 20px rgb(201 17 50 / 28%);
+    animation: hero-emblem-rise 1.15s ease-out both;
+  }
 
   @media (max-width: 63.99rem) {
-    .hero-ribbons { inset: 29% -37% -31% 21%; opacity: .55; }
-    .landing-feature { background: linear-gradient(112deg, #211912 16%, #59432f 100%); }
+    .hero-orbit { width: min(100%, 19rem); }
   }
 
   .glasswork-search {
-    border-top: 2px solid #98785a;
+    border-top: 2px solid #ff617b;
   }
 
 }
 
-@keyframes hero-ribbon-reveal {
-  from { transform: translateX(7%) translateY(3%); opacity: 0; }
-  to { transform: translate(0); }
+@keyframes hero-orbit-in {
+  from { transform: rotate(-12deg) scale(.93); opacity: 0; }
+  to { transform: rotate(0) scale(1); opacity: 1; }
+}
+
+@keyframes hero-emblem-rise {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-ribbons { animation: none; }
+  .hero-orbit, .hero-orbit-emblem { animation: none; }
   .hero-primary { transition: none; }
 }
 
 @layer components {
   .portal-page {
     background-image:
-      radial-gradient(ellipse at 94% 0%, rgb(216 167 99 / 18%), transparent 56%),
-      radial-gradient(ellipse at 48% 0%, rgb(152 120 90 / 13%), transparent 60%),
-      linear-gradient(155deg, #3a2a1e, transparent 63%);
+      radial-gradient(ellipse at 94% 0%, rgb(201 17 50 / 18%), transparent 56%),
+      radial-gradient(ellipse at 48% 0%, rgb(183 179 188 / 12%), transparent 60%),
+      linear-gradient(155deg, #252229, transparent 63%);
     background-position: top;
     background-repeat: no-repeat;
     background-size: 100% min(33rem, 65vh);
   }
 
   .portal-navigation {
-    background-image: linear-gradient(155deg, #3a2a1e, transparent 78%);
-    border-color: #d8bfa0;
+    background-image: linear-gradient(155deg, #252229, transparent 78%);
+    border-color: #b7b3bc;
   }
 
   .portal-navigation a[aria-current="page"] {
-    box-shadow: inset 3px 0 #d8a763;
+    box-shadow: inset 3px 0 #c91132;
   }
 
   .portal-page :is(input, textarea, select):focus-visible {
-    border-color: #d8a763;
+    border-color: #c91132;
   }
 }
 

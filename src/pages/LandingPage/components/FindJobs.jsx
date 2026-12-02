@@ -637,7 +637,7 @@ const FindJobs = () => {
       <header className="sticky top-0 z-40 border-b border-line/65 bg-canvas/95 backdrop-blur-xl">
         <div className="mx-auto flex max-w-387.5 items-center justify-between gap-4 px-4 py-5 md:px-6 lg:px-10">
           <div className="flex min-w-fit items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-400/15 shadow-[0_0_25px_rgba(89,67,47,0.18)]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-400/15 shadow-[0_0_25px_rgba(201,17,50,0.18)]">
               <BriefcaseBusiness className="h-6 w-6 text-accent" />
             </div>
 

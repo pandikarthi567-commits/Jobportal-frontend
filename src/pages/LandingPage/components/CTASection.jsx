@@ -26,7 +26,7 @@ export default function CTASection() {
         <div className="flex flex-wrap gap-3">
           <button
             onClick={() => navigate("/signup")}
-            className="inline-flex items-center gap-2 rounded-xl bg-action px-5 py-3 font-semibold text-on-bright transition-colors hover:bg-action-hover"
+            className="inline-flex items-center gap-2 rounded-xl bg-action px-5 py-3 font-semibold text-action-foreground transition-colors hover:bg-action-hover"
           >
             <UserPlus size={18} />
             Create account

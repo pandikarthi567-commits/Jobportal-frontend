@@ -436,7 +436,7 @@ const Header = () => {
                   whileTap={{ scale: 0.96 }}
                   transition={{ type: "spring", stiffness: 260, damping: 18 }}
                   onClick={() => navigate("/signup")}
-                  className="rounded-full bg-action px-6 py-2.5 text-sm font-semibold text-on-bright hover:bg-action-hover"
+                  className="rounded-full bg-action px-6 py-2.5 text-sm font-semibold text-action-foreground hover:bg-action-hover"
                 >
                   Register
                 </motion.button>

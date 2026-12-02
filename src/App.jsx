@@ -188,7 +188,7 @@ const App = () => {
             fontSize: "13px",
             background: "var(--portal-panel)",
             color: "var(--portal-foreground)",
-            border: "1px solid rgba(216,191,160,0.28)",
+            border: "1px solid rgba(183,179,188,0.28)",
           },
         }}
       />

@@ -291,24 +291,29 @@ const Hero = () => {
       <div className="landing-feature relative overflow-hidden border-b border-line/60 pt-24 pb-10 sm:pt-28 lg:pb-14">
         <div className="relative mx-auto grid min-h-[34rem] max-w-7xl items-center px-6 sm:px-10 lg:grid-cols-[0.9fr_1.1fr] lg:px-14">
           <motion.div variants={itemVariants} className="relative z-10 pt-10 lg:py-14">
-            <h1 className="max-w-xl font-serif text-[clamp(3.5rem,7.6vw,7rem)] font-normal leading-[0.88] tracking-[-0.065em]">
-              Find your<br /><em className="font-normal text-[#efd0a0]">next role.</em>
+            <h1 className="max-w-xl text-[clamp(3.4rem,7vw,6.75rem)] font-black leading-[0.93] tracking-[-0.07em]">
+              Find your<br /><span className="text-accent">next role.</span>
             </h1>
-            <p className="mt-7 max-w-xs text-base leading-relaxed text-[#f6e0c1]">
+            <p className="mt-7 max-w-xs text-base leading-relaxed text-[#b7b3bc]">
               Search open roles by skill, experience, and location. Connect with companies that are hiring.
             </p>
             <a
               href="#job-search"
               className="hero-primary group mt-6 inline-flex items-center gap-3 rounded-full px-6 py-3 font-semibold"
             >
+              <span className="inline-grid size-7 place-items-center rounded-full bg-black/20 text-white">
+                <BriefcaseBusiness size={15} aria-hidden="true" />
+              </span>
               Explore jobs <ArrowRight size={17} className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
             </a>
           </motion.div>
-          <div className="hero-ribbons" aria-hidden="true">
-            <span className="hero-halo" />
-            <span className="hero-ribbon" />
-            <span className="hero-ribbon" />
-            <span className="hero-ribbon" />
+          <div className="hero-orbit" aria-hidden="true">
+            <span className="hero-orbit-ring" />
+            <span className="hero-orbit-ring" />
+            <span className="hero-orbit-ring" />
+            <span className="hero-orbit-emblem">
+              <BriefcaseBusiness className="size-[48%]" strokeWidth={1.4} />
+            </span>
           </div>
         </div>
       </div>
@@ -442,7 +447,7 @@ const Hero = () => {
               </motion.div>
 
               <motion.button
-                className="inline-flex min-w-0 items-center justify-center gap-2 group rounded-full bg-action px-8 py-4 font-semibold text-on-bright transition-colors hover:bg-action-hover"
+                className="inline-flex min-w-0 items-center justify-center gap-2 group rounded-full bg-action px-8 py-4 font-semibold text-action-foreground transition-colors hover:bg-action-hover"
                 onClick={() => handleSearch()}
                 whileHover={{
                   y: -1,
