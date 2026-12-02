@@ -910,7 +910,7 @@ const ProfilePageDark = () => {
             className={`${pageCardClass} mb-8 overflow-hidden`}
           >
             <div className="relative">
-              <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(53,82,255,0.12),rgba(53,82,255,0.08),rgba(168,85,247,0.08))]" />
+              <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(89,67,47,0.12),rgba(89,67,47,0.08),rgba(168,85,247,0.08))]" />
               <div className="relative grid gap-8 p-6 md:p-8 xl:grid-cols-[320px_1fr]">
                 <div className="space-y-6">
                   <div className="mx-auto w-fit xl:mx-0">

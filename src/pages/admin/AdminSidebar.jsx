@@ -70,7 +70,7 @@ const AdminSidebar = () => {
     <>
       <aside className="portal-navigation fixed left-0 top-0 z-50 hidden h-screen w-64 overflow-hidden border-r border-line/65 bg-canvas/95 text-fg backdrop-blur-xl md:flex md:flex-col">
         {/* Background glow */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(53,82,255,0.14),transparent_30%),radial-gradient(circle_at_bottom_right,rgba(168,85,247,0.12),transparent_28%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(89,67,47,0.14),transparent_30%),radial-gradient(circle_at_bottom_right,rgba(168,85,247,0.12),transparent_28%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-size-[32px_32px]" />
 
         <div className="relative z-10 flex h-full flex-col">
@@ -115,7 +115,7 @@ const AdminSidebar = () => {
                     onClick={() => navigate(item.path)}
                     className={`group relative flex w-full items-center justify-between rounded-2xl border px-4 py-3 text-left transition-all duration-300 ${
                       active
-                        ? "border-brand-400/20 bg-brand-500/20 text-fg shadow-[0_8px_25px_rgba(53,82,255,0.12)]"
+                        ? "border-brand-400/20 bg-brand-500/20 text-fg shadow-[0_8px_25px_rgba(89,67,47,0.12)]"
                         : "border-transparent text-secondary hover:border-line/65 hover:bg-raised/65 hover:text-fg"
                     }`}
                   >

@@ -331,7 +331,7 @@ const Footer = () => {
             repeatType: "reverse",
             duration: 2,
           }}
-          className="text-sm font-medium bg-linear-to-r from-brand-400 via-teal-300 to-brand-400 bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(53,82,255,0.5)]">
+          className="text-sm font-medium bg-linear-to-r from-brand-400 via-teal-300 to-brand-400 bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(89,67,47,0.5)]">
               © {new Date().getFullYear()} Time To Program. All rights reserved.
           </motion.p>
           </div>

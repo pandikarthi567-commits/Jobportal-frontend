@@ -186,9 +186,9 @@ const App = () => {
         toastOptions={{
           style: {
             fontSize: "13px",
-            background: "#0f172a",
-            color: "#fff",
-            border: "1px solid rgba(255,255,255,0.08)",
+            background: "var(--portal-panel)",
+            color: "var(--portal-foreground)",
+            border: "1px solid rgba(216,191,160,0.28)",
           },
         }}
       />
