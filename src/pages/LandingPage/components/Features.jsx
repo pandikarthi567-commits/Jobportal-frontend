@@ -31,7 +31,7 @@ const FeatureCard = ({ feature, employer = false }) => {
     <motion.div
       variants={fadeUp}
       whileHover={cardHover}
-      className="group rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent/50"
+      className="portal-card group rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent/50"
     >
       <div className="relative flex min-w-0 items-start gap-4">
         <div

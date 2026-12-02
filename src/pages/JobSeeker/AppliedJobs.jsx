@@ -284,7 +284,7 @@ const AppliedJobs = () => {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="mb-8 rounded-[30px] border border-line/65 bg-linear-to-r from-panel via-panel to-canvas p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
+          className="portal-card mb-8 rounded-[30px] border border-line/65 bg-linear-to-r from-panel via-panel to-canvas p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
         >
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div>

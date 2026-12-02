@@ -218,48 +218,63 @@
 
   .landing-feature .hero-primary:hover { background: #a50e2a; }
 
-  .hero-orbit {
+  .hero-recruitment-photo {
+    width: min(100%, 36rem);
+    justify-self: center;
+    padding: .45rem;
+    border: 1px solid rgb(183 179 188 / 32%);
+    border-radius: 1.75rem;
+    background: linear-gradient(145deg, #b7b3bc, #19171c 24%, #19171c 72%, #c91132);
+    box-shadow: 0 20px 65px rgb(0 0 0 / 45%), 0 0 46px rgb(201 17 50 / 22%);
+    animation: recruitment-photo-enter 700ms ease-out both;
+  }
+  .portal-card {
     position: relative;
-    display: grid;
-    width: min(100%, 31rem);
-    aspect-ratio: 1;
-    margin: 0 auto;
-    place-items: center;
-    pointer-events: none;
-    background: radial-gradient(ellipse, rgb(201 17 50 / 36%), transparent 68%);
-    animation: hero-orbit-in 900ms ease-out both;
+    isolation: isolate;
+    transition: border-color 200ms ease, box-shadow 200ms ease;
   }
 
-  .hero-orbit-ring {
+  .portal-card::before,
+  .portal-card::after {
     position: absolute;
-    inset: 10%;
-    border: 1px solid rgb(183 179 188 / 27%);
-    border-top-color: #c91132;
-    border-bottom-color: #b7b3bc;
-    border-radius: 50%;
-    transform: rotate(-25deg) scaleY(.62);
-    box-shadow: 0 0 30px rgb(201 17 50 / 22%);
+    pointer-events: none;
+    z-index: -1;
+    content: "";
   }
 
-  .hero-orbit-ring:nth-child(2) { inset: 5%; transform: rotate(37deg) scaleY(.58); }
-  .hero-orbit-ring:nth-child(3) { inset: 19%; transform: rotate(79deg) scaleY(.74); }
-
-  .hero-orbit-emblem {
-    z-index: 1;
-    display: grid;
-    width: 27%;
-    aspect-ratio: 1;
-    place-items: center;
-    border: 1px solid rgb(183 179 188 / 50%);
-    border-radius: 28%;
-    color: #f5f3f5;
-    background: linear-gradient(148deg, #302b34, #19171c 55%, #0a090b);
-    box-shadow: 0 14px 44px rgb(0 0 0 / 72%), inset 0 -4px 20px rgb(201 17 50 / 28%);
-    animation: hero-emblem-rise 1.15s ease-out both;
+  .portal-card::before {
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(ellipse at 100% 100%, rgb(201 17 50 / 30%), transparent 80%);
+    opacity: 0;
+    transition: opacity 200ms ease;
   }
 
-  @media (max-width: 63.99rem) {
-    .hero-orbit { width: min(100%, 19rem); }
+  .portal-card::after {
+    inset: 0;
+    border-radius: inherit;
+    background-size: 230% 100%;
+    background-image: linear-gradient(112deg, transparent 42%, rgb(255 97 123 / 16%) 49%, transparent 56%);
+    background-position: 100% 0;
+    background-repeat: no-repeat;
+  }
+
+  .portal-card:is(:hover, :focus-visible, :active):not(:has(.portal-card:is(:hover, :focus-visible, :active))) {
+    outline: 1px solid #ff617b;
+    outline-offset: -1px;
+    box-shadow: 0 5px 18px rgb(201 17 50 / 20%);
+  }
+
+  .portal-card:is(:hover, :focus-visible, :active):not(:has(.portal-card:is(:hover, :focus-visible, :active)))::before { opacity: 1; }
+  .portal-card:is(:hover, :focus-visible, :active):not(:has(.portal-card:is(:hover, :focus-visible, :active)))::after { animation: portal-card-sweep 550ms ease-out both; }
+
+  @keyframes portal-card-sweep {
+    to { background-position: 0 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .portal-card, .portal-card::before { transition: none; }
+    .portal-card:is(:hover, :focus-visible, :active):not(:has(.portal-card:is(:hover, :focus-visible, :active)))::after { animation: none; }
   }
 
   .glasswork-search {
@@ -268,19 +283,14 @@
 
 }
 
-@keyframes hero-orbit-in {
-  from { transform: rotate(-12deg) scale(.93); opacity: 0; }
-  to { transform: rotate(0) scale(1); opacity: 1; }
-}
-
-@keyframes hero-emblem-rise {
-  from { transform: translateY(14px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+@keyframes recruitment-photo-enter {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-orbit, .hero-orbit-emblem { animation: none; }
+  .hero-recruitment-photo { animation: none; }
   .hero-primary { transition: none; }
 }
 
@@ -314,4 +324,79 @@
   .portal-navigation {
     background-image: none;
   }
+}
+
+/* Keep the gradient translucent on utility controls so their status colors stay visible. */
+:where(button, select, [role="button"], [role="combobox"], [role="menuitem"], [role="option"], input:is([type="button"], [type="submit"], [type="reset"]), a:is(.hero-primary, .bg-action)) {
+  background-image: linear-gradient(115deg, rgb(25 23 28 / 6%), rgb(201 17 50 / 19%), rgb(25 23 28 / 6%));
+  background-size: 210% 100%;
+  background-position: 8% center;
+}
+
+:where(button, input:is([type="button"], [type="submit"], [type="reset"]), a):is(.bg-action, .hero-primary) {
+  background-image: linear-gradient(115deg, #c91132, #19171c, #c91132);
+  color: #fff;
+}
+
+:where(select) option {
+  background-color: #19171c;
+  color: #f5f3f5;
+}
+
+:where(button, select, [role="button"], [role="combobox"], [role="menuitem"], [role="option"], input:is([type="button"], [type="submit"], [type="reset"]), a:is(.hero-primary, .bg-action)):not(.portal-card, .landing-mobile-links > button, :disabled, [aria-disabled="true"]):focus-visible {
+  background-position: 92% center;
+  animation: portal-control-sweep 520ms ease-out both;
+}
+
+@media (hover: hover) {
+  :where(button, select, [role="button"], [role="combobox"], [role="menuitem"], [role="option"], input:is([type="button"], [type="submit"], [type="reset"]), a:is(.hero-primary, .bg-action)):not(.portal-card, .landing-mobile-links > button, :disabled, [aria-disabled="true"]):hover {
+    background-position: 92% center;
+    animation: portal-control-sweep 520ms ease-out both;
+  }
+}
+
+@keyframes portal-control-sweep {
+  from { background-position: 8% center; }
+  to { background-position: 92% center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(button, select, [role="button"], [role="combobox"], [role="menuitem"], [role="option"], input:is([type="button"], [type="submit"], [type="reset"]), a:is(.hero-primary, .bg-action)):not(.portal-card, .landing-mobile-links > button, :disabled, [aria-disabled="true"]):is(:hover, :focus-visible) {
+    animation: none;
+  }
+}
+
+.landing-mobile-links > button {
+  animation: mobile-navigation-row-enter 250ms ease-out backwards;
+  animation-delay: calc(var(--menu-row, 0) * 32ms);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.landing-mobile-links > button:nth-child(2) { --menu-row: 1; }
+.landing-mobile-links > button:nth-child(3) { --menu-row: 2; }
+.landing-mobile-links > button:nth-child(4) { --menu-row: 3; }
+.landing-mobile-links > button:nth-child(5) { --menu-row: 4; }
+.landing-mobile-links > button:nth-child(6) { --menu-row: 5; }
+.landing-mobile-links > button:nth-child(7) { --menu-row: 6; }
+.landing-mobile-links > button:nth-child(8) { --menu-row: 7; }
+
+.landing-mobile-links > button:focus-visible {
+  box-shadow: inset 3px 0 #ff617b;
+}
+
+@media (hover: hover) {
+  .landing-mobile-links > button:hover {
+    transform: translateX(3px);
+    box-shadow: inset 3px 0 #ff617b, 0 3px 12px rgb(201 17 50 / 20%);
+  }
+}
+
+@keyframes mobile-navigation-row-enter {
+  from { opacity: 0; translate: -8px 4px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-mobile-links > button,
+  .landing-mobile-links > button:hover { animation: none; transition: none; transform: none; }
 }

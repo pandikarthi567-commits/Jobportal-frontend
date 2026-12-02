@@ -326,14 +326,14 @@ const ResumeDashboard = () => {
                 </p>
 
                 <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur">
+                  <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur">
                     <p className="text-sm text-secondary">Total resumes</p>
                     <p className="mt-2 text-4xl font-bold text-fg">
                       {resumes.length}
                     </p>
                   </div>
 
-                  <div className="rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur">
+                  <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur">
                     <p className="text-sm text-secondary">Templates available</p>
                     <p className="mt-2 text-4xl font-bold text-fg">12+</p>
                   </div>
@@ -342,7 +342,7 @@ const ResumeDashboard = () => {
             </div>
           </div>
 
-          <div className="mt-8 grid gap-4 rounded-[28px] border border-line/65 bg-raised/65 p-4 backdrop-blur md:grid-cols-[1fr_auto_auto]">
+          <div className="portal-card mt-8 grid gap-4 rounded-[28px] border border-line/65 bg-raised/65 p-4 backdrop-blur md:grid-cols-[1fr_auto_auto]">
             <div className="relative">
               <Search
                 size={18}
@@ -442,7 +442,7 @@ const ResumeDashboard = () => {
                   initial="hidden"
                   animate="visible"
                   whileHover={{ y: -6 }}
-                  className="rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-xl backdrop-blur-md transition hover:border-brand-400/30 hover:bg-fg/[0.07]"
+                  className="portal-card rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-xl backdrop-blur-md transition hover:border-brand-400/30 hover:bg-fg/[0.07]"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
@@ -547,7 +547,7 @@ const ResumeDashboard = () => {
                   variants={cardVariants}
                   initial="hidden"
                   animate="visible"
-                  className="rounded-[28px] border border-line/65 bg-raised/65 p-5 shadow-xl backdrop-blur-md"
+                  className="portal-card rounded-[28px] border border-line/65 bg-raised/65 p-5 shadow-xl backdrop-blur-md"
                 >
                   <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
                     <div className="min-w-0 flex-1">
@@ -647,7 +647,7 @@ const ResumeDashboard = () => {
                 initial={{ opacity: 0, scale: 0.96, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: 20 }}
-                className="max-h-[90vh] w-full max-w-5xl overflow-y-auto rounded-2xl border border-line/65 bg-raised p-6 text-fg shadow-lg shadow-black/12"
+                className="portal-card max-h-[90vh] w-full max-w-5xl overflow-y-auto rounded-2xl border border-line/65 bg-raised p-6 text-fg shadow-lg shadow-black/12"
               >
                 <div className="mb-6 flex items-start justify-between gap-4">
                   <div>
@@ -673,7 +673,7 @@ const ResumeDashboard = () => {
                 </div>
 
                 <div className="grid gap-6 md:grid-cols-2">
-                  <div className="rounded-2xl border border-line/65 bg-raised/65 p-5">
+                  <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-5">
                     <div className="mb-4 flex items-center gap-2">
                       <User size={18} className="text-accent" />
                       <h3 className="text-lg font-bold text-fg">
@@ -711,7 +711,7 @@ const ResumeDashboard = () => {
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-line/65 bg-raised/65 p-5">
+                  <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-5">
                     <div className="mb-4 flex items-center gap-2">
                       <Wrench size={18} className="text-accent" />
                       <h3 className="text-lg font-bold text-fg">
@@ -738,7 +738,7 @@ const ResumeDashboard = () => {
                     </div>
 
                     <div className="grid grid-cols-3 gap-3">
-                      <div className="rounded-2xl border border-line/65 bg-panel p-4 text-center">
+                      <div className="portal-card rounded-2xl border border-line/65 bg-panel p-4 text-center">
                         <p className="text-xs text-muted">Education</p>
                         <p className="mt-2 text-2xl font-bold text-fg">
                           {Array.isArray(selectedResume?.education)
@@ -752,7 +752,7 @@ const ResumeDashboard = () => {
                         </p>
                       </div>
 
-                      <div className="rounded-2xl border border-line/65 bg-panel p-4 text-center">
+                      <div className="portal-card rounded-2xl border border-line/65 bg-panel p-4 text-center">
                         <p className="text-xs text-muted">Experience</p>
                         <p className="mt-2 text-2xl font-bold text-fg">
                           {Array.isArray(selectedResume?.experience)
@@ -763,7 +763,7 @@ const ResumeDashboard = () => {
                         </p>
                       </div>
 
-                      <div className="rounded-2xl border border-line/65 bg-panel p-4 text-center">
+                      <div className="portal-card rounded-2xl border border-line/65 bg-panel p-4 text-center">
                         <p className="text-xs text-muted">Projects</p>
                         <p className="mt-2 text-2xl font-bold text-fg">
                           {Array.isArray(selectedResume?.projects)

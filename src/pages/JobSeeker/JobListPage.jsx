@@ -310,7 +310,7 @@ const JobListPage = () => {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="mb-8 rounded-[30px] border border-line/65 bg-linear-to-r from-panel via-panel to-canvas p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
+          className="portal-card mb-8 rounded-[30px] border border-line/65 bg-linear-to-r from-panel via-panel to-canvas p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
         >
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
@@ -403,7 +403,7 @@ const JobListPage = () => {
           </aside>
 
           <section className="space-y-4">
-            <div className="flex flex-col gap-4 rounded-2xl border border-line/65 bg-raised/65 p-4 shadow-sm md:flex-row md:items-center md:justify-between">
+            <div className="portal-card flex flex-col gap-4 rounded-2xl border border-line/65 bg-raised/65 p-4 shadow-sm md:flex-row md:items-center md:justify-between">
               <p className="text-sm text-muted">
                 1 - {filteredJobs.length} of {jobs.length} Web Developer Jobs
               </p>
@@ -420,7 +420,7 @@ const JobListPage = () => {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 whileHover={{ y: -4 }}
-                className="rounded-[28px] border border-line/65 bg-linear-to-b from-fg/6 to-fg/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.28)] transition hover:border-brand-400/25"
+                className="portal-card rounded-[28px] border border-line/65 bg-linear-to-b from-fg/6 to-fg/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.28)] transition hover:border-brand-400/25"
               >
                 <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
                   <div className="flex-1">

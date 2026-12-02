@@ -191,7 +191,7 @@ const Login = () => {
           initial={{ opacity: 0, scale: 0.88, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="relative z-10 w-full max-w-md overflow-hidden rounded-2xl border border-line/65 bg-fg/10 p-8 text-center shadow-[0_25px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
+          className="portal-card relative z-10 w-full max-w-md overflow-hidden rounded-2xl border border-line/65 bg-fg/10 p-8 text-center shadow-[0_25px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
         >
           <motion.div
             initial={{ scale: 0.7, opacity: 0 }}
@@ -279,7 +279,7 @@ const Login = () => {
                 transition={{ delay: 0.45, duration: 0.7 }}
                 className="grid gap-4"
               >
-                <div className="p-4 border rounded-2xl border-line/65 bg-fg/10">
+                <div className="portal-card p-4 border rounded-2xl border-line/65 bg-fg/10">
                   <div className="flex items-start gap-3">
                     <BadgeCheck className="mt-0.5 h-5 w-5 text-emerald-400" />
                     <div>
@@ -294,7 +294,7 @@ const Login = () => {
                   </div>
                 </div>
 
-                <div className="p-4 border rounded-2xl border-line/65 bg-fg/10">
+                <div className="portal-card p-4 border rounded-2xl border-line/65 bg-fg/10">
                   <div className="flex items-start gap-3">
                     <Briefcase className="mt-0.5 h-5 w-5 text-accent" />
                     <div>

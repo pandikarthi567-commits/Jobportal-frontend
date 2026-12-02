@@ -134,21 +134,21 @@ const IndustryCompanies = () => {
         </motion.div>
 
         <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="rounded-2xl border border-line/65 bg-raised/65 p-5">
+          <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-5">
             <p className="text-sm text-muted">Industry</p>
             <h3 className="mt-2 text-2xl font-bold text-fg">
               {decodedIndustry || "N/A"}
             </h3>
           </div>
 
-          <div className="rounded-2xl border border-line/65 bg-raised/65 p-5">
+          <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-5">
             <p className="text-sm text-muted">Total Companies</p>
             <h3 className="mt-2 text-2xl font-bold text-fg">
               {loading ? "..." : companies.length}
             </h3>
           </div>
 
-          <div className="rounded-2xl border border-line/65 bg-raised/65 p-5">
+          <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-5">
             <p className="text-sm text-muted">Status</p>
             <h3 className="mt-2 text-2xl font-bold text-positive">
               {loading ? "Loading..." : "Active Listing"}
@@ -179,7 +179,7 @@ const IndustryCompanies = () => {
                 initial="hidden"
                 animate="visible"
                 whileHover={{ y: -8 }}
-                className="rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur-xl transition-all duration-300 hover:border-violet-400/30 hover:shadow-[0_18px_45px_rgba(0,0,0,0.35)]"
+                className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur-xl transition-all duration-300 hover:border-violet-400/30 hover:shadow-[0_18px_45px_rgba(0,0,0,0.35)]"
               >
                 <div className="mb-5 flex h-28 items-center justify-center rounded-2xl bg-panel p-4 text-fg">
                   <div className="text-center">

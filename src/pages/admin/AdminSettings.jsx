@@ -177,7 +177,7 @@ const AdminSettings = () => {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="mb-8 flex flex-col gap-5 rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)] backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between"
+              className="portal-card mb-8 flex flex-col gap-5 rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)] backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between"
             >
               <div>
                 <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-brand-400/20 bg-brand-500/10 px-4 py-1.5 text-sm text-accent">
@@ -406,7 +406,7 @@ const AdminSettings = () => {
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.18 }}
-                  className="rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-xl backdrop-blur-xl"
+                  className="portal-card rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-xl backdrop-blur-xl"
                 >
                   <div className="flex flex-col items-center text-center">
                     <div className="flex h-24 w-24 items-center justify-center rounded-full bg-linear-to-br from-brand-500/20 to-brand-600/20 text-accent">
@@ -429,7 +429,7 @@ const AdminSettings = () => {
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.24 }}
-                  className="rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-xl backdrop-blur-xl"
+                  className="portal-card rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-xl backdrop-blur-xl"
                 >
                   <div className="mb-6 flex items-center gap-3">
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-emerald-500 to-teal-600">
@@ -473,7 +473,7 @@ const AdminSettings = () => {
                       return (
                         <div
                           key={item.key}
-                          className="flex items-center justify-between rounded-2xl border border-line/65 bg-panel/40 p-4"
+                          className="portal-card flex items-center justify-between rounded-2xl border border-line/65 bg-panel/40 p-4"
                         >
                           <div className="flex items-center gap-3">
                             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-raised/65">
@@ -527,7 +527,7 @@ const AdminSettings = () => {
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3 }}
-                  className="rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-xl backdrop-blur-xl"
+                  className="portal-card rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-xl backdrop-blur-xl"
                 >
                   <div className="mb-4 flex items-center gap-3">
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-brand-500 to-amber-500">

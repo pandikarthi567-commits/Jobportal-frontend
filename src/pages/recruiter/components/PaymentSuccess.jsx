@@ -137,7 +137,7 @@ export default function PaymentSuccess() {
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
-          className="w-full rounded-2xl border border-line/65 bg-raised/65 p-8 shadow-lg shadow-black/12 backdrop-blur-xl"
+          className="portal-card w-full rounded-2xl border border-line/65 bg-raised/65 p-8 shadow-lg shadow-black/12 backdrop-blur-xl"
         >
           <div className="mb-6 flex justify-center">
             {isVerifying ? (
@@ -215,7 +215,7 @@ export default function PaymentSuccess() {
 
 function InfoCard({ icon, label, value }) {
   return (
-    <div className="rounded-2xl border border-line/65 bg-raised p-4">
+    <div className="portal-card rounded-2xl border border-line/65 bg-raised p-4">
       <div className="mb-2 flex items-center gap-2 text-accent">
         {icon}
         <span className="text-sm font-medium">{label}</span>

@@ -482,7 +482,7 @@ const JobDetails = () => {
 
         <div className="px-4 py-10 mx-auto max-w-7xl md:px-6 lg:px-10">
           <div className="space-y-6 animate-pulse">
-            <div className="rounded-[30px] border border-line/65 bg-raised/65 p-8">
+            <div className="portal-card rounded-[30px] border border-line/65 bg-raised/65 p-8">
               <div className="w-40 h-6 mb-4 rounded-lg bg-raised" />
               <div className="w-2/3 h-10 mb-5 rounded-lg bg-raised" />
               <div className="grid gap-4 sm:grid-cols-3">
@@ -549,7 +549,7 @@ const JobDetails = () => {
         />
 
         <div className="max-w-4xl px-4 py-12 mx-auto md:px-6 lg:px-10">
-          <div className="rounded-[30px] border border-line/65 bg-raised p-8 text-center">
+          <div className="portal-card rounded-[30px] border border-line/65 bg-raised p-8 text-center">
             <h2 className="text-2xl font-bold">No job found</h2>
             <button
               onClick={() => navigate(dashboardRoute)}
@@ -592,7 +592,7 @@ const JobDetails = () => {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="mb-8 rounded-[30px] border border-line/65 bg-linear-to-r from-panel via-panel to-canvas p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
+          className="portal-card mb-8 rounded-[30px] border border-line/65 bg-linear-to-r from-panel via-panel to-canvas p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
         >
           <div className="flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
             <div className="flex-1 min-w-0">
@@ -647,7 +647,7 @@ const JobDetails = () => {
             </div>
 
             <div className="flex flex-col items-center gap-4 xl:w-62.5">
-              <div className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-[28px] border border-line/65 bg-panel p-3 shadow-inner">
+              <div className="portal-card flex h-28 w-28 items-center justify-center overflow-hidden rounded-[28px] border border-line/65 bg-panel p-3 shadow-inner">
                 <img
                   src={getLogo(job.companyLogo)}
                   alt="Company logo"
@@ -707,7 +707,7 @@ const JobDetails = () => {
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              className="rounded-[30px] border border-line/65 bg-linear-to-b from-fg/5 to-fg/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.25)] md:p-8"
+              className="portal-card rounded-[30px] border border-line/65 bg-linear-to-b from-fg/5 to-fg/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.25)] md:p-8"
             >
               <SectionTitle title="Job Description" />
               <p className="whitespace-pre-line text-[15px] leading-8 text-secondary">
@@ -757,7 +757,7 @@ const JobDetails = () => {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.04 }}
-              className="rounded-[30px] border border-line/65 bg-linear-to-b from-fg/5 to-fg/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.25)] md:p-8"
+              className="portal-card rounded-[30px] border border-line/65 bg-linear-to-b from-fg/5 to-fg/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.25)] md:p-8"
             >
               <SectionTitle title="Job Details" />
               <div className="grid gap-4 md:grid-cols-2">
@@ -780,7 +780,7 @@ const JobDetails = () => {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.08 }}
-              className="rounded-[30px] border border-line/65 bg-linear-to-b from-fg/5 to-fg/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.25)] md:p-8"
+              className="portal-card rounded-[30px] border border-line/65 bg-linear-to-b from-fg/5 to-fg/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.25)] md:p-8"
             >
               <SectionTitle title="About Company" />
               <p className="text-[15px] leading-8 text-secondary">
@@ -792,7 +792,7 @@ const JobDetails = () => {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.12 }}
-              className="rounded-[30px] border border-line/65 bg-linear-to-b from-fg/5 to-fg/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.25)] md:p-8"
+              className="portal-card rounded-[30px] border border-line/65 bg-linear-to-b from-fg/5 to-fg/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.25)] md:p-8"
             >
               <SectionTitle title="Similar Jobs" />
 
@@ -859,7 +859,7 @@ const JobDetails = () => {
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              className="rounded-[30px] border border-line/65 bg-linear-to-b from-fg/5 to-fg/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.25)]"
+              className="portal-card rounded-[30px] border border-line/65 bg-linear-to-b from-fg/5 to-fg/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.25)]"
             >
               <h3 className="text-xl font-bold text-fg">Quick Summary</h3>
               <div className="mt-5 space-y-4">
@@ -876,7 +876,7 @@ const JobDetails = () => {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.08 }}
-              className="rounded-[30px] border border-line/65 bg-linear-to-b from-fg/5 to-fg/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.25)]"
+              className="portal-card rounded-[30px] border border-line/65 bg-linear-to-b from-fg/5 to-fg/3 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.25)]"
             >
               <h3 className="text-xl font-bold text-fg">Actions</h3>
 
@@ -1171,7 +1171,7 @@ const JobDetails = () => {
                     </div>
 
                     {analysisResult && (
-                      <div className="rounded-2xl border border-line/65 bg-raised/65 p-5 text-left">
+                      <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-5 text-left">
                         <div className="flex items-center justify-between">
                           <span className="text-sm font-semibold text-secondary">AI Screening Score</span>
                           <span className="text-lg font-bold text-positive">
@@ -1225,7 +1225,7 @@ const SectionTitle = ({ title }) => {
 
 const HeroStatCard = ({ icon, title, value }) => {
   return (
-    <div className="rounded-2xl border border-line/65 bg-raised/65 p-4 backdrop-blur-sm">
+    <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-4 backdrop-blur-sm">
       <div className="flex items-center gap-2 text-accent">
         {icon}
         <span className="text-sm font-medium">{title}</span>
@@ -1237,7 +1237,7 @@ const HeroStatCard = ({ icon, title, value }) => {
 
 const DetailCard = ({ icon, label, value }) => {
   return (
-    <div className="rounded-2xl border border-line/65 bg-fg/3 p-4">
+    <div className="portal-card rounded-2xl border border-line/65 bg-fg/3 p-4">
       <div className="flex items-center gap-2 text-accent">
         {icon}
         <span className="text-sm font-medium">{label}</span>

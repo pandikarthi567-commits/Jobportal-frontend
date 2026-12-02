@@ -58,7 +58,7 @@ const LanguagesModal = ({
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="relative w-full max-w-xl rounded-2xl border border-line/65 bg-raised p-8 shadow-lg shadow-black/12"
+        className="portal-card relative w-full max-w-xl rounded-2xl border border-line/65 bg-raised p-8 shadow-lg shadow-black/12"
       >
         <button
           type="button"
@@ -126,7 +126,7 @@ const LanguagesModal = ({
           <div>
             <p className="mb-3 text-sm text-muted">Added languages</p>
 
-            <div className="flex min-h-[70px] flex-wrap gap-3 rounded-2xl border border-line/65 bg-raised/65 p-4">
+            <div className="portal-card flex min-h-[70px] flex-wrap gap-3 rounded-2xl border border-line/65 bg-raised/65 p-4">
               {languages.length > 0 ? (
                 languages.map((lang) => (
                   <span

@@ -184,7 +184,7 @@ const InterviewList = () => {
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-8 rounded-2xl border border-line/65 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-lg shadow-black/12"
+          className="portal-card mb-8 rounded-2xl border border-line/65 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-lg shadow-black/12"
         >
           <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
             <div>
@@ -226,7 +226,7 @@ const InterviewList = () => {
           />
         </div>
 
-        <div className="mb-6 rounded-2xl border border-line/65 bg-raised/65 p-5 shadow-xl">
+        <div className="portal-card mb-6 rounded-2xl border border-line/65 bg-raised/65 p-5 shadow-xl">
           <div className="flex items-center gap-3 rounded-2xl border border-line/65 bg-raised px-4 py-3">
             <Search size={18} className="text-accent" />
             <input
@@ -256,7 +256,7 @@ const InterviewList = () => {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: index * 0.04 }}
-                className="rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12"
+                className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -338,7 +338,7 @@ const InterviewList = () => {
 
 const StatCard = ({ title, value, icon }) => {
   return (
-    <div className="rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-xl">
+    <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-xl">
       <div className="flex items-center justify-between gap-4">
         <div>
           <p className="text-sm text-muted">{title}</p>
@@ -354,7 +354,7 @@ const StatCard = ({ title, value, icon }) => {
 
 const MiniInfo = ({ icon, label, value }) => {
   return (
-    <div className="rounded-2xl border border-line/65 bg-raised p-3">
+    <div className="portal-card rounded-2xl border border-line/65 bg-raised p-3">
       <div className="mb-1 flex items-center gap-2 text-accent">
         {icon}
         <span className="text-sm font-medium">{label}</span>

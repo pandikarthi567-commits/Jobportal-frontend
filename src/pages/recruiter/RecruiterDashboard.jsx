@@ -176,7 +176,7 @@ const RecruiterDashboard = () => {
           initial={{ opacity: 0, y: -18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35 }}
-          className="mb-8 rounded-2xl border border-line/65 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-lg shadow-black/12"
+          className="portal-card mb-8 rounded-2xl border border-line/65 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-lg shadow-black/12"
         >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
@@ -227,7 +227,7 @@ const RecruiterDashboard = () => {
             transition={{ duration: 0.35 }}
             className="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-[1.2fr_0.8fr]"
           >
-            <div className="rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12">
+            <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12">
               <div className="mb-5 flex items-center gap-3">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500/15 text-accent">
                   <UserCircle2 size={24} />
@@ -278,7 +278,7 @@ const RecruiterDashboard = () => {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12">
+            <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12">
               <div className="mb-5 flex items-center gap-3">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15 text-positive">
                   <Building2 size={24} />
@@ -431,7 +431,7 @@ const RecruiterDashboard = () => {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.15 }}
-            className="rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12 backdrop-blur-2xl md:p-8"
+            className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12 backdrop-blur-2xl md:p-8"
           >
             <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
               <div>
@@ -668,7 +668,7 @@ const QuickActionCard = ({ title, subtitle, icon, onClick }) => {
     <motion.button
       whileHover={{ y: -4, scale: 1.01 }}
       onClick={onClick}
-      className="rounded-2xl border border-line/65 bg-raised/65 p-6 text-left shadow-lg shadow-black/12 backdrop-blur-2xl transition hover:border-brand-400/40"
+      className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-6 text-left shadow-lg shadow-black/12 backdrop-blur-2xl transition hover:border-brand-400/40"
     >
       <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500/15 text-accent">
         {icon}
@@ -681,7 +681,7 @@ const QuickActionCard = ({ title, subtitle, icon, onClick }) => {
 
 const StatCard = ({ title, value, icon, small = false }) => {
   return (
-    <div className="rounded-2xl border border-line/65 bg-raised/65 p-5 shadow-lg shadow-black/12 backdrop-blur-2xl">
+    <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-5 shadow-lg shadow-black/12 backdrop-blur-2xl">
       <div className="flex items-center justify-between gap-4">
         <div className="min-w-0">
           <p className="text-sm text-muted">{title}</p>
@@ -702,7 +702,7 @@ const StatCard = ({ title, value, icon, small = false }) => {
 
 const MiniInfo = ({ icon, label, value }) => {
   return (
-    <div className="rounded-2xl border border-line/65 bg-raised/65 p-3">
+    <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-3">
       <div className="mb-1 flex items-center gap-2 text-accent">
         {icon}
         <span className="text-sm font-medium">{label}</span>
@@ -714,7 +714,7 @@ const MiniInfo = ({ icon, label, value }) => {
 
 const DetailCard = ({ icon, label, value }) => {
   return (
-    <div className="rounded-2xl border border-line/65 bg-raised p-4">
+    <div className="portal-card rounded-2xl border border-line/65 bg-raised p-4">
       <div className="mb-2 flex items-center gap-2 text-accent">
         {icon}
         <span className="text-sm font-medium">{label}</span>

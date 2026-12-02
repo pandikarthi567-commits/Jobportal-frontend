@@ -403,7 +403,7 @@ const AllApplicants = () => {
       />
 
       <div className="mx-auto max-w-7xl px-4 py-8 md:px-8">
-        <div className="mb-8 rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-xl backdrop-blur-xl">
+        <div className="portal-card mb-8 rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-xl backdrop-blur-xl">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-brand-500/20 bg-brand-500/10 px-3 py-1 text-xs font-medium text-accent">

@@ -156,7 +156,7 @@ const ForgotPassword = () => {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-line/65 bg-fg/10 p-4">
+              <div className="portal-card rounded-2xl border border-line/65 bg-fg/10 p-4">
                 <div className="flex items-start gap-3">
                   <ShieldCheck className="mt-0.5 h-5 w-5 text-emerald-400" />
                   <div>
@@ -288,7 +288,7 @@ const ForgotPassword = () => {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95, y: 10 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
-                  className="rounded-2xl border border-line/65 bg-raised/65 p-8 text-center"
+                  className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-8 text-center"
                 >
                   <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-emerald-500/15 ring-1 ring-emerald-400/30">
                     <CheckCircle2 className="h-10 w-10 text-emerald-400" />

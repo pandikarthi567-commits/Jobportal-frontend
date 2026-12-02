@@ -336,7 +336,7 @@ const EditJob = () => {
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="mb-8 rounded-2xl border border-line/65 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-lg shadow-black/12"
+          className="portal-card mb-8 rounded-2xl border border-line/65 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-lg shadow-black/12"
         >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
@@ -369,7 +369,7 @@ const EditJob = () => {
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            className="w-full rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12 backdrop-blur-2xl md:p-8"
+            className="portal-card w-full rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12 backdrop-blur-2xl md:p-8"
           >
             <h1 className="mb-8 bg-linear-to-r from-brand-400 to-teal-400 bg-clip-text text-center text-3xl font-bold text-transparent">
               Edit Job
@@ -647,7 +647,7 @@ const EditJob = () => {
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              className="rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12"
+              className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12"
             >
               <h3 className="mb-5 text-xl font-semibold">Quick Summary</h3>
 
@@ -673,17 +673,17 @@ const EditJob = () => {
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              className="rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12"
+              className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12"
             >
               <h3 className="mb-4 text-xl font-semibold">Tips</h3>
               <div className="space-y-3 text-sm text-secondary">
-                <div className="rounded-2xl border border-line/65 bg-raised p-3">
+                <div className="portal-card rounded-2xl border border-line/65 bg-raised p-3">
                   Keep salary and experience ranges realistic.
                 </div>
-                <div className="rounded-2xl border border-line/65 bg-raised p-3">
+                <div className="portal-card rounded-2xl border border-line/65 bg-raised p-3">
                   Add only relevant skills to improve candidate matching.
                 </div>
-                <div className="rounded-2xl border border-line/65 bg-raised p-3">
+                <div className="portal-card rounded-2xl border border-line/65 bg-raised p-3">
                   Use a clear description and responsibilities list.
                 </div>
               </div>
@@ -703,7 +703,7 @@ const MiniStat = ({ title, value, color = "cyan" }) => {
   };
 
   return (
-    <div className="flex items-center justify-between rounded-2xl border border-line/65 bg-raised p-4">
+    <div className="portal-card flex items-center justify-between rounded-2xl border border-line/65 bg-raised p-4">
       <span className="text-sm text-secondary">{title}</span>
       <span
         className={`rounded-full px-3 py-1 text-sm font-semibold ${colorMap[color]}`}

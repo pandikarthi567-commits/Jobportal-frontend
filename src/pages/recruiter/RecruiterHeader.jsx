@@ -348,7 +348,7 @@ export default function RecruiterHeader({
               transition={{ duration: 0.22 }}
               className="overflow-hidden xl:hidden"
             >
-              <div className="mt-4 grid grid-cols-1 gap-2 rounded-2xl border border-line/65 bg-raised/65 p-3">
+              <div className="portal-card mt-4 grid grid-cols-1 gap-2 rounded-2xl border border-line/65 bg-raised/65 p-3">
                 {navItems.map((item) => renderNavButton(item, true))}
 
                 {rightAction ? <div className="pt-2">{rightAction}</div> : null}

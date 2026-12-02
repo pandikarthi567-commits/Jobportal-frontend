@@ -42,14 +42,14 @@ import { BASE_URL } from "../../pages/utils/apiPaths";
 const pageCardClass =
   "rounded-[28px] border border-line/65 bg-fg/[0.06] shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl";
 const sectionCardClass =
-  "rounded-[28px] border border-line/65 bg-fg/[0.05] p-6 shadow-[0_10px_30px_rgba(0,0,0,0.22)] backdrop-blur-sm";
+  "portal-card rounded-[28px] border border-line/65 bg-fg/[0.05] p-6 shadow-[0_10px_30px_rgba(0,0,0,0.22)] backdrop-blur-sm";
 const sectionTitleClass = "text-xl font-semibold text-fg";
 const actionBtnClass =
   "inline-flex items-center gap-2 rounded-2xl border border-brand-400/20 bg-brand-400/10 px-4 py-2 text-sm font-medium text-accent transition hover:bg-brand-400/20";
 const tagClass =
   "rounded-full border border-line/65 bg-raised/65 px-3 py-1.5 text-sm text-secondary";
 const subtleCardClass =
-  "rounded-2xl border border-line/65 bg-raised/80 p-4";
+  "portal-card rounded-2xl border border-line/65 bg-raised/80 p-4";
 
 const defaultProfile = {
   name: "",
@@ -947,7 +947,7 @@ const ProfilePageDark = () => {
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-line/65 bg-raised/80 p-5">
+                  <div className="portal-card rounded-2xl border border-line/65 bg-raised/80 p-5">
                     <div className="mb-3 flex items-center justify-between">
                       <h2 className="text-base font-semibold text-fg">
                         Profile Completion
@@ -973,7 +973,7 @@ const ProfilePageDark = () => {
                     {stats.map((item) => (
                       <div
                         key={item.label}
-                        className="rounded-2xl border border-line/65 bg-raised/80 p-4"
+                        className="portal-card rounded-2xl border border-line/65 bg-raised/80 p-4"
                       >
                         <div className="mb-2 text-accent">{item.icon}</div>
                         <p className="text-2xl font-bold text-fg">
@@ -1063,7 +1063,7 @@ const ProfilePageDark = () => {
                     </div>
 
                     <div className="mt-6 grid gap-4 xl:grid-cols-[1.4fr_1fr]">
-                      <div className="rounded-2xl border border-line/65 bg-raised/75 p-5">
+                      <div className="portal-card rounded-2xl border border-line/65 bg-raised/75 p-5">
                         <div className="mb-3 flex items-center gap-2">
                           <UserCircle2 size={18} className="text-accent" />
                           <h3 className="text-base font-semibold text-fg">
@@ -1076,7 +1076,7 @@ const ProfilePageDark = () => {
                         </p>
                       </div>
 
-                      <div className="rounded-2xl border border-line/65 bg-raised/75 p-5">
+                      <div className="portal-card rounded-2xl border border-line/65 bg-raised/75 p-5">
                         <div className="mb-3 flex items-center gap-2">
                           <Sparkles size={18} className="text-accent" />
                           <h3 className="text-base font-semibold text-fg">
@@ -1202,7 +1202,7 @@ const ProfilePageDark = () => {
                       {educationList.map((edu, index) => (
                         <div
                           key={edu._id || index}
-                          className="rounded-2xl border border-line/65 bg-raised/80 p-5"
+                          className="portal-card rounded-2xl border border-line/65 bg-raised/80 p-5"
                         >
                           <div className="mb-5 flex items-start justify-between gap-4">
                             <div className="flex items-center gap-3">
@@ -1252,7 +1252,7 @@ const ProfilePageDark = () => {
                               edu.startYear ||
                               edu.endYear ||
                               edu.percentage) && (
-                              <div className="rounded-2xl border border-line/65 bg-fg/3 p-4">
+                              <div className="portal-card rounded-2xl border border-line/65 bg-fg/3 p-4">
                                 <p className="mb-2 text-sm font-semibold text-accent">
                                   College / UG / PG
                                 </p>
@@ -1295,7 +1295,7 @@ const ProfilePageDark = () => {
                               edu.school12StartYear ||
                               edu.school12EndYear ||
                               edu.school12Percentage) && (
-                              <div className="rounded-2xl border border-line/65 bg-fg/3 p-4">
+                              <div className="portal-card rounded-2xl border border-line/65 bg-fg/3 p-4">
                                 <p className="mb-2 text-sm font-semibold text-accent">
                                   12th Standard
                                 </p>
@@ -1332,7 +1332,7 @@ const ProfilePageDark = () => {
                               edu.school10StartYear ||
                               edu.school10EndYear ||
                               edu.school10Percentage) && (
-                              <div className="rounded-2xl border border-line/65 bg-fg/3 p-4">
+                              <div className="portal-card rounded-2xl border border-line/65 bg-fg/3 p-4">
                                 <p className="mb-2 text-sm font-semibold text-accent">
                                   10th Standard
                                 </p>
@@ -1467,7 +1467,7 @@ const ProfilePageDark = () => {
                       {internships.map((item, index) => (
                         <div
                           key={index}
-                          className="relative rounded-2xl border border-line/65 bg-raised/80 p-5"
+                          className="portal-card relative rounded-2xl border border-line/65 bg-raised/80 p-5"
                         >
                           <div className="absolute right-4 top-4 flex gap-4">
                             <button
@@ -1547,7 +1547,7 @@ const ProfilePageDark = () => {
                       {projects.map((project, index) => (
                         <div
                           key={index}
-                          className="rounded-2xl border border-line/65 bg-raised/80 p-5"
+                          className="portal-card rounded-2xl border border-line/65 bg-raised/80 p-5"
                         >
                           <div className="flex items-start justify-between gap-4">
                             <div>
@@ -1736,7 +1736,7 @@ const ProfilePageDark = () => {
                       {competitiveExams.map((exam, index) => (
                         <div
                           key={index}
-                          className="relative rounded-2xl border border-line/65 bg-raised/80 p-5"
+                          className="portal-card relative rounded-2xl border border-line/65 bg-raised/80 p-5"
                         >
                           <div className="absolute right-4 top-4 flex gap-3">
                             <button
@@ -1792,7 +1792,7 @@ const ProfilePageDark = () => {
                       {employments.map((job, index) => (
                         <div
                           key={index}
-                          className="rounded-2xl border border-line/65 bg-raised/80 p-5"
+                          className="portal-card rounded-2xl border border-line/65 bg-raised/80 p-5"
                         >
                           <div className="flex justify-between gap-4">
                             <div>
@@ -1865,7 +1865,7 @@ const ProfilePageDark = () => {
 
                   {resume?.url ? (
                     <>
-                      <div className="rounded-2xl border border-line/65 bg-raised/80 p-5">
+                      <div className="portal-card rounded-2xl border border-line/65 bg-raised/80 p-5">
                         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
                           <div
                             onClick={() => window.open(resumeUrl, "_blank")}
@@ -1948,7 +1948,7 @@ const ProfilePageDark = () => {
                         </button>
                       </div>
 
-                      <div className="mt-4 flex flex-col items-center justify-between gap-4 rounded-2xl border border-line/65 bg-raised/80 p-5 md:flex-row">
+                      <div className="portal-card mt-4 flex flex-col items-center justify-between gap-4 rounded-2xl border border-line/65 bg-raised/80 p-5 md:flex-row">
                         <div className="flex items-center gap-4">
                           <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500/10 text-accent">
                             <FolderOpen size={28} />
@@ -2002,7 +2002,7 @@ const ProfilePageDark = () => {
               initial="hidden"
               animate="visible"
               exit="exit"
-              className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-line/65 bg-raised p-8 shadow-lg shadow-black/12"
+              className="portal-card max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-line/65 bg-raised p-8 shadow-lg shadow-black/12"
             >
               <h2 className="mb-1 text-2xl font-bold text-fg">
                 All about you
@@ -2224,7 +2224,7 @@ const ProfilePageDark = () => {
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="relative w-full max-w-2xl rounded-2xl border border-line/65 bg-raised p-8 shadow-lg shadow-black/12"
+            className="portal-card relative w-full max-w-2xl rounded-2xl border border-line/65 bg-raised p-8 shadow-lg shadow-black/12"
           >
             <X
               className="absolute right-5 top-5 cursor-pointer text-muted hover:text-fg"
@@ -2292,7 +2292,7 @@ const ProfilePageDark = () => {
 
       {showExamModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="relative w-full max-w-lg rounded-2xl border border-line/65 bg-raised p-6 shadow-lg shadow-black/12">
+          <div className="portal-card relative w-full max-w-lg rounded-2xl border border-line/65 bg-raised p-6 shadow-lg shadow-black/12">
             <X
               className="absolute right-5 top-5 cursor-pointer text-muted hover:text-fg"
               size={24}
@@ -2401,7 +2401,7 @@ const SectionHeader = ({
 
 const HeaderInfoCard = ({ icon, label, value, verified = false }) => {
   return (
-    <div className="rounded-2xl border border-line/65 bg-raised/80 p-4">
+    <div className="portal-card rounded-2xl border border-line/65 bg-raised/80 p-4">
       <div className="mb-2 flex items-center gap-2 text-muted">
         {icon}
         <span className="text-xs uppercase tracking-wide">{label}</span>

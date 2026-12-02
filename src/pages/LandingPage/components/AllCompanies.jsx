@@ -554,7 +554,7 @@ const AllCompanies = () => {
             transition={{ delay: 0.08, duration: 0.6 }}
             className="grid gap-4 mb-10 sm:grid-cols-2 lg:grid-cols-3"
           >
-            <div className="rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur-xl">
+            <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur-xl">
               <div className="flex items-center gap-3">
                 <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-brand-500/10 text-accent">
                   <Building2 className="w-5 h-5" />
@@ -568,7 +568,7 @@ const AllCompanies = () => {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur-xl">
+            <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur-xl">
               <div className="flex items-center gap-3">
                 <div className="flex items-center justify-center w-12 h-12 text-positive rounded-2xl bg-teal-500/10">
                   <BriefcaseBusiness className="w-5 h-5" />
@@ -582,7 +582,7 @@ const AllCompanies = () => {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur-xl">
+            <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur-xl">
               <div className="flex items-center gap-3">
                 <div className="flex items-center justify-center w-12 h-12 text-caution rounded-2xl bg-yellow-500/10">
                   <Star className="w-5 h-5" />
@@ -620,7 +620,7 @@ const AllCompanies = () => {
                   initial="hidden"
                   animate="visible"
                   whileHover={{ y: -8 }}
-                  className="rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur-xl transition-all duration-300 hover:border-brand-400/30 hover:shadow-[0_18px_45px_rgba(0,0,0,0.35)]"
+                  className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur-xl transition-all duration-300 hover:border-brand-400/30 hover:shadow-[0_18px_45px_rgba(0,0,0,0.35)]"
                 >
                   <div className="mb-5 flex min-h-30 items-center justify-center rounded-2xl bg-panel p-4 text-fg">
                     <div className="text-center">

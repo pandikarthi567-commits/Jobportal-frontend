@@ -2,7 +2,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  FileSearch,
+  UserRoundSearch,
   ChevronDown,
   LogOut,
   LayoutDashboard,
@@ -348,9 +348,9 @@ const Header = () => {
             <motion.div
               whileHover={{ rotate: 6, scale: 1.06 }}
               transition={{ type: "spring", stiffness: 260, damping: 16 }}
-              className="flex items-center justify-center h-11 w-11 shrink-0 rounded-xl bg-action"
+              className="flex items-center justify-center h-9 w-9 shrink-0 rounded-xl bg-action"
             >
-              <FileSearch aria-hidden="true" className="h-6 w-6 text-white" />
+              <UserRoundSearch aria-hidden="true" className="size-[18px] text-white" />
             </motion.div>
 
             <div className="min-w-0">
@@ -575,41 +575,44 @@ const Header = () => {
             )}
           </motion.div>
 
-          <motion.button
-            variants={slideRight}
-            {...iconButtonAnim}
-            onClick={() => setMobileMenu(!mobileMenu)}
-            className="p-2 text-fg border shrink-0 rounded-full border-steel/35 bg-panel lg:hidden"
+          <button
+            type="button"
+            aria-label={mobileMenu ? "Close navigation" : "Open navigation"}
+            aria-expanded={mobileMenu}
+            aria-controls="landing-mobile-navigation"
+            onClick={() => setMobileMenu((open) => !open)}
+            className="group relative grid size-11 shrink-0 place-items-center rounded-full border border-line bg-panel text-fg transition-[border-color,box-shadow] duration-200 hover:border-accent hover:shadow-[0_0_16px_rgba(201,17,50,0.28)] motion-reduce:transition-none lg:hidden"
           >
-            <motion.div
-              animate={{ rotate: mobileMenu ? 90 : 0 }}
-              transition={{ duration: 0.25 }}
-            >
-              {mobileMenu ? <X size={22} /> : <Menu size={22} />}
-            </motion.div>
-          </motion.button>
+            <AnimatePresence initial={false} mode="wait">
+              <motion.span
+                key={mobileMenu ? "close" : "menu"}
+                aria-hidden="true"
+                initial={{ opacity: 0, rotate: -30, scale: 0.85 }}
+                animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                exit={{ opacity: 0, rotate: 30, scale: 0.85 }}
+                transition={{ duration: 0.14, ease: "easeOut" }}
+              >
+                <span className="block transition-transform duration-200 group-hover:scale-110 motion-reduce:transform-none motion-reduce:transition-none">
+                  {mobileMenu ? <X size={21} /> : <Menu size={21} />}
+                </span>
+              </motion.span>
+            </AnimatePresence>
+          </button>
         </div>
 
         <AnimatePresence>
           {mobileMenu && (
             <motion.div
-              initial={{ opacity: 0, y: -14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -14 }}
-              transition={{ duration: 0.22 }}
-              className="mb-3 space-y-3 rounded-2xl bg-canvas p-4 lg:hidden"
+              id="landing-mobile-navigation"
+              initial={{ opacity: 0, y: -10, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ duration: 0.24, ease: "easeOut" }}
+              className="landing-mobile-links mb-3 origin-top-right space-y-3 rounded-2xl border border-line bg-canvas p-4 shadow-xl shadow-black/35 lg:hidden"
             >
-              {mobileMainLinks.map((item, index) => (
+              {mobileMainLinks.map((item) => (
                 <motion.button
                   key={item.label}
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.04 }}
-                  whileHover={{
-                    scale: 1.02,
-                    x: 4,
-                    backgroundColor: "rgba(255,255,255,0.08)",
-                  }}
                   whileTap={{ scale: 0.97 }}
                   onClick={() => {
                     navigate(item.path);

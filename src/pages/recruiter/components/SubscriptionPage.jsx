@@ -379,7 +379,7 @@ export default function RecruiterSubscription() {
               <motion.div
                 key={item.title}
                 variants={fadeUp}
-                className="rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-xl backdrop-blur-sm"
+                className="portal-card rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-xl backdrop-blur-sm"
               >
                 <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-400/10 text-accent">
                   <Icon size={22} />

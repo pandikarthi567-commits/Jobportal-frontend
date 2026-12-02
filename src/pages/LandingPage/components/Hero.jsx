@@ -19,6 +19,7 @@ import { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
 import axios from "axios";
 
+import recruitmentPhoto from "../../images/career-conversation-crimson.jpg";
 import { BASE_URL } from "../../utils/apiPaths";
 
 const quickFilters = [
@@ -291,11 +292,11 @@ const Hero = () => {
       <div className="landing-feature relative overflow-hidden border-b border-line/60 pt-24 pb-10 sm:pt-28 lg:pb-14">
         <div className="relative mx-auto grid min-h-[34rem] max-w-7xl items-center px-6 sm:px-10 lg:grid-cols-[0.9fr_1.1fr] lg:px-14">
           <motion.div variants={itemVariants} className="relative z-10 pt-10 lg:py-14">
-            <h1 className="max-w-xl text-[clamp(3.4rem,7vw,6.75rem)] font-black leading-[0.93] tracking-[-0.07em]">
-              Find your<br /><span className="text-accent">next role.</span>
+            <h1 className="max-w-xl text-[clamp(2.45rem,5.5vw,5.5rem)] font-black leading-[0.93] tracking-[-0.07em]">
+              AI-Powered <span className="block text-accent">Recruitment Portal</span>
             </h1>
-            <p className="mt-7 max-w-xs text-base leading-relaxed text-[#b7b3bc]">
-              Search open roles by skill, experience, and location. Connect with companies that are hiring.
+            <p className="mt-7 max-w-md text-base leading-relaxed text-[#b7b3bc]">
+              Explore open roles or find talent for your team. AI-assisted resume screening helps recruiters compare applicants’ skills with job requirements.
             </p>
             <a
               href="#job-search"
@@ -307,14 +308,16 @@ const Hero = () => {
               Explore jobs <ArrowRight size={17} className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
             </a>
           </motion.div>
-          <div className="hero-orbit" aria-hidden="true">
-            <span className="hero-orbit-ring" />
-            <span className="hero-orbit-ring" />
-            <span className="hero-orbit-ring" />
-            <span className="hero-orbit-emblem">
-              <BriefcaseBusiness className="size-[48%]" strokeWidth={1.4} />
-            </span>
-          </div>
+          <figure className="hero-recruitment-photo mt-7 lg:mt-0">
+            <img
+              src={recruitmentPhoto}
+              alt="Two professionals discussing a job opportunity in an office"
+              width={1448}
+              height={1086}
+              fetchPriority="high"
+              className="aspect-[4/3] w-full rounded-[1.35rem] object-cover"
+            />
+          </figure>
         </div>
       </div>
 
@@ -500,29 +503,19 @@ const Hero = () => {
             animate="visible"
             className="grid w-full max-w-6xl grid-cols-2 gap-4 mx-auto sm:grid-cols-3 lg:grid-cols-6"
           >
-            {quickFilters.map((item, index) => {
+            {quickFilters.map((item) => {
               const Icon = item.icon;
               return (
                 <motion.button
-                  key={index}
+                  key={item.label}
                   variants={filterItem}
-                  whileHover={{
-                    scale: 1.04,
-                    y: -4,
-                    backgroundColor: "#eee8dc",
-                  }}
-                  whileTap={{ scale: 0.96 }}
                   onClick={() => navigate(`/find-jobs?${item.query}`)}
-                  className="flex items-center min-w-0 gap-3 px-4 py-4 text-left transition border shadow-sm group rounded-2xl border-line bg-panel hover:border-brand-500/60"
+                  className="portal-card flex min-w-0 flex-col items-start gap-2.5 rounded-2xl border border-line bg-panel px-4 py-4 text-left sm:flex-row sm:items-center lg:flex-col lg:items-start xl:flex-row xl:items-center"
                 >
-                  <motion.div
-                    className="flex items-center justify-center h-11 w-11 shrink-0 rounded-2xl bg-brand-50 text-accent"
-                    whileHover={{ rotate: 4, scale: 1.08 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <Icon className="w-5 h-5" />
-                  </motion.div>
-                  <span className="min-w-0 text-sm font-semibold text-fg wrap-break-word">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-accent" aria-hidden="true">
+                    <Icon className="size-5" />
+                  </span>
+                  <span className="min-w-0 text-sm font-semibold text-fg">
                     {item.label}
                   </span>
                 </motion.button>

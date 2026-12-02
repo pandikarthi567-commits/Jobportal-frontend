@@ -44,7 +44,7 @@ const ExamModal = ({ isOpen, onClose, onSave, initialData }) => {
           exit={{ opacity: 0 }}
         >
           <motion.div
-            className="relative w-full max-w-xl rounded-2xl border border-line/65 bg-raised p-8 shadow-lg shadow-black/12"
+            className="portal-card relative w-full max-w-xl rounded-2xl border border-line/65 bg-raised p-8 shadow-lg shadow-black/12"
             initial={{ scale: 0.96, opacity: 0, y: 25 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.96, opacity: 0, y: 25 }}

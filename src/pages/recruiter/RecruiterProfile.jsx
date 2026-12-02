@@ -286,7 +286,7 @@ const RecruiterProfile = () => {
             initial={{ opacity: 0, x: -25 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.45, delay: 0.1 }}
-            className="rounded-2xl border border-line/65 bg-raised/65 p-6 text-fg shadow-lg shadow-black/12 backdrop-blur-xl lg:col-span-1"
+            className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-6 text-fg shadow-lg shadow-black/12 backdrop-blur-xl lg:col-span-1"
           >
             <div className="flex flex-col items-center text-center">
               <div className="relative">
@@ -391,7 +391,7 @@ const RecruiterProfile = () => {
             initial={{ opacity: 0, x: 25 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.45, delay: 0.15 }}
-            className="rounded-2xl border border-line/65 bg-raised/65 p-6 text-fg shadow-lg shadow-black/12 backdrop-blur-xl lg:col-span-2 md:p-8"
+            className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-6 text-fg shadow-lg shadow-black/12 backdrop-blur-xl lg:col-span-2 md:p-8"
           >
             <form onSubmit={handleSubmit} className="space-y-8">
               <div>
@@ -583,7 +583,7 @@ const RecruiterProfile = () => {
 
 const ProfileItem = ({ icon, text }) => {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-line/65 bg-raised p-3">
+    <div className="portal-card flex items-center gap-3 rounded-xl border border-line/65 bg-raised p-3">
       {icon}
       <span className="text-sm">{text}</span>
     </div>
@@ -592,7 +592,7 @@ const ProfileItem = ({ icon, text }) => {
 
 const MiniOverviewRow = ({ icon, label, value }) => {
   return (
-    <div className="flex items-start gap-3 rounded-xl border border-line/65 bg-raised p-3">
+    <div className="portal-card flex items-start gap-3 rounded-xl border border-line/65 bg-raised p-3">
       <div className="mt-0.5 text-accent">{icon}</div>
       <div>
         <p className="text-xs text-muted">{label}</p>
@@ -604,7 +604,7 @@ const MiniOverviewRow = ({ icon, label, value }) => {
 
 const SummaryInfoCard = ({ icon, label, value }) => {
   return (
-    <div className="rounded-2xl border border-line/65 bg-raised p-4">
+    <div className="portal-card rounded-2xl border border-line/65 bg-raised p-4">
       <div className="mb-2 flex items-center gap-2 text-accent">
         {icon}
         <span className="text-sm font-medium">{label}</span>

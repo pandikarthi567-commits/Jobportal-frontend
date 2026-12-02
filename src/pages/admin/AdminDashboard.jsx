@@ -315,7 +315,7 @@ const AdminDashboard = () => {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="mb-8 flex flex-col gap-5 rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)] backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between"
+              className="portal-card mb-8 flex flex-col gap-5 rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)] backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between"
             >
               <div>
                 <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-brand-400/20 bg-brand-500/10 px-4 py-1.5 text-sm text-accent">
@@ -420,7 +420,7 @@ const AdminDashboard = () => {
                     initial="hidden"
                     animate="visible"
                     whileHover={{ y: -4 }}
-                    className="rounded-2xl border border-line/65 bg-raised/65 p-5 shadow-[0_10px_35px_rgba(0,0,0,0.22)] backdrop-blur-xl"
+                    className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-5 shadow-[0_10px_35px_rgba(0,0,0,0.22)] backdrop-blur-xl"
                   >
                     <div className="flex items-center gap-4">
                       <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-fg/10">
@@ -440,7 +440,7 @@ const AdminDashboard = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="mt-8 rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-[0_10px_45px_rgba(0,0,0,0.22)] backdrop-blur-xl"
+              className="portal-card mt-8 rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-[0_10px_45px_rgba(0,0,0,0.22)] backdrop-blur-xl"
             >
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div>

@@ -367,7 +367,7 @@ const RegisterStep1 = () => {
               </div>
 
               <div className="grid gap-4">
-                <div className="rounded-2xl border border-line/65 bg-fg/10 p-4">
+                <div className="portal-card rounded-2xl border border-line/65 bg-fg/10 p-4">
                   <div className="flex items-start gap-3">
                     <ShieldCheck className="mt-0.5 h-5 w-5 text-emerald-400" />
                     <div>
@@ -381,7 +381,7 @@ const RegisterStep1 = () => {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-line/65 bg-fg/10 p-4">
+                <div className="portal-card rounded-2xl border border-line/65 bg-fg/10 p-4">
                   <div className="flex items-start gap-3">
                     <BadgeCheck className="mt-0.5 h-5 w-5 text-accent" />
                     <div>

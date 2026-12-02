@@ -367,7 +367,7 @@ const RegisteredCompanies = () => {
                       whileInView="visible"
                       viewport={{ once: true }}
                       whileHover={{ y: -8, scale: 1.01 }}
-                      className="min-w-70 rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur-xl transition-all duration-300 hover:border-brand-400/30 hover:shadow-[0_18px_45px_rgba(0,0,0,0.35)]"
+                      className="portal-card min-w-70 rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur-xl transition-all duration-300 hover:border-brand-400/30 hover:shadow-[0_18px_45px_rgba(0,0,0,0.35)]"
                     >
                       <div className="mb-5 flex h-28 items-center justify-center rounded-2xl bg-panel p-4 text-fg">
                         <div className="text-center">

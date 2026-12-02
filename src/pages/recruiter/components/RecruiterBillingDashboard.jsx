@@ -145,7 +145,7 @@ export default function RecruiterBillingDashboard() {
           variants={fadeUp}
           initial="hidden"
           animate="visible"
-          className="mb-10 flex flex-col gap-5 rounded-[30px] border border-line/65 bg-raised/65 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl md:flex-row md:items-center md:justify-between"
+          className="portal-card mb-10 flex flex-col gap-5 rounded-[30px] border border-line/65 bg-raised/65 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl md:flex-row md:items-center md:justify-between"
         >
           <div className="flex items-start gap-4">
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-linear-to-br from-brand-400  text-on-bright shadow-lg shadow-brand-500/20">
@@ -181,7 +181,7 @@ export default function RecruiterBillingDashboard() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="mb-8 rounded-[30px] border border-line/65 bg-raised/65 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl"
+          className="portal-card mb-8 rounded-[30px] border border-line/65 bg-raised/65 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl"
         >
           <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="flex items-center gap-4">
@@ -278,7 +278,7 @@ export default function RecruiterBillingDashboard() {
               </div>
 
               {subscription?.planDetails && (
-                <div className="mt-8 rounded-[28px] border border-line/65 bg-panel/90 p-6">
+                <div className="portal-card mt-8 rounded-[28px] border border-line/65 bg-panel/90 p-6">
                   <div className="mb-5 flex items-center gap-3">
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-400/10 text-accent">
                       <FileText size={20} />
@@ -355,7 +355,7 @@ export default function RecruiterBillingDashboard() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="rounded-[30px] border border-line/65 bg-raised/65 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl"
+          className="portal-card rounded-[30px] border border-line/65 bg-raised/65 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl"
         >
           <div className="mb-6 flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/15 text-accent">
@@ -443,7 +443,7 @@ export default function RecruiterBillingDashboard() {
 
 function StatCard({ title, value, icon }) {
   return (
-    <div className="rounded-2xl border border-line/65 bg-panel/90 p-5 shadow-inner">
+    <div className="portal-card rounded-2xl border border-line/65 bg-panel/90 p-5 shadow-inner">
       <div className="mb-4 flex items-center justify-between">
         <p className="text-sm font-medium text-muted">{title}</p>
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-400/10 text-accent">
@@ -459,7 +459,7 @@ function StatCard({ title, value, icon }) {
 
 function FeatureRow({ label, value }) {
   return (
-    <div className="rounded-2xl border border-line/65 bg-raised p-4">
+    <div className="portal-card rounded-2xl border border-line/65 bg-raised p-4">
       <div className="text-sm font-medium text-muted">{label}</div>
       <div className="mt-1 text-base font-semibold text-fg">{value}</div>
     </div>

@@ -109,7 +109,7 @@ const ProfilePageHeader = () => {
 
           {/* RIGHT */}
           <div className="flex items-center gap-3">
-            <button className="relative rounded-2xl border border-line/65 bg-raised/65 p-3 transition hover:bg-fg/10">
+            <button className="portal-card relative rounded-2xl border border-line/65 bg-raised/65 p-3 transition hover:bg-fg/10">
               <Bell size={18} className="text-secondary" />
               <span className="absolute -right-1 -top-1 rounded-full bg-red-500 px-1.5 text-[10px] font-semibold text-white">
                 1

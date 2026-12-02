@@ -141,7 +141,7 @@ const AcademicAchievements = ({
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.96, opacity: 0, y: 30 }}
             transition={{ duration: 0.25 }}
-            className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-line/65 bg-raised p-8 shadow-lg shadow-black/12"
+            className="portal-card relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-line/65 bg-raised p-8 shadow-lg shadow-black/12"
           >
             <button
               type="button"
@@ -165,7 +165,7 @@ const AcademicAchievements = ({
                 Selected achievements
               </label>
 
-              <div className="flex min-h-17.5 flex-wrap gap-3 rounded-2xl border border-line/65 bg-raised/65 p-4">
+              <div className="portal-card flex min-h-17.5 flex-wrap gap-3 rounded-2xl border border-line/65 bg-raised/65 p-4">
                 {selectedAchievements.length > 0 ? (
                   selectedAchievements.map((item) => (
                     <span
@@ -250,7 +250,7 @@ const AcademicAchievements = ({
                 {selectedAchievements.map((item) => (
                   <div
                     key={item.title}
-                    className="rounded-2xl border border-line/65 bg-raised/65 p-5"
+                    className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-5"
                   >
                     <p className="mb-4 text-base font-semibold text-accent">
                       {item.title}

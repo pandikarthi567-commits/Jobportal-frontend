@@ -925,7 +925,7 @@ const FindJobs = () => {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
-            className="mb-8 rounded-[30px] border border-line/65 bg-linear-to-r from-panel via-panel to-canvas p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
+            className="portal-card mb-8 rounded-[30px] border border-line/65 bg-linear-to-r from-panel via-panel to-canvas p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:p-8"
           >
             <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
               <div>
@@ -1314,7 +1314,7 @@ const FindJobs = () => {
                               </div>
 
                               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                                <div className="rounded-2xl border border-line/65 bg-raised/65 p-4">
+                                <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-4">
                                   <div className="mb-2 flex items-center gap-2 text-accent">
                                     <Briefcase size={18} />
                                     <span className="text-xs text-muted">
@@ -1326,7 +1326,7 @@ const FindJobs = () => {
                                   </p>
                                 </div>
 
-                                <div className="rounded-2xl border border-line/65 bg-raised/65 p-4">
+                                <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-4">
                                   <div className="mb-2 flex items-center gap-2 text-info">
                                     <MapPin size={18} />
                                     <span className="text-xs text-muted">
@@ -1338,7 +1338,7 @@ const FindJobs = () => {
                                   </p>
                                 </div>
 
-                                <div className="rounded-2xl border border-line/65 bg-raised/65 p-4">
+                                <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-4">
                                   <div className="mb-2 flex items-center gap-2 text-positive">
                                     <IndianRupee size={18} />
                                     <span className="text-xs text-muted">
@@ -1350,7 +1350,7 @@ const FindJobs = () => {
                                   </p>
                                 </div>
 
-                                <div className="rounded-2xl border border-line/65 bg-raised/65 p-4">
+                                <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-4">
                                   <div className="mb-2 flex items-center gap-2 text-accent">
                                     <Clock3 size={18} />
                                     <span className="text-xs text-muted">

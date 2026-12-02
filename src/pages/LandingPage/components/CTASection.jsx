@@ -13,7 +13,7 @@ export default function CTASection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.35 }}
-        className="mx-auto grid max-w-6xl items-center gap-8 rounded-[2rem] border border-line bg-panel p-8 sm:p-12 lg:grid-cols-[1fr_auto]"
+        className="portal-card mx-auto grid max-w-6xl items-center gap-8 rounded-[2rem] border border-line bg-panel p-8 sm:p-12 lg:grid-cols-[1fr_auto]"
       >
         <div>
           <h2 className="max-w-2xl text-3xl font-bold tracking-tight text-fg sm:text-4xl">

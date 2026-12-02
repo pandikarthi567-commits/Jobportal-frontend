@@ -739,7 +739,7 @@ const ResumeEditor = () => {
                   })}
                 </div>
 
-                <div className="mt-6 rounded-2xl border border-line/65 bg-panel p-4">
+                <div className="portal-card mt-6 rounded-2xl border border-line/65 bg-panel p-4">
                   <div className="mb-2 flex items-center justify-between">
                     <span className="text-sm font-medium text-secondary">
                       Completion
@@ -1219,7 +1219,7 @@ const ResumeEditor = () => {
             </div>
 
             <div ref={sectionRefs.preview} className="print:w-full">
-              <div className="mb-4 rounded-2xl border border-line/65 bg-raised/65 p-4 print:hidden">
+              <div className="portal-card mb-4 rounded-2xl border border-line/65 bg-raised/65 p-4 print:hidden">
                 <div className="mb-3 flex items-center justify-between gap-3">
                   <p className="text-sm font-medium text-secondary">
                     Resume Strength{" "}
@@ -1282,7 +1282,7 @@ const MotionSection = ({ children, innerRef }) => (
 );
 
 const SectionCard = ({ title, icon, children }) => (
-  <section className="rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-sm backdrop-blur">
+  <section className="portal-card rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-sm backdrop-blur">
     <div className="mb-4 flex items-center gap-2">
       {icon}
       <h2 className="text-2xl font-bold text-fg">{title}</h2>
@@ -1292,7 +1292,7 @@ const SectionCard = ({ title, icon, children }) => (
 );
 
 const SectionRepeater = ({ title, icon, buttonText, onAdd, children }) => (
-  <section className="rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-sm backdrop-blur">
+  <section className="portal-card rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-sm backdrop-blur">
     <div className="mb-4 flex items-center justify-between">
       <div className="flex items-center gap-2">
         {icon}
@@ -1316,7 +1316,7 @@ const RepeatCard = ({ children, onRemove }) => (
   <motion.div
     initial={{ opacity: 0, y: 10 }}
     animate={{ opacity: 1, y: 0 }}
-    className="rounded-2xl border border-line/65 bg-panel p-4"
+    className="portal-card rounded-2xl border border-line/65 bg-panel p-4"
   >
     {children}
     <button

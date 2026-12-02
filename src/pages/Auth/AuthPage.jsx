@@ -311,7 +311,7 @@ const AuthPage = () => {
           initial={{ opacity: 0, scale: 0.86 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5 }}
-          className="w-full max-w-md rounded-[28px] border border-primary/40 bg-raised p-8 text-center shadow-[0_0_45px_rgba(201,17,50,0.18)]"
+          className="portal-card w-full max-w-md rounded-[28px] border border-primary/40 bg-raised p-8 text-center shadow-[0_0_45px_rgba(201,17,50,0.18)]"
         >
           <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 ring-1 ring-primary/40">
             <CheckCircle2 className="h-10 w-10 text-accent" />

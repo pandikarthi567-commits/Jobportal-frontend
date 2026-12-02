@@ -238,7 +238,7 @@ const RegisterStep2 = () => {
           initial={{ opacity: 0, scale: 0.88, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.55 }}
-          className="relative z-10 w-full max-w-md rounded-2xl border border-brand-500/20 bg-panel/75 p-8 text-center shadow-[0_25px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
+          className="portal-card relative z-10 w-full max-w-md rounded-2xl border border-brand-500/20 bg-panel/75 p-8 text-center shadow-[0_25px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
         >
           <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-emerald-500/15 ring-1 ring-emerald-400/30">
             <CheckCircle2 className="h-10 w-10 text-emerald-400" />
@@ -298,7 +298,7 @@ const RegisterStep2 = () => {
               </div>
 
               <div className="grid gap-4">
-                <div className="rounded-2xl border border-line/65 bg-fg/10 p-4">
+                <div className="portal-card rounded-2xl border border-line/65 bg-fg/10 p-4">
                   <div className="flex items-start gap-3">
                     <BadgeCheck className="mt-0.5 h-5 w-5 text-emerald-400" />
                     <div>
@@ -312,7 +312,7 @@ const RegisterStep2 = () => {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-line/65 bg-fg/10 p-4">
+                <div className="portal-card rounded-2xl border border-line/65 bg-fg/10 p-4">
                   <div className="flex items-start gap-3">
                     <Users className="mt-0.5 h-5 w-5 text-accent" />
                     <div>

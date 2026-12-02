@@ -130,7 +130,7 @@ const InterviewDetails = () => {
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-8 rounded-2xl border border-line/65 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-lg shadow-black/12"
+          className="portal-card mb-8 rounded-2xl border border-line/65 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-lg shadow-black/12"
         >
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
@@ -217,7 +217,7 @@ const SectionCard = ({ title, icon, children }) => {
     <motion.div
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      className="rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12"
+      className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12"
     >
       <div className="mb-4 flex items-center gap-2 text-accent">
         {icon}
@@ -230,7 +230,7 @@ const SectionCard = ({ title, icon, children }) => {
 
 const InfoRow = ({ label, value }) => {
   return (
-    <div className="rounded-2xl border border-line/65 bg-raised p-4">
+    <div className="portal-card rounded-2xl border border-line/65 bg-raised p-4">
       <p className="text-sm text-muted">{label}</p>
       <p className="mt-1 wrap-break-word text-sm font-medium text-fg">{value}</p>
     </div>

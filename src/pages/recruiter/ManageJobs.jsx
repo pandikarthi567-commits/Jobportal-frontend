@@ -234,7 +234,7 @@ const ManageJobs = () => {
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="mb-8 rounded-2xl border border-line/65 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-lg shadow-black/12"
+          className="portal-card mb-8 rounded-2xl border border-line/65 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-lg shadow-black/12"
         >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
@@ -386,7 +386,7 @@ const ManageJobs = () => {
                       <DetailRow label="Education" value={job.education || "-"} />
                     </div>
 
-                    <div className="mt-5 rounded-2xl border border-line/65 bg-raised/65 p-4">
+                    <div className="portal-card mt-5 rounded-2xl border border-line/65 bg-raised/65 p-4">
                       <p className="mb-2 text-sm font-semibold text-accent">
                         Job Description
                       </p>
@@ -608,7 +608,7 @@ const ManageJobs = () => {
                       {selectedJob.responsibilities.map((item, idx) => (
                         <div
                           key={idx}
-                          className="flex items-start gap-3 rounded-2xl border border-line/65 bg-raised/65 p-3"
+                          className="portal-card flex items-start gap-3 rounded-2xl border border-line/65 bg-raised/65 p-3"
                         >
                           <div className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-brand-400" />
                           <p className="leading-6 text-secondary">{item}</p>
@@ -624,7 +624,7 @@ const ManageJobs = () => {
                   title="Job Description"
                   subtitle="Detailed overview of the role, expectations, and qualifications."
                 >
-                  <div className="rounded-2xl border border-line/65 bg-raised/65 p-4 leading-7 text-secondary">
+                  <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-4 leading-7 text-secondary">
                     {selectedJob.jobDescription ? (
                       <div
                         className="prose prose-invert max-w-none prose-p:text-secondary prose-li:text-secondary prose-headings:text-fg"
@@ -648,7 +648,7 @@ const ManageJobs = () => {
 
 const StatCard = ({ title, value, icon }) => {
   return (
-    <div className="rounded-2xl border border-line/65 bg-raised/65 p-5 shadow-lg shadow-black/12 backdrop-blur-2xl">
+    <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-5 shadow-lg shadow-black/12 backdrop-blur-2xl">
       <div className="flex items-center justify-between">
         <div>
           <p className="text-sm text-muted">{title}</p>
@@ -685,7 +685,7 @@ const ActionButton = ({ title, color, onClick, icon, disabled = false }) => {
 
 const InfoMiniCard = ({ icon, label, value }) => {
   return (
-    <div className="rounded-2xl border border-line/65 bg-raised/65 p-4">
+    <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-4">
       <div className="flex items-center gap-3">
         <div className="text-accent">{icon}</div>
         <div>
@@ -699,7 +699,7 @@ const InfoMiniCard = ({ icon, label, value }) => {
 
 const DetailRow = ({ label, value }) => {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-xl border border-line/65 bg-raised/65 p-3">
+    <div className="portal-card flex items-center justify-between gap-4 rounded-xl border border-line/65 bg-raised/65 p-3">
       <span className="text-sm text-muted">{label}</span>
       <span className="text-right text-sm font-medium text-fg">
         {value || "-"}
@@ -717,7 +717,7 @@ const SummaryTile = ({ icon, label, value, color = "cyan" }) => {
   };
 
   return (
-    <div className="rounded-2xl border border-line/65 bg-raised/65 p-4">
+    <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-4">
       <div
         className={`mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl ${colorMap[color]}`}
       >
@@ -733,7 +733,7 @@ const SummaryTile = ({ icon, label, value, color = "cyan" }) => {
 
 const ModalInfo = ({ label, value }) => {
   return (
-    <div className="rounded-2xl border border-line/65 bg-raised/65 p-4">
+    <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-4">
       <p className="mb-1 text-sm text-muted">{label}</p>
       <p className="wrap-break-word font-medium text-fg">{value || "-"}</p>
     </div>
@@ -742,7 +742,7 @@ const ModalInfo = ({ label, value }) => {
 
 const SectionBlock = ({ title, subtitle, children }) => {
   return (
-    <div className="mt-6 rounded-2xl border border-line/65 bg-raised/70 p-5">
+    <div className="portal-card mt-6 rounded-2xl border border-line/65 bg-raised/70 p-5">
       <h3 className="text-lg font-semibold text-accent">{title}</h3>
       {subtitle && <p className="mb-4 mt-1 text-sm text-muted">{subtitle}</p>}
       {children}

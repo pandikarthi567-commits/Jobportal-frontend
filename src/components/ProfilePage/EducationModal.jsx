@@ -173,7 +173,7 @@ const EducationModal = ({
         </label>
 
         {file && (
-          <div className="flex items-center justify-between rounded-2xl border border-line/65 bg-raised/65 p-4">
+          <div className="portal-card flex items-center justify-between rounded-2xl border border-line/65 bg-raised/65 p-4">
             <p className="truncate pr-4 text-sm text-secondary">
               {file.name || "Uploaded File"}
             </p>
@@ -219,7 +219,7 @@ const EducationModal = ({
   };
 
   const sectionCard =
-    "rounded-2xl border border-line/65 bg-fg/[0.02] p-6 space-y-4";
+    "portal-card rounded-2xl border border-line/65 bg-fg/[0.02] p-6 space-y-4";
 
   return ReactDOM.createPortal(
     <motion.div className="fixed inset-0 z-200 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md">
@@ -228,7 +228,7 @@ const EducationModal = ({
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-line/65 bg-raised p-8 shadow-lg shadow-black/12"
+        className="portal-card relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-line/65 bg-raised p-8 shadow-lg shadow-black/12"
       >
         <button
           type="button"

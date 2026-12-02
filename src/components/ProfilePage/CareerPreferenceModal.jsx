@@ -65,7 +65,7 @@ const CareerPreferenceModal = ({
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="relative w-full max-w-2xl rounded-2xl border border-line/65 bg-raised p-8 shadow-lg shadow-black/12"
+        className="portal-card relative w-full max-w-2xl rounded-2xl border border-line/65 bg-raised p-8 shadow-lg shadow-black/12"
       >
         <button
           type="button"
@@ -149,7 +149,7 @@ const CareerPreferenceModal = ({
               Preferred work location(s)
             </p>
 
-            <div className="mb-4 flex min-h-14 flex-wrap gap-3 rounded-2xl border border-line/65 bg-raised/65 p-4">
+            <div className="portal-card mb-4 flex min-h-14 flex-wrap gap-3 rounded-2xl border border-line/65 bg-raised/65 p-4">
               {preferenceForm.locations.length > 0 ? (
                 preferenceForm.locations.map((loc) => (
                   <span

@@ -897,7 +897,7 @@ const ApplicationViewer = () => {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35 }}
-          className="mb-8 rounded-2xl border border-line/65 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-lg shadow-black/12"
+          className="portal-card mb-8 rounded-2xl border border-line/65 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-lg shadow-black/12"
         >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
@@ -1105,7 +1105,7 @@ const ApplicationViewer = () => {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, delay: 0.07 }}
-          className="mb-8 rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-xl backdrop-blur-xl"
+          className="portal-card mb-8 rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-xl backdrop-blur-xl"
         >
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
@@ -1137,7 +1137,7 @@ const ApplicationViewer = () => {
           </div>
 
           {upcomingInterviews.length === 0 ? (
-            <div className="mt-6 rounded-2xl border border-line/65 bg-raised p-6 text-center">
+            <div className="portal-card mt-6 rounded-2xl border border-line/65 bg-raised p-6 text-center">
               <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/15">
                 <CalendarDays className="text-positive" size={28} />
               </div>
@@ -1154,7 +1154,7 @@ const ApplicationViewer = () => {
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.25, delay: index * 0.04 }}
-                  className="rounded-2xl border border-line/65 bg-raised p-5"
+                  className="portal-card rounded-2xl border border-line/65 bg-raised p-5"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
@@ -1237,7 +1237,7 @@ const ApplicationViewer = () => {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, delay: 0.08 }}
-          className="mb-8 rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-xl backdrop-blur-xl"
+          className="portal-card mb-8 rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-xl backdrop-blur-xl"
         >
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <div>
@@ -1289,7 +1289,7 @@ const ApplicationViewer = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: index * 0.04 }}
                   whileHover={{ y: -4 }}
-                  className="rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12 backdrop-blur-xl"
+                  className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12 backdrop-blur-xl"
                 >
                   <div className="mb-5 flex items-start justify-between gap-4">
                     <div className="flex items-center gap-4">
@@ -1349,7 +1349,7 @@ const ApplicationViewer = () => {
 
                   {canViewAiScore && (
                     <div className="mb-5 grid grid-cols-1 gap-3 md:grid-cols-2">
-                      <div className="rounded-2xl border border-line/65 bg-raised p-3">
+                      <div className="portal-card rounded-2xl border border-line/65 bg-raised p-3">
                         <div className="mb-2 flex items-center gap-2 text-accent">
                           <Percent size={16} />
                           <span className="text-sm font-medium">Match Score</span>
@@ -1357,7 +1357,7 @@ const ApplicationViewer = () => {
                         <p className="text-lg font-bold text-fg">{currentScore}%</p>
                       </div>
 
-                      <div className="rounded-2xl border border-line/65 bg-raised p-3">
+                      <div className="portal-card rounded-2xl border border-line/65 bg-raised p-3">
                         <div className="mb-2 flex items-center gap-2 text-accent">
                           <BadgeCheck size={16} />
                           <span className="text-sm font-medium">AI Result</span>
@@ -1422,7 +1422,7 @@ const ApplicationViewer = () => {
                   </div>
 
                   {!isFreePlan && (
-                    <div className="mt-5 rounded-2xl border border-line/65 bg-raised p-4">
+                    <div className="portal-card mt-5 rounded-2xl border border-line/65 bg-raised p-4">
                       <p className="mb-3 text-sm font-semibold text-accent">
                         Skills
                       </p>
@@ -1444,7 +1444,7 @@ const ApplicationViewer = () => {
                     </div>
                   )}
 
-                  <div className="mt-5 rounded-2xl border border-line/65 bg-raised p-4">
+                  <div className="portal-card mt-5 rounded-2xl border border-line/65 bg-raised p-4">
                     <div className="mb-3 flex items-center gap-2">
                       <FileText size={17} className="text-emerald-400" />
                       <p className="text-sm font-semibold text-emerald-400">
@@ -1502,7 +1502,7 @@ const ApplicationViewer = () => {
                   </div>
 
                   {!isFreePlan && (
-                    <div className="mt-5 rounded-2xl border border-line/65 bg-raised p-4">
+                    <div className="portal-card mt-5 rounded-2xl border border-line/65 bg-raised p-4">
                       <div className="mb-3 flex items-center gap-2">
                         <UserCircle2 size={17} className="text-purple-400" />
                         <p className="text-sm font-semibold text-purple-400">
@@ -1519,7 +1519,7 @@ const ApplicationViewer = () => {
                     </div>
                   )}
 
-                  <div className="mt-5 rounded-2xl border border-line/65 bg-raised p-4">
+                  <div className="portal-card mt-5 rounded-2xl border border-line/65 bg-raised p-4">
                     <div className="mb-3 flex items-center gap-2">
                       <CalendarDays size={17} className="text-emerald-400" />
                       <p className="text-sm font-semibold text-emerald-400">
@@ -1614,7 +1614,7 @@ const ApplicationViewer = () => {
                     )}
                   </div>
 
-                  <div className="mt-5 rounded-2xl border border-line/65 bg-raised p-4">
+                  <div className="portal-card mt-5 rounded-2xl border border-line/65 bg-raised p-4">
                     <div className="mb-3 flex items-center gap-2">
                       <Settings size={17} className="text-amber-400" />
                       <p className="text-sm font-semibold text-amber-400">
@@ -1664,7 +1664,7 @@ const StatCard = ({ title, value, icon, small = false }) => {
     value === null || value === undefined || value === "" ? "0" : String(value);
 
   return (
-    <div className="rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-lg backdrop-blur-xl">
+    <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-lg backdrop-blur-xl">
       <div className="flex items-center justify-between gap-4">
         <div className="min-w-0">
           <p className="text-sm text-muted">{title}</p>
@@ -1720,7 +1720,7 @@ const InfoRow = ({ icon, label, value, fallback = "N/A" }) => {
   })();
 
   return (
-    <div className="rounded-2xl border border-line/65 bg-raised p-3">
+    <div className="portal-card rounded-2xl border border-line/65 bg-raised p-3">
       <div className="mb-2 flex items-center gap-2 text-accent">
         {icon}
         <span className="text-sm font-medium">{label}</span>

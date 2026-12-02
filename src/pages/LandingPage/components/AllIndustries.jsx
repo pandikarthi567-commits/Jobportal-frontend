@@ -491,21 +491,21 @@ const AllIndustries = () => {
           </motion.div>
 
           <div className="grid gap-4 mb-8 sm:grid-cols-2 lg:grid-cols-3">
-            <div className="rounded-2xl border border-line/65 bg-raised/65 p-5">
+            <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-5">
               <p className="text-sm text-muted">Total Industries</p>
               <h3 className="mt-2 text-3xl font-bold text-fg">
                 {industries.length}
               </h3>
             </div>
 
-            <div className="rounded-2xl border border-line/65 bg-raised/65 p-5">
+            <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-5">
               <p className="text-sm text-muted">Filtered Results</p>
               <h3 className="mt-2 text-3xl font-bold text-fg">
                 {filteredIndustries.length}
               </h3>
             </div>
 
-            <div className="rounded-2xl border border-line/65 bg-raised/65 p-5">
+            <div className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-5">
               <p className="text-sm text-muted">Current Page</p>
               <h3 className="mt-2 text-3xl font-bold text-fg">
                 {page} / {totalPages}

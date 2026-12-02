@@ -37,7 +37,7 @@ return(
 {companies.map((company)=>(
 <div
 key={company._id}
-className="rounded-2xl border border-line/65 bg-raised/65 p-6"
+className="portal-card rounded-2xl border border-line/65 bg-raised/65 p-6"
 >
 
 <img

@@ -299,7 +299,7 @@ const Footer = () => {
           </motion.div>
 
           <motion.div variants={slideRight} className="min-w-0">
-            <div className="h-full rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)]">
+            <div className="portal-card h-full rounded-2xl border border-line/65 bg-raised/65 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeSection}

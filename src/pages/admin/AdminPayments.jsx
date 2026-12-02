@@ -224,7 +224,7 @@ const AdminPayments = () => {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="mb-8 flex flex-col gap-5 rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)] backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between"
+              className="portal-card mb-8 flex flex-col gap-5 rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)] backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between"
             >
               <div>
                 <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-brand-400/20 bg-brand-500/10 px-4 py-1.5 text-sm text-accent">
@@ -281,7 +281,7 @@ const AdminPayments = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.08, duration: 0.5 }}
                     whileHover={{ y: -6, scale: 1.01 }}
-                    className="group relative overflow-hidden rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12 backdrop-blur-xl"
+                    className="portal-card group relative overflow-hidden rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-lg shadow-black/12 backdrop-blur-xl"
                   >
                     <div
                       className={`absolute inset-0 bg-linear-to-br ${card.gradient} opacity-[0.08] transition duration-500 group-hover:opacity-[0.14]`}
@@ -319,7 +319,7 @@ const AdminPayments = () => {
               <motion.div
                 initial={{ opacity: 0, y: 22 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="xl:col-span-1 rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-[0_10px_45px_rgba(0,0,0,0.24)] backdrop-blur-xl"
+                className="portal-card xl:col-span-1 rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-[0_10px_45px_rgba(0,0,0,0.24)] backdrop-blur-xl"
               >
                 <div className="mb-6">
                   <h3 className="text-xl font-semibold">Monthly Revenue</h3>
@@ -333,7 +333,7 @@ const AdminPayments = () => {
                     monthlyRevenue.map((item) => (
                       <div
                         key={item.month}
-                        className="rounded-2xl border border-line/65 bg-panel/40 p-4"
+                        className="portal-card rounded-2xl border border-line/65 bg-panel/40 p-4"
                       >
                         <div className="flex items-center justify-between">
                           <p className="font-medium text-fg">{item.month}</p>
@@ -344,7 +344,7 @@ const AdminPayments = () => {
                       </div>
                     ))
                   ) : (
-                    <div className="rounded-2xl border border-dashed border-line/65 bg-panel/30 p-8 text-center text-muted">
+                    <div className="portal-card rounded-2xl border border-dashed border-line/65 bg-panel/30 p-8 text-center text-muted">
                       No monthly revenue data found.
                     </div>
                   )}
@@ -354,7 +354,7 @@ const AdminPayments = () => {
               <motion.div
                 initial={{ opacity: 0, y: 22 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="xl:col-span-2 rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-[0_10px_45px_rgba(0,0,0,0.24)] backdrop-blur-xl"
+                className="portal-card xl:col-span-2 rounded-[28px] border border-line/65 bg-raised/65 p-6 shadow-[0_10px_45px_rgba(0,0,0,0.24)] backdrop-blur-xl"
               >
                 <div className="mb-6 flex items-center justify-between">
                   <div>

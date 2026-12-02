@@ -646,7 +646,7 @@ function ComboField({
 
 function SummaryCard({ title, items }) {
   return (
-    <div className="rounded-2xl border border-line/65 bg-raised p-5">
+    <div className="portal-card rounded-2xl border border-line/65 bg-raised p-5">
       <h3 className="mb-4 text-lg font-semibold text-fg">{title}</h3>
       <div className="space-y-3">
         {items.map(([label, value]) => (
@@ -662,7 +662,7 @@ function SummaryCard({ title, items }) {
 
 function SnapshotRow({ icon, label, value }) {
   return (
-    <div className="flex items-start gap-3 rounded-2xl border border-line/65 bg-raised p-3">
+    <div className="portal-card flex items-start gap-3 rounded-2xl border border-line/65 bg-raised p-3">
       <div className="mt-0.5 text-accent">{icon}</div>
       <div className="min-w-0">
         <div className="text-xs uppercase tracking-wide text-muted">
@@ -676,7 +676,7 @@ function SnapshotRow({ icon, label, value }) {
 
 function UpgradeFeature({ text }) {
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-line/65 bg-raised p-3 text-sm text-secondary">
+    <div className="portal-card flex items-center gap-3 rounded-2xl border border-line/65 bg-raised p-3 text-sm text-secondary">
       <CheckCircle2 size={16} className="text-accent" />
       <span>{text}</span>
     </div>
@@ -1142,7 +1142,7 @@ const PostJob = () => {
           initial={{ opacity: 0, y: 36 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="mb-8 rounded-2xl border border-line/65 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-lg shadow-black/12"
+          className="portal-card mb-8 rounded-2xl border border-line/65 bg-linear-to-r from-raised via-raised to-raised p-6 shadow-lg shadow-black/12"
         >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
@@ -1220,7 +1220,7 @@ const PostJob = () => {
           </div>
         )}
 
-        <div className="mb-6 rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur-xl">
+        <div className="portal-card mb-6 rounded-2xl border border-line/65 bg-raised/65 p-5 backdrop-blur-xl">
           <div className="grid grid-cols-2 gap-3 md:grid-cols-6">
             {steps.map((item, index) => {
               const active = index === step;
@@ -1499,7 +1499,7 @@ const PostJob = () => {
                         <label className={labelClass}>
                           Experience Range: {form.minExp} to {form.maxExp} years
                         </label>
-                        <div className="space-y-4 rounded-2xl border border-line/65 bg-raised p-4">
+                        <div className="portal-card space-y-4 rounded-2xl border border-line/65 bg-raised p-4">
                           <div>
                             <div className="mb-2 text-sm text-muted">
                               Minimum Experience
@@ -1557,7 +1557,7 @@ const PostJob = () => {
                         <label className={labelClass}>
                           Salary Range: ₹{form.minSalary} LPA to ₹{form.maxSalary} LPA
                         </label>
-                        <div className="space-y-4 rounded-2xl border border-line/65 bg-raised p-4">
+                        <div className="portal-card space-y-4 rounded-2xl border border-line/65 bg-raised p-4">
                           <div>
                             <div className="mb-2 text-sm text-muted">
                               Minimum Salary
@@ -1876,7 +1876,7 @@ const PostJob = () => {
                       />
                     </div>
 
-                    <div className="mt-6 rounded-2xl border border-line/65 bg-raised p-5">
+                    <div className="portal-card mt-6 rounded-2xl border border-line/65 bg-raised p-5">
                       <h3 className="mb-3 text-lg font-semibold text-fg">
                         Company Description Preview
                       </h3>
@@ -1886,7 +1886,7 @@ const PostJob = () => {
                       </p>
                     </div>
 
-                    <div className="mt-6 rounded-2xl border border-line/65 bg-raised p-5">
+                    <div className="portal-card mt-6 rounded-2xl border border-line/65 bg-raised p-5">
                       <h3 className="mb-3 text-lg font-semibold text-fg">
                         Description Preview
                       </h3>
@@ -1951,21 +1951,21 @@ const PostJob = () => {
               />
 
               <div className="space-y-4 text-sm text-secondary">
-                <div className="rounded-2xl border border-line/65 bg-raised p-4">
+                <div className="portal-card rounded-2xl border border-line/65 bg-raised p-4">
                   <div className="mb-1 font-semibold text-fg">
                     Skill Entry
                   </div>
                   Add only the important skills manually for this role.
                 </div>
 
-                <div className="rounded-2xl border border-line/65 bg-raised p-4">
+                <div className="portal-card rounded-2xl border border-line/65 bg-raised p-4">
                   <div className="mb-1 font-semibold text-fg">
                     Salary Slider
                   </div>
                   Keep a realistic range to improve candidate conversion.
                 </div>
 
-                <div className="rounded-2xl border border-line/65 bg-raised p-4">
+                <div className="portal-card rounded-2xl border border-line/65 bg-raised p-4">
                   <div className="mb-1 font-semibold text-fg">
                     Company Description
                   </div>
@@ -1973,7 +1973,7 @@ const PostJob = () => {
                   trust with candidates.
                 </div>
 
-                <div className="rounded-2xl border border-line/65 bg-raised p-4">
+                <div className="portal-card rounded-2xl border border-line/65 bg-raised p-4">
                   <div className="mb-1 font-semibold text-fg">
                     Job Description
                   </div>
